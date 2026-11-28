@@ -1,0 +1,53 @@
+嗅图 · Olfactory Map
+Copyright 2026 The olfactory-map authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes or refers to the following third-party names, services
+and data sources. They remain the property of their respective owners and are
+referenced here for attribution only. No third-party data is bundled with this
+repository.
+
+--------------------------------------------------------------------------------
+TRADEMARKS
+
+"CAS" and "CAS Registry Number" are registered trademarks or service marks of
+the American Chemical Society (ACS). This project uses CAS Registry Numbers
+solely as chemical identifiers to align records from different sources, and is
+not affiliated with, sponsored by, or endorsed by ACS.
+
+Flavornet, TGSC (The Good Scents Company), OlfactionBase, PubChem and any other
+upstream names mentioned in the code or documentation are the property of their
+respective owners.
+
+--------------------------------------------------------------------------------
+UPSTREAM DATA SOURCES
+
+This project stores only alignment metadata: a CAS number, the upstream record
+identifier, the upstream name, and the odor descriptors needed to answer a
+query. Upstream export files are never committed to this repository (see
+.gitignore, `data/raw/`). Each adapter declares its own `url` and
+`license_note`; the same information is exposed by GET /api/v1/sources/available.
+
+  * Flavornet            https://www.flavornet.org
+  * TGSC                 https://www.thegoodscentscompany.com
+  * OlfactionBase        (terms of use published by the upstream site)
+  * CAS Common Chemistry https://commonchemistry.cas.org
+
+Before importing an upstream export, verify that the site's current terms of
+use permit your intended use. Redistributing a derived dataset built from a
+third-party database may require permission from that provider.
+
+--------------------------------------------------------------------------------
+PROJECT-AUTHORED DATA
+
+  * src/olfactory_map/data/vocab_zh_en.json  bilingual descriptor vocabulary,
+    authored by this project and released under the Apache License, Version 2.0.
+  * tests/data/*                             hand-written sample files, not
+    derived from any upstream export.
+
+--------------------------------------------------------------------------------
+NO WARRANTY
+
+This project is provided "AS IS", without warranty of any kind, express or
+implied. Compliance responsibility for third-party data rests with the user.
