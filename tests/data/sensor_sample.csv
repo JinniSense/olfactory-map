@@ -1,0 +1,4 @@
+device,channel,sensor_type,cas,concentration_ppm,response
+MOS-8,1,MOS,121-33-5,1,0.40
+MOS-8,1,MOS,121-33-5,10,1.27
+MOS-8,1,MOS,121-33-5,100,4.00

@@ -1,0 +1,159 @@
+"""Molecule endpoints: the four-way index (molecule, receptor, sensor, description)."""
+
+from __future__ import annotations
+
+from collections import defaultdict
+
+from fastapi import APIRouter, HTTPException, Query
+
+from ...models import Molecule, MoleculeDescriptor
+from ...services.cas import extract_cas
+from ...services.search import MoleculeFilter, find_molecule_by_cas, search_molecules
+from ..deps import SessionDep
+from ..schemas import (
+    MoleculeDescriptorOut,
+    MoleculeDetailOut,
+    MoleculePageOut,
+    MoleculeSummaryOut,
+    ReceptorActivityOut,
+    SensorCurveOut,
+    SourceRefOut,
+)
+
+router = APIRouter(prefix="/molecules", tags=["molecules"])
+
+MAX_DESCRIPTORS_PER_LANG = 8
+
+
+def _descriptor_texts(molecule: Molecule, lang: str) -> list[str]:
+    texts = [
+        link.descriptor.text
+        for link in molecule.descriptor_links
+        if link.descriptor is not None and link.descriptor.lang == lang
+    ]
+    return list(dict.fromkeys(texts))
+
+
+def _source_slugs(molecule: Molecule) -> list[str]:
+    return sorted({record.source.slug for record in molecule.source_records if record.source})
+
+
+def _summary(molecule: Molecule) -> MoleculeSummaryOut:
+    return MoleculeSummaryOut(
+        cas=molecule.cas,
+        preferred_name=molecule.preferred_name,
+        formula=molecule.formula,
+        descriptors_zh=_descriptor_texts(molecule, "zh")[:MAX_DESCRIPTORS_PER_LANG],
+        descriptors_en=_descriptor_texts(molecule, "en")[:MAX_DESCRIPTORS_PER_LANG],
+        sources=_source_slugs(molecule),
+    )
+
+
+def _molecule_descriptors(molecule: Molecule) -> list[MoleculeDescriptorOut]:
+    """One row per descriptor, carrying every source that asserted it."""
+    order: list[int] = []
+    by_id: dict[int, MoleculeDescriptor] = {}
+    sources: dict[int, set[str]] = defaultdict(set)
+    for link in molecule.descriptor_links:
+        descriptor = link.descriptor
+        if descriptor.id not in by_id:
+            by_id[descriptor.id] = link
+            order.append(descriptor.id)
+        if link.source is not None:
+            sources[descriptor.id].add(link.source.slug)
+
+    result: list[MoleculeDescriptorOut] = []
+    for descriptor_id in order:
+        link = by_id[descriptor_id]
+        descriptor = link.descriptor
+        concept = descriptor.concept
+        result.append(
+            MoleculeDescriptorOut(
+                id=descriptor.id,
+                lang=descriptor.lang,
+                text=descriptor.text,
+                normalized=descriptor.normalized,
+                concept_slug=concept.slug if concept else None,
+                category=concept.category if concept else None,
+                sources=sorted(sources[descriptor_id]),
+            )
+        )
+    return result
+
+
+def _detail(molecule: Molecule) -> MoleculeDetailOut:
+    return MoleculeDetailOut(
+        **_summary(molecule).model_dump(),
+        iupac_name=molecule.iupac_name,
+        molecular_weight=molecule.molecular_weight,
+        smiles=molecule.smiles,
+        inchi_key=molecule.inchi_key,
+        descriptors=_molecule_descriptors(molecule),
+        external_refs=[
+            SourceRefOut(
+                source=record.source.slug,
+                external_id=record.external_id,
+                match_method=record.match_method,
+                raw_name=record.raw_name,
+                raw_cas=record.raw_cas,
+            )
+            for record in molecule.source_records
+            if record.source is not None
+        ],
+        receptor_activities=[
+            ReceptorActivityOut(
+                receptor=activity.receptor.symbol,
+                receptor_name=activity.receptor.name,
+                family=activity.receptor.family,
+                assay=activity.assay,
+                ec50_um=activity.ec50_um,
+                efficacy=activity.efficacy,
+                source=activity.source.slug if activity.source else None,
+            )
+            for activity in molecule.receptor_activities
+        ],
+        sensor_curves=[
+            SensorCurveOut(
+                device=curve.sensor.device,
+                channel=curve.sensor.channel,
+                sensor_type=curve.sensor.sensor_type,
+                cas=molecule.cas,
+                model=curve.model,
+                params={str(k): v for k, v in curve.params.items()},
+                r2=curve.r2,
+                n_points=curve.n_points,
+            )
+            for curve in molecule.sensor_curves
+        ],
+    )
+
+
+@router.get("", response_model=MoleculePageOut, summary="Search the cross-source index")
+def list_molecules(
+    session: SessionDep,
+    q: str | None = Query(default=None, description="CAS number, name or IUPAC fragment"),
+    descriptor: str | None = Query(default=None, description="Descriptor term, zh or en"),
+    lang: str | None = Query(default=None, description="Restrict descriptor language: zh | en"),
+    source: str | None = Query(default=None, description="Only molecules covered by this source"),
+    limit: int = Query(default=20, ge=1, le=200),
+    offset: int = Query(default=0, ge=0),
+) -> MoleculePageOut:
+    flt = MoleculeFilter(
+        q=q, descriptor=descriptor, lang=lang, source=source, limit=limit, offset=offset
+    )
+    molecules, total = search_molecules(session, flt)
+    return MoleculePageOut(
+        total=total,
+        limit=limit,
+        offset=offset,
+        items=[_summary(molecule) for molecule in molecules],
+    )
+
+
+@router.get("/{cas}", response_model=MoleculeDetailOut, summary="Full record for one CAS number")
+def get_molecule(cas: str, session: SessionDep) -> MoleculeDetailOut:
+    normalized = extract_cas(cas) or cas.strip()
+    molecule = find_molecule_by_cas(session, normalized)
+    if molecule is None:
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+    return _detail(molecule)

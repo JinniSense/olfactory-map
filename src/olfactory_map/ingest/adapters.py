@@ -1,0 +1,269 @@
+"""Adapters that turn upstream exports into normalized ingest rows.
+
+Adapters never fetch or mirror an upstream database: they read an export file the
+operator obtained under that site's terms and produce ``RawRecord`` /
+``RawSensorPoint`` rows. CAS alignment happens later, in ``pipeline``.
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import re
+import unicodedata
+from abc import ABC, abstractmethod
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+from typing import Any, ClassVar
+
+from ..services.cas import extract_cas
+from ..services.descriptors import split_terms
+
+
+@dataclass(frozen=True, slots=True)
+class RawRecord:
+    """One odor record parsed from an upstream export."""
+
+    source_slug: str
+    external_id: str
+    name: str
+    cas: str | None = None
+    descriptors: tuple[str, ...] = ()
+    payload: Mapping[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True, slots=True)
+class RawSensorPoint:
+    """One sensor measurement parsed from a lab export."""
+
+    source_slug: str
+    device: str
+    channel: str
+    sensor_type: str
+    cas: str | None
+    name: str | None
+    concentration_ppm: float
+    response: float
+    temperature_c: float | None = None
+    humidity_pct: float | None = None
+
+
+_HEADER_CLEAN_RE = re.compile(r"[^\w\u4e00-\u9fff]+")
+
+
+def normalize_header(header: str) -> str:
+    """``"CAS No."`` -> ``"cas_no"``, ``"气味"`` -> ``"气味"``."""
+    text = unicodedata.normalize("NFKC", header).strip().lower()
+    return _HEADER_CLEAN_RE.sub("_", text).strip("_")
+
+
+def pick_field(row: Mapping[str, str], aliases: Mapping[str, tuple[str, ...]], name: str) -> str:
+    """Return the first non-empty value for ``name`` among its column aliases."""
+    for alias in aliases.get(name, ()):
+        value = row.get(normalize_header(alias))
+        if value:
+            return value
+    return ""
+
+
+def read_rows(text: str, delimiter: str) -> list[dict[str, str]]:
+    """Parse CSV/TSV into dicts keyed by normalized header names."""
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")), delimiter=delimiter)
+    return [
+        {
+            normalize_header(key): (value or "").strip()
+            for key, value in raw_row.items()
+            if key is not None
+        }
+        for raw_row in reader
+    ]
+
+
+class SourceAdapter(ABC):
+    """A parser for one source's export format."""
+
+    slug: ClassVar[str]
+    name: ClassVar[str]
+    url: ClassVar[str | None] = None
+    license_note: ClassVar[str | None] = None
+
+    @abstractmethod
+    def parse(self, text: str) -> list[RawRecord]:
+        """Parse an odor export into records."""
+
+    def parse_sensor_points(self, text: str) -> list[RawSensorPoint]:
+        raise NotImplementedError(f"source '{self.slug}' carries odor records, not sensor data")
+
+
+class CsvOdorAdapter(SourceAdapter):
+    """Tolerant CSV/TSV parser driven by per-field column aliases."""
+
+    delimiter: ClassVar[str] = ","
+    field_aliases: ClassVar[Mapping[str, tuple[str, ...]]] = {
+        "cas": ("cas", "cas_no", "cas_number", "casrn", "cas_rn", "cas号", "cas登录号"),
+        "name": ("name", "odorant", "compound", "chemical", "molecule", "名称", "分子名"),
+        "descriptors": (
+            "descriptors",
+            "odor_descriptors",
+            "odor",
+            "odour",
+            "odor_description",
+            "气味",
+            "气味描述",
+            "香气描述",
+        ),
+    }
+
+    def parse(self, text: str) -> list[RawRecord]:
+        records: list[RawRecord] = []
+        for index, row in enumerate(read_rows(text, self.delimiter), start=1):
+            cas = extract_cas(pick_field(row, self.field_aliases, "cas")) or extract_cas(
+                pick_field(row, self.field_aliases, "name")
+            )
+            name = pick_field(row, self.field_aliases, "name") or cas or ""
+            if not name and not cas:
+                continue
+            records.append(
+                RawRecord(
+                    source_slug=self.slug,
+                    external_id=cas or f"{name}#{index}",
+                    name=name,
+                    cas=cas,
+                    descriptors=tuple(
+                        split_terms(pick_field(row, self.field_aliases, "descriptors"))
+                    ),
+                    payload=row,
+                )
+            )
+        return records
+
+
+class FlavornetAdapter(CsvOdorAdapter):
+    slug = "flavornet"
+    name = "Flavornet"
+    url = "https://www.flavornet.org"
+    license_note = "科研用途；下载与再分发前请确认站点现行条款，本项目不镜像其数据。"
+    delimiter = "\t"
+
+
+class TgscAdapter(CsvOdorAdapter):
+    slug = "tgsc"
+    name = "TGSC (The Good Scents Company)"
+    url = "https://www.thegoodscentscompany.com"
+    license_note = "仅通过 CAS 对齐索引；请遵守 TGSC 使用条款，不整库复制。"
+    delimiter = ","
+
+
+class OlfactionBaseAdapter(CsvOdorAdapter):
+    slug = "olfactionbase"
+    name = "OlfactionBase"
+    license_note = "仅通过 CAS 对齐索引；请遵守上游数据的使用条款。"
+
+
+class ZhSupplementAdapter(CsvOdorAdapter):
+    """Project-authored Chinese descriptor supplement, keyed by CAS.
+
+    Kept as its own source so that curating 中文描述 never overwrites the upstream
+    record of the same CAS in TGSC/Flavornet.
+    """
+
+    slug = "zh_supplement"
+    name = "嗅图中英描述词表（自建）"
+    license_note = "本项目自建词表，随仓库以 Apache-2.0 发布。"
+
+
+_SENSOR_ALIASES: Mapping[str, tuple[str, ...]] = {
+    "device": ("device", "instrument", "machine", "设备", "仪器"),
+    "channel": ("channel", "sensor_channel", "port", "通道", "传感器"),
+    "sensor_type": ("sensor_type", "type", "sensor_kind", "传感器类型"),
+    "cas": ("cas", "cas_no", "cas_number", "cas号"),
+    "name": ("name", "analyte", "compound", "分子名", "分析物"),
+    "concentration_ppm": (
+        "concentration_ppm",
+        "concentration",
+        "ppm",
+        "concentration_ppmv",
+        "浓度",
+    ),
+    "response": ("response", "delta_r", "delta_r_r0", "响应", "响应值"),
+    "temperature_c": ("temperature_c", "temperature", "temp_c", "温度"),
+    "humidity_pct": ("humidity_pct", "humidity", "rh", "湿度"),
+}
+
+
+class CsvSensorAdapter(SourceAdapter):
+    """CSV export of e-nose measurements (one row per concentration step)."""
+
+    slug = "sensor_csv"
+    name = "实验室传感器响应 CSV"
+    delimiter: ClassVar[str] = ","
+
+    def parse(self, text: str) -> list[RawRecord]:
+        raise NotImplementedError(
+            f"source '{self.slug}' carries sensor data; use parse_sensor_points"
+        )
+
+    def parse_sensor_points(self, text: str) -> list[RawSensorPoint]:
+        points: list[RawSensorPoint] = []
+        for index, row in enumerate(read_rows(text, self.delimiter), start=1):
+            device = pick_field(row, _SENSOR_ALIASES, "device")
+            response = _to_float(pick_field(row, _SENSOR_ALIASES, "response"))
+            concentration = _to_float(pick_field(row, _SENSOR_ALIASES, "concentration_ppm"))
+            if not device or response is None or concentration is None:
+                continue
+            name = pick_field(row, _SENSOR_ALIASES, "name") or None
+            points.append(
+                RawSensorPoint(
+                    source_slug=self.slug,
+                    device=device,
+                    channel=pick_field(row, _SENSOR_ALIASES, "channel") or str(index),
+                    sensor_type=pick_field(row, _SENSOR_ALIASES, "sensor_type") or "MOS",
+                    cas=extract_cas(pick_field(row, _SENSOR_ALIASES, "cas")) or extract_cas(name),
+                    name=name,
+                    concentration_ppm=concentration,
+                    response=response,
+                    temperature_c=_to_float(pick_field(row, _SENSOR_ALIASES, "temperature_c")),
+                    humidity_pct=_to_float(pick_field(row, _SENSOR_ALIASES, "humidity_pct")),
+                )
+            )
+        return points
+
+
+def _to_float(value: str) -> float | None:
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+ADAPTERS: dict[str, SourceAdapter] = {
+    adapter.slug: adapter
+    for adapter in (
+        FlavornetAdapter(),
+        TgscAdapter(),
+        OlfactionBaseAdapter(),
+        ZhSupplementAdapter(),
+        CsvSensorAdapter(),
+    )
+}
+
+
+def get_adapter(slug: str) -> SourceAdapter:
+    try:
+        return ADAPTERS[slug]
+    except KeyError:
+        available = ", ".join(sorted(ADAPTERS))
+        raise KeyError(f"unknown source '{slug}' (available: {available})") from None
+
+
+def adapter_metadata() -> list[dict[str, Any]]:
+    """Describe every registered adapter (used by ``GET /sources``)."""
+    return [
+        {
+            "slug": adapter.slug,
+            "name": adapter.name,
+            "url": adapter.url,
+            "license_note": adapter.license_note,
+        }
+        for adapter in ADAPTERS.values()
+    ]

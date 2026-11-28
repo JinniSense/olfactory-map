@@ -1,0 +1,162 @@
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+
+from olfactory_map.db import session_scope
+from olfactory_map.ingest.adapters import get_adapter
+from olfactory_map.ingest.pipeline import Ingestor
+
+
+@pytest.fixture()
+def seeded_client(client: TestClient, data_dir: Path) -> TestClient:
+    with session_scope(client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        ingestor = Ingestor(session)
+        for source, filename in (
+            ("flavornet", "flavornet_sample.tsv"),
+            ("tgsc", "tgsc_sample.csv"),
+            ("zh_supplement", "zh_sample.csv"),
+        ):
+            ingestor.ingest(
+                get_adapter(source).parse((data_dir / filename).read_text(encoding="utf-8"))
+            )
+        ingestor.ingest_sensor_points(
+            get_adapter("sensor_csv").parse_sensor_points(
+                (data_dir / "sensor_sample.csv").read_text(encoding="utf-8")
+            )
+        )
+    return client
+
+
+def test_health(client: TestClient) -> None:
+    response = client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"
+
+
+def test_search_by_name_and_cas(seeded_client: TestClient) -> None:
+    by_name = seeded_client.get("/api/v1/molecules", params={"q": "vanil"})
+    assert by_name.status_code == 200
+    payload = by_name.json()
+    assert payload["total"] == 1
+    item = payload["items"][0]
+    assert item["cas"] == "121-33-5"
+    assert "vanilla" in item["descriptors_en"]
+    assert item["sources"] == ["flavornet", "tgsc", "zh_supplement"]
+
+    by_cas = seeded_client.get("/api/v1/molecules", params={"q": "138-86-3"})
+    assert [entry["preferred_name"] for entry in by_cas.json()["items"]] == ["Limonene"]
+
+
+def test_filter_by_descriptor_and_source(seeded_client: TestClient) -> None:
+    zh_vanilla = seeded_client.get("/api/v1/molecules", params={"descriptor": "香草"})
+    assert [entry["cas"] for entry in zh_vanilla.json()["items"]] == ["121-33-5"]
+
+    tgsc_only = seeded_client.get("/api/v1/molecules", params={"source": "tgsc"})
+    assert tgsc_only.json()["total"] == 2
+
+    en_only = seeded_client.get("/api/v1/molecules", params={"descriptor": "香草", "lang": "en"})
+    assert en_only.json()["total"] == 0
+
+
+def test_molecule_detail_exposes_all_four_axes(seeded_client: TestClient) -> None:
+    response = seeded_client.get("/api/v1/molecules/121-33-5")
+    assert response.status_code == 200
+    detail = response.json()
+
+    assert detail["preferred_name"] == "Vanillin"
+    assert {ref["source"] for ref in detail["external_refs"]} == {
+        "flavornet",
+        "tgsc",
+        "zh_supplement",
+    }
+    assert all(ref["match_method"] == "cas" for ref in detail["external_refs"])
+
+    concepts = {descriptor["concept_slug"] for descriptor in detail["descriptors"]}
+    assert {"vanilla", "sweet", "creamy", "balsamic"} <= concepts
+    assert {"香草", "甜香"} <= {descriptor["text"] for descriptor in detail["descriptors"]}
+
+    # The same term asserted by two sources is one row with both attributions.
+    keys = [(descriptor["lang"], descriptor["text"]) for descriptor in detail["descriptors"]]
+    assert len(keys) == len(set(keys))
+    vanilla = next(
+        descriptor
+        for descriptor in detail["descriptors"]
+        if (descriptor["lang"], descriptor["text"]) == ("en", "vanilla")
+    )
+    assert vanilla["sources"] == ["flavornet", "tgsc"]
+
+    curves = detail["sensor_curves"]
+    assert len(curves) == 1
+    curve = curves[0]
+    assert curve["device"] == "MOS-8"
+    assert curve["channel"] == "1"
+    assert curve["sensor_type"] == "MOS"
+    assert curve["cas"] == "121-33-5"
+    assert curve["model"] == "power_law"
+    assert curve["n_points"] == 3
+    assert curve["r2"] > 0.99
+    assert curve["params"]["a"] == pytest.approx(0.4, rel=0.02)
+    assert curve["params"]["b"] == pytest.approx(0.5, rel=0.02)
+
+
+def test_unknown_molecule_returns_404(seeded_client: TestClient) -> None:
+    assert seeded_client.get("/api/v1/molecules/50-00-0").status_code == 404
+    assert seeded_client.get("/api/v1/molecules/not-a-cas").status_code == 404
+
+
+def test_descriptor_vocabulary_endpoints(seeded_client: TestClient) -> None:
+    zh = seeded_client.get("/api/v1/descriptors", params={"lang": "zh", "q": "花香"})
+    texts = {entry["text"] for entry in zh.json()}
+    assert texts == {"花香", "花香味", "花香调"}
+    assert {entry["concept_slug"] for entry in zh.json()} == {"floral"}
+
+    concepts = seeded_client.get("/api/v1/descriptors/concepts")
+    floral = next(entry for entry in concepts.json() if entry["slug"] == "floral")
+    assert floral["category"] == "花香"
+    langs = {descriptor["lang"] for descriptor in floral["descriptors"]}
+    assert langs == {"zh", "en"}
+
+
+def test_sensor_endpoints(seeded_client: TestClient) -> None:
+    sensors = seeded_client.get("/api/v1/sensors")
+    assert sensors.json() == [
+        {"device": "MOS-8", "channel": "1", "sensor_type": "MOS", "points": 3, "curves": 1}
+    ]
+
+    curves = seeded_client.get("/api/v1/sensor-curves", params={"cas": "121-33-5"})
+    assert len(curves.json()) == 1
+    assert curves.json()[0]["n_points"] == 3
+
+    assert seeded_client.get("/api/v1/sensor-curves", params={"cas": "138-86-3"}).json() == []
+
+
+def test_stats_and_sources(seeded_client: TestClient) -> None:
+    stats = seeded_client.get("/api/v1/stats").json()
+    assert stats["molecules"] == 3
+    assert stats["multi_source_molecules"] == 2
+    assert stats["unmatched_records"] == 1
+    assert stats["concepts"] > 0
+
+    alignment = seeded_client.get("/api/v1/stats/alignment").json()
+    assert {entry["slug"]: (entry["matched"], entry["records"]) for entry in alignment} == {
+        "flavornet": (3, 3),
+        "sensor_csv": (3, 3),
+        "tgsc": (2, 3),
+        "zh_supplement": (2, 2),
+    }
+
+    sources = seeded_client.get("/api/v1/sources").json()
+    assert {entry["slug"] for entry in sources} == {
+        "flavornet",
+        "tgsc",
+        "zh_supplement",
+        "sensor_csv",
+    }
+
+    available = seeded_client.get("/api/v1/sources/available").json()
+    assert {"flavornet", "tgsc", "olfactionbase", "zh_supplement", "sensor_csv"} <= {
+        entry["slug"] for entry in available
+    }

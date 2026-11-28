@@ -1,0 +1,51 @@
+"""FastAPI application factory."""
+
+from __future__ import annotations
+
+from fastapi import FastAPI
+from sqlalchemy import Engine
+
+from .. import __version__
+from ..config import Settings, get_settings
+from ..db import create_db_engine, create_session_factory, init_db, session_scope
+from ..services.vocabulary import seed_vocabulary
+from .routes import api_router
+
+DESCRIPTION = """
+嗅图 · Olfactory Map 是跨库气味索引与规范化层。
+
+它不重复收录分子：用 CAS 号把 TGSC、Flavornet、OlfactionBase 等上游记录对齐到同一分子，
+再补上中英描述词表与传感器响应曲线，形成「分子—受体—传感器—中英描述」四元可查索引。
+"""
+
+
+def create_app(settings: Settings | None = None, engine: Engine | None = None) -> FastAPI:
+    """Build the ASGI app.
+
+    Passing ``engine`` lets tests (or an operator) reuse an existing database
+    instead of the one configured through ``OLFACTORY_MAP_DATABASE_URL``.
+    """
+    settings = settings or get_settings()
+    engine = engine or create_db_engine(settings.database_url)
+    init_db(engine)
+    session_factory = create_session_factory(engine)
+
+    if settings.seed_vocab_on_startup:
+        with session_scope(session_factory) as session:
+            seed_vocabulary(session)
+
+    app = FastAPI(
+        title="嗅图 · Olfactory Map",
+        version=__version__,
+        description=DESCRIPTION,
+    )
+    app.state.settings = settings
+    app.state.engine = engine
+    app.state.session_factory = session_factory
+
+    @app.get("/health", tags=["meta"], summary="Liveness probe")
+    def health() -> dict[str, str]:
+        return {"status": "ok", "version": __version__}
+
+    app.include_router(api_router, prefix=settings.api_prefix)
+    return app

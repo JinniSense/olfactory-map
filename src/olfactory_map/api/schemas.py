@@ -1,0 +1,120 @@
+"""Pydantic response models for the public API."""
+
+from __future__ import annotations
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class DescriptorOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    lang: str = Field(examples=["zh", "en"])
+    text: str
+    normalized: str
+    concept_slug: str | None = None
+    category: str | None = None
+
+
+class MoleculeDescriptorOut(DescriptorOut):
+    """A descriptor attached to a molecule, with the sources that asserted it."""
+
+    sources: list[str] = Field(default_factory=list)
+
+
+class ConceptOut(BaseModel):
+    slug: str
+    category: str | None
+    descriptors: list[DescriptorOut]
+
+
+class SourceOut(BaseModel):
+    slug: str
+    name: str
+    url: str | None = None
+    license_note: str | None = None
+
+
+class SourceRefOut(BaseModel):
+    source: str
+    external_id: str
+    match_method: str = Field(examples=["cas", "name", "unmatched"])
+    raw_name: str | None = None
+    raw_cas: str | None = None
+
+
+class ReceptorActivityOut(BaseModel):
+    receptor: str
+    receptor_name: str | None = None
+    family: str | None = None
+    assay: str
+    ec50_um: float | None = None
+    efficacy: float | None = None
+    source: str | None = None
+
+
+class SensorCurveOut(BaseModel):
+    device: str
+    channel: str
+    sensor_type: str
+    cas: str
+    model: str
+    params: dict[str, float | str]
+    r2: float
+    n_points: int
+
+
+class SensorOut(BaseModel):
+    device: str
+    channel: str
+    sensor_type: str
+    points: int
+    curves: int
+
+
+class MoleculeSummaryOut(BaseModel):
+    cas: str
+    preferred_name: str
+    formula: str | None = None
+    descriptors_zh: list[str] = Field(default_factory=list)
+    descriptors_en: list[str] = Field(default_factory=list)
+    sources: list[str] = Field(default_factory=list)
+
+
+class MoleculePageOut(BaseModel):
+    total: int
+    limit: int
+    offset: int
+    items: list[MoleculeSummaryOut]
+
+
+class MoleculeDetailOut(MoleculeSummaryOut):
+    iupac_name: str | None = None
+    molecular_weight: float | None = None
+    smiles: str | None = None
+    inchi_key: str | None = None
+    descriptors: list[MoleculeDescriptorOut] = Field(default_factory=list)
+    external_refs: list[SourceRefOut] = Field(default_factory=list)
+    receptor_activities: list[ReceptorActivityOut] = Field(default_factory=list)
+    sensor_curves: list[SensorCurveOut] = Field(default_factory=list)
+
+
+class SourceCoverageOut(BaseModel):
+    slug: str
+    name: str
+    records: int
+    matched: int
+    unmatched: int
+
+
+class StatsOut(BaseModel):
+    molecules: int
+    source_records: int
+    unmatched_records: int
+    multi_source_molecules: int
+    descriptors: int
+    concepts: int
+    sensors: int
+    sensor_points: int
+    sensor_curves: int
+    sources: list[SourceCoverageOut] = Field(default_factory=list)

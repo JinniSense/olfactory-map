@@ -1,0 +1,278 @@
+"""SQLAlchemy models for the cross-source odor index.
+
+Molecule identity is anchored on the CAS registry number. Every upstream source
+(TGSC, Flavornet, OlfactionBase, ...) contributes :class:`SourceRecord` rows that
+are aligned onto the same :class:`Molecule` through that key, which is what makes
+the "one molecule, many databases" query possible.
+
+Around the molecule sit three kinds of evidence:
+
+* :class:`Descriptor` — bilingual odor descriptors (zh / en), grouped into
+  :class:`DescriptorConcept` rows so that "花香" and "floral" answer the same query.
+* :class:`ReceptorActivity` — receptor response measurements (EC50 / efficacy).
+* :class:`SensorResponsePoint` / :class:`SensorResponseCurve` — raw e-nose
+  measurements and the power-law fit derived from them.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+from typing import Any
+
+from sqlalchemy import (
+    JSON,
+    DateTime,
+    Float,
+    ForeignKey,
+    Integer,
+    String,
+    UniqueConstraint,
+    func,
+)
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
+
+
+class Base(DeclarativeBase):
+    """Declarative base shared by every model and by ``init_db``."""
+
+
+class TimestampMixin:
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(), nullable=False
+    )
+
+
+class Molecule(TimestampMixin, Base):
+    """A chemical entity, uniquely identified by its CAS registry number."""
+
+    __tablename__ = "molecules"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    cas: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    preferred_name: Mapped[str] = mapped_column(String(256), index=True)
+    iupac_name: Mapped[str | None] = mapped_column(String(512))
+    formula: Mapped[str | None] = mapped_column(String(128))
+    molecular_weight: Mapped[float | None] = mapped_column(Float)
+    smiles: Mapped[str | None] = mapped_column(String(1024))
+    inchi_key: Mapped[str | None] = mapped_column(String(64), index=True)
+
+    descriptor_links: Mapped[list[MoleculeDescriptor]] = relationship(
+        back_populates="molecule",
+        cascade="all, delete-orphan",
+        order_by="MoleculeDescriptor.rank",
+    )
+    source_records: Mapped[list[SourceRecord]] = relationship(back_populates="molecule")
+    receptor_activities: Mapped[list[ReceptorActivity]] = relationship(
+        back_populates="molecule", cascade="all, delete-orphan"
+    )
+    sensor_points: Mapped[list[SensorResponsePoint]] = relationship(
+        back_populates="molecule", cascade="all, delete-orphan"
+    )
+    sensor_curves: Mapped[list[SensorResponseCurve]] = relationship(
+        back_populates="molecule", cascade="all, delete-orphan"
+    )
+
+
+class Source(TimestampMixin, Base):
+    """An upstream database or measurement campaign we index."""
+
+    __tablename__ = "sources"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(256))
+    url: Mapped[str | None] = mapped_column(String(512))
+    license_note: Mapped[str | None] = mapped_column(String(512))
+
+    records: Mapped[list[SourceRecord]] = relationship(back_populates="source")
+
+
+class SourceRecord(TimestampMixin, Base):
+    """One ingested row from one upstream source, aligned to a molecule."""
+
+    __tablename__ = "source_records"
+    __table_args__ = (UniqueConstraint("source_id", "external_id", name="uq_source_record_key"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("sources.id", ondelete="CASCADE"), index=True)
+    external_id: Mapped[str] = mapped_column(String(256))
+    raw_name: Mapped[str | None] = mapped_column(String(256))
+    raw_cas: Mapped[str | None] = mapped_column(String(64))
+    molecule_id: Mapped[int | None] = mapped_column(
+        ForeignKey("molecules.id", ondelete="SET NULL"), index=True
+    )
+    match_method: Mapped[str] = mapped_column(String(16), default="unmatched")
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+
+    source: Mapped[Source] = relationship(back_populates="records")
+    molecule: Mapped[Molecule | None] = relationship(back_populates="source_records")
+
+
+class DescriptorConcept(TimestampMixin, Base):
+    """A language-independent odor concept (e.g. ``floral`` / 花香)."""
+
+    __tablename__ = "descriptor_concepts"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    category: Mapped[str | None] = mapped_column(String(32))
+
+    descriptors: Mapped[list[Descriptor]] = relationship(back_populates="concept")
+
+
+class Descriptor(TimestampMixin, Base):
+    """A single language-specific descriptor term ("floral", "花香")."""
+
+    __tablename__ = "descriptors"
+    __table_args__ = (UniqueConstraint("lang", "normalized", name="uq_descriptor_lang_normalized"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    concept_id: Mapped[int | None] = mapped_column(
+        ForeignKey("descriptor_concepts.id", ondelete="SET NULL"), index=True
+    )
+    lang: Mapped[str] = mapped_column(String(8))
+    text: Mapped[str] = mapped_column(String(64))
+    normalized: Mapped[str] = mapped_column(String(64), index=True)
+
+    concept: Mapped[DescriptorConcept | None] = relationship(back_populates="descriptors")
+    molecule_links: Mapped[list[MoleculeDescriptor]] = relationship(back_populates="descriptor")
+
+
+class MoleculeDescriptor(TimestampMixin, Base):
+    """Evidence that a molecule smells of a descriptor, as stated by a source."""
+
+    __tablename__ = "molecule_descriptors"
+    __table_args__ = (
+        UniqueConstraint(
+            "molecule_id", "descriptor_id", "source_id", name="uq_molecule_descriptor_source"
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    molecule_id: Mapped[int] = mapped_column(
+        ForeignKey("molecules.id", ondelete="CASCADE"), index=True
+    )
+    descriptor_id: Mapped[int] = mapped_column(
+        ForeignKey("descriptors.id", ondelete="CASCADE"), index=True
+    )
+    source_id: Mapped[int | None] = mapped_column(
+        ForeignKey("sources.id", ondelete="SET NULL"), index=True
+    )
+    rank: Mapped[int | None] = mapped_column(Integer)
+    weight: Mapped[float] = mapped_column(Float, default=1.0)
+
+    molecule: Mapped[Molecule] = relationship(back_populates="descriptor_links")
+    descriptor: Mapped[Descriptor] = relationship(back_populates="molecule_links")
+    source: Mapped[Source | None] = relationship()
+
+
+class Receptor(TimestampMixin, Base):
+    """An olfactory receptor (mostly human ``OR`` genes, but not only)."""
+
+    __tablename__ = "receptors"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    symbol: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    name: Mapped[str | None] = mapped_column(String(256))
+    family: Mapped[str | None] = mapped_column(String(32))
+    species: Mapped[str] = mapped_column(String(64), default="Homo sapiens")
+
+    activities: Mapped[list[ReceptorActivity]] = relationship(back_populates="receptor")
+
+
+class ReceptorActivity(TimestampMixin, Base):
+    """A molecule/receptor measurement from one assay."""
+
+    __tablename__ = "receptor_activities"
+    __table_args__ = (
+        UniqueConstraint("molecule_id", "receptor_id", "assay", name="uq_receptor_activity"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    molecule_id: Mapped[int] = mapped_column(
+        ForeignKey("molecules.id", ondelete="CASCADE"), index=True
+    )
+    receptor_id: Mapped[int] = mapped_column(
+        ForeignKey("receptors.id", ondelete="CASCADE"), index=True
+    )
+    assay: Mapped[str] = mapped_column(String(64), default="cAMP")
+    ec50_um: Mapped[float | None] = mapped_column(Float)
+    efficacy: Mapped[float | None] = mapped_column(Float)
+    source_id: Mapped[int | None] = mapped_column(
+        ForeignKey("sources.id", ondelete="SET NULL"), index=True
+    )
+
+    molecule: Mapped[Molecule] = relationship(back_populates="receptor_activities")
+    receptor: Mapped[Receptor] = relationship(back_populates="activities")
+    source: Mapped[Source | None] = relationship()
+
+
+class Sensor(TimestampMixin, Base):
+    """One channel of one measuring instrument (e-nose, GC-O port, ...)."""
+
+    __tablename__ = "sensors"
+    __table_args__ = (UniqueConstraint("device", "channel", name="uq_sensor_device_channel"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    device: Mapped[str] = mapped_column(String(64))
+    channel: Mapped[str] = mapped_column(String(32))
+    sensor_type: Mapped[str] = mapped_column(String(32), default="MOS")
+    notes: Mapped[str | None] = mapped_column(String(512))
+
+    points: Mapped[list[SensorResponsePoint]] = relationship(
+        back_populates="sensor", cascade="all, delete-orphan"
+    )
+    curves: Mapped[list[SensorResponseCurve]] = relationship(
+        back_populates="sensor", cascade="all, delete-orphan"
+    )
+
+
+class SensorResponsePoint(TimestampMixin, Base):
+    """A single measured sensor response at a known analyte concentration."""
+
+    __tablename__ = "sensor_response_points"
+    __table_args__ = (
+        UniqueConstraint("sensor_id", "molecule_id", "concentration_ppm", name="uq_sensor_point"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    sensor_id: Mapped[int] = mapped_column(ForeignKey("sensors.id", ondelete="CASCADE"), index=True)
+    molecule_id: Mapped[int] = mapped_column(
+        ForeignKey("molecules.id", ondelete="CASCADE"), index=True
+    )
+    concentration_ppm: Mapped[float] = mapped_column(Float)
+    response: Mapped[float] = mapped_column(Float)
+    temperature_c: Mapped[float | None] = mapped_column(Float)
+    humidity_pct: Mapped[float | None] = mapped_column(Float)
+    source_id: Mapped[int | None] = mapped_column(
+        ForeignKey("sources.id", ondelete="SET NULL"), index=True
+    )
+
+    sensor: Mapped[Sensor] = relationship(back_populates="points")
+    molecule: Mapped[Molecule] = relationship(back_populates="sensor_points")
+    source: Mapped[Source | None] = relationship()
+
+
+class SensorResponseCurve(TimestampMixin, Base):
+    """A fitted response curve (currently always the power law ``r = a * c**b``)."""
+
+    __tablename__ = "sensor_response_curves"
+    __table_args__ = (
+        UniqueConstraint("sensor_id", "molecule_id", "model", name="uq_sensor_curve"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    sensor_id: Mapped[int] = mapped_column(ForeignKey("sensors.id", ondelete="CASCADE"), index=True)
+    molecule_id: Mapped[int] = mapped_column(
+        ForeignKey("molecules.id", ondelete="CASCADE"), index=True
+    )
+    model: Mapped[str] = mapped_column(String(32), default="power_law")
+    params: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
+    r2: Mapped[float] = mapped_column(Float, default=0.0)
+    n_points: Mapped[int] = mapped_column(Integer, default=0)
+
+    sensor: Mapped[Sensor] = relationship(back_populates="curves")
+    molecule: Mapped[Molecule] = relationship(back_populates="sensor_curves")
