@@ -18,6 +18,7 @@ from typing import Any, ClassVar
 
 from ..services.cas import extract_cas
 from ..services.descriptors import split_terms
+from .flavornet_html import FlavornetInfo, parse_odorant_index, parse_odorant_info
 
 
 @dataclass(frozen=True, slots=True)
@@ -138,12 +139,52 @@ class CsvOdorAdapter(SourceAdapter):
         return records
 
 
+def _record_from_info(info: FlavornetInfo) -> RawRecord:
+    return RawRecord(
+        source_slug="flavornet",
+        external_id=info.cas,
+        name=info.name,
+        cas=info.cas,
+        descriptors=info.percepts,
+        payload={
+            "synonyms": info.synonyms or "",
+            "molecular_weight": "" if info.molecular_weight is None else str(info.molecular_weight),
+        },
+    )
+
+
 class FlavornetAdapter(CsvOdorAdapter):
+    """Flavornet accepts either its own HTML pages or a TSV built from them."""
+
     slug = "flavornet"
     name = "Flavornet"
     url = "https://www.flavornet.org"
     license_note = "科研用途；下载与再分发前请确认站点现行条款，本项目不镜像其数据。"
     delimiter = "\t"
+
+    def parse(self, text: str) -> list[RawRecord]:
+        lowered = text[:2000].lower()
+        if "<html" not in lowered and "<table" not in lowered:
+            return super().parse(text)
+        if "percepts" in text.lower():
+            info = parse_odorant_info(text)
+            return [_record_from_info(info)] if info else []
+        return [
+            RawRecord(
+                source_slug=self.slug,
+                external_id=row.cas,
+                name=row.primary_name or row.cas,
+                cas=row.cas,
+                payload={
+                    "aliases": ", ".join(row.names),
+                    "molecular_weight": ""
+                    if row.molecular_weight is None
+                    else str(row.molecular_weight),
+                },
+            )
+            for row in parse_odorant_index(text)
+            if row.cas
+        ]
 
 
 class TgscAdapter(CsvOdorAdapter):

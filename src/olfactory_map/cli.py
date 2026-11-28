@@ -10,7 +10,10 @@ from pathlib import Path
 from .config import get_settings
 from .db import create_db_engine, create_session_factory, init_db, session_scope
 from .ingest.adapters import ADAPTERS, get_adapter
+from .ingest.fetch import fetch_flavornet
 from .ingest.pipeline import Ingestor, IngestStats
+from .ingest.pubchem import PubChemClient, enrich_molecules
+from .services.audit import AuditReport, audit
 from .services.stats import collect_stats
 from .services.vocabulary import seed_vocabulary
 
@@ -37,6 +40,23 @@ def _build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("stats", help="print index coverage")
 
+    fetch = sub.add_parser("fetch", help="download a source that has no export format")
+    fetch.add_argument("source", choices=["flavornet"], help="source to download")
+    fetch.add_argument("--limit", type=int, default=None, help="stop after N odorants")
+    fetch.add_argument("--delay", type=float, default=0.5, help="seconds between detail pages")
+    fetch.add_argument(
+        "--out", type=Path, default=Path("data/raw/flavornet.tsv"), help="output TSV path"
+    )
+
+    enrich = sub.add_parser("enrich", help="fill molecule properties from PubChem by CAS")
+    enrich.add_argument("--limit", type=int, default=None, help="only the first N molecules")
+    enrich.add_argument("--cas", nargs="*", default=None, help="specific CAS numbers")
+    enrich.add_argument("--delay", type=float, default=0.25, help="seconds between requests")
+    enrich.add_argument("--cache-dir", type=Path, default=Path("data/cache/pubchem"))
+
+    audit_cmd = sub.add_parser("audit", help="report alignment and vocabulary gaps")
+    audit_cmd.add_argument("--limit", type=int, default=20, help="rows per section")
+
     serve = sub.add_parser("serve", help="run the HTTP API")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
@@ -49,6 +69,27 @@ def _format_stats(stats: IngestStats) -> str:
     return f"[{fields['source']}] " + " ".join(
         f"{key}={value}" for key, value in fields.items() if key != "source"
     )
+
+
+def _format_audit(report: AuditReport) -> str:
+    coverage = report.coverage
+    lines = [
+        f"coverage: molecules={coverage.total} formula={coverage.formula} "
+        f"smiles={coverage.smiles} inchi_key={coverage.inchi_key} "
+        f"complete={coverage.complete} ({coverage.complete_ratio:.0%})",
+        f"unmatched records: {len(report.unmatched)}",
+    ]
+    for record in report.unmatched:
+        lines.append(
+            f"  [{record.source}] {record.external_id} name={record.name!r} cas={record.raw_cas!r}"
+        )
+    lines.append(f"name conflicts: {len(report.name_conflicts)}")
+    for conflict in report.name_conflicts:
+        lines.append(f"  {conflict.name!r} -> {', '.join(conflict.cas_numbers)}")
+    lines.append(f"descriptors without a concept: {len(report.descriptor_gaps)}")
+    for gap in report.descriptor_gaps:
+        lines.append(f"  ({gap.lang}) {gap.text!r} used by {gap.molecules} molecule(s)")
+    return "\n".join(lines)
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -65,6 +106,19 @@ def main(argv: Sequence[str] | None = None) -> int:
             port=args.port,
             reload=args.reload,
         )
+        return 0
+
+    if args.command == "fetch":
+        print("downloading flavornet pages ...", flush=True)
+        tsv, result = fetch_flavornet(limit=args.limit, delay=args.delay)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(tsv, encoding="utf-8")
+        print(
+            f"flavornet: rows={result.rows} detail_pages={result.detail_pages} "
+            f"failed={len(result.failed)} -> {args.out}"
+        )
+        if result.failed:
+            print("failed CAS: " + ", ".join(result.failed))
         return 0
 
     engine = create_db_engine(settings.database_url)
@@ -98,6 +152,16 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.command == "fit":
             fitted = Ingestor(session).refit_curves()
             print(f"sensor curves fitted: {fitted}")
+        elif args.command == "enrich":
+            client = PubChemClient(args.cache_dir, delay=args.delay)
+            stats = enrich_molecules(session, client, cas_numbers=args.cas, limit=args.limit)
+            print(
+                f"pubchem: requested={stats.requested} enriched={stats.enriched} "
+                f"already_complete={stats.already_complete} "
+                f"not_found={stats.not_found} failed={stats.failed}"
+            )
+        elif args.command == "audit":
+            print(_format_audit(audit(session, limit=args.limit)))
         elif args.command == "stats":
             snapshot = collect_stats(session)
             print(

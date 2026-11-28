@@ -22,3 +22,5 @@ htmlcov/
 
 # Raw upstream dumps are never committed (licensing + size)
 data/raw/
+# HTTP responses cached from upstream APIs (PubChem, ...)
+data/cache/

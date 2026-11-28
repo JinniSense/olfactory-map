@@ -5,14 +5,14 @@
     {
       "slug": "floral",
       "category": "花香",
-      "zh": ["花香", "花香味", "花香调", "玫瑰", "玫瑰香", "茉莉"],
-      "en": ["floral", "flower", "flowery", "rose", "rosy", "jasmine"]
+      "zh": ["花香", "花香味", "花香调", "玫瑰", "玫瑰香", "茉莉", "紫丁香"],
+      "en": ["floral", "flower", "flowery", "rose", "rosy", "jasmine", "lilac"]
     },
     {
       "slug": "fruity",
       "category": "果香",
-      "zh": ["果香", "水果香", "果味", "苹果", "香蕉", "梨"],
-      "en": ["fruity", "fruit", "apple", "banana", "pear", "pineapple"]
+      "zh": ["果香", "水果香", "果味", "苹果", "香蕉", "梨", "覆盆子", "树莓"],
+      "en": ["fruity", "fruit", "apple", "banana", "pear", "pineapple", "raspberry"]
     },
     {
       "slug": "citrus",
@@ -53,8 +53,8 @@
     {
       "slug": "resinous",
       "category": "树脂",
-      "zh": ["树脂", "松香", "乳香树脂"],
-      "en": ["resinous", "resin", "pine resin"]
+      "zh": ["树脂", "松香", "乳香树脂", "松节油"],
+      "en": ["resinous", "resin", "pine resin", "turpentine"]
     },
     {
       "slug": "balsamic",
@@ -179,8 +179,8 @@
     {
       "slug": "alcoholic",
       "category": "酒香",
-      "zh": ["酒香", "酒精", "发酵"],
-      "en": ["alcoholic", "alcohol", "winey", "fermented"]
+      "zh": ["酒香", "酒精", "发酵", "酒味"],
+      "en": ["alcoholic", "alcohol", "winey", "fermented", "wine"]
     },
     {
       "slug": "ethereal",
@@ -203,8 +203,8 @@
     {
       "slug": "sulfurous",
       "category": "硫味",
-      "zh": ["硫味", "硫化", "臭蛋"],
-      "en": ["sulfurous", "sulphurous", "sulfur", "rotten egg"]
+      "zh": ["硫味", "硫化", "臭蛋", "卷心菜"],
+      "en": ["sulfurous", "sulphurous", "sulfur", "rotten egg", "cabbage"]
     },
     {
       "slug": "garlic",
@@ -275,8 +275,8 @@
     {
       "slug": "fatty",
       "category": "脂肪",
-      "zh": ["脂肪", "油脂", "油哈"],
-      "en": ["fatty", "fat", "greasy", "oily"]
+      "zh": ["脂肪", "油脂", "油哈", "牛羊脂"],
+      "en": ["fatty", "fat", "greasy", "oily", "tallow"]
     },
     {
       "slug": "coconut",
@@ -295,6 +295,60 @@
       "category": "青香",
       "zh": ["干草", "稻草"],
       "en": ["hay", "straw"]
+    },
+    {
+      "slug": "pungent",
+      "category": "辛辣",
+      "zh": ["刺鼻", "呛鼻", "冲鼻"],
+      "en": ["pungent", "sharp", "acrid"]
+    },
+    {
+      "slug": "medicinal",
+      "category": "药草",
+      "zh": ["药味", "药水味", "消毒水"],
+      "en": ["medicinal", "medicine", "pharmaceutical"]
+    },
+    {
+      "slug": "gasoline",
+      "category": "化学",
+      "zh": ["汽油", "燃油"],
+      "en": ["gasoline", "petrol", "fuel"]
+    },
+    {
+      "slug": "cheesy",
+      "category": "发酵",
+      "zh": ["奶酪", "芝士", "干酪"],
+      "en": ["cheese", "cheesy"]
+    },
+    {
+      "slug": "cardboard",
+      "category": "纸板",
+      "zh": ["纸板", "纸盒", "硬纸板"],
+      "en": ["cardboard", "papery"]
+    },
+    {
+      "slug": "malty",
+      "category": "焙烤",
+      "zh": ["麦芽", "麦香"],
+      "en": ["malt", "malty"]
+    },
+    {
+      "slug": "soy",
+      "category": "豆香",
+      "zh": ["大豆", "豆香", "酱油"],
+      "en": ["soy", "soya", "soy sauce"]
+    },
+    {
+      "slug": "urinous",
+      "category": "动物",
+      "zh": ["尿味", "尿骚"],
+      "en": ["urine", "urinous"]
+    },
+    {
+      "slug": "violet",
+      "category": "花香",
+      "zh": ["紫罗兰"],
+      "en": ["violet"]
     }
   ]
 }
