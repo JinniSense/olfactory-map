@@ -13,7 +13,8 @@ from .ingest.adapters import ADAPTERS, get_adapter
 from .ingest.fetch import fetch_flavornet
 from .ingest.pipeline import Ingestor, IngestStats
 from .ingest.pubchem import PubChemClient, enrich_molecules
-from .services.audit import AuditReport, audit
+from .ingest.resolutions import seed_resolutions
+from .services.audit import AuditReport, NameConflict, audit
 from .services.stats import collect_stats
 from .services.vocabulary import seed_vocabulary
 
@@ -35,6 +36,11 @@ def _build_parser() -> argparse.ArgumentParser:
     ingest.add_argument("--encoding", default="utf-8-sig", help="file encoding (default utf-8-sig)")
     ingest.add_argument("--sensor", action="store_true", help="the file holds sensor measurements")
     ingest.add_argument("--force", action="store_true", help="re-apply records already ingested")
+    ingest.add_argument(
+        "--no-resolve",
+        action="store_true",
+        help="ignore the human-adjudicated name resolution table",
+    )
 
     sub.add_parser("fit", help="refit every sensor response curve")
 
@@ -57,6 +63,14 @@ def _build_parser() -> argparse.ArgumentParser:
     audit_cmd = sub.add_parser("audit", help="report alignment and vocabulary gaps")
     audit_cmd.add_argument("--limit", type=int, default=20, help="rows per section")
 
+    conflicts = sub.add_parser(
+        "conflicts", help="list ambiguous names and emit an adjudication stub"
+    )
+    conflicts.add_argument("--limit", type=int, default=50, help="max conflicts to list")
+    conflicts.add_argument(
+        "--write", type=Path, default=None, help="append a CSV stub for human review"
+    )
+
     serve = sub.add_parser("serve", help="run the HTTP API")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
@@ -69,6 +83,25 @@ def _format_stats(stats: IngestStats) -> str:
     return f"[{fields['source']}] " + " ".join(
         f"{key}={value}" for key, value in fields.items() if key != "source"
     )
+
+
+def _describe_conflict(conflict: NameConflict) -> str:
+    parts = []
+    for entry in conflict.entries:
+        sources = "/".join(entry.sources) if entry.sources else "no source"
+        parts.append(f"{entry.cas} ({sources})")
+    return f"{conflict.name!r} -> {', '.join(parts)}"
+
+
+def _conflict_stub(conflicts: list[NameConflict]) -> str:
+    """CSV rows a human can fill in: raw_name,source_db,cas_number,preferred_name."""
+    lines = ["raw_name,source_db,cas_number,preferred_name"]
+    for conflict in conflicts:
+        for entry in conflict.entries:
+            sources = entry.sources or ("",)
+            for source in sources:
+                lines.append(f"{conflict.name},{source},{entry.cas},")
+    return "\n".join(lines) + "\n"
 
 
 def _format_audit(report: AuditReport) -> str:
@@ -85,7 +118,7 @@ def _format_audit(report: AuditReport) -> str:
         )
     lines.append(f"name conflicts: {len(report.name_conflicts)}")
     for conflict in report.name_conflicts:
-        lines.append(f"  {conflict.name!r} -> {', '.join(conflict.cas_numbers)}")
+        lines.append("  " + _describe_conflict(conflict))
     lines.append(f"descriptors without a concept: {len(report.descriptor_gaps)}")
     for gap in report.descriptor_gaps:
         lines.append(f"  ({gap.lang}) {gap.text!r} used by {gap.molecules} molecule(s)")
@@ -128,21 +161,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     with session_scope(session_factory) as session:
         if args.command == "init-db":
             seeded = seed_vocabulary(session)
+            resolutions = seed_resolutions(session)
             print(
                 f"database ready: {settings.database_url} "
                 f"(vocabulary: concepts +{seeded.concepts_created}, "
-                f"descriptors +{seeded.descriptors_created})"
+                f"descriptors +{seeded.descriptors_created}; "
+                f"name resolutions: +{resolutions.created})"
             )
         elif args.command == "seed":
             seeded = seed_vocabulary(session)
+            resolutions = seed_resolutions(session)
             print(
                 f"vocabulary: concepts +{seeded.concepts_created}, "
-                f"descriptors +{seeded.descriptors_created}"
+                f"descriptors +{seeded.descriptors_created}; "
+                f"name resolutions: +{resolutions.created}, ~{resolutions.updated}"
             )
         elif args.command == "ingest":
             adapter = get_adapter(args.source)
             text = Path(args.file).read_text(encoding=args.encoding)
-            ingestor = Ingestor(session)
+            ingestor = Ingestor(session, resolve_names=not args.no_resolve)
             if args.sensor:
                 print(
                     _format_stats(ingestor.ingest_sensor_points(adapter.parse_sensor_points(text)))
@@ -162,6 +199,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
         elif args.command == "audit":
             print(_format_audit(audit(session, limit=args.limit)))
+        elif args.command == "conflicts":
+            conflicts = audit(session, limit=args.limit).name_conflicts
+            if not conflicts:
+                print("no name conflicts")
+            for conflict in conflicts:
+                print(_describe_conflict(conflict))
+            if args.write is not None and conflicts:
+                stub = _conflict_stub(conflicts)
+                args.write.parent.mkdir(parents=True, exist_ok=True)
+                args.write.write_text(stub, encoding="utf-8")
+                print(f"adjudication stub written to {args.write} (fill in preferred_name)")
         elif args.command == "stats":
             snapshot = collect_stats(session)
             print(

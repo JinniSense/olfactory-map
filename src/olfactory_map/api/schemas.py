@@ -99,6 +99,15 @@ class MoleculeDetailOut(MoleculeSummaryOut):
     sensor_curves: list[SensorCurveOut] = Field(default_factory=list)
 
 
+class NameResolutionOut(BaseModel):
+    """A human-adjudicated mapping from an ambiguous upstream name to a CAS."""
+
+    raw_name: str
+    source: str | None = None
+    cas: str
+    preferred_name: str
+
+
 class SourceCoverageOut(BaseModel):
     slug: str
     name: str

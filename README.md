@@ -64,10 +64,11 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://user:pass@localhost/olfa
 | --- | --- |
 | `init-db` | 建缺失的表，并载入中英描述词表（幂等） |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
-| `ingest <source> <file> [--sensor] [--force]` | 导入上游导出文件；`--force` 覆盖已导入的同源记录 |
+| `ingest <source> <file> [--sensor] [--force] [--no-resolve]` | 导入上游导出文件；`--no-resolve` 关闭同名裁定 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
 | `enrich [--limit N] [--cas ...] [--cache-dir PATH]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey |
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
+| `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
 | `fit` | 对全部 `(传感器, 分子)` 组合重拟合响应曲线 |
 | `stats` | 打印分子数、对齐率、描述词与曲线统计 |
 | `serve [--host] [--port] [--reload]` | 启动 HTTP API |
@@ -85,7 +86,7 @@ enrich --limit 40            → enriched=30 not_found=0 failed=0
 audit                        → 属性完整度 100%，未对齐 0，未归类描述词 0（补词表后）
 ```
 
-过程中发现并修掉的两个真实问题：PubChem 的 `RegistryID` 交叉引用并不覆盖全部 CAS 号（约六分之一要回退到 `compound/name/<CAS>` 同义词查询）；Flavornet 的详情页 `title2` 是别名列表而非 IUPAC 名，故该字段命名为 `synonyms`。审计还留下一条真实歧义：`butanol` 同时指向 71-36-3（正丁醇）与 78-92-2（仲丁醇），需要人工判定，程序不自动合并。
+过程中发现并修掉的两个真实问题：PubChem 的 `RegistryID` 交叉引用并不覆盖全部 CAS 号（约六分之一要回退到 `compound/name/<CAS>` 同义词查询）；Flavornet 的详情页 `title2` 是别名列表而非 IUPAC 名，故该字段命名为 `synonyms`。审计发现的 `butanol` 歧义（71-36-3 正丁醇 / 78-92-2 仲丁醇）已通过同名裁定表消除，复跑 `conflicts` 为 0。
 
 ## API 一览
 
@@ -97,6 +98,7 @@ audit                        → 属性完整度 100%，未对齐 0，未归类�
 | `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线 |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
+| `GET /name-resolutions` | 同名歧义裁定表（`raw_name` → CAS + 统一首选名） |
 | `GET /sensors` | 仪器/通道列表及点数、曲线数 |
 | `GET /sensor-curves?cas=&device=` | 已拟合的响应曲线 |
 | `GET /sources` / `GET /sources/available` | 已入库来源 / 可导入适配器（含许可说明） |
@@ -118,10 +120,16 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 | `molecules` | CAS 唯一主键的分子；名称、分子式、SMILES、InChIKey 等可从上游补齐 |
 | `sources` / `source_records` | 上游来源与其原始行；`(source_id, external_id)` 唯一，`molecule_id` 为空即未对齐 |
 | `descriptor_concepts` / `descriptors` / `molecule_descriptors` | 语言无关概念 → 具体语言词条 → 分子关联（含来源与排序） |
+| `name_resolutions` | 人工裁定的同名歧义表：`(raw_name, source)` → CAS + 统一首选名 |
 | `receptors` / `receptor_activities` | 嗅觉受体与 EC50／效能测量 |
 | `sensors` / `sensor_response_points` / `sensor_response_curves` | 仪器通道、浓度–响应点、幂律拟合结果 `response = a * concentration_ppm ** b` |
 
-对齐规则：CAS 校验通过 → 按 CAS 命中或新建分子（`match_method=cas`）；无有效 CAS 时回退到同名匹配（`name`）；都不中则保留记录并计入 `unmatched`，便于事后人工处理。
+对齐规则（严格按顺序，绝不跨步合并）：
+
+1. **CAS 校验通过** → 按 CAS 命中或新建分子（`match_method=cas`）；
+2. **人工裁定表命中且该名称在此来源下唯一** → 用表里的 CAS（`match_method=resolution`）；
+3. **同名精确匹配** → 回退到已有分子（`match_method=name`）；
+4. **都不中** → 保留记录、计入 `unmatched`，绝不猜测。
 
 ## 导入文件格式
 
@@ -177,6 +185,38 @@ MOS-8,1,MOS,121-33-5,10,1.27
 
 第三方名称与归属汇总见仓库根目录的 [NOTICE](./NOTICE)。
 
+## 同名歧义裁定
+
+不同库对同一名称的颗粒度不同：Flavornet 把 71-36-3（1-丁醇）和 78-92-2（2-丁醇）都叫 `butanol`。**自动合并会把两种物质写成一个分子，错误隐蔽且难以追溯**，所以歧义一律交给人：
+
+`src/olfactory_map/data/name_resolutions.csv`（随仓库版本管理，导入时自动生效）：
+
+```csv
+raw_name,source_db,cas_number,preferred_name
+butanol,flavornet,71-36-3,1-butanol
+butanol,flavornet,78-92-2,2-butanol
+```
+
+规则：
+
+- `source_db` 填适配器 slug 或站点显示名（`flavornet` / `Flavornet` 都认）；留空表示对所有来源生效，来源级条目优先。
+- 同一 `raw_name` + 同一 `cas_number` 的重复行保留更完整的 `preferred_name`。
+- **同一名称在同一来源下对应多个 CAS 时，该名称不会被自动指派 CAS**：只有记录自带 CAS 才能落库，否则保持 `unmatched`。
+- 同一名称在不同来源指向同一 CAS 无需入表 —— 索引本来就以 CAS 为键，自动合并。
+
+裁定流程：
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map conflicts                     # 查看当前冲突
+.\.venv\Scripts\python.exe -m olfactory_map conflicts --write stub.csv   # 导出待填表
+# 人工补 preferred_name（必要时调整 cas_number），把行合并进 name_resolutions.csv
+.\.venv\Scripts\python.exe -m olfactory_map seed                         # 载入裁定表
+.\.venv\Scripts\python.exe -m olfactory_map ingest flavornet data/raw/flavornet.tsv --force
+.\.venv\Scripts\python.exe -m olfactory_map audit                        # 冲突应为 0
+```
+
+`ingest` 默认应用裁定表（导入即规范化）；需要看原始名称时加 `--no-resolve`。
+
 ## 开发
 
 ```powershell
@@ -191,18 +231,19 @@ MOS-8,1,MOS,121-33-5,10,1.27
 ```text
 src/olfactory_map/
   api/            FastAPI 应用、路由、响应模型
-  ingest/         上游适配器、Flavornet 抓取、PubChem 补全 + CAS 对齐导入管线
+  ingest/         上游适配器、Flavornet 抓取、PubChem 补全、同名裁定 + CAS 对齐导入管线
   services/       CAS 校验、描述词规范化、词表、曲线拟合、检索、统计、审计
   models.py       SQLAlchemy 模型（全部表定义）
   db.py           引擎/会话
   cli.py          命令行入口
-  data/           中英描述词表种子
+  data/           中英描述词表种子 + 同名歧义裁定表
 tests/            单元测试与 fixture 导出样例
 ```
 
 ## 路线图
 
 - [x] Flavornet 抽样链路（30 条）打通：抓取 → 导入 → PubChem 补全 → 审计
+- [x] 同名歧义裁定表（`butanol` → 1-/2-butanol），冲突 1 → 0
 - [ ] Flavornet 全量 738 条 + TGSC 精选集导入，并做一次人工抽查
 - [ ] 受体活性数据源适配（如 OlfactionBase 的 OR 响应数据）
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）

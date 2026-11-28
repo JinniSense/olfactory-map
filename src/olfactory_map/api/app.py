@@ -8,6 +8,7 @@ from sqlalchemy import Engine
 from .. import __version__
 from ..config import Settings, get_settings
 from ..db import create_db_engine, create_session_factory, init_db, session_scope
+from ..ingest.resolutions import seed_resolutions
 from ..services.vocabulary import seed_vocabulary
 from .routes import api_router
 
@@ -33,6 +34,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     if settings.seed_vocab_on_startup:
         with session_scope(session_factory) as session:
             seed_vocabulary(session)
+            seed_resolutions(session)
 
     app = FastAPI(
         title="嗅图 · Olfactory Map",

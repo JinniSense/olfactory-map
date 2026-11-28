@@ -133,6 +133,18 @@ def test_sensor_endpoints(seeded_client: TestClient) -> None:
     assert seeded_client.get("/api/v1/sensor-curves", params={"cas": "138-86-3"}).json() == []
 
 
+def test_name_resolutions_endpoint(client: TestClient) -> None:
+    response = client.get("/api/v1/name-resolutions")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert {(row["raw_name"], row["source"], row["cas"]) for row in payload} == {
+        ("butanol", "flavornet", "71-36-3"),
+        ("butanol", "flavornet", "78-92-2"),
+    }
+    assert {row["preferred_name"] for row in payload} == {"1-butanol", "2-butanol"}
+
+
 def test_stats_and_sources(seeded_client: TestClient) -> None:
     stats = seeded_client.get("/api/v1/stats").json()
     assert stats["molecules"] == 3

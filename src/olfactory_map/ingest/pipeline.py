@@ -26,6 +26,7 @@ from ..services.curve import fit_power_law
 from ..services.descriptors import detect_lang, normalize_term
 from ..services.vocabulary import build_term_index
 from .adapters import ADAPTERS, RawRecord, RawSensorPoint
+from .resolutions import NameResolver
 
 logger = logging.getLogger(__name__)
 
@@ -43,6 +44,7 @@ class IngestStats:
     molecules_created: int = 0
     molecules_matched: int = 0
     descriptors_linked: int = 0
+    names_resolved: int = 0
     sensor_points: int = 0
     curves_fitted: int = 0
 
@@ -57,6 +59,7 @@ class IngestStats:
             "molecules_created": self.molecules_created,
             "molecules_matched": self.molecules_matched,
             "descriptors_linked": self.descriptors_linked,
+            "names_resolved": self.names_resolved,
             "sensor_points": self.sensor_points,
             "curves_fitted": self.curves_fitted,
         }
@@ -70,9 +73,11 @@ class Ingestor:
         session: Session,
         *,
         term_index: Mapping[tuple[str, str], str] | None = None,
+        resolve_names: bool = True,
     ) -> None:
         self.session = session
         self.term_index = dict(term_index) if term_index is not None else build_term_index()
+        self.resolver = NameResolver.from_session(session) if resolve_names else None
         self._sources: dict[str, Source] = {}
 
     def ensure_source(
@@ -118,7 +123,9 @@ class Ingestor:
                 stats.skipped += 1
                 continue
 
-            molecule, method = self._resolve_molecule(record.cas or record.name, record.name, stats)
+            molecule, method = self._resolve_molecule(
+                record.cas or record.name, record.name, stats, record.source_slug
+            )
 
             if existing is None:
                 self.session.add(
@@ -161,7 +168,10 @@ class Ingestor:
             stats.source = point.source_slug
             stats.seen += 1
             source = self.ensure_source(point.source_slug, name="实验室传感器响应 CSV")
-            molecule, _method = self._resolve_molecule(point.cas or point.name, point.name, stats)
+            molecule, _method = self._resolve_molecule(
+                point.cas or point.name, point.name, stats, point.source_slug
+            )
+
             if molecule is None:
                 stats.unmatched += 1
                 continue
@@ -265,24 +275,39 @@ class Ingestor:
         return [(int(sensor_id), int(molecule_id)) for sensor_id, molecule_id in rows]
 
     def _resolve_molecule(
-        self, cas_raw: str | None, name: str | None, stats: IngestStats
+        self,
+        cas_raw: str | None,
+        name: str | None,
+        stats: IngestStats,
+        source_slug: str | None = None,
     ) -> tuple[Molecule | None, str]:
         """Align a source row onto a molecule. Returns ``(molecule, match_method)``.
 
-        A valid CAS number always wins: it either finds the existing molecule or
-        creates a stub that later sources (and the Chinese supplement) can enrich.
+        Precedence: a valid CAS number, then a human-adjudicated name resolution
+        (only when that name is unambiguous for the source), then an exact name
+        match. A CAS always either finds the existing molecule or creates a stub
+        that later sources and the Chinese supplement can enrich.
         """
+        method = "cas"
         cas = extract_cas(cas_raw)
+        if cas is None and self.resolver is not None:
+            resolved = self.resolver.cas_for(name or "", source_slug)
+            if resolved is not None:
+                cas, method = resolved, "resolution"
+                stats.names_resolved += 1
+
         if cas:
             molecule = self.session.scalar(select(Molecule).where(Molecule.cas == cas))
             if molecule is not None:
                 stats.molecules_matched += 1
-                return molecule, "cas"
-            molecule = Molecule(cas=cas, preferred_name=(name or "").strip() or cas)
+                self._apply_preferred_name(molecule, name, source_slug, cas)
+                return molecule, method
+            preferred = self._resolved_preferred_name(name, source_slug, cas)
+            molecule = Molecule(cas=cas, preferred_name=preferred or (name or "").strip() or cas)
             self.session.add(molecule)
             self.session.flush()
             stats.molecules_created += 1
-            return molecule, "cas"
+            return molecule, method
 
         cleaned = (name or "").strip()
         if cleaned:
@@ -293,6 +318,28 @@ class Ingestor:
                 stats.molecules_matched += 1
                 return molecule, "name"
         return None, "unmatched"
+
+    def _resolved_preferred_name(
+        self, name: str | None, source_slug: str | None, cas: str
+    ) -> str | None:
+        if self.resolver is None or not name:
+            return None
+        return self.resolver.preferred_name_for(name, source_slug, cas)
+
+    def _apply_preferred_name(
+        self, molecule: Molecule, name: str | None, source_slug: str | None, cas: str
+    ) -> None:
+        """Rename an ambiguously named molecule to its adjudicated name.
+
+        Only touches molecules still carrying the ambiguous raw name, so a name
+        curated by another source is never overwritten.
+        """
+        preferred = self._resolved_preferred_name(name, source_slug, cas)
+        if preferred is None:
+            return
+        if normalize_term(molecule.preferred_name) != normalize_term(name or ""):
+            return
+        molecule.preferred_name = preferred
 
     def _link_descriptors(
         self,

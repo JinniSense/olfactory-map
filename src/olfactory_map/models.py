@@ -169,6 +169,33 @@ class MoleculeDescriptor(TimestampMixin, Base):
     source: Mapped[Source | None] = relationship()
 
 
+class NameResolution(TimestampMixin, Base):
+    """Human adjudication of an ambiguous upstream name.
+
+    Some sources reuse one word for different substances ("butanol" is both
+    1-butanol and 2-butanol on Flavornet). Auto-merging those would corrupt the
+    index, so each ``(raw_name, source)`` pair is resolved by hand into a CAS
+    number and a canonical preferred name. A NULL ``source_id`` means the entry
+    applies to every source.
+    """
+
+    __tablename__ = "name_resolutions"
+    __table_args__ = (
+        UniqueConstraint("raw_name_key", "source_id", "cas", name="uq_name_resolution"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    raw_name: Mapped[str] = mapped_column(String(256))
+    raw_name_key: Mapped[str] = mapped_column(String(256), index=True)
+    source_id: Mapped[int | None] = mapped_column(
+        ForeignKey("sources.id", ondelete="CASCADE"), index=True
+    )
+    cas: Mapped[str] = mapped_column(String(32), index=True)
+    preferred_name: Mapped[str] = mapped_column(String(256))
+
+    source: Mapped[Source | None] = relationship()
+
+
 class Receptor(TimestampMixin, Base):
     """An olfactory receptor (mostly human ``OR`` genes, but not only)."""
 

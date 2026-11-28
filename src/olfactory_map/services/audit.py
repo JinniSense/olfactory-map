@@ -19,11 +19,23 @@ class UnmatchedRecord:
 
 
 @dataclass(frozen=True, slots=True)
+class ConflictEntry:
+    """One CAS number that a conflicting name points at, with its sources."""
+
+    cas: str
+    sources: tuple[str, ...]
+
+
+@dataclass(frozen=True, slots=True)
 class NameConflict:
     """One preferred name pointing at several CAS numbers."""
 
     name: str
-    cas_numbers: tuple[str, ...]
+    entries: tuple[ConflictEntry, ...]
+
+    @property
+    def cas_numbers(self) -> tuple[str, ...]:
+        return tuple(entry.cas for entry in self.entries)
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,7 +101,25 @@ def _name_conflicts(session: Session, limit: int) -> list[NameConflict]:
         cas_numbers = session.scalars(
             select(Molecule.cas).where(lowered == name).order_by(Molecule.cas)
         ).all()
-        conflicts.append(NameConflict(name=str(name), cas_numbers=tuple(cas_numbers)))
+        source_rows = session.execute(
+            select(Molecule.cas, Source.slug)
+            .join(SourceRecord, SourceRecord.molecule_id == Molecule.id)
+            .join(Source, Source.id == SourceRecord.source_id)
+            .where(lowered == name)
+            .distinct()
+        ).all()
+        sources: dict[str, set[str]] = {}
+        for cas, slug in source_rows:
+            sources.setdefault(str(cas), set()).add(str(slug))
+        conflicts.append(
+            NameConflict(
+                name=str(name),
+                entries=tuple(
+                    ConflictEntry(cas=cas, sources=tuple(sorted(sources.get(cas, ()))))
+                    for cas in cas_numbers
+                ),
+            )
+        )
     return conflicts
 
 
