@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
@@ -17,6 +18,8 @@ from sqlalchemy.pool import StaticPool
 from .models import Base
 
 MIGRATIONS_DIR = Path(__file__).parent / "migrations"
+
+logger = logging.getLogger(__name__)
 
 
 def create_db_engine(url: str) -> Engine:
@@ -78,8 +81,30 @@ def init_db(engine: Engine) -> None:
     Base.metadata.create_all(engine)
 
 
+def missing_tables(engine: Engine) -> set[str]:
+    """Model tables absent from the database."""
+    present = set(inspect(engine).get_table_names())
+    return set(Base.metadata.tables) - present
+
+
 def upgrade_schema(engine: Engine) -> None:
-    """Apply pending migrations."""
+    """Apply pending migrations, recreating tables that went missing.
+
+    ``alembic_version`` records what the migrations did, not what the database
+    currently holds: if tables were dropped out of band (a manual ``drop_all``, a
+    partial restore) Alembic still believes it is at head and would upgrade
+    nothing, leaving every query broken. When the database is stamped but its
+    tables are gone, recreate them first so ``db upgrade`` and startup self-heal.
+    """
+    if "alembic_version" in inspect(engine).get_table_names():
+        missing = missing_tables(engine)
+        if missing:
+            logger.warning(
+                "database is stamped as migrated but %d table(s) are missing (%s); recreating them",
+                len(missing),
+                ", ".join(sorted(missing)),
+            )
+            init_db(engine)
     _run(engine, "upgrade")
 
 

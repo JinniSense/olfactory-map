@@ -36,6 +36,21 @@ TEMPLATES_DIR = Path(__file__).parent / "templates"
 STATIC_DIR = Path(__file__).parent / "static"
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
+
+def _asset_version() -> str:
+    """Cache-buster derived from the stylesheet's mtime.
+
+    Without it a browser keeps the previous stylesheet after a release, which makes
+    CSS fixes look broken until a hard refresh.
+    """
+    try:
+        return str(int((STATIC_DIR / "style.css").stat().st_mtime))
+    except OSError:  # pragma: no cover - stylesheet always ships
+        return "0"
+
+
+templates.env.globals["asset_version"] = _asset_version()
+
 router = APIRouter(include_in_schema=False, tags=["ui"])
 
 PAGE_SIZE = 20

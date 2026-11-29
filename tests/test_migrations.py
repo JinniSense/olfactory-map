@@ -91,6 +91,22 @@ def test_ensure_schema_adopts_a_database_built_by_create_all(tmp_path: Path) -> 
     engine.dispose()
 
 
+def test_upgrade_recreates_tables_that_vanished(tmp_path: Path) -> None:
+    """Alembic records history, not reality: dropped tables must be restored."""
+    url = f"sqlite+pysqlite:///{(tmp_path / 'half.db').as_posix()}"
+    engine = create_db_engine(url)
+    upgrade_schema(engine)
+    with engine.begin() as connection:
+        connection.execute(text("DROP TABLE molecule_cas_aliases"))
+    assert "molecule_cas_aliases" not in _tables(engine)
+
+    upgrade_schema(engine)
+
+    assert "molecule_cas_aliases" in _tables(engine)
+    assert current_revision(engine) == head_revision()
+    engine.dispose()
+
+
 def test_ensure_schema_is_a_no_op_on_a_migrated_database(tmp_path: Path) -> None:
     """Re-running startup on an up-to-date database must keep the data."""
     url = f"sqlite+pysqlite:///{(tmp_path / 'current.db').as_posix()}"

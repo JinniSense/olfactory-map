@@ -55,7 +55,10 @@ def engine() -> Iterator[Engine]:
     init_db(engine)
     yield engine
     if POSTGRES_TEST_URL:
+        # Drop everything, then leave the database in a valid, empty state so a
+        # following CLI run does not meet a schema that vanished under it.
         Base.metadata.drop_all(engine)
+        init_db(engine)
     engine.dispose()
 
 

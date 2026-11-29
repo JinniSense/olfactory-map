@@ -88,10 +88,10 @@ code, .mono, .cas {
   background: var(--panel-alt); border-bottom: 1px solid var(--line);
   position: sticky; top: 0; z-index: 10;
 }
-.brand { font-size: 17px; font-weight: 700; color: var(--ink-strong); }
+.brand { font-size: 17px; font-weight: 700; color: var(--ink-strong); white-space: nowrap; }
 .brand span { font-weight: 400; color: var(--faint); font-size: 12.5px; margin-left: 8px; }
 .topbar nav { display: flex; gap: 18px; align-items: center; }
-.topbar nav a { color: var(--muted); font-size: 14px; }
+.topbar nav a { color: var(--muted); font-size: 14px; white-space: nowrap; }
 .topbar nav a:hover { color: var(--ink-strong); text-decoration: none; }
 
 .theme-toggle {
@@ -240,4 +240,7 @@ summary:hover { color: var(--ink); }
   .grid { grid-template-columns: 1fr; }
   .descriptor-group { grid-template-columns: 1fr; gap: 2px; }
   .wrap { padding: 16px; }
+  .topbar { flex-wrap: wrap; gap: 8px; padding: 10px 16px; }
+  .topbar nav { gap: 12px; overflow-x: auto; }
+  .brand span { display: none; }
 }

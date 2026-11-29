@@ -58,7 +58,7 @@ python -m venv .venv
 | `/vocabulary` | 中英词表与每个概念的覆盖分子数 |
 | `/status` | 索引规模、来源覆盖率、四项数据质量检查 |
 
-界面默认是 VS Code Dark+ 深色主题（`#1e1e1e` 背景、`#252526` 面板），顶栏按钮可切浅色，选择存在 `localStorage` 里、首屏不闪。Web 路由不进入 OpenAPI schema，`/docs` 仍是纯 API 文档。
+界面默认是 VS Code Dark+ 深色主题（`#1e1e1e` 背景、`#252526` 面板），顶栏按钮可切浅色，选择存在 `localStorage` 里、首屏不闪。样式表带 mtime 版本号，避免改样式后浏览器仍用缓存。Web 路由不进入 OpenAPI schema，`/docs` 仍是纯 API 文档。
 
 也可以直接用控制台脚本 `olfactory-map <command>`（安装后进入 PATH）。
 
@@ -82,6 +82,13 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 .\.venv\Scripts\python.exe -m olfactory_map import data\export\olfactory-map.json   # 或重新抓取
 ```
 
+> Docker Desktop 需要 WSL2（家庭版没有 Hyper-V）。若 `registry-1.docker.io` 不可达，用镜像源拉取后打个本地 tag：
+>
+> ```powershell
+> docker pull docker.m.daocloud.io/library/postgres:16-alpine
+> docker tag docker.m.daocloud.io/library/postgres:16-alpine postgres:16-alpine
+> ```
+
 整套服务也能容器化：`docker compose --profile app up -d`（构建 `Dockerfile`，起 API/界面在 8000）。
 
 **JSON 导出/导入**用来搬库或备份 —— 重新抓取上游约需半小时（35 页 Flavornet + 约 860 次 PubChem），导出一次就能随时重建：
@@ -103,6 +110,10 @@ $env:OLFACTORY_MAP_TEST_POSTGRES_URL = "postgresql+psycopg://olfactory:olfactory
 .\.venv\Scripts\python.exe -m pytest
 ```
 
+该变量没生效时测试会直接失败（`test_suite_engine_matches_the_requested_backend`），避免"以为跑了 PG 其实还是 SQLite"。
+
+**已在 PostgreSQL 16.16 上实测**：迁移建出 14 张表；导入全量导出后 `stats` / `audit` / `conflicts` 与 SQLite 完全一致（859 分子、733 来源记录、862 受体证据、四项审计全零）；界面与 API 在同一套 PG 数据上正常；149 项测试在两个后端均通过。
+
 ### 数据库迁移
 
 Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/migrations/`），所以装好的 wheel 也能升级：
@@ -120,6 +131,7 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | 空库 | 建全表，并标记为最新版本 |
 | 旧版本建的库（无 `alembic_version`） | **原地认领**：建缺失表 + 标记最新，数据保留 |
 | 已在 Alembic 管理下 | `upgrade head` 补齐缺失迁移 |
+| 已标记最新但表被删（误删/半途恢复） | **自愈**：重建缺失的表并告警 |
 
 改模型后生成新迁移：
 
@@ -391,8 +403,9 @@ tests/            单元测试与 fixture 导出样例
 - [x] 前端检索界面：服务端渲染（Jinja2），按概念/受体/CAS 检索，详情展示三条轴
 - [x] Alembic 迁移：初始基线 + 启动时自动 `ensure_schema`（空库建表 / 旧库认领 / 已管理库升级）
 - [x] JSON 导出/导入：全量搬库与备份（含未对齐记录），可重复执行
-- [x] Postgres 兼容：方言编译测试 + 可用 `OLFACTORY_MAP_TEST_POSTGRES_URL` 让全套测试跑在真实 PG 上
-- [ ] 真实 Postgres 验证（需要 WSL2 才能起 Docker 容器）
+- [x] Postgres 兼容：方言编译测试 + 全套测试可跑在真实 PG 上
+- [x] 真实 Postgres 16.16 实测：迁移 / 全量导入 / 审计 / 界面 / 149 项测试全部通过
+- [ ] CI：GitHub Actions 增加 Postgres 服务，把双后端测试固化到流水线
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

@@ -9,10 +9,11 @@ issues with the PostgreSQL dialect catches backend-specific SQL (functions, cast
 from __future__ import annotations
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import Engine, select
 from sqlalchemy.dialects import postgresql
 from sqlalchemy.orm import Session
 from sqlalchemy.schema import CreateIndex, CreateTable
+from tests.conftest import POSTGRES_TEST_URL
 
 from olfactory_map.models import (
     Base,
@@ -109,3 +110,16 @@ def test_audit_dataclasses_are_backend_independent() -> None:
     report = AuditReport(name_conflicts=[conflict])
 
     assert report.name_conflicts[0].cas_numbers == ()
+
+
+def test_suite_engine_matches_the_requested_backend(engine: Engine) -> None:
+    """Guard against a Postgres run silently falling back to SQLite.
+
+    Without this, ``OLFACTORY_MAP_TEST_POSTGRES_URL`` could be ignored (typo, env
+    not exported) and the suite would report green while never touching Postgres.
+    """
+
+    if POSTGRES_TEST_URL:
+        assert engine.dialect.name == "postgresql"
+    else:
+        assert engine.dialect.name == "sqlite"
