@@ -194,10 +194,11 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | `zh-names [--out PATH]` | 生成待校对的中文名建议表（CSV，默认 `docs/zh-names.csv`），不改数据库 |
 | `zh-names-import <file> [--dry-run]` | 把校对后的表写进 `molecule_names`（只取有内容的中文名，可重复执行） |
 | `merge [--dry-run] [--keep CAS --drop CAS ...]` | 把 InChIKey 相同的重复 CAS 合并为一个分子（其余 CAS 记为别名） |
+| `unmerge <alias-CAS> [--keep-structure]` | 撤销一次合并：让别名 CAS 重新成为独立分子（结构默认不继承） |
 
-`enrich` 默认优先用 PubChem 的同义词查询（`compound/name/<CAS>`），失败再回退到 `RegistryID` 交叉引用 —— 后者存在少量错误的 CAS 关联（例如 103-26-4 被指向顺式异构体），需要时用 `--refresh` 忽略缓存重新解析。
+`enrich` 只接受 PubChem 的精确同义词匹配（`name_type=complete`），不用模糊名搜索，也不用 `RegistryID` 交叉引用 —— 原因见下文「InChIKey 从哪来」。
 
-缓存带 `version` 字段：请求的字段增加时（例如加入 `IUPACName`）版本号随之提升，旧缓存条目会被自动重新抓取，而不是带着空字段继续复用。
+缓存带 `version` 字段：请求的字段增加、或匹配规则收紧时版本号随之提升，旧缓存条目会被自动重新抓取，而不是带着旧规则的结果继续复用。
 | `fit` | 对全部 `(传感器, 分子)` 组合重拟合响应曲线 |
 | `stats` | 打印分子数、对齐率、描述词与曲线统计 |
 | `serve [--host] [--port] [--reload]` | 启动 HTTP API |
@@ -219,13 +220,15 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 受体轴：OlfactionBase       → 862 对 → 154 个受体、862 条证据，全部对齐
 补充 enrich + merge         → 859 个分子，846 条属性完整（98%），16 个 CAS 别名
 补齐 IUPAC 名               → 846 条系统名（843 补全 + 3 已有，13 条 PubChem 无记录）
+撤销一组误合并（见下）       → 860 个分子，846 条属性完整（98%），15 个 CAS 别名
 ```
 
-这一轮暴露并修掉的三类真实问题：
+这一轮暴露并修掉的四类真实问题：
 
 1. **索引页把名字按逗号截断**：`2,5-dimethyl-3-ethylpyrazine` 变成 `2`（26 条分子受影响）。名字改用详情页标题（单一名），并允许同一来源重导时纠正自身旧名。
-2. **PubChem 的 `RegistryID` 交叉引用有错**：CAS 103-26-4（反式肉桂酸甲酯）在那里指向顺式异构体。改为同义词查询优先、`RegistryID` 兜底，并提供 `enrich --refresh` 重解析。
-3. **同名不等于同一物质，也不等于不同物质**：27 组是真异构体（顺反/位置异构，已写进裁定表）；另有 13 组在 PubChem 里 InChIKey 完全相同 —— 那是同一物质登记了多个 CAS，已由 `merge` 合并，CAS 号保留为别名（其中 6 组名字相同、7 组名字不同，所以只看名字发现不了）。
+2. **PubChem 的 CAS 关联不可全信**：`RegistryID` 交叉引用里 103-26-4 指向顺式异构体；而默认的名搜索是模糊匹配，未知 CAS 会返回"最接近的东西"。最终只保留**精确同义词**匹配（`name_type=complete`），见下文「InChIKey 从哪来」。
+3. **同名不等于同一物质，也不等于不同物质**：27 组是真异构体（顺反/位置异构，已写进裁定表）；另有 13 组合并后 InChIKey 完全相同 —— 同一物质登记了多个 CAS，已由 `merge` 合并，CAS 号保留为别名（其中 6 组名字相同、7 组名字不同，所以只看名字发现不了）。
+4. **其中 1 组合并是错的**：`29354-98-1`（Flavornet 的 "hexadecanol"）在 PubChem 没有精确记录，靠模糊匹配拿到了鲸蜡醇的结构，于是把真正的鲸蜡醇 `36653-82-4` 并了进去。已用 `unmerge` 拆回两条记录，`29354-98-1` 的结构置空，并收紧 `enrich` 的匹配规则防止再犯。
 
 ## API 一览
 
@@ -401,6 +404,27 @@ butanol,flavornet,78-92-2,2-butanol
 - 两个分子 InChIKey 不同时**拒绝合并**并抛错 —— 宁可不合并，也不能错合并。
 - 合并是幂等的，重复导入也不会把别名 CAS 重新建成分子（`match_method=cas_alias`）。
 
+### InChIKey 从哪来，决定了它有多可信
+
+合并的全部风险集中在一点：**InChIKey 错了，合并就错**。所以 `enrich` 只接受 PubChem 的**精确同义词匹配**（`name_type=complete`），既不用模糊名搜索，也不用 `RegistryID` 交叉引用：
+
+| 途径 | 问题 | 现在的用法 |
+| --- | --- | --- |
+| 模糊名搜索 | PubChem 默认会返回"最接近的东西"，未知 CAS 也拿得到结构 | **不用** |
+| `RegistryID` 交叉引用 | 由提交方填写，身份关联已知有错（103-26-4 指向顺式异构体） | **不用** |
+| 精确同义词 | CAS 必须作为该 CID 的同义词存在 | **唯一来源** |
+
+这条是实测之后收紧的：索引里 859 个 CAS 中，**只有 1 个**只因 xref/模糊匹配才拿到结构（`29354-98-1`），而它正是唯一一次错误合并的来源 —— 它被当成鲸蜡醇，随后把真正的鲸蜡醇记录（`36653-82-4`）并了进去。少这一个分子的结构，换来的是"合并建立在精确匹配之上"。
+
+### 合并错了怎么退回
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map unmerge 36653-82-4                  # 拆回独立记录，不带结构
+.\.venv\Scripts\python.exe -m olfactory_map unmerge 36653-82-4 --keep-structure # 结构已为该 CAS 核实过时才用
+```
+
+`unmerge` 会把别名 CAS 恢复成独立分子、把属于它的来源记录迁回去、复制描述词证据，然后删掉别名行。上面那次误合并就是这么修的：`36653-82-4` 带着核实过的结构拆出来，`29354-98-1` 的结构被清空（因为它本来就没有精确匹配）。
+
 ## 中英描述词表与概念检索
 
 `src/olfactory_map/data/vocab_zh_en.json` 是词表源文件（75 个概念、601 条中英别名），`seed`/`init-db` 会把它写进 `descriptor_concepts` + `descriptors`：
@@ -511,8 +535,9 @@ tests/            单元测试与 fixture 导出样例
 - [x] CI：GitHub Actions 加入 postgres service，双后端测试 + 迁移漂移检查 + wheel 数据校验
 - [x] 检索增强：`q` 覆盖 CAS／名称／InChIKey／分子式／SMILES／描述词，并按相关度排序
 - [x] IUPAC 名：PubChem 补全 846 条（与分子式同覆盖率），系统名可直接检索
+- [x] 身份来源收紧：`enrich` 只接受 PubChem 精确同义词匹配（去掉模糊名与 xref 兜底），并加 `unmerge` 撤销错误合并；实测修掉 1 组误合并（`29354-98-1` / `36653-82-4`）
 - [x] 词表相似度：整类检索（`?category=`）+ `vocab-suggest` 提议缺口与近似重复（只提议，不自动合并）
-- [x] 中文名建议表：`zh-names` 生成 859 行待校稿，454 条有建议（148 通用名 / 306 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
+- [x] 中文名建议表：`zh-names` 生成 860 行待校稿，455 条有建议（148 通用名 / 307 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
 - [x] 中文名落地：`zh-names-import` 写入 `molecule_names`（不覆盖上游英文名，中文可检索，详情页并排显示）
 - [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词

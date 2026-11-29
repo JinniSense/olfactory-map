@@ -1,9 +1,18 @@
 """PubChem enrichment: fill molecule properties from a CAS number.
 
-PubChem's PUG REST resolves CAS numbers through its ``RegistryID`` cross-reference,
-which is exactly the alignment key this project already uses. Requests are
-throttled and cached on disk so repeated runs stay well inside PubChem's usage
-policy (<= 5 requests/second) and work offline after the first pass.
+A CAS number is looked up as an **exact** synonym, never as a fuzzy name match and
+never through the ``RegistryID`` cross-reference. Both of those alternatives earn
+almost nothing and cost accuracy:
+
+* PubChem's default name search is fuzzy, so an unknown CAS returns "the closest
+  thing" (29354-98-1 came back as 1-hexadecanol);
+* the ``RegistryID`` xref is depositor-supplied and is wrong about identity often
+  enough to be documented here already (103-26-4 pointed at the cis isomer);
+* measured over this index, dropping both would have cost exactly **one** molecule
+  out of 859 -- and that one caused the only bad CAS merge.
+
+Requests are throttled and cached on disk so repeated runs stay well inside
+PubChem's usage policy (<= 5 requests/second) and work offline after the first pass.
 """
 
 from __future__ import annotations
@@ -25,9 +34,9 @@ from ..services.http import fetch_text
 
 BASE_URL = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
 PROPERTIES = "MolecularFormula,MolecularWeight,SMILES,InChIKey,IUPACName"
-# Bump when the cached payload gains a field, so old entries get refetched instead
-# of silently enriching with nothing.
-CACHE_VERSION = 2
+# Bump when the cached payload gains a field or the lookup rule tightens, so old
+# entries get refetched instead of quietly answering for the previous rule.
+CACHE_VERSION = 3
 
 
 @dataclass(frozen=True, slots=True)
@@ -74,13 +83,11 @@ class PubChemClient:
         return compound
 
     def _lookup_remote(self, cas: str) -> PubChemCompound | None:
-        # Synonym lookup wins over the RegistryID cross-reference: PubChem's xref
-        # index has depositor-supplied CAS associations that are sometimes wrong
-        # (e.g. CAS 103-26-4 maps to the cis isomer there, while the name lookup
-        # resolves the actual trans compound). xref remains the fallback.
-        cids = self._cids(f"{BASE_URL}/compound/name/{quote(cas)}/cids/JSON")
-        if not cids:
-            cids = self._cids(f"{BASE_URL}/compound/xref/RegistryID/{quote(cas)}/cids/JSON")
+        # Exact synonym match only. ``name_type=complete`` is mandatory: without it
+        # PubChem returns the closest fuzzy hit and the molecule silently inherits
+        # another substance's structure. No xref fallback either -- see the module
+        # docstring for why it is not worth one molecule.
+        cids = self._cids(f"{BASE_URL}/compound/name/{quote(cas)}/cids/JSON?name_type=complete")
         if not cids:
             return None
         cid = int(cids[0])

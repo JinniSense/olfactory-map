@@ -20,6 +20,7 @@ from olfactory_map.services.merge import (
     merge_all_duplicates,
     merge_molecules,
     resolve_cas,
+    split_alias,
 )
 
 KEY = "CCRCUPLGCSFEDV-BQYQJAHWSA-N"
@@ -194,3 +195,65 @@ def test_reingest_after_merge_reuses_the_primary(session: Session) -> None:
     assert record is not None
     assert record.molecule_id == primary.id
     assert record.match_method == "cas_alias"
+
+
+def test_split_alias_undoes_a_merge(session: Session) -> None:
+    """A merge is only as good as its InChIKey, so there must be a way back."""
+    source = Ingestor(session).ensure_source("flavornet")
+    primary = _molecule(session, "103-26-4", "methyl cinnamate", formula="C10H10O2")
+    duplicate = _molecule(session, "1754-62-7", "methyl cinnamate", formula="C10H10O2")
+    _record(session, source.id, "103-26-4", primary.id)
+    _record(session, source.id, "1754-62-7", duplicate.id)
+    merge_molecules(session, primary, [duplicate])
+
+    restored = split_alias(session, "1754-62-7")
+
+    assert restored.cas == "1754-62-7"
+    assert restored.id != primary.id
+    assert restored.preferred_name == "1754-62-7"
+    # The structure was the reason for the merge; it must not be inherited blindly.
+    assert restored.inchi_key is None and restored.formula is None
+    assert session.scalar(select(MoleculeCas).where(MoleculeCas.cas == "1754-62-7")) is None
+    record = session.scalar(select(SourceRecord).where(SourceRecord.external_id == "1754-62-7"))
+    assert record is not None and record.molecule_id == restored.id
+
+
+def test_split_alias_keeps_the_structure_only_on_request(session: Session) -> None:
+    primary = _molecule(session, "103-26-4", "methyl cinnamate", formula="C10H10O2")
+    duplicate = _molecule(session, "1754-62-7", "methyl cinnamate")
+    merge_molecules(session, primary, [duplicate])
+
+    restored = split_alias(session, "1754-62-7", keep_structure=True)
+
+    assert restored.inchi_key == KEY
+    assert restored.formula == "C10H10O2"
+
+
+def test_split_alias_copies_descriptor_evidence(session: Session) -> None:
+    ingestor = Ingestor(session)
+    ingestor.ingest(
+        get_adapter("flavornet").parse("cas\tname\tdescriptors\n103-26-4\tx\tflower, wax\n")
+    )
+    session.add(Molecule(cas="1754-62-7", preferred_name="y"))
+    session.flush()
+    primary = session.scalar(select(Molecule).where(Molecule.cas == "103-26-4"))
+    duplicate = session.scalar(select(Molecule).where(Molecule.cas == "1754-62-7"))
+    assert primary is not None and duplicate is not None
+    primary.inchi_key = KEY
+    duplicate.inchi_key = KEY
+    session.flush()
+    merge_molecules(session, primary, [duplicate])
+    assert len(primary.descriptor_links) == 2
+
+    restored = split_alias(session, "1754-62-7")
+
+    assert sorted(link.descriptor.text for link in restored.descriptor_links) == ["flower", "wax"]
+
+
+def test_split_alias_refuses_a_cas_that_is_not_an_alias(session: Session) -> None:
+    _molecule(session, "103-26-4", "methyl cinnamate")
+
+    with pytest.raises(ValueError):
+        split_alias(session, "103-26-4")
+    with pytest.raises(ValueError):
+        split_alias(session, "9999-99-8")

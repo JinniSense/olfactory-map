@@ -160,39 +160,50 @@ def test_limit_and_cas_filter(session: Session, tmp_path: Path) -> None:
     assert all("121-33-5" not in url for url in calls)
 
 
-def test_falls_back_to_registryid_when_the_name_lookup_fails(tmp_path: Path) -> None:
-    """Some CAS strings are only indexed as a depositor cross-reference."""
+def test_no_xref_fallback_when_the_exact_name_lookup_fails(tmp_path: Path) -> None:
+    """The xref index is depositor-supplied and wrong about identity too often.
+
+    It would have resolved exactly one molecule in this index (29354-98-1, as
+    1-hexadecanol), and that one caused the only bad CAS merge. Missing structure is
+    the better answer.
+    """
     requested: list[str] = []
 
     def fetch(url: str) -> str:
         requested.append(url)
-        if "/compound/name/" in url:
-            raise HTTPError(url, 404, "PUGREST.NotFound", None, io.BytesIO(b""))
-        return CIDS_JSON if "/cids/" in url else PROPERTIES_JSON
+        raise HTTPError(url, 404, "PUGREST.NotFound", None, io.BytesIO(b""))
 
-    compound = PubChemClient(tmp_path / "cache", delay=0, fetch=fetch).lookup("71-41-0")
-
-    assert compound is not None and compound.cid == 1183
-    assert any("/compound/name/71-41-0/cids/JSON" in url for url in requested)
-    assert any("/compound/xref/RegistryID/71-41-0/cids/JSON" in url for url in requested)
-    assert len(requested) == 3  # name (404) + xref + properties
-
-
-def test_name_lookup_is_preferred_over_the_registryid_xref(tmp_path: Path) -> None:
-    """PubChem's xref has wrong CAS associations; the synonym lookup is trusted first."""
-    requested: list[str] = []
-
-    def fetch(url: str) -> str:
-        requested.append(url)
-        return CIDS_JSON if "/cids/" in url else PROPERTIES_JSON
-
-    PubChemClient(tmp_path / "cache", delay=0, fetch=fetch).lookup("103-26-4")
-
-    assert any("/compound/name/103-26-4/cids/JSON" in url for url in requested)
+    assert PubChemClient(tmp_path / "cache", delay=0, fetch=fetch).lookup("29354-98-1") is None
     assert not any("xref/RegistryID" in url for url in requested)
+    assert len(requested) == 1
 
 
-def test_unknown_cas_returns_none_after_both_lookups(tmp_path: Path) -> None:
+def test_the_name_lookup_requires_an_exact_match(tmp_path: Path) -> None:
+    """PubChem's default name search is fuzzy; a near-miss must not become a structure."""
+    requested: list[str] = []
+
+    def fetch(url: str) -> str:
+        requested.append(url)
+        return CIDS_JSON if "/cids/" in url else PROPERTIES_JSON
+
+    PubChemClient(tmp_path / "cache", delay=0, fetch=fetch).lookup("29354-98-1")
+
+    assert "name_type=complete" in requested[0]
+
+
+def test_a_fuzzy_only_cas_yields_no_compound(tmp_path: Path) -> None:
+    """A CAS PubChem only knows vaguely must come back as "no record", not a guess."""
+    requested: list[str] = []
+
+    def fetch(url: str) -> str:
+        requested.append(url)
+        raise HTTPError(url, 404, "PUGREST.NotFound", None, io.BytesIO(b""))
+
+    assert PubChemClient(tmp_path / "cache", delay=0, fetch=fetch).lookup("29354-98-1") is None
+    assert len(requested) == 1
+
+
+def test_unknown_cas_returns_none(tmp_path: Path) -> None:
     def fetch(url: str) -> str:
         raise HTTPError(url, 404, "PUGREST.NotFound", None, io.BytesIO(b""))
 

@@ -16,7 +16,7 @@ from dataclasses import dataclass, field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..models import Molecule, MoleculeCas, SourceRecord
+from ..models import Molecule, MoleculeCas, MoleculeDescriptor, SourceRecord
 
 
 @dataclass(frozen=True, slots=True)
@@ -182,6 +182,60 @@ def merge_molecules(session: Session, primary: Molecule, duplicates: list[Molecu
     return result
 
 
+def split_alias(session: Session, cas: str, *, keep_structure: bool = False) -> Molecule:
+    """Undo a merge: give an alias CAS its own molecule record again.
+
+    A merge is only as good as the InChIKey behind it, and that key can be wrong
+    (a fuzzy PubChem name match, a mis-typed CAS upstream). There has to be a way
+    back, or a bad merge is permanent.
+
+    ``keep_structure`` copies the surviving molecule's structure onto the split-off
+    record. Only pass it when that structure has been verified for *this* CAS; if
+    the structure is what was wrong, leave it off so ``enrich`` starts from nothing
+    instead of inheriting the mistake.
+    """
+    alias = session.scalar(select(MoleculeCas).where(MoleculeCas.cas == cas))
+    if alias is None:
+        raise ValueError(f"{cas} is not a merged alias")
+    primary = alias.molecule
+    if primary.cas == cas:
+        raise ValueError(f"{cas} is the surviving record, not an alias")
+
+    record = next(
+        (row for row in primary.source_records if row.raw_cas == cas or row.external_id == cas),
+        None,
+    )
+    molecule = Molecule(
+        cas=cas,
+        preferred_name=(record.raw_name if record and record.raw_name else cas),
+    )
+    if keep_structure:
+        for attribute in ("iupac_name", "formula", "molecular_weight", "smiles", "inchi_key"):
+            setattr(molecule, attribute, getattr(primary, attribute))
+    session.add(molecule)
+    session.flush()
+
+    if record is not None:
+        record.molecule = molecule
+
+    # Descriptor evidence was merged under one source, so it cannot be attributed
+    # back to one row; copying it keeps the split-off molecule whole.
+    for link in list(primary.descriptor_links):
+        session.add(
+            MoleculeDescriptor(
+                molecule_id=molecule.id,
+                descriptor_id=link.descriptor_id,
+                source_id=link.source_id,
+                rank=link.rank,
+                weight=link.weight,
+            )
+        )
+
+    session.delete(alias)
+    session.flush()
+    return molecule
+
+
 def resolve_cas(session: Session, cas: str) -> Molecule | None:
     """Resolve a CAS number, following the alias table for merged registrations."""
     molecule = session.scalar(select(Molecule).where(Molecule.cas == cas))
@@ -216,4 +270,5 @@ __all__ = [
     "merge_all_duplicates",
     "merge_molecules",
     "resolve_cas",
+    "split_alias",
 ]

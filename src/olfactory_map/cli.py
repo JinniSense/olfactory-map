@@ -24,7 +24,13 @@ from .ingest.pipeline import Ingestor, IngestStats
 from .ingest.pubchem import PubChemClient, enrich_molecules
 from .ingest.resolutions import seed_resolutions
 from .services.audit import AuditReport, NameConflict, audit
-from .services.merge import MergeResult, merge_all_duplicates, merge_molecules, resolve_cas
+from .services.merge import (
+    MergeResult,
+    merge_all_duplicates,
+    merge_molecules,
+    resolve_cas,
+    split_alias,
+)
 from .services.portability import import_index, load_export, write_export
 from .services.stats import collect_stats
 from .services.vocabulary import (
@@ -147,6 +153,14 @@ def _build_parser() -> argparse.ArgumentParser:
         "--keep", default=None, help="keep this CAS as the surviving record (single pair)"
     )
     merge.add_argument("--drop", nargs="+", default=None, help="CAS numbers to merge into --keep")
+
+    unmerge = sub.add_parser("unmerge", help="undo a merge: give an alias CAS its own record")
+    unmerge.add_argument("cas", help="the alias CAS to split back out")
+    unmerge.add_argument(
+        "--keep-structure",
+        action="store_true",
+        help="copy the surviving record's structure (only if it is verified for this CAS)",
+    )
 
     serve = sub.add_parser("serve", help="run the HTTP API")
     serve.add_argument("--host", default="127.0.0.1")
@@ -471,6 +485,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                         merge_all_duplicates(session, dry_run=args.dry_run), dry_run=args.dry_run
                     )
                 )
+        elif args.command == "unmerge":
+            try:
+                restored = split_alias(session, args.cas, keep_structure=args.keep_structure)
+            except ValueError as exc:
+                print(exc)
+                return 1
+            structure = "with copied structure" if args.keep_structure else "without structure"
+            print(f"{restored.cas} split back out as its own molecule ({structure})")
         elif args.command == "stats":
             snapshot = collect_stats(session)
             print(
