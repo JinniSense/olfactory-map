@@ -84,7 +84,37 @@ def test_zh_descriptors_link_to_concepts(session: Session, data_dir: Path) -> No
     }
 
 
-def test_zh_adapter_maps_chinese_headers(data_dir: Path) -> None:
+def test_reingest_corrects_a_name_from_the_same_record(session: Session) -> None:
+    """Re-parsing an upstream export must be able to fix its own old names."""
+    adapter = get_adapter("flavornet")
+    ingestor = Ingestor(session)
+    ingestor.ingest(adapter.parse("cas\tname\n13360-65-1\t2\n"))
+
+    ingestor.ingest(
+        adapter.parse("cas\tname\n13360-65-1\t2,5-dimethyl-3-ethylpyrazine\n"), force=True
+    )
+
+    molecule = session.scalar(select(Molecule).where(Molecule.cas == "13360-65-1"))
+    assert molecule is not None
+    assert molecule.preferred_name == "2,5-dimethyl-3-ethylpyrazine"
+
+
+def test_reingest_does_not_clobber_a_name_from_another_source(session: Session) -> None:
+    adapter = get_adapter("flavornet")
+    Ingestor(session).ingest(adapter.parse("cas\tname\n121-33-5\tvanillin\n"))
+    curated = session.scalar(select(Molecule).where(Molecule.cas == "121-33-5"))
+    assert curated is not None
+    curated.preferred_name = "4-hydroxy-3-methoxybenzaldehyde"
+    session.flush()
+
+    Ingestor(session).ingest(adapter.parse("cas\tname\n121-33-5\tvanilin\n"), force=True)
+
+    molecule = session.scalar(select(Molecule).where(Molecule.cas == "121-33-5"))
+    assert molecule is not None
+    assert molecule.preferred_name == "4-hydroxy-3-methoxybenzaldehyde"
+
+
+def test_zh_adapter_maps_chinese_headers(session: Session, data_dir: Path) -> None:
     records = get_adapter("zh_supplement").parse(_read(data_dir, "zh_sample.csv"))
     assert records[0].name == "香兰素"
     assert records[0].cas == "121-33-5"

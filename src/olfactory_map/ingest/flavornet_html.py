@@ -173,7 +173,10 @@ def merge_index_and_info(
         merged.append(
             FlavornetInfo(
                 cas=row.cas,
-                name=row.primary_name or info.name or row.cas,
+                # The detail page title is a single curated name; the index anchor
+                # is a comma-separated alias list that splits names like
+                # "2,5-dimethyl-3-ethylpyrazine" in half.
+                name=info.name or row.primary_name or row.cas,
                 synonyms=info.synonyms,
                 molecular_weight=info.molecular_weight or row.molecular_weight,
                 percepts=info.percepts,

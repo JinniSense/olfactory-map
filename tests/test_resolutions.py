@@ -26,10 +26,13 @@ butanol,flavornet,78-92-2,2-butanol
 def test_packaged_table_is_valid() -> None:
     entries = load_resolutions()
 
-    assert {(entry.source_slug, entry.cas) for entry in entries} == {
-        ("flavornet", "71-36-3"),
-        ("flavornet", "78-92-2"),
-    }
+    assert {entry.cas for entry in entries} >= {"71-36-3", "78-92-2", "2497-25-8"}
+    assert all(entry.preferred_name.strip() for entry in entries)
+    assert all(entry.source_slug == "flavornet" for entry in entries)
+
+    # One CAS may appear under several raw names, but not twice for the same pair.
+    keys = [(entry.raw_name, entry.source_slug, entry.cas) for entry in entries]
+    assert len(keys) == len(set(keys))
 
 
 def test_parse_accepts_display_names_and_drops_invalid_rows() -> None:
@@ -60,7 +63,7 @@ def test_seed_is_idempotent_and_updates_changed_names(session: Session) -> None:
     first = seed_resolutions(session)
     second = seed_resolutions(session)
 
-    assert first.created == 2
+    assert first.created == len(load_resolutions())
     assert second.created == 0 and second.updated == 0
 
     changed = seed_resolutions(
@@ -162,10 +165,11 @@ def test_resolution_rows_feed_the_api(session: Session) -> None:
 
     rows = resolution_rows(session)
 
-    assert [(row["raw_name"], row["source"], row["cas"]) for row in rows] == [
+    assert len(rows) == len(load_resolutions())
+    assert {(row["raw_name"], row["source"], row["cas"]) for row in rows} >= {
         ("butanol", "flavornet", "71-36-3"),
         ("butanol", "flavornet", "78-92-2"),
-    ]
+    }
 
 
 @pytest.mark.parametrize("name", ["butanol", "n-butanol", "1-butanol"])

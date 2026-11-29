@@ -60,20 +60,23 @@ class PubChemClient:
         self._fetch = fetch or fetch_text
         self._last_request = 0.0
 
-    def lookup(self, cas: str) -> PubChemCompound | None:
-        hit, cached = self._read_cache(cas)
-        if hit:
-            return cached
+    def lookup(self, cas: str, *, refresh: bool = False) -> PubChemCompound | None:
+        if not refresh:
+            hit, cached = self._read_cache(cas)
+            if hit:
+                return cached
         compound = self._lookup_remote(cas)
         self._write_cache(cas, compound)
         return compound
 
     def _lookup_remote(self, cas: str) -> PubChemCompound | None:
-        # The RegistryID cross-reference only covers depositor-supplied CAS numbers,
-        # so common compounds fall back to a synonym match on the CAS string.
-        cids = self._cids(f"{BASE_URL}/compound/xref/RegistryID/{quote(cas)}/cids/JSON")
+        # Synonym lookup wins over the RegistryID cross-reference: PubChem's xref
+        # index has depositor-supplied CAS associations that are sometimes wrong
+        # (e.g. CAS 103-26-4 maps to the cis isomer there, while the name lookup
+        # resolves the actual trans compound). xref remains the fallback.
+        cids = self._cids(f"{BASE_URL}/compound/name/{quote(cas)}/cids/JSON")
         if not cids:
-            cids = self._cids(f"{BASE_URL}/compound/name/{quote(cas)}/cids/JSON")
+            cids = self._cids(f"{BASE_URL}/compound/xref/RegistryID/{quote(cas)}/cids/JSON")
         if not cids:
             return None
         cid = int(cids[0])
@@ -160,8 +163,13 @@ def enrich_molecules(
     *,
     cas_numbers: Iterable[str] | None = None,
     limit: int | None = None,
+    refresh: bool = False,
 ) -> EnrichStats:
-    """Fill missing formula/SMILES/InChIKey on molecules, keyed by CAS."""
+    """Fill missing formula/SMILES/InChIKey on molecules, keyed by CAS.
+
+    ``refresh=True`` ignores the cache and re-resolves every molecule, which is how
+    a stale or wrong CID (PubChem's xref index has a few) gets corrected.
+    """
     stats = EnrichStats()
     stmt = select(Molecule).order_by(Molecule.cas)
     if cas_numbers is not None:
@@ -170,12 +178,12 @@ def enrich_molecules(
         stmt = stmt.limit(limit)
 
     for molecule in session.scalars(stmt):
-        if is_complete(molecule):
+        if is_complete(molecule) and not refresh:
             stats.already_complete += 1
             continue
         stats.requested += 1
         try:
-            compound = client.lookup(molecule.cas)
+            compound = client.lookup(molecule.cas, refresh=refresh)
         except Exception:  # network/HTTP failures must not abort the whole batch
             stats.failed += 1
             continue

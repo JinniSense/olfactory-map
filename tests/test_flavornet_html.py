@@ -64,6 +64,29 @@ def test_adapter_accepts_raw_html_pages(data_dir: Path) -> None:
     assert info_records[0].descriptors == ("vanilla",)
 
 
+def test_merge_prefers_the_detail_page_title() -> None:
+    """Index anchors are alias lists; splitting them on commas truncates names."""
+    index = (
+        "<table><tr><td class=cs>13360-65-1</td><td class=m>136</td>"
+        '<td class=sp>&nbsp;</td><td class=o><a href="info/13360-65-1.html">'
+        "2,5-dimethyl-3-ethylpyrazine, 3-ethyl-2,5-dimethylpyrazine</a></td></tr></table>"
+    )
+    info_page = (
+        "<p class=title>2,5-dimethyl-3-ethylpyrazine<br>"
+        "<span class=title2>3-ethyl-2,5-dimethylpyrazine</span></p>"
+        "<p class=cas>CAS 13360-65-1 - MW 136.0</p><p>Percepts: potato</p>"
+    )
+
+    rows = parse_odorant_index(index)
+    assert rows[0].primary_name == "2"  # what naive comma splitting produces
+
+    info = parse_odorant_info(info_page)
+    assert info is not None
+    merged = merge_index_and_info(rows, {info.cas: info})
+
+    assert merged[0].name == "2,5-dimethyl-3-ethylpyrazine"
+
+
 def test_fetch_flavornet_is_offline_testable(data_dir: Path) -> None:
     index = _read(data_dir, "flavornet_index.html")
     requested: list[str] = []

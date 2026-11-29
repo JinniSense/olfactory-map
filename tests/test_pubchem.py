@@ -33,7 +33,7 @@ NOT_FOUND_JSON = json.dumps({"IdentifierList": {}})
 def _client(tmp_path: Path, calls: list[str], not_found: bool = False) -> PubChemClient:
     def fetch(url: str) -> str:
         calls.append(url)
-        if "xref/RegistryID" in url:
+        if "/cids/" in url:
             return NOT_FOUND_JSON if not_found else CIDS_JSON
         return PROPERTIES_JSON
 
@@ -51,7 +51,7 @@ def test_lookup_maps_cas_to_properties(tmp_path: Path) -> None:
     assert compound.smiles == "COC1=C(C=CC(=C1)C=O)O"
     assert compound.inchi_key == "MWOOGOJBHIARFG-UHFFFAOYSA-N"
     assert len(calls) == 2
-    assert "RegistryID/121-33-5" in calls[0]
+    assert "compound/name/121-33-5" in calls[0]
 
 
 def test_cache_avoids_a_second_request(tmp_path: Path) -> None:
@@ -100,7 +100,7 @@ def test_enrich_fills_only_missing_properties(session: Session, tmp_path: Path) 
         calls.append(url)
         if "50-00-0" in url:
             return NOT_FOUND_JSON
-        return CIDS_JSON if "RegistryID" in url else PROPERTIES_JSON
+        return CIDS_JSON if "/cids/" in url else PROPERTIES_JSON
 
     stats = enrich_molecules(session, PubChemClient(tmp_path / "cache", delay=0, fetch=fetch))
 
@@ -127,7 +127,7 @@ def test_network_errors_do_not_abort_the_batch(session: Session, tmp_path: Path)
     def fetch(url: str) -> str:
         if "64-17-5" in url:
             raise OSError("boom")
-        return CIDS_JSON if "RegistryID" in url else PROPERTIES_JSON
+        return CIDS_JSON if "/cids/" in url else PROPERTIES_JSON
 
     stats = enrich_molecules(session, PubChemClient(tmp_path / "cache", delay=0, fetch=fetch))
 
@@ -155,13 +155,13 @@ def test_limit_and_cas_filter(session: Session, tmp_path: Path) -> None:
     assert all("121-33-5" not in url for url in calls)
 
 
-def test_falls_back_to_synonym_lookup_when_registryid_is_missing(tmp_path: Path) -> None:
-    """PubChem's RegistryID cross-reference does not cover every CAS number."""
+def test_falls_back_to_registryid_when_the_name_lookup_fails(tmp_path: Path) -> None:
+    """Some CAS strings are only indexed as a depositor cross-reference."""
     requested: list[str] = []
 
     def fetch(url: str) -> str:
         requested.append(url)
-        if "xref/RegistryID" in url:
+        if "/compound/name/" in url:
             raise HTTPError(url, 404, "PUGREST.NotFound", None, io.BytesIO(b""))
         return CIDS_JSON if "/cids/" in url else PROPERTIES_JSON
 
@@ -169,7 +169,22 @@ def test_falls_back_to_synonym_lookup_when_registryid_is_missing(tmp_path: Path)
 
     assert compound is not None and compound.cid == 1183
     assert any("/compound/name/71-41-0/cids/JSON" in url for url in requested)
-    assert len(requested) == 3  # xref (404) + name + properties
+    assert any("/compound/xref/RegistryID/71-41-0/cids/JSON" in url for url in requested)
+    assert len(requested) == 3  # name (404) + xref + properties
+
+
+def test_name_lookup_is_preferred_over_the_registryid_xref(tmp_path: Path) -> None:
+    """PubChem's xref has wrong CAS associations; the synonym lookup is trusted first."""
+    requested: list[str] = []
+
+    def fetch(url: str) -> str:
+        requested.append(url)
+        return CIDS_JSON if "/cids/" in url else PROPERTIES_JSON
+
+    PubChemClient(tmp_path / "cache", delay=0, fetch=fetch).lookup("103-26-4")
+
+    assert any("/compound/name/103-26-4/cids/JSON" in url for url in requested)
+    assert not any("xref/RegistryID" in url for url in requested)
 
 
 def test_unknown_cas_returns_none_after_both_lookups(tmp_path: Path) -> None:
@@ -193,6 +208,28 @@ def test_empty_property_table_yields_a_bare_compound(tmp_path: Path) -> None:
     assert compound.formula is None
 
 
+def test_refresh_replaces_a_stale_cache_entry(tmp_path: Path) -> None:
+    stale = json.dumps(
+        {
+            "cid": 6428458,
+            "properties": {"formula": "C10H10O2", "smiles": "COC(=O)/C=C\\C1=CC=CC=C1"},
+        }
+    )
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    (cache / "103-26-4.json").write_text(stale, encoding="utf-8")
+
+    calls: list[str] = []
+    client = _client(tmp_path, calls)
+
+    assert client.lookup("103-26-4") is not None
+    assert calls == []  # cache hit
+
+    refreshed = client.lookup("103-26-4", refresh=True)
+    assert refreshed is not None and refreshed.cid == 1183
+    assert len(calls) == 2
+
+
 def test_unspecified_properties_are_not_required(tmp_path: Path) -> None:
     """PubChem omits unknown fields; a partial record must still enrich."""
     partial = json.dumps(
@@ -200,7 +237,7 @@ def test_unspecified_properties_are_not_required(tmp_path: Path) -> None:
     )
 
     def fetch(url: str) -> str:
-        return CIDS_JSON if "RegistryID" in url else partial
+        return CIDS_JSON if "/cids/" in url else partial
 
     compound = PubChemClient(tmp_path / "cache", delay=0, fetch=fetch).lookup("7732-18-5")
 

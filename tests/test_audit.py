@@ -65,6 +65,47 @@ def test_audit_marks_complete_molecules(session: Session) -> None:
     assert (coverage.total, coverage.complete, coverage.complete_ratio) == (1, 1, 1.0)
 
 
+def test_duplicate_registration_is_distinguished_from_a_real_ambiguity(session: Session) -> None:
+    """Same InChIKey means one substance under two CAS numbers, not two substances."""
+    session.add_all(
+        [
+            Molecule(cas="3913-71-1", preferred_name="2-decenal", inchi_key="SAME-KEY"),
+            Molecule(cas="3913-81-3", preferred_name="2-decenal", inchi_key="SAME-KEY"),
+            Molecule(cas="2497-25-8", preferred_name="2-decenal", inchi_key="OTHER-KEY"),
+        ]
+    )
+    session.flush()
+
+    conflict = audit(session).name_conflicts[0]
+
+    assert conflict.cas_numbers == ("2497-25-8", "3913-71-1", "3913-81-3")
+    assert not conflict.is_duplicate_registration  # three entries, two substances
+
+
+def test_all_identical_inchi_keys_mark_a_duplicate_registration(session: Session) -> None:
+    session.add_all(
+        [
+            Molecule(cas="505-57-7", preferred_name="2-hexenal", inchi_key="KEY"),
+            Molecule(cas="6728-26-3", preferred_name="2-hexenal", inchi_key="KEY"),
+        ]
+    )
+    session.flush()
+
+    assert audit(session).name_conflicts[0].is_duplicate_registration
+
+
+def test_missing_inchi_keys_do_not_claim_a_duplicate(session: Session) -> None:
+    session.add_all(
+        [
+            Molecule(cas="71-36-3", preferred_name="butanol"),
+            Molecule(cas="78-92-2", preferred_name="butanol"),
+        ]
+    )
+    session.flush()
+
+    assert not audit(session).name_conflicts[0].is_duplicate_registration
+
+
 def test_audit_on_empty_index(session: Session) -> None:
     report = audit(session)
 

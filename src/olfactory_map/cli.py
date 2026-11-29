@@ -59,6 +59,11 @@ def _build_parser() -> argparse.ArgumentParser:
     enrich.add_argument("--cas", nargs="*", default=None, help="specific CAS numbers")
     enrich.add_argument("--delay", type=float, default=0.25, help="seconds between requests")
     enrich.add_argument("--cache-dir", type=Path, default=Path("data/cache/pubchem"))
+    enrich.add_argument(
+        "--refresh",
+        action="store_true",
+        help="ignore the cache and re-resolve every molecule (fixes stale CIDs)",
+    )
 
     audit_cmd = sub.add_parser("audit", help="report alignment and vocabulary gaps")
     audit_cmd.add_argument("--limit", type=int, default=20, help="rows per section")
@@ -90,13 +95,19 @@ def _describe_conflict(conflict: NameConflict) -> str:
     for entry in conflict.entries:
         sources = "/".join(entry.sources) if entry.sources else "no source"
         parts.append(f"{entry.cas} ({sources})")
-    return f"{conflict.name!r} -> {', '.join(parts)}"
+    tag = "  [same substance, duplicate CAS]" if conflict.is_duplicate_registration else ""
+    return f"{conflict.name!r} -> {', '.join(parts)}{tag}"
 
 
 def _conflict_stub(conflicts: list[NameConflict]) -> str:
-    """CSV rows a human can fill in: raw_name,source_db,cas_number,preferred_name."""
+    """CSV rows a human can fill in: raw_name,source_db,cas_number,preferred_name.
+
+    Duplicate registrations are skipped: they need a merge decision, not a rename.
+    """
     lines = ["raw_name,source_db,cas_number,preferred_name"]
     for conflict in conflicts:
+        if conflict.is_duplicate_registration:
+            continue
         for entry in conflict.entries:
             sources = entry.sources or ("",)
             for source in sources:
@@ -110,19 +121,32 @@ def _format_audit(report: AuditReport) -> str:
         f"coverage: molecules={coverage.total} formula={coverage.formula} "
         f"smiles={coverage.smiles} inchi_key={coverage.inchi_key} "
         f"complete={coverage.complete} ({coverage.complete_ratio:.0%})",
-        f"unmatched records: {len(report.unmatched)}",
+        _section_header("unmatched records", len(report.unmatched), report.unmatched_total),
     ]
     for record in report.unmatched:
         lines.append(
             f"  [{record.source}] {record.external_id} name={record.name!r} cas={record.raw_cas!r}"
         )
-    lines.append(f"name conflicts: {len(report.name_conflicts)}")
+    lines.append(
+        _section_header("name conflicts", len(report.name_conflicts), report.name_conflict_total)
+    )
     for conflict in report.name_conflicts:
         lines.append("  " + _describe_conflict(conflict))
-    lines.append(f"descriptors without a concept: {len(report.descriptor_gaps)}")
+    lines.append(
+        _section_header(
+            "descriptors without a concept",
+            len(report.descriptor_gaps),
+            report.descriptor_gap_total,
+        )
+    )
     for gap in report.descriptor_gaps:
         lines.append(f"  ({gap.lang}) {gap.text!r} used by {gap.molecules} molecule(s)")
     return "\n".join(lines)
+
+
+def _section_header(label: str, shown: int, total: int) -> str:
+    suffix = f" (showing {shown} of {total})" if total > shown else ""
+    return f"{label}: {total}{suffix}"
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -191,7 +215,13 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"sensor curves fitted: {fitted}")
         elif args.command == "enrich":
             client = PubChemClient(args.cache_dir, delay=args.delay)
-            stats = enrich_molecules(session, client, cas_numbers=args.cas, limit=args.limit)
+            stats = enrich_molecules(
+                session,
+                client,
+                cas_numbers=args.cas,
+                limit=args.limit,
+                refresh=args.refresh,
+            )
             print(
                 f"pubchem: requested={stats.requested} enriched={stats.enriched} "
                 f"already_complete={stats.already_complete} "
@@ -200,11 +230,23 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.command == "audit":
             print(_format_audit(audit(session, limit=args.limit)))
         elif args.command == "conflicts":
-            conflicts = audit(session, limit=args.limit).name_conflicts
+            report = audit(session, limit=args.limit)
+            conflicts = report.name_conflicts
             if not conflicts:
                 print("no name conflicts")
+            duplicates = [c for c in conflicts if c.is_duplicate_registration]
             for conflict in conflicts:
                 print(_describe_conflict(conflict))
+            if report.name_conflict_total > len(conflicts):
+                print(
+                    f"(showing {len(conflicts)} of {report.name_conflict_total} conflicts; "
+                    "raise --limit to see more)"
+                )
+            if duplicates:
+                print(
+                    f"{len(duplicates)} conflict(s) are the same substance under several "
+                    "CAS numbers; merging those needs a separate decision"
+                )
             if args.write is not None and conflicts:
                 stub = _conflict_stub(conflicts)
                 args.write.parent.mkdir(parents=True, exist_ok=True)

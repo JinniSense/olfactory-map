@@ -141,6 +141,16 @@ class Ingestor:
                 )
                 stats.created += 1
             else:
+                # If the stored name still came from this very record, let the new
+                # record correct it (e.g. a name that upstream fixed or we re-parsed).
+                if molecule is not None and existing.raw_name and record.name:
+                    self._rename_if_named(
+                        molecule,
+                        existing.raw_name,
+                        record.name,
+                        record.source_slug,
+                        molecule.cas,
+                    )
                 existing.raw_name = record.name
                 existing.raw_cas = record.cas
                 existing.molecule_id = molecule.id if molecule else None
@@ -326,20 +336,34 @@ class Ingestor:
             return None
         return self.resolver.preferred_name_for(name, source_slug, cas)
 
+    def _rename_if_named(
+        self,
+        molecule: Molecule,
+        expected_name: str | None,
+        new_name: str | None,
+        source_slug: str | None,
+        cas: str,
+    ) -> None:
+        """Rename a molecule that still carries ``expected_name``.
+
+        Used for two things: replacing an ambiguous name with its adjudicated one,
+        and repairing a name when its own source record changes on re-ingest. A name
+        curated elsewhere is never touched.
+        """
+        if not expected_name or not new_name:
+            return
+        if normalize_term(molecule.preferred_name) != normalize_term(expected_name):
+            return
+        preferred = self._resolved_preferred_name(new_name, source_slug, cas)
+        molecule.preferred_name = preferred or new_name.strip()
+
     def _apply_preferred_name(
         self, molecule: Molecule, name: str | None, source_slug: str | None, cas: str
     ) -> None:
-        """Rename an ambiguously named molecule to its adjudicated name.
-
-        Only touches molecules still carrying the ambiguous raw name, so a name
-        curated by another source is never overwritten.
-        """
-        preferred = self._resolved_preferred_name(name, source_slug, cas)
-        if preferred is None:
+        """Replace an ambiguous raw name with its adjudicated preferred name."""
+        if not name or self._resolved_preferred_name(name, source_slug, cas) is None:
             return
-        if normalize_term(molecule.preferred_name) != normalize_term(name or ""):
-            return
-        molecule.preferred_name = preferred
+        self._rename_if_named(molecule, name, name, source_slug, cas)
 
     def _link_descriptors(
         self,

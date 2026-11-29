@@ -69,24 +69,30 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://user:pass@localhost/olfa
 | `enrich [--limit N] [--cas ...] [--cache-dir PATH]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey |
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
 | `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
+
+`enrich` 默认优先用 PubChem 的同义词查询（`compound/name/<CAS>`），失败再回退到 `RegistryID` 交叉引用 —— 后者存在少量错误的 CAS 关联（例如 103-26-4 被指向顺式异构体），需要时用 `--refresh` 忽略缓存重新解析。
 | `fit` | 对全部 `(传感器, 分子)` 组合重拟合响应曲线 |
 | `stats` | 打印分子数、对齐率、描述词与曲线统计 |
 | `serve [--host] [--port] [--reload]` | 启动 HTTP API |
 
 可用适配器：`flavornet`、`tgsc`、`olfactionbase`、`zh_supplement`、`sensor_csv`。
 
-### 真实数据抽样（2026-11-29）
+### 真实数据全量导入（2026-11-29）
 
-Flavornet 前 30 条跑通的链路与结果：
+Flavornet 全量 738 条（733 个 CAS）的链路与结果：
 
 ```text
-fetch flavornet --limit 30   → rows=30 detail_pages=30 failed=0
-ingest flavornet ...         → seen=30 matched=30 unmatched=0, 61 条描述词
-enrich --limit 40            → enriched=30 not_found=0 failed=0
-audit                        → 属性完整度 100%，未对齐 0，未归类描述词 0（补词表后）
+fetch flavornet            → rows=738 detail_pages=733 failed=0
+ingest flavornet ...       → seen=737 matched=737 unmatched=0，470 个不同描述词
+enrich --refresh           → 721 补全 + 11 条 PubChem 无记录，属性完整度 98%
+audit                      → 未对齐 0；同名歧义 0（27 组已裁定）；重复 CAS 7 组；词表缺口 108
 ```
 
-过程中发现并修掉的两个真实问题：PubChem 的 `RegistryID` 交叉引用并不覆盖全部 CAS 号（约六分之一要回退到 `compound/name/<CAS>` 同义词查询）；Flavornet 的详情页 `title2` 是别名列表而非 IUPAC 名，故该字段命名为 `synonyms`。审计发现的 `butanol` 歧义（71-36-3 正丁醇 / 78-92-2 仲丁醇）已通过同名裁定表消除，复跑 `conflicts` 为 0。
+这一轮暴露并修掉的三类真实问题：
+
+1. **索引页把名字按逗号截断**：`2,5-dimethyl-3-ethylpyrazine` 变成 `2`（26 条分子受影响）。名字改用详情页标题（单一名），并允许同一来源重导时纠正自身旧名。
+2. **PubChem 的 `RegistryID` 交叉引用有错**：CAS 103-26-4（反式肉桂酸甲酯）在那里指向顺式异构体。改为同义词查询优先、`RegistryID` 兜底，并提供 `enrich --refresh` 重解析。
+3. **同名不等于同一物质，也不等于不同物质**：27 组是真异构体（顺反/位置异构，已写进裁定表）；另有 7 组在 PubChem 里 InChIKey 完全相同 —— 那是同一物质登记了多个 CAS，需要的是合并策略而不是改名，`conflicts` 会把它们单独标注。
 
 ## API 一览
 
@@ -130,6 +136,8 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 2. **人工裁定表命中且该名称在此来源下唯一** → 用表里的 CAS（`match_method=resolution`）；
 3. **同名精确匹配** → 回退到已有分子（`match_method=name`）；
 4. **都不中** → 保留记录、计入 `unmatched`，绝不猜测。
+
+名称修复：同一来源重复导入时，若分子名仍等于该记录上一次的原始名，则允许用新记录的解析结果纠正（例如索引页把 `2,5-dimethyl-3-ethylpyrazine` 按逗号截成 `2` 这类历史错误）。其他来源或人工整理过的名称永不被覆盖。
 
 ## 导入文件格式
 
@@ -203,6 +211,7 @@ butanol,flavornet,78-92-2,2-butanol
 - 同一 `raw_name` + 同一 `cas_number` 的重复行保留更完整的 `preferred_name`。
 - **同一名称在同一来源下对应多个 CAS 时，该名称不会被自动指派 CAS**：只有记录自带 CAS 才能落库，否则保持 `unmatched`。
 - 同一名称在不同来源指向同一 CAS 无需入表 —— 索引本来就以 CAS 为键，自动合并。
+- 若冲突各条目的 **InChIKey 完全相同**，那不是一个名称对应多种物质，而是同一物质登记了多个 CAS（重复登记），`conflicts` 会标注 `[same substance, duplicate CAS]` 并跳过导出 —— 这类问题需要的是**合并策略**，不是改名。
 
 裁定流程：
 
@@ -243,8 +252,10 @@ tests/            单元测试与 fixture 导出样例
 ## 路线图
 
 - [x] Flavornet 抽样链路（30 条）打通：抓取 → 导入 → PubChem 补全 → 审计
-- [x] 同名歧义裁定表（`butanol` → 1-/2-butanol），冲突 1 → 0
-- [ ] Flavornet 全量 738 条 + TGSC 精选集导入，并做一次人工抽查
+- [x] Flavornet 全量 738 条导入：未对齐 0，属性完整度 98%
+- [x] 同名歧义裁定表：27 组异构体已裁定（`butanol`、顺反异构、位置异构）
+- [ ] 重复 CAS 合并策略：7 组同一 InChIKey 不同 CAS 的分子需要合并为「一物多号」
+- [ ] 词表补全：108 个无概念描述词（`alkane`/`must`/`oil`/`fresh` 等高频词优先）
 - [ ] 受体活性数据源适配（如 OlfactionBase 的 OR 响应数据）
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
 - [ ] 引入 Alembic 迁移，替代 `create_all`
