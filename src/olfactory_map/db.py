@@ -1,15 +1,22 @@
-"""Engine / session plumbing shared by the API and the CLI."""
+"""Engine / session plumbing and schema migration entry points."""
 
 from __future__ import annotations
 
 from collections.abc import Iterator
 from contextlib import contextmanager
+from pathlib import Path
 
-from sqlalchemy import Engine, create_engine
+from alembic import command
+from alembic.config import Config
+from alembic.runtime.migration import MigrationContext
+from alembic.script import ScriptDirectory
+from sqlalchemy import Engine, create_engine, inspect
 from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from .models import Base
+
+MIGRATIONS_DIR = Path(__file__).parent / "migrations"
 
 
 def create_db_engine(url: str) -> Engine:
@@ -27,13 +34,75 @@ def create_session_factory(engine: Engine) -> sessionmaker[Session]:
     return sessionmaker(bind=engine, expire_on_commit=False)
 
 
-def init_db(engine: Engine) -> None:
-    """Create any missing tables.
+def alembic_config(database_url: str) -> Config:
+    """Alembic config pointed at the migrations shipped inside the package.
 
-    Alembic is not wired up yet; until schemas start changing in production this
-    keeps `olfactory-map init-db` and the test suite dependency-free.
+    The URL travels in ``config.attributes`` rather than an ini option: Windows
+    paths render as ``C%3A/...`` and ConfigParser treats ``%`` as interpolation.
     """
+    config = Config()
+    config.set_main_option("script_location", str(MIGRATIONS_DIR))
+    config.attributes["database_url"] = database_url
+    return config
+
+
+def head_revision() -> str:
+    """Latest revision in the shipped migration scripts."""
+    return str(ScriptDirectory(str(MIGRATIONS_DIR)).get_current_head())
+
+
+def current_revision(engine: Engine) -> str | None:
+    with engine.connect() as connection:
+        return MigrationContext.configure(connection).get_current_revision()
+
+
+def _run(engine: Engine, operation: str) -> None:
+    """Run an Alembic command against this engine's own connection.
+
+    Passing the connection (instead of a URL) keeps in-memory SQLite on the same
+    database and lets the caller's engine own the transaction.
+    """
+    config = alembic_config(engine.url.render_as_string(hide_password=False))
+    with engine.begin() as connection:
+        config.attributes["connection"] = connection
+        if operation == "upgrade":
+            command.upgrade(config, "head")
+        elif operation == "stamp":
+            command.stamp(config, "head")
+        else:  # pragma: no cover - guarded by the callers below
+            raise ValueError(f"unknown migration operation: {operation}")
+
+
+def init_db(engine: Engine) -> None:
+    """Create any missing tables without touching Alembic state."""
     Base.metadata.create_all(engine)
+
+
+def upgrade_schema(engine: Engine) -> None:
+    """Apply pending migrations."""
+    _run(engine, "upgrade")
+
+
+def stamp_schema(engine: Engine) -> None:
+    """Record the schema as up to date (adopting an existing database)."""
+    _run(engine, "stamp")
+
+
+def ensure_schema(engine: Engine) -> None:
+    """Bring the database up to date, whichever state it is in.
+
+    * empty database -> create the schema, then stamp it at head;
+    * database created by an older release (no ``alembic_version``) -> adopt it by
+      stamping head, so later releases can migrate it in place;
+    * database already under Alembic control -> ``upgrade head``.
+    """
+    tables = set(inspect(engine).get_table_names())
+    if "alembic_version" in tables:
+        upgrade_schema(engine)
+        return
+    # Empty database, or one created by ``create_all`` before migrations existed.
+    init_db(engine)
+    stamp_schema(engine)
 
 
 @contextmanager

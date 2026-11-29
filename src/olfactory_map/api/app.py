@@ -8,7 +8,7 @@ from sqlalchemy import Engine
 
 from .. import __version__
 from ..config import Settings, get_settings
-from ..db import create_db_engine, create_session_factory, init_db, session_scope
+from ..db import create_db_engine, create_session_factory, ensure_schema, session_scope
 from ..ingest.resolutions import seed_resolutions
 from ..services.vocabulary import seed_vocabulary
 from ..web.routes import STATIC_DIR
@@ -31,7 +31,7 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
     """
     settings = settings or get_settings()
     engine = engine or create_db_engine(settings.database_url)
-    init_db(engine)
+    ensure_schema(engine)
     session_factory = create_session_factory(engine)
 
     if settings.seed_vocab_on_startup:

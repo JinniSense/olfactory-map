@@ -10,6 +10,7 @@ readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
 dependencies = [
+    "alembic>=1.13",
     "fastapi>=0.115",
     "jinja2>=3.1",
     "pydantic>=2.7",
@@ -32,6 +33,9 @@ olfactory-map = "olfactory_map.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/olfactory_map"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "NOTICE", "LICENSE", "alembic.ini"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

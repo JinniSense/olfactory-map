@@ -70,11 +70,39 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://user:pass@localhost/olfa
 
 生产部署请额外安装驱动：`pip install -e ".[postgres]"`。
 
+## 数据库迁移
+
+Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/migrations/`），所以装好的 wheel 也能升级：
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map db current   # 当前版本
+.\.venv\Scripts\python.exe -m olfactory_map db head      # 代码里的最新版本
+.\.venv\Scripts\python.exe -m olfactory_map db upgrade   # 升到最新
+```
+
+启动时（`serve`、任何 CLI 命令、`create_app`）会自动 `ensure_schema`：
+
+| 数据库状态 | 行为 |
+| --- | --- |
+| 空库 | 建全表，并标记为最新版本 |
+| 旧版本建的库（无 `alembic_version`） | **原地认领**：建缺失表 + 标记最新，数据保留 |
+| 已在 Alembic 管理下 | `upgrade head` 补齐缺失迁移 |
+
+改模型后生成新迁移：
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic revision --autogenerate -m "add xxx"
+# 检查生成的 versions/*.py，再 db upgrade
+```
+
+迁移跑在调用方自己的连接上，因此内存 SQLite（测试）也会被正确迁移，不会另开一个空库。`render_as_batch=True` 让 SQLite 也能做改列（重建表）操作。
+
 ## 命令行
 
 | 命令 | 作用 |
 | --- | --- |
-| `init-db` | 建缺失的表，并载入中英描述词表（幂等） |
+| `init-db` | 建表（必要时自动迁移）+ 载入词表、同名裁定表（幂等） |
+| `db upgrade` / `db current` / `db head` | 应用迁移 / 查看当前版本 / 查看最新版本 |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
@@ -326,6 +354,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 受体活性数据源适配：OlfactionBase OR–气味物质对（862 对 / 154 受体）
 - [ ] 受体剂量数据（EC50）：OlfactionBase 只给结合证据，需另找带剂量表的来源
 - [x] 前端检索界面：服务端渲染（Jinja2），按概念/受体/CAS 检索，详情展示三条轴
+- [x] Alembic 迁移：初始基线 + 启动时自动 `ensure_schema`（空库建表 / 旧库认领 / 已管理库升级）
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
-- [ ] 引入 Alembic 迁移，替代 `create_all`
-- [ ] 前端检索界面（按描述词反查分子、按分子看曲线）
+- [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
+- [ ] Docker Compose（Postgres + 服务）与发布流水线

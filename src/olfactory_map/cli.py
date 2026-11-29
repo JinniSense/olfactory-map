@@ -8,7 +8,15 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from .config import get_settings
-from .db import create_db_engine, create_session_factory, init_db, session_scope
+from .db import (
+    create_db_engine,
+    create_session_factory,
+    current_revision,
+    ensure_schema,
+    head_revision,
+    session_scope,
+    upgrade_schema,
+)
 from .ingest.adapters import ADAPTERS, get_adapter
 from .ingest.fetch import fetch_flavornet
 from .ingest.olfactionbase_pairs import fetch_pairs
@@ -28,7 +36,12 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("init-db", help="create missing tables")
+    sub.add_parser("init-db", help="create the schema and load seed data")
+
+    db_cmd = sub.add_parser("db", help="inspect or upgrade the database schema")
+    db_cmd.add_argument(
+        "action", choices=["upgrade", "current", "head"], help="upgrade to head, or show revisions"
+    )
 
     sub.add_parser("seed", help="load the bilingual descriptor vocabulary")
 
@@ -224,7 +237,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     engine = create_db_engine(settings.database_url)
-    init_db(engine)
+    if args.command == "db":
+        if args.action == "head":
+            print(f"head revision: {head_revision()}")
+            return 0
+        if args.action == "current":
+            print(f"database: {settings.database_url}")
+            print(f"current revision: {current_revision(engine) or 'none'}")
+            return 0
+        upgrade_schema(engine)
+        print(f"database upgraded to {current_revision(engine) or 'none'}")
+        return 0
+
+    ensure_schema(engine)
     session_factory = create_session_factory(engine)
 
     with session_scope(session_factory) as session:
