@@ -81,6 +81,10 @@ def _molecule_descriptors(molecule: Molecule) -> list[MoleculeDescriptorOut]:
     return result
 
 
+def _zh_name(molecule: Molecule) -> str | None:
+    return next((name.text for name in molecule.names if name.lang == "zh"), None)
+
+
 def _detail(molecule: Molecule) -> MoleculeDetailOut:
     return MoleculeDetailOut(
         **_summary(molecule).model_dump(),
@@ -88,6 +92,7 @@ def _detail(molecule: Molecule) -> MoleculeDetailOut:
         molecular_weight=molecule.molecular_weight,
         smiles=molecule.smiles,
         inchi_key=molecule.inchi_key,
+        zh_name=_zh_name(molecule),
         cas_aliases=sorted(alias.cas for alias in molecule.cas_aliases),
         descriptors=_molecule_descriptors(molecule),
         external_refs=[

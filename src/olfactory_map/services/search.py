@@ -15,6 +15,7 @@ from ..models import (
     Molecule,
     MoleculeCas,
     MoleculeDescriptor,
+    MoleculeName,
     Source,
     SourceRecord,
 )
@@ -112,8 +113,22 @@ def _text_matches(text: str) -> list[tuple[int, ColumnElement[bool]]]:
     matches: list[tuple[int, ColumnElement[bool]]] = [
         (90, Molecule.inchi_key.ilike(prefix, escape=LIKE_ESCAPE)),
         (80, name == lowered),
+        (
+            78,
+            Molecule.id.in_(
+                select(MoleculeName.molecule_id).where(func.lower(MoleculeName.text) == lowered)
+            ),
+        ),
         (70, name.like(prefix, escape=LIKE_ESCAPE)),
         (60, Molecule.formula.ilike(prefix, escape=LIKE_ESCAPE)),
+        (
+            55,
+            Molecule.id.in_(
+                select(MoleculeName.molecule_id).where(
+                    MoleculeName.text.ilike(contains, escape=LIKE_ESCAPE)
+                )
+            ),
+        ),
         (50, name.like(contains, escape=LIKE_ESCAPE)),
         (40, Molecule.iupac_name.ilike(contains, escape=LIKE_ESCAPE)),
         (30, Molecule.smiles.ilike(contains, escape=LIKE_ESCAPE)),
@@ -242,6 +257,7 @@ def search_molecules(session: Session, flt: MoleculeFilter) -> tuple[list[Molecu
             .selectinload(MoleculeDescriptor.descriptor)
             .selectinload(Descriptor.concept),
             selectinload(Molecule.source_records).selectinload(SourceRecord.source),
+            selectinload(Molecule.names),
         )
         .order_by(*_ordering(text or None))
         .offset(flt.offset)
@@ -269,6 +285,7 @@ def find_molecule_by_cas(session: Session, cas: str) -> Molecule | None:
             selectinload(Molecule.receptor_activities),
             selectinload(Molecule.sensor_curves),
             selectinload(Molecule.cas_aliases),
+            selectinload(Molecule.names),
         )
     )
     return session.scalars(stmt).unique().first()

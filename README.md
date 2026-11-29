@@ -192,6 +192,7 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
 | `vocab-suggest [--threshold S] [--top N] [--duplicates]` | 为未归类描述词提议概念；`--duplicates` 列出不同概念里的近似重复词 |
 | `zh-names [--out PATH]` | 生成待校对的中文名建议表（CSV，默认 `docs/zh-names.csv`），不改数据库 |
+| `zh-names-import <file> [--dry-run]` | 把校对后的表写进 `molecule_names`（只取有内容的中文名，可重复执行） |
 | `merge [--dry-run] [--keep CAS --drop CAS ...]` | 把 InChIKey 相同的重复 CAS 合并为一个分子（其余 CAS 记为别名） |
 
 `enrich` 默认优先用 PubChem 的同义词查询（`compound/name/<CAS>`），失败再回退到 `RegistryID` 交叉引用 —— 后者存在少量错误的 CAS 关联（例如 103-26-4 被指向顺式异构体），需要时用 `--refresh` 忽略缓存重新解析。
@@ -233,7 +234,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | 端点 | 说明 |
 | --- | --- |
 | `GET /molecules?q=&descriptor=&concept=&category=&lang=&source=` | `q` 为自由文本（CAS／名称／InChIKey／分子式／SMILES／描述词），按相关度排序；`concept` 按概念、`category` 按整类；其余为精确筛选。返回分页摘要 |
-| `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases` |
+| `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases`；有中文名时带 `zh_name` |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |
@@ -285,6 +286,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 | `sources` / `source_records` | 上游来源与其原始行；`(source_id, external_id)` 唯一，`molecule_id` 为空即未对齐 |
 | `descriptor_concepts` / `descriptors` / `molecule_descriptors` | 语言无关概念 → 具体语言词条 → 分子关联（含来源与排序） |
 | `name_resolutions` | 人工裁定的同名歧义表：`(raw_name, source)` → CAS + 统一首选名 |
+| `molecule_names` | 本项目补的译名（中文名），与上游英文名分开存放，可检索、可替换 |
 | `receptors` / `receptor_activities` | 嗅觉受体与活性证据；OlfactionBase 的 OR–气味物质对只给"是否结合"，`ec50_um` 留空 |
 | `sensors` / `sensor_response_points` / `sensor_response_curves` | 仪器通道、浓度–响应点、幂律拟合结果 `response = a * concentration_ppm ** b` |
 
@@ -510,8 +512,9 @@ tests/            单元测试与 fixture 导出样例
 - [x] 检索增强：`q` 覆盖 CAS／名称／InChIKey／分子式／SMILES／描述词，并按相关度排序
 - [x] IUPAC 名：PubChem 补全 846 条（与分子式同覆盖率），系统名可直接检索
 - [x] 词表相似度：整类检索（`?category=`）+ `vocab-suggest` 提议缺口与近似重复（只提议，不自动合并）
-- [x] 中文名建议表：`zh-names` 生成 859 行待校稿，450 条有建议（147 通用名 / 303 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
-- [ ] 中文名落地：校对后写进 `molecule_names` 表（不覆盖上游英文名）
+- [x] 中文名建议表：`zh-names` 生成 859 行待校稿，454 条有建议（149 通用名 / 305 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
+- [x] 中文名落地：`zh-names-import` 写入 `molecule_names`（不覆盖上游英文名，中文可检索，详情页并排显示）
+- [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

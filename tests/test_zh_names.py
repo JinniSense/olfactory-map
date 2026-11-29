@@ -2,12 +2,17 @@ from __future__ import annotations
 
 import csv
 import io
+from pathlib import Path
 
-from olfactory_map.models import Molecule
+from sqlalchemy import select
+
+from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.zh_names import (
     ESTABLISHED_ORIGIN,
     RULE_ORIGIN,
+    import_review_sheet,
     propose_zh_name,
+    read_review_sheet,
     split_stereo,
     write_zh_name_sheet,
 )
@@ -147,3 +152,117 @@ def test_the_sheet_quotes_fields_that_contain_spaces_or_commas(session, tmp_path
     by_cas = {row["cas"]: row for row in rows}
     assert by_cas["100-47-0"]["en_name"] == "phenyl cyanide"
     assert by_cas["18138-04-0"]["iupac_name"] == "2,3-diethyl-5-methylpyrazine"
+
+
+def _reviewed_sheet(tmp_path: Path, rows: list[dict[str, str]], *, encoding: str) -> Path:
+    path = tmp_path / "reviewed.csv"
+    with path.open("w", encoding=encoding, newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=["cas", "en_name", "suggested_zh", "note"])
+        writer.writeheader()
+        writer.writerows(rows)
+    return path
+
+
+def test_a_reviewed_sheet_reaches_the_database(session, tmp_path) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin"))
+    session.flush()
+
+    sheet = _reviewed_sheet(
+        tmp_path,
+        [{"cas": "121-33-5", "en_name": "vanillin", "suggested_zh": "香兰素", "note": ""}],
+        encoding="utf-8-sig",
+    )
+    stats = import_review_sheet(session, read_review_sheet(sheet))
+
+    assert (stats.imported, stats.blank) == (1, 0)
+    name = session.scalar(select(MoleculeName))
+    assert name is not None
+    assert (name.text, name.lang, name.source) == ("香兰素", "zh", "review")
+    # The upstream English name is what upstream said; it is never overwritten.
+    assert session.scalar(select(Molecule.preferred_name)) == "vanillin"
+
+
+def test_a_sheet_saved_in_the_system_code_page_still_reads(session, tmp_path) -> None:
+    """LibreOffice on a Chinese Windows writes GBK unless told otherwise."""
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin"))
+    session.flush()
+    sheet = _reviewed_sheet(
+        tmp_path,
+        [{"cas": "121-33-5", "en_name": "vanillin", "suggested_zh": "香兰素", "note": ""}],
+        encoding="gb18030",
+    )
+
+    stats = import_review_sheet(session, read_review_sheet(sheet))
+
+    assert stats.imported == 1
+    assert session.scalar(select(MoleculeName.text)) == "香兰素"
+
+
+def test_blank_cells_mean_unverified_not_unnamed(session, tmp_path) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin"))
+    session.flush()
+    sheet = _reviewed_sheet(
+        tmp_path,
+        [{"cas": "121-33-5", "en_name": "vanillin", "suggested_zh": "", "note": "待定"}],
+        encoding="utf-8-sig",
+    )
+
+    stats = import_review_sheet(session, read_review_sheet(sheet))
+
+    assert (stats.blank, stats.imported) == (1, 0)
+    assert session.scalar(select(MoleculeName)) is None
+
+
+def test_a_second_pass_updates_instead_of_duplicating(session, tmp_path) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin"))
+    session.flush()
+    first = _reviewed_sheet(
+        tmp_path,
+        [{"cas": "121-33-5", "en_name": "vanillin", "suggested_zh": "香兰素", "note": ""}],
+        encoding="utf-8-sig",
+    )
+    import_review_sheet(session, read_review_sheet(first))
+
+    corrected = tmp_path / "corrected.csv"
+    corrected.write_text(
+        '"cas","en_name","suggested_zh","note"\n"121-33-5","vanillin","香草醛","复核改用惯用名"\n',
+        encoding="utf-8-sig",
+    )
+    stats = import_review_sheet(session, read_review_sheet(corrected))
+
+    assert (stats.updated, stats.imported) == (1, 0)
+    assert len(session.scalars(select(MoleculeName)).all()) == 1
+    assert session.scalar(select(MoleculeName.text)) == "香草醛"
+
+
+def test_unknown_and_duplicate_rows_are_counted_not_imported(session, tmp_path) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin"))
+    session.flush()
+    sheet = _reviewed_sheet(
+        tmp_path,
+        [
+            {"cas": "9999-99-8", "en_name": "x", "suggested_zh": "不存在", "note": ""},
+            {"cas": "121-33-5", "en_name": "vanillin", "suggested_zh": "香兰素", "note": ""},
+            {"cas": "121-33-5", "en_name": "vanillin", "suggested_zh": "香兰素", "note": ""},
+        ],
+        encoding="utf-8-sig",
+    )
+
+    stats = import_review_sheet(session, read_review_sheet(sheet))
+
+    assert (stats.unknown_cas, stats.duplicates, stats.imported) == (1, 1, 1)
+
+
+def test_a_dry_run_changes_nothing(session, tmp_path) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin"))
+    session.flush()
+    sheet = _reviewed_sheet(
+        tmp_path,
+        [{"cas": "121-33-5", "en_name": "vanillin", "suggested_zh": "香兰素", "note": ""}],
+        encoding="utf-8-sig",
+    )
+
+    stats = import_review_sheet(session, read_review_sheet(sheet), dry_run=True)
+
+    assert stats.imported == 1
+    assert session.scalar(select(MoleculeName)) is None

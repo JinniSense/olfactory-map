@@ -110,6 +110,10 @@ class MoleculeDetailOut(MoleculeSummaryOut):
     molecular_weight: float | None = None
     smiles: str | None = None
     inchi_key: str | None = None
+    zh_name: str | None = Field(
+        default=None,
+        description="Chinese name supplied by this project (not an upstream fact)",
+    )
     cas_aliases: list[str] = Field(
         default_factory=list,
         description="Other CAS numbers that denote the same substance (merged registrations)",

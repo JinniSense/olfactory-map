@@ -180,6 +180,7 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
   padding: 18px 20px; margin-bottom: 12px;
 }
 .molecule-head h1 { margin-bottom: 6px; }
+.zh-name { color: var(--muted); font-size: 0.72em; font-weight: 400; margin-left: 8px; }
 .head-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .iupac { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 details { margin-top: 10px; }

@@ -34,7 +34,7 @@ from .services.vocabulary import (
     seed_vocabulary,
     suggest_gap_concepts,
 )
-from .services.zh_names import write_zh_name_sheet
+from .services.zh_names import import_review_sheet, read_review_sheet, write_zh_name_sheet
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -123,6 +123,14 @@ def _build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("docs/zh-names.csv"),
         help="output CSV (open it in a spreadsheet and proofread the suggested_zh column)",
+    )
+
+    zh_import = sub.add_parser(
+        "zh-names-import", help="load a proofread Chinese-name sheet into molecule_names"
+    )
+    zh_import.add_argument("file", type=Path, help="the sheet you returned, edited")
+    zh_import.add_argument(
+        "--dry-run", action="store_true", help="report what would change without writing"
     )
 
     export_cmd = sub.add_parser("export", help="write the whole index to a JSON dump")
@@ -394,6 +402,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             written, named = write_zh_name_sheet(session, args.out)
             print(f"wrote {written} rows -> {args.out} ({named}/{written} with a suggestion)")
             print("proofread the suggested_zh column; nothing is applied automatically")
+        elif args.command == "zh-names-import":
+            reviewed = import_review_sheet(
+                session, read_review_sheet(args.file), dry_run=args.dry_run
+            )
+            prefix = "dry run: " if args.dry_run else ""
+            print(
+                f"{prefix}rows={reviewed.rows} imported={reviewed.imported} "
+                f"updated={reviewed.updated} unchanged={reviewed.unchanged} "
+                f"blank={reviewed.blank} unknown_cas={reviewed.unknown_cas} "
+                f"duplicates={reviewed.duplicates}"
+            )
         elif args.command == "conflicts":
             report = audit(session, limit=args.limit)
             conflicts = report.name_conflicts

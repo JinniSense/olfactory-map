@@ -14,6 +14,9 @@ dist/
 .coverage
 htmlcov/
 
+# LibreOffice / OpenOffice lock files (left behind while a file is open)
+.~lock.*#
+
 # Local databases & secrets
 *.db
 *.sqlite

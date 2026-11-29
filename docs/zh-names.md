@@ -72,12 +72,22 @@
 
 ## 校对通过后怎么落地
 
-计划（尚未实现）：
+校对完的文件可以直接导入（**只导 `suggested_zh` 有内容的行**，留空视为「还没核」，不会被当成「没有中文名」）：
 
-- 新增数据文件 `src/olfactory_map/data/zh_names.csv`（`cas,zh_name,note`），与 `name_resolutions.csv` 同级别、同样随仓库版本管理；
-- 新增表 `molecule_names(molecule_id, lang, text, source, is_preferred)`，`zh_names.csv` 导入时写入；
-- 页面显示「中文名（中文）＋英文名」，**不覆盖 `preferred_name`**——上游英文名保留可追溯，避免把我们的译名伪装成上游事实；
-- `export`/`import` 带上这张表，双后端校验照旧。
+```powershell
+# 先看会改什么，不写库
+.\.venv\Scripts\python.exe -m olfactory_map.cli zh-names-import 你校对后的.csv --dry-run
+# 确认无误后再写入
+.\.venv\Scripts\python.exe -m olfactory_map.cli zh-names-import 你校对后的.csv
+```
+
+- 按 `cas` 匹配，写入 `molecule_names` 表（`lang=zh`，`source=review`），可重复执行：同 CAS 再导一次是更新，不会重复插行；
+- **不覆盖 `molecules.preferred_name`**：上游英文名原样保留，中文名只作为「本项目提供的译名」存在，可随时替换或删除；
+- 编码自动识别（UTF-8 / UTF-8 BOM / GBK 都能读），LibreOffice 直接「保存」出来的文件就能用；
+- 导入后中文名可被检索：搜 `香兰素` 或 `香兰` 都能命中 vanillin；
+- 详情页标题会显示 `vanillin 香兰素`，API 的 `GET /molecules/{cas}` 多返回一个 `zh_name` 字段。
+
+`export` / `import` 也会带上这张表，所以 SQLite 与 Postgres 搬迁时中文名不丢。
 
 ## 重新生成
 

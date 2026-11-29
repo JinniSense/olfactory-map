@@ -77,6 +77,9 @@ class Molecule(TimestampMixin, Base):
     cas_aliases: Mapped[list[MoleculeCas]] = relationship(
         back_populates="molecule", cascade="all, delete-orphan"
     )
+    names: Mapped[list[MoleculeName]] = relationship(
+        back_populates="molecule", cascade="all, delete-orphan"
+    )
 
 
 class MoleculeCas(TimestampMixin, Base):
@@ -98,6 +101,30 @@ class MoleculeCas(TimestampMixin, Base):
     note: Mapped[str | None] = mapped_column(String(256))
 
     molecule: Mapped[Molecule] = relationship(back_populates="cas_aliases")
+
+
+class MoleculeName(TimestampMixin, Base):
+    """A molecule's name in one language, kept apart from the upstream name.
+
+    ``molecules.preferred_name`` is what upstream said, and stays that way. A
+    Chinese name is this project's own translation, so it lives here with its
+    provenance: it can be shown next to the upstream name, replaced, or dropped
+    without ever making a translation look like an upstream fact.
+    """
+
+    __tablename__ = "molecule_names"
+    __table_args__ = (UniqueConstraint("molecule_id", "lang", name="uq_molecule_name_lang"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    molecule_id: Mapped[int] = mapped_column(
+        ForeignKey("molecules.id", ondelete="CASCADE"), index=True
+    )
+    lang: Mapped[str] = mapped_column(String(8))
+    text: Mapped[str] = mapped_column(String(256), index=True)
+    source: Mapped[str] = mapped_column(String(64))
+    note: Mapped[str | None] = mapped_column(String(512))
+
+    molecule: Mapped[Molecule] = relationship(back_populates="names")
 
 
 class Source(TimestampMixin, Base):

@@ -103,6 +103,18 @@ def _new_engine() -> Engine:
     )
 
 
+def _reset(engine: Engine) -> None:
+    """Remove every table, including Alembic's own version marker.
+
+    ``drop_all`` only knows the model tables. Leaving a version row behind makes
+    the database claim "stamped, but one revision behind" while its tables already
+    have the new shape, and the next migration then fails on "already exists".
+    """
+    Base.metadata.drop_all(engine)
+    with engine.begin() as connection:
+        connection.execute(text("DROP TABLE IF EXISTS alembic_version"))
+
+
 @pytest.fixture()
 def engine(prepare_database: None) -> Iterator[Engine]:
     """SQLite in memory by default, or a real Postgres when its URL is provided.
@@ -112,13 +124,13 @@ def engine(prepare_database: None) -> Iterator[Engine]:
     """
     engine = _new_engine()
     if POSTGRES_TEST_URL:
-        Base.metadata.drop_all(engine)
+        _reset(engine)
     init_db(engine)
     yield engine
     if POSTGRES_TEST_URL:
         # Drop everything, then leave the database in a valid, empty state so a
         # following CLI run does not meet a schema that vanished under it.
-        Base.metadata.drop_all(engine)
+        _reset(engine)
         init_db(engine)
     engine.dispose()
 

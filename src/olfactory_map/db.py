@@ -95,10 +95,15 @@ def upgrade_schema(engine: Engine) -> None:
     partial restore) Alembic still believes it is at head and would upgrade
     nothing, leaving every query broken. When the database is stamped but its
     tables are gone, recreate them first so ``db upgrade`` and startup self-heal.
+
+    A table that a *pending* migration adds is not a missing table. Healing before
+    the upgrade would create it, and the migration's own ``CREATE TABLE`` would
+    then fail with "already exists", so healing only happens at head.
     """
     if "alembic_version" in inspect(engine).get_table_names():
+        behind = current_revision(engine) != head_revision()
         missing = missing_tables(engine)
-        if missing:
+        if missing and not behind:
             logger.warning(
                 "database is stamped as migrated but %d table(s) are missing (%s); recreating them",
                 len(missing),
@@ -106,6 +111,17 @@ def upgrade_schema(engine: Engine) -> None:
             )
             init_db(engine)
     _run(engine, "upgrade")
+    # A pending migration can leave tables its own script never created (dropped
+    # out of band before the upgrade), so repair once more afterwards.
+    if "alembic_version" in inspect(engine).get_table_names():
+        leftover = missing_tables(engine)
+        if leftover:
+            logger.warning(
+                "migration left %d table(s) missing (%s); recreating them",
+                len(leftover),
+                ", ".join(sorted(leftover)),
+            )
+            init_db(engine)
 
 
 def stamp_schema(engine: Engine) -> None:

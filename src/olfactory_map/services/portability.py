@@ -22,6 +22,7 @@ from ..models import (
     Molecule,
     MoleculeCas,
     MoleculeDescriptor,
+    MoleculeName,
     NameResolution,
     Receptor,
     ReceptorActivity,
@@ -51,6 +52,7 @@ class ImportStats:
     descriptor_links: int = 0
     receptors: int = 0
     receptor_activities: int = 0
+    names: int = 0
     sensors: int = 0
     sensor_points: int = 0
     sensor_curves: int = 0
@@ -64,6 +66,7 @@ class ImportStats:
             "resolutions": self.resolutions,
             "molecules": self.molecules,
             "cas_aliases": self.cas_aliases,
+            "names": self.names,
             "source_records": self.source_records,
             "descriptor_links": self.descriptor_links,
             "receptors": self.receptors,
@@ -86,6 +89,7 @@ def export_index(session: Session) -> dict[str, Any]:
         select(Molecule)
         .options(
             selectinload(Molecule.cas_aliases),
+            selectinload(Molecule.names),
             selectinload(Molecule.descriptor_links).selectinload(MoleculeDescriptor.descriptor),
             selectinload(Molecule.source_records).selectinload(SourceRecord.source),
             selectinload(Molecule.receptor_activities).selectinload(ReceptorActivity.receptor),
@@ -170,6 +174,10 @@ def _export_molecule(molecule: Molecule) -> dict[str, Any]:
         "smiles": molecule.smiles,
         "inchi_key": molecule.inchi_key,
         "cas_aliases": sorted(alias.cas for alias in molecule.cas_aliases),
+        "names": [
+            {"lang": name.lang, "text": name.text, "source": name.source, "note": name.note}
+            for name in sorted(molecule.names, key=lambda item: item.lang)
+        ],
         "descriptors": [
             {
                 "lang": link.descriptor.lang,
@@ -349,6 +357,19 @@ def import_index(session: Session, payload: dict[str, Any]) -> ImportStats:
                 values={"molecule_id": molecule.id, "note": "imported alias"},
             )
             _count(stats, "cas_aliases", created)
+
+        for item in row.get("names", []):
+            _, created = _upsert(
+                session,
+                MoleculeName,
+                key={"molecule_id": molecule.id, "lang": item["lang"]},
+                values={
+                    "text": item["text"],
+                    "source": item.get("source") or "imported",
+                    "note": item.get("note"),
+                },
+            )
+            _count(stats, "names", created)
 
         for item in row.get("source_records", []):
             source = sources.get(item.get("source"))

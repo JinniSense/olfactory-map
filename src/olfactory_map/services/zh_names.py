@@ -14,14 +14,16 @@ Anything else stays unnamed rather than guessed.
 from __future__ import annotations
 
 import csv
+import io
 import re
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from ..models import Molecule
+from ..models import Molecule, MoleculeName
 
 ESTABLISHED_ORIGIN = "established"
 RULE_ORIGIN = "rule"
@@ -658,6 +660,102 @@ def propose_zh_name(
 
 _CONFIDENCE_ORDER = {"high": 0, "medium": 1, "low": 2, "": 3}
 _METHODS = {ESTABLISHED_ORIGIN: "人工拟定", RULE_ORIGIN: "规则推导"}
+
+# Spreadsheets on a Chinese Windows save CSV as the system code page unless told
+# otherwise, so a returned sheet is often GBK rather than UTF-8.
+_SHEET_ENCODINGS = ("utf-8-sig", "gb18030")
+
+REVIEW_SOURCE = "review"
+
+
+@dataclass(slots=True)
+class ReviewImportStats:
+    """What a reviewed sheet contributed."""
+
+    rows: int = 0
+    imported: int = 0
+    updated: int = 0
+    unchanged: int = 0
+    blank: int = 0
+    unknown_cas: int = 0
+    duplicates: int = 0
+
+
+def read_review_sheet(path: Path) -> list[dict[str, str]]:
+    """Read a reviewed sheet, whichever encoding the spreadsheet wrote."""
+    last_error: UnicodeDecodeError | None = None
+    for encoding in _SHEET_ENCODINGS:
+        try:
+            text = path.read_text(encoding=encoding)
+        except UnicodeDecodeError as exc:
+            last_error = exc
+            continue
+        rows = list(csv.DictReader(io.StringIO(text)))
+        return [
+            {(key or "").strip(): (value or "").strip() for key, value in row.items()}
+            for row in rows
+        ]
+    raise ValueError(
+        f"{path} is not readable as any of {', '.join(_SHEET_ENCODINGS)}"
+    ) from last_error
+
+
+def import_review_sheet(
+    session: Session, rows: Sequence[Mapping[str, str]], *, dry_run: bool = False
+) -> ReviewImportStats:
+    """Store proofread Chinese names on ``molecule_names``.
+
+    Only rows the reviewer left a name in are taken; a blank cell means "still
+    unverified", not "no name". The upstream ``preferred_name`` is never touched.
+    """
+    stats = ReviewImportStats(rows=len(rows))
+    known = dict(session.execute(select(Molecule.cas, Molecule.id)).all())
+    existing = {
+        name.molecule_id: name
+        for name in session.scalars(select(MoleculeName).where(MoleculeName.lang == "zh"))
+    }
+    seen: set[str] = set()
+
+    for row in rows:
+        cas = (row.get("cas") or "").strip()
+        name = (row.get("suggested_zh") or row.get("reviewed_zh") or "").strip()
+        if not name:
+            stats.blank += 1
+            continue
+        if cas in seen:
+            stats.duplicates += 1
+            continue
+        seen.add(cas)
+        molecule_id = known.get(cas)
+        if molecule_id is None:
+            stats.unknown_cas += 1
+            continue
+        note = (row.get("note") or "").strip() or None
+        current = existing.get(molecule_id)
+        if current is None:
+            stats.imported += 1
+            if not dry_run:
+                record = MoleculeName(
+                    molecule_id=molecule_id,
+                    lang="zh",
+                    text=name,
+                    source=REVIEW_SOURCE,
+                    note=note,
+                )
+                session.add(record)
+                existing[molecule_id] = record
+        elif current.text != name:
+            stats.updated += 1
+            if not dry_run:
+                current.text = name
+                current.note = note
+                current.source = REVIEW_SOURCE
+        else:
+            stats.unchanged += 1
+
+    if not dry_run:
+        session.flush()
+    return stats
 
 
 def _row_note(molecule: Molecule, proposal: ZhNameProposal | None) -> str:

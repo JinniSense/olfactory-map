@@ -128,6 +128,28 @@ def test_ensure_schema_is_a_no_op_on_a_migrated_database(tmp_path: Path) -> None
     engine.dispose()
 
 
+def test_a_pending_migration_that_adds_a_table_is_not_a_missing_table(tmp_path: Path) -> None:
+    """Self-healing must not pre-create what the next migration creates.
+
+    The previous release's schema lacked ``molecule_names``; creating it first and
+    then running the migration fails with "table already exists".
+    """
+    url = f"sqlite+pysqlite:///{(tmp_path / 'pending.db').as_posix()}"
+    engine = create_db_engine(url)
+    init_db(engine)
+    with engine.begin() as connection:
+        connection.execute(text("DROP TABLE molecule_names"))
+        connection.execute(text("CREATE TABLE alembic_version (version_num VARCHAR(32) NOT NULL)"))
+        connection.execute(text("INSERT INTO alembic_version VALUES ('14159f07ae8b')"))
+    assert "molecule_names" not in _tables(engine)
+
+    upgrade_schema(engine)
+
+    assert "molecule_names" in _tables(engine)
+    assert current_revision(engine) == head_revision()
+    engine.dispose()
+
+
 def test_in_memory_engine_migrates_the_same_database() -> None:
     """Alembic must use the caller's connection, not open a second :memory: db."""
     engine = create_db_engine("sqlite+pysqlite:///:memory:")
