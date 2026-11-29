@@ -110,7 +110,7 @@ ESTABLISHED: dict[str, str] = {
     "vanillin": "香兰素",
     "ethylvanillin": "乙基香兰素",
     "ethyl vanillin": "乙基香兰素",
-    "anisaldehyde": "大茴香醛",
+    "anisaldehyde": "茴香醛",
     "heliotropin": "洋茉莉醛",
     "piperonal": "洋茉莉醛",
     "hexanal": "己醛",
@@ -232,6 +232,20 @@ ESTABLISHED: dict[str, str] = {
     "methyl eugenol": "甲基丁香酚",
     "elemicin": "榄香素",
     "myristicin": "肉豆蔻醚",
+}
+
+# Trade names that already mean the para isomer, so a p-/4- locant must not be
+# stacked on top of them: "p-anisaldehyde" is 茴香醛, never 对-茴香醛 or 对-大茴香醛
+# (no source writes either). Any other locant names a different isomer, which this
+# name does not cover, so the trade name is refused there.
+_SELF_LOCATED = frozenset({"anisaldehyde", "anisyl alcohol", "anethole"})
+
+# Alternative Chinese names a source spells out for the same molecule. Handed to
+# the reviewer as a starting point, never applied without them: the sheet keeps an
+# `alias_zh` column and `zh-names-import` writes whatever survives proofreading.
+ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
+    # zh.wikipedia (茴香醛) and ChemicalBook both list these beside the trade name.
+    "anisaldehyde": ("大茴香醛", "对甲氧基苯甲醛", "4-甲氧基苯甲醛"),
 }
 
 _CHAINS = {
@@ -671,6 +685,13 @@ def _propose_from(name: str | None, *, established_only: bool = False) -> ZhName
     prefix = _stereo_prefix(others)
 
     established = ESTABLISHED.get(base)
+    if established is not None and base in _SELF_LOCATED:
+        if [item for item in others if item != "对-"]:
+            # 茴香醛 is the para isomer; "m-anisaldehyde" is a different molecule and
+            # must not borrow the name.
+            established = None
+        else:
+            prefix = ""
     if established is None and greek:
         # A Greek letter can be part of the trade name itself (α-ionone), in which
         # case stripping it and looking up "ionone" would lose the name entirely.
@@ -971,6 +992,23 @@ def find_name_collisions(
     return {name: entries for name, entries in by_name.items() if len(entries) > 1}
 
 
+def _known_aliases(preferred_name: str | None, proposal: ZhNameProposal | None) -> str:
+    """Documented alternatives for this exact row, or nothing.
+
+    Only when the row really carries the self-located trade name: an alias list
+    belongs to 茴香醛, not to whatever an isomer ended up being called.
+    """
+    if proposal is None or not preferred_name:
+        return ""
+    descriptors, base = split_stereo(preferred_name)
+    if [item for item in descriptors if item != "对-"]:
+        return ""
+    names = ESTABLISHED_ALIASES.get(base.lower(), ())
+    if not names or proposal.zh != ESTABLISHED.get(base.lower()):
+        return ""
+    return "、".join(names)
+
+
 def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
     """Write one row per molecule for proofreading.
 
@@ -1020,8 +1058,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
                     molecule.iupac_name or "",
                     molecule.formula or "",
                     proposal.zh if proposal else "",
-                    # Aliases are filled in by the reviewer, never guessed here.
-                    "",
+                    _known_aliases(molecule.preferred_name, proposal),
                     _METHODS.get(proposal.origin, "") if proposal else "",
                     confidence,
                     _row_note(molecule, proposal),

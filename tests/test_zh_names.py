@@ -19,6 +19,21 @@ from olfactory_map.services.zh_names import (
 )
 
 
+def test_a_para_trade_name_does_not_take_a_second_locant() -> None:
+    """茴香醛 already means the para isomer; 对-茴香醛 is written by nobody."""
+    proposal = propose_zh_name("p-anisaldehyde", "4-methoxybenzaldehyde")
+
+    assert proposal is not None
+    assert proposal.zh == "茴香醛"
+    assert proposal.origin == ESTABLISHED_ORIGIN
+
+
+def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
+    proposal = propose_zh_name("m-anisaldehyde", "3-methoxybenzaldehyde")
+
+    assert proposal is None or proposal.zh != "茴香醛"
+
+
 def test_a_trade_name_beats_a_systematic_reading() -> None:
     proposal = propose_zh_name("vanillin", "4-hydroxy-3-methoxybenzaldehyde")
 
