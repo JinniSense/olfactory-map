@@ -789,6 +789,7 @@ class ReviewImportStats:
     blank: int = 0
     unknown_cas: int = 0
     duplicates: int = 0
+    aliases_added: int = 0
 
 
 def read_review_sheet(path: Path) -> list[dict[str, str]]:
@@ -810,6 +811,15 @@ def read_review_sheet(path: Path) -> list[dict[str, str]]:
     ) from last_error
 
 
+_ALIAS_SPLIT = re.compile(r"[;；、,，/|]+")
+
+
+def _split_aliases(value: str | None) -> list[str]:
+    if not value:
+        return []
+    return [part.strip() for part in _ALIAS_SPLIT.split(value) if part.strip()]
+
+
 def import_review_sheet(
     session: Session, rows: Sequence[Mapping[str, str]], *, dry_run: bool = False
 ) -> ReviewImportStats:
@@ -817,13 +827,18 @@ def import_review_sheet(
 
     Only rows the reviewer left a name in are taken; a blank cell means "still
     unverified", not "no name". The upstream ``preferred_name`` is never touched.
+
+    An optional ``alias_zh`` column carries alternative names (法尼醇 for
+    金合欢醇); they are stored unmarked, so exactly one name per molecule stays
+    preferred.
     """
     stats = ReviewImportStats(rows=len(rows))
     known = dict(session.execute(select(Molecule.cas, Molecule.id)).all())
     existing = {
-        name.molecule_id: name
+        (name.molecule_id, name.text): name
         for name in session.scalars(select(MoleculeName).where(MoleculeName.lang == "zh"))
     }
+    preferred = {name.molecule_id: name for name in existing.values() if name.is_preferred}
     seen: set[str] = set()
 
     for row in rows:
@@ -841,7 +856,7 @@ def import_review_sheet(
             stats.unknown_cas += 1
             continue
         note = (row.get("note") or "").strip() or None
-        current = existing.get(molecule_id)
+        current = preferred.get(molecule_id)
         if current is None:
             stats.imported += 1
             if not dry_run:
@@ -851,17 +866,50 @@ def import_review_sheet(
                     text=name,
                     source=REVIEW_SOURCE,
                     note=note,
+                    is_preferred=True,
                 )
                 session.add(record)
-                existing[molecule_id] = record
+                existing[(molecule_id, name)] = record
+                preferred[molecule_id] = record
         elif current.text != name:
             stats.updated += 1
             if not dry_run:
-                current.text = name
-                current.note = note
-                current.source = REVIEW_SOURCE
+                existing.pop((molecule_id, current.text), None)
+                sibling = existing.pop((molecule_id, name), None)
+                if sibling is None:
+                    current.text = name
+                    current.note = note
+                    current.source = REVIEW_SOURCE
+                    existing[(molecule_id, name)] = current
+                else:
+                    # The reviewer promoted a name we already hold as an alias.
+                    # Retitle nothing: mark that row preferred and drop the old one,
+                    # so the same text never appears twice on one molecule.
+                    session.delete(current)
+                    session.flush()
+                    sibling.is_preferred = True
+                    sibling.note = note
+                    sibling.source = REVIEW_SOURCE
+                    existing[(molecule_id, name)] = sibling
+                    preferred[molecule_id] = sibling
         else:
             stats.unchanged += 1
+
+        for alias in _split_aliases(row.get("alias_zh")):
+            if alias == name or (molecule_id, alias) in existing:
+                continue
+            stats.aliases_added += 1
+            if not dry_run:
+                record = MoleculeName(
+                    molecule_id=molecule_id,
+                    lang="zh",
+                    text=alias,
+                    source=REVIEW_SOURCE,
+                    note=None,
+                    is_preferred=False,
+                )
+                session.add(record)
+                existing[(molecule_id, alias)] = record
 
     if not dry_run:
         session.flush()
@@ -950,6 +998,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
                 "iupac_name",
                 "formula",
                 "suggested_zh",
+                "alias_zh",
                 "method",
                 "confidence",
                 "note",
@@ -971,6 +1020,8 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
                     molecule.iupac_name or "",
                     molecule.formula or "",
                     proposal.zh if proposal else "",
+                    # Aliases are filled in by the reviewer, never guessed here.
+                    "",
                     _METHODS.get(proposal.origin, "") if proposal else "",
                     confidence,
                     _row_note(molecule, proposal),

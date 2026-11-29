@@ -268,10 +268,12 @@ def test_the_sheet_quotes_fields_that_contain_spaces_or_commas(session, tmp_path
 
 def _reviewed_sheet(tmp_path: Path, rows: list[dict[str, str]], *, encoding: str) -> Path:
     path = tmp_path / "reviewed.csv"
+    fields = ["cas", "en_name", "suggested_zh", "alias_zh", "note"]
     with path.open("w", encoding=encoding, newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["cas", "en_name", "suggested_zh", "note"])
+        writer = csv.DictWriter(handle, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            writer.writerow({field: row.get(field, "") for field in fields})
     return path
 
 
@@ -363,6 +365,115 @@ def test_unknown_and_duplicate_rows_are_counted_not_imported(session, tmp_path) 
     stats = import_review_sheet(session, read_review_sheet(sheet))
 
     assert (stats.unknown_cas, stats.duplicates, stats.imported) == (1, 1, 1)
+
+
+def test_aliases_are_stored_beside_the_preferred_name(session, tmp_path) -> None:
+    """法尼醇 is a real alternative for 金合欢醇; it must be storable."""
+    session.add(Molecule(cas="106-28-5", preferred_name="(E)-farnesol"))
+    session.flush()
+    sheet = _reviewed_sheet(
+        tmp_path,
+        [
+            {
+                "cas": "106-28-5",
+                "en_name": "(E)-farnesol",
+                "suggested_zh": "金合欢醇",
+                "alias_zh": "法尼醇；法呢醇",
+                "note": "",
+            }
+        ],
+        encoding="utf-8-sig",
+    )
+
+    stats = import_review_sheet(session, read_review_sheet(sheet))
+
+    assert (stats.imported, stats.aliases_added) == (1, 2)
+    rows = session.scalars(select(MoleculeName).order_by(MoleculeName.text)).all()
+    assert {row.text for row in rows} == {"金合欢醇", "法尼醇", "法呢醇"}
+    assert [row.text for row in rows if row.is_preferred] == ["金合欢醇"]
+
+
+def test_importing_twice_does_not_duplicate_aliases(session, tmp_path) -> None:
+    session.add(Molecule(cas="106-28-5", preferred_name="(E)-farnesol"))
+    session.flush()
+    sheet = _reviewed_sheet(
+        tmp_path,
+        [
+            {
+                "cas": "106-28-5",
+                "en_name": "x",
+                "suggested_zh": "金合欢醇",
+                "alias_zh": "法尼醇",
+                "note": "",
+            }
+        ],
+        encoding="utf-8-sig",
+    )
+
+    import_review_sheet(session, read_review_sheet(sheet))
+    again = import_review_sheet(session, read_review_sheet(sheet))
+
+    assert (again.imported, again.aliases_added) == (0, 0)
+    assert len(session.scalars(select(MoleculeName)).all()) == 2
+
+
+def test_changing_the_preferred_name_keeps_the_aliases(session, tmp_path) -> None:
+    session.add(Molecule(cas="106-28-5", preferred_name="(E)-farnesol"))
+    session.flush()
+    first = _reviewed_sheet(
+        tmp_path,
+        [{"cas": "106-28-5", "en_name": "x", "suggested_zh": "金合欢醇", "note": ""}],
+        encoding="utf-8-sig",
+    )
+    import_review_sheet(session, read_review_sheet(first))
+    session.add(
+        MoleculeName(molecule_id=1, lang="zh", text="法尼醇", source="review", is_preferred=False)
+    )
+    session.flush()
+
+    corrected = tmp_path / "corrected.csv"
+    corrected.write_text(
+        '"cas","en_name","suggested_zh","alias_zh","note"\n"106-28-5","x","法呢醇","",""\n',
+        encoding="utf-8-sig",
+    )
+    stats = import_review_sheet(session, read_review_sheet(corrected))
+
+    assert stats.updated == 1
+    rows = session.scalars(select(MoleculeName)).all()
+    assert [row.text for row in rows if row.is_preferred] == ["法呢醇"]
+    assert "法尼醇" in {row.text for row in rows if not row.is_preferred}
+
+
+def test_promoting_an_existing_alias_does_not_duplicate_the_text(session, tmp_path) -> None:
+    """Renaming 金合欢醇 to 法尼醇 must reuse the alias row, not add a twin."""
+    session.add(Molecule(cas="106-28-5", preferred_name="(E)-farnesol"))
+    session.flush()
+    first = _reviewed_sheet(
+        tmp_path,
+        [
+            {
+                "cas": "106-28-5",
+                "en_name": "x",
+                "suggested_zh": "金合欢醇",
+                "alias_zh": "法尼醇",
+                "note": "",
+            }
+        ],
+        encoding="utf-8-sig",
+    )
+    import_review_sheet(session, read_review_sheet(first))
+
+    corrected = tmp_path / "corrected.csv"
+    corrected.write_text(
+        '"cas","en_name","suggested_zh","alias_zh","note"\n"106-28-5","x","法尼醇","",""\n',
+        encoding="utf-8-sig",
+    )
+    stats = import_review_sheet(session, read_review_sheet(corrected))
+
+    assert stats.updated == 1
+    rows = session.scalars(select(MoleculeName)).all()
+    assert [row.text for row in rows] == ["法尼醇"]
+    assert rows[0].is_preferred
 
 
 def test_a_dry_run_changes_nothing(session, tmp_path) -> None:

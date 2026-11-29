@@ -207,7 +207,14 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
             "molecule": {
                 "cas": molecule.cas,
                 "preferred_name": molecule.preferred_name,
-                "zh_name": next((name.text for name in molecule.names if name.lang == "zh"), None),
+                "zh_name": next(
+                    (
+                        name.text
+                        for name in molecule.names
+                        if name.lang == "zh" and name.is_preferred
+                    ),
+                    None,
+                ),
                 "iupac_name": molecule.iupac_name,
                 "formula": molecule.formula,
                 "molecular_weight": molecule.molecular_weight,

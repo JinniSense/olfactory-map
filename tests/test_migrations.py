@@ -2,9 +2,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from alembic import command
 from sqlalchemy import Engine, inspect, text
 
 from olfactory_map.db import (
+    alembic_config,
     create_db_engine,
     current_revision,
     ensure_schema,
@@ -147,6 +149,49 @@ def test_a_pending_migration_that_adds_a_table_is_not_a_missing_table(tmp_path: 
 
     assert "molecule_names" in _tables(engine)
     assert current_revision(engine) == head_revision()
+    engine.dispose()
+
+
+def test_the_alias_migration_can_be_rolled_back(tmp_path: Path) -> None:
+    """Downgrade keeps the preferred name and drops aliases; upgrade restores."""
+    url = f"sqlite+pysqlite:///{(tmp_path / 'alias.db').as_posix()}"
+    engine = create_db_engine(url)
+    upgrade_schema(engine)
+    with engine.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO molecules (cas, preferred_name, created_at, updated_at) "
+                "VALUES ('106-28-5', '(E)-farnesol', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)"
+            )
+        )
+        for name, preferred in (("金合欢醇", 1), ("法尼醇", 0)):
+            connection.execute(
+                text(
+                    "INSERT INTO molecule_names "
+                    "(molecule_id, lang, text, source, is_preferred, created_at, updated_at) "
+                    "VALUES (1, 'zh', :name, 'review', :preferred, "
+                    "CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)"
+                ),
+                {"name": name, "preferred": preferred},
+            )
+
+    config = alembic_config(url)
+    with engine.begin() as connection:
+        config.attributes["connection"] = connection
+        command.downgrade(config, "7616c083d435")
+
+    columns = {column["name"] for column in inspect(engine).get_columns("molecule_names")}
+    assert "is_preferred" not in columns
+    with engine.connect() as connection:
+        kept = connection.execute(text("SELECT text FROM molecule_names")).scalars().all()
+    assert kept == ["金合欢醇"]
+
+    upgrade_schema(engine)
+
+    assert current_revision(engine) == head_revision()
+    assert "is_preferred" in {
+        column["name"] for column in inspect(engine).get_columns("molecule_names")
+    }
     engine.dispose()
 
 

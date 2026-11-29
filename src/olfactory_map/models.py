@@ -21,13 +21,19 @@ from typing import Any
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     DateTime,
     Float,
     ForeignKey,
+    Index,
     Integer,
     String,
     UniqueConstraint,
+    false,
     func,
+)
+from sqlalchemy import (
+    text as sa_text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -110,10 +116,26 @@ class MoleculeName(TimestampMixin, Base):
     Chinese name is this project's own translation, so it lives here with its
     provenance: it can be shown next to the upstream name, replaced, or dropped
     without ever making a translation look like an upstream fact.
+
+    One molecule can carry several names in a language -- 金合欢醇 and 法尼醇 both
+    denote farnesol -- with exactly one of them marked ``is_preferred``. A partial
+    unique index enforces that, so "two preferred names" is impossible rather than
+    merely discouraged.
     """
 
     __tablename__ = "molecule_names"
-    __table_args__ = (UniqueConstraint("molecule_id", "lang", name="uq_molecule_name_lang"),)
+    __table_args__ = (
+        # The same text twice on one molecule is always a mistake.
+        UniqueConstraint("molecule_id", "lang", "text", name="uq_molecule_name_text"),
+        Index(
+            "uq_molecule_name_preferred",
+            "molecule_id",
+            "lang",
+            unique=True,
+            sqlite_where=sa_text("is_preferred = 1"),
+            postgresql_where=sa_text("is_preferred"),
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     molecule_id: Mapped[int] = mapped_column(
@@ -123,6 +145,7 @@ class MoleculeName(TimestampMixin, Base):
     text: Mapped[str] = mapped_column(String(256), index=True)
     source: Mapped[str] = mapped_column(String(64))
     note: Mapped[str | None] = mapped_column(String(512))
+    is_preferred: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
     molecule: Mapped[Molecule] = relationship(back_populates="names")
 

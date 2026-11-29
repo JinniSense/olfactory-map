@@ -11,8 +11,9 @@
    文件是 **逗号分隔 + 每个字段都用双引号包裹** 的 CSV（UTF-8 BOM）。如果打开时弹出「导入／文本导入」对话框，**请只勾「逗号」，不要勾「空格」**——否则名字里的空格（`phenyl cyanide`）会被当成列分隔符，整行会错位。文本分隔符保持 `"`。
 
 2. 只改 `suggested_zh` 一列：认可就保留，觉得不对就改成你认为对的名字，认不出来的留空；
-3. `cas` 列别动（那是回填时的唯一键）；
-4. 改完发回给我，我生成 `zh_names.csv` 数据文件并接入。
+3. 有其他通行叫法的，填进 `alias_zh` 列（多个用顿号或分号分隔），例如 `金合欢醇` 的 `alias_zh` 可填 `法尼醇、法呢醇`；**这一列现在全部留空**，结构已就绪；
+4. `cas` 列别动（那是回填时的唯一键）；
+5. 改完发回给我，我生成 `zh_names.csv` 数据文件并接入。
 
 ## 现在的覆盖情况
 
@@ -49,7 +50,15 @@
 
 选定一族后就**全族一致**：`farnesol` 用金合欢醇，`farnesene` 就不能写「法尼烯」，否则同一词根在表里出现两种译法，检索与校对都会乱。
 
-异名目前不单独存字段；如果你希望「法尼醇」也能被搜到，告诉我，我给 `molecule_names` 增加别名支持（同一分子同一语言可有多条，其中一条标 `preferred`）。
+异名存在同一张表的其他行里（`is_preferred = false`），所以「法尼醇」也能被检索到：
+
+```
+molecule_names
+  (106-28-5, zh, 金合欢醇, is_preferred = true)    ← 页面与 API 显示这一个
+  (106-28-5, zh, 法尼醇,   is_preferred = false)   ← 检索命中，不占主位
+```
+
+数据库层面保证两件事：同一分子同一语言**最多一条** `is_preferred`（部分唯一索引），同一分子同一语言**不会重复出现同一文本**（唯一约束）。所以「两个首选名」或「重复别名」是插不进去的，不是靠代码自觉。
 
 ## `confidence` 与 `note` 两列的含义
 
@@ -111,10 +120,11 @@ wrote docs\zh-names.csv: rows=860 suggested=455 high=148 medium=145 low=162 blan
 ```
 
 - 按 `cas` 匹配，写入 `molecule_names` 表（`lang=zh`，`source=review`），可重复执行：同 CAS 再导一次是更新，不会重复插行；
+- `alias_zh` 里的异名写在同一分子下、`is_preferred=false`，重复导入不会产生重复行；
 - **不覆盖 `molecules.preferred_name`**：上游英文名原样保留，中文名只作为「本项目提供的译名」存在，可随时替换或删除；
 - 编码自动识别（UTF-8 / UTF-8 BOM / GBK 都能读），LibreOffice 直接「保存」出来的文件就能用；
-- 导入后中文名可被检索：搜 `香兰素` 或 `香兰` 都能命中 vanillin；
-- 详情页标题会显示 `vanillin 香兰素`，API 的 `GET /molecules/{cas}` 多返回一个 `zh_name` 字段。
+- 导入后中文名可被检索：搜 `香兰素` 或 `香兰` 都能命中 vanillin；异名同样可检索；
+- 详情页标题会显示 `vanillin 香兰素`（取 `preferred` 那条），API 的 `GET /molecules/{cas}` 返回 `zh_name`。
 
 `export` / `import` 也会带上这张表，所以 SQLite 与 Postgres 搬迁时中文名不丢。
 

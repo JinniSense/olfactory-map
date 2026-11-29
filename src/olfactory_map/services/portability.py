@@ -175,8 +175,14 @@ def _export_molecule(molecule: Molecule) -> dict[str, Any]:
         "inchi_key": molecule.inchi_key,
         "cas_aliases": sorted(alias.cas for alias in molecule.cas_aliases),
         "names": [
-            {"lang": name.lang, "text": name.text, "source": name.source, "note": name.note}
-            for name in sorted(molecule.names, key=lambda item: item.lang)
+            {
+                "lang": name.lang,
+                "text": name.text,
+                "source": name.source,
+                "note": name.note,
+                "preferred": name.is_preferred,
+            }
+            for name in sorted(molecule.names, key=lambda item: (item.lang, not item.is_preferred))
         ],
         "descriptors": [
             {
@@ -362,11 +368,11 @@ def import_index(session: Session, payload: dict[str, Any]) -> ImportStats:
             _, created = _upsert(
                 session,
                 MoleculeName,
-                key={"molecule_id": molecule.id, "lang": item["lang"]},
+                key={"molecule_id": molecule.id, "lang": item["lang"], "text": item["text"]},
                 values={
-                    "text": item["text"],
                     "source": item.get("source") or "imported",
                     "note": item.get("note"),
+                    "is_preferred": bool(item.get("preferred")),
                 },
             )
             _count(stats, "names", created)

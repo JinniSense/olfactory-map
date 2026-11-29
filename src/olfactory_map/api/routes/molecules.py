@@ -82,7 +82,11 @@ def _molecule_descriptors(molecule: Molecule) -> list[MoleculeDescriptorOut]:
 
 
 def _zh_name(molecule: Molecule) -> str | None:
-    return next((name.text for name in molecule.names if name.lang == "zh"), None)
+    """The preferred Chinese name; aliases stay out of the main display."""
+    names = [name for name in molecule.names if name.lang == "zh"]
+    if not names:
+        return None
+    return next((name.text for name in names if name.is_preferred), names[0].text)
 
 
 def _detail(molecule: Molecule) -> MoleculeDetailOut:

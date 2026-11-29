@@ -289,7 +289,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 | `sources` / `source_records` | 上游来源与其原始行；`(source_id, external_id)` 唯一，`molecule_id` 为空即未对齐 |
 | `descriptor_concepts` / `descriptors` / `molecule_descriptors` | 语言无关概念 → 具体语言词条 → 分子关联（含来源与排序） |
 | `name_resolutions` | 人工裁定的同名歧义表：`(raw_name, source)` → CAS + 统一首选名 |
-| `molecule_names` | 本项目补的译名（中文名），与上游英文名分开存放，可检索、可替换 |
+| `molecule_names` | 本项目补的译名（中文名），与上游英文名分开存放；同一分子同语言可多条，其中一条为 `preferred` |
 | `receptors` / `receptor_activities` | 嗅觉受体与活性证据；OlfactionBase 的 OR–气味物质对只给"是否结合"，`ec50_um` 留空 |
 | `sensors` / `sensor_response_points` / `sensor_response_curves` | 仪器通道、浓度–响应点、幂律拟合结果 `response = a * concentration_ppm ** b` |
 
@@ -539,6 +539,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 词表相似度：整类检索（`?category=`）+ `vocab-suggest` 提议缺口与近似重复（只提议，不自动合并）
 - [x] 中文名建议表：`zh-names` 生成 860 行待校稿，471 条有建议（162 通用名 / 309 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
 - [x] 中文名落地：`zh-names-import` 写入 `molecule_names`（不覆盖上游英文名，中文可检索，详情页并排显示）
+- [x] 一名多称：同一 CAS 可存多个中文名，同语言仅一个是 `preferred`（页面/API 用它，其余作别名照样能搜到）
 - [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
