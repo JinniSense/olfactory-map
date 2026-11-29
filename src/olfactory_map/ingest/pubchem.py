@@ -24,7 +24,10 @@ from ..models import Molecule
 from ..services.http import fetch_text
 
 BASE_URL = "https://pubchem.ncbi.nlm.nih.gov/rest/pug"
-PROPERTIES = "MolecularFormula,MolecularWeight,SMILES,InChIKey"
+PROPERTIES = "MolecularFormula,MolecularWeight,SMILES,InChIKey,IUPACName"
+# Bump when the cached payload gains a field, so old entries get refetched instead
+# of silently enriching with nothing.
+CACHE_VERSION = 2
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +37,7 @@ class PubChemCompound:
     molecular_weight: float | None
     smiles: str | None
     inchi_key: str | None
+    iupac_name: str | None
 
 
 @dataclass(slots=True)
@@ -89,6 +93,7 @@ class PubChemClient:
             molecular_weight=_to_float(entry.get("MolecularWeight")),
             smiles=entry.get("SMILES"),
             inchi_key=entry.get("InChIKey"),
+            iupac_name=entry.get("IUPACName"),
         )
 
     def _cids(self, url: str) -> list[int]:
@@ -121,11 +126,17 @@ class PubChemClient:
         return self.cache_dir / f"{cas}.json"
 
     def _read_cache(self, cas: str) -> tuple[bool, PubChemCompound | None]:
-        """Return ``(cache_hit, compound)``; a cached miss is a hit with ``None``."""
+        """Return ``(cache_hit, compound)``; a cached miss is a hit with ``None``.
+
+        An entry written by an older cache format is a miss, so a new property is
+        picked up instead of coming back empty forever.
+        """
         path = self._cache_path(cas)
         if path is None or not path.exists():
             return False, None
         payload = json.loads(path.read_text(encoding="utf-8"))
+        if payload.get("version") != CACHE_VERSION:
+            return False, None
         if not payload.get("cid"):
             return True, None
         props = payload.get("properties") or {}
@@ -135,6 +146,7 @@ class PubChemClient:
             molecular_weight=_to_float(props.get("molecular_weight")),
             smiles=props.get("smiles"),
             inchi_key=props.get("inchi_key"),
+            iupac_name=props.get("iupac_name"),
         )
 
     def _write_cache(self, cas: str, compound: PubChemCompound | None) -> None:
@@ -142,19 +154,23 @@ class PubChemClient:
         if path is None:
             return
         path.parent.mkdir(parents=True, exist_ok=True)
-        payload: dict[str, Any] = {"cid": compound.cid if compound else None}
+        payload: dict[str, Any] = {
+            "version": CACHE_VERSION,
+            "cid": compound.cid if compound else None,
+        }
         if compound is not None:
             payload["properties"] = {
                 "formula": compound.formula,
                 "molecular_weight": compound.molecular_weight,
                 "smiles": compound.smiles,
                 "inchi_key": compound.inchi_key,
+                "iupac_name": compound.iupac_name,
             }
         path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def is_complete(molecule: Molecule) -> bool:
-    return bool(molecule.formula and molecule.smiles and molecule.inchi_key)
+    return bool(molecule.formula and molecule.smiles and molecule.inchi_key and molecule.iupac_name)
 
 
 def enrich_molecules(
@@ -198,6 +214,8 @@ def enrich_molecules(
             molecule.smiles = compound.smiles
         if compound.inchi_key:
             molecule.inchi_key = compound.inchi_key
+        if compound.iupac_name:
+            molecule.iupac_name = compound.iupac_name
         stats.enriched += 1
 
     session.flush()

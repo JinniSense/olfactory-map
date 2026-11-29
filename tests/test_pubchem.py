@@ -8,7 +8,7 @@ from urllib.error import HTTPError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from olfactory_map.ingest.pubchem import PubChemClient, enrich_molecules
+from olfactory_map.ingest.pubchem import CACHE_VERSION, PubChemClient, enrich_molecules
 from olfactory_map.models import Molecule
 
 CIDS_JSON = json.dumps({"IdentifierList": {"CID": [1183]}})
@@ -22,6 +22,7 @@ PROPERTIES_JSON = json.dumps(
                     "MolecularWeight": "152.15",
                     "SMILES": "COC1=C(C=CC(=C1)C=O)O",
                     "InChIKey": "MWOOGOJBHIARFG-UHFFFAOYSA-N",
+                    "IUPACName": "4-hydroxy-3-methoxybenzaldehyde",
                 }
             ]
         }
@@ -50,8 +51,10 @@ def test_lookup_maps_cas_to_properties(tmp_path: Path) -> None:
     assert compound.molecular_weight == 152.15
     assert compound.smiles == "COC1=C(C=CC(=C1)C=O)O"
     assert compound.inchi_key == "MWOOGOJBHIARFG-UHFFFAOYSA-N"
+    assert compound.iupac_name == "4-hydroxy-3-methoxybenzaldehyde"
     assert len(calls) == 2
     assert "compound/name/121-33-5" in calls[0]
+    assert "IUPACName" in calls[1]
 
 
 def test_cache_avoids_a_second_request(tmp_path: Path) -> None:
@@ -88,6 +91,7 @@ def test_enrich_fills_only_missing_properties(session: Session, tmp_path: Path) 
                 formula="C2H6O",
                 smiles="CCO",
                 inchi_key="LFQSCWFLJHTTHZ-UHFFFAOYSA-N",
+                iupac_name="ethanol",
             ),
             Molecule(cas="50-00-0", preferred_name="formaldehyde"),
         ]
@@ -113,6 +117,7 @@ def test_enrich_fills_only_missing_properties(session: Session, tmp_path: Path) 
     assert vanillin is not None
     assert vanillin.formula == "C8H8O3"
     assert vanillin.inchi_key == "MWOOGOJBHIARFG-UHFFFAOYSA-N"
+    assert vanillin.iupac_name == "4-hydroxy-3-methoxybenzaldehyde"
 
 
 def test_network_errors_do_not_abort_the_batch(session: Session, tmp_path: Path) -> None:
@@ -211,6 +216,7 @@ def test_empty_property_table_yields_a_bare_compound(tmp_path: Path) -> None:
 def test_refresh_replaces_a_stale_cache_entry(tmp_path: Path) -> None:
     stale = json.dumps(
         {
+            "version": CACHE_VERSION,
             "cid": 6428458,
             "properties": {"formula": "C10H10O2", "smiles": "COC(=O)/C=C\\C1=CC=CC=C1"},
         }
@@ -228,6 +234,21 @@ def test_refresh_replaces_a_stale_cache_entry(tmp_path: Path) -> None:
     refreshed = client.lookup("103-26-4", refresh=True)
     assert refreshed is not None and refreshed.cid == 1183
     assert len(calls) == 2
+
+
+def test_cache_written_by_an_older_version_is_refetched(tmp_path: Path) -> None:
+    """A cache that predates a new property must not answer for it."""
+    old = json.dumps({"cid": 1183, "properties": {"formula": "C8H8O3"}})
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    (cache / "121-33-5.json").write_text(old, encoding="utf-8")
+
+    calls: list[str] = []
+    compound = _client(tmp_path, calls).lookup("121-33-5")
+
+    assert len(calls) == 2  # cids + properties
+    assert compound is not None
+    assert compound.iupac_name == "4-hydroxy-3-methoxybenzaldehyde"
 
 
 def test_unspecified_properties_are_not_required(tmp_path: Path) -> None:

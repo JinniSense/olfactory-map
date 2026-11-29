@@ -176,6 +176,7 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 }
 .molecule-head h1 { margin-bottom: 6px; }
 .head-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.iupac { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
 details { margin-top: 10px; }
 summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 summary:hover { color: var(--ink); }

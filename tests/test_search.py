@@ -52,6 +52,14 @@ def test_free_text_search_covers_formula_and_smiles(client: TestClient) -> None:
     assert _search(client, "ccc1O") == [VANILLIN_CAS]
 
 
+def test_free_text_search_reaches_the_iupac_name(client: TestClient) -> None:
+    """A systematic name from a paper should find the molecule."""
+    _seed_identifiers(client)
+
+    assert _search(client, "4-hydroxy-3-methoxybenzaldehyde") == [VANILLIN_CAS]
+    assert _search(client, "4-HYDROXY-3-METHOXYBENZALDEHYDE") == [VANILLIN_CAS]
+
+
 def test_free_text_search_covers_inchikey_with_prefix(client: TestClient) -> None:
     _seed_identifiers(client)
 

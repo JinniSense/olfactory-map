@@ -66,6 +66,7 @@ class PropertyCoverage:
     formula: int
     smiles: int
     inchi_key: int
+    iupac_name: int
     complete: int
 
     @property
@@ -82,7 +83,7 @@ class AuditReport:
     descriptor_gaps: list[DescriptorGap] = field(default_factory=list)
     descriptor_gap_total: int = 0
     duplicate_registrations: list[DuplicateGroup] = field(default_factory=list)
-    coverage: PropertyCoverage = PropertyCoverage(0, 0, 0, 0, 0)
+    coverage: PropertyCoverage = PropertyCoverage(0, 0, 0, 0, 0, 0)
 
 
 def _unmatched(session: Session, limit: int) -> list[UnmatchedRecord]:
@@ -163,7 +164,8 @@ def _coverage(session: Session) -> PropertyCoverage:
             (
                 Molecule.formula.is_not(None)
                 & Molecule.smiles.is_not(None)
-                & Molecule.inchi_key.is_not(None),
+                & Molecule.inchi_key.is_not(None)
+                & Molecule.iupac_name.is_not(None),
                 1,
             ),
             else_=0,
@@ -175,15 +177,17 @@ def _coverage(session: Session) -> PropertyCoverage:
             func.count(Molecule.formula),
             func.count(Molecule.smiles),
             func.count(Molecule.inchi_key),
+            func.count(Molecule.iupac_name),
             complete_expr,
         )
     ).one()
-    total, formula, smiles, inchi_key, complete = row
+    total, formula, smiles, inchi_key, iupac_name, complete = row
     return PropertyCoverage(
         total=int(total or 0),
         formula=int(formula or 0),
         smiles=int(smiles or 0),
         inchi_key=int(inchi_key or 0),
+        iupac_name=int(iupac_name or 0),
         complete=int(complete or 0),
     )
 

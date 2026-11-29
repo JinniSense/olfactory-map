@@ -11,6 +11,7 @@
     {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
     {% if molecule.molecular_weight %}<span class="formula">{{ '%.2f'|format(molecule.molecular_weight) }} g/mol</span>{% endif %}
   </div>
+  {% if molecule.iupac_name %}<p class="iupac">{{ molecule.iupac_name }}</p>{% endif %}
   {% if molecule.inchi_key %}<p class="mono small">InChIKey {{ molecule.inchi_key }}</p>{% endif %}
   {% if molecule.smiles %}
   <details>

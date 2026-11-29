@@ -56,13 +56,34 @@ def test_audit_marks_complete_molecules(session: Session) -> None:
             formula="C8H8O3",
             smiles="COC1=C(C=CC(=C1)C=O)O",
             inchi_key="MWOOGOJBHIARFG-UHFFFAOYSA-N",
+            iupac_name="4-hydroxy-3-methoxybenzaldehyde",
         )
     )
     session.flush()
 
     coverage = audit(session).coverage
 
+    assert coverage.iupac_name == 1
     assert (coverage.total, coverage.complete, coverage.complete_ratio) == (1, 1, 1.0)
+
+
+def test_a_molecule_without_an_iupac_name_is_not_complete(session: Session) -> None:
+    """Every enriched property counts, or `enrich` would keep re-requesting."""
+    session.add(
+        Molecule(
+            cas="121-33-5",
+            preferred_name="vanillin",
+            formula="C8H8O3",
+            smiles="COC1=C(C=CC(=C1)C=O)O",
+            inchi_key="MWOOGOJBHIARFG-UHFFFAOYSA-N",
+        )
+    )
+    session.flush()
+
+    coverage = audit(session).coverage
+
+    assert coverage.iupac_name == 0
+    assert coverage.complete == 0
 
 
 def test_duplicate_registration_is_distinguished_from_a_real_ambiguity(session: Session) -> None:

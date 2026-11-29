@@ -37,7 +37,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m olfactory_map ingest zh_supplement data/zh_terms.csv
 .\.venv\Scripts\python.exe -m olfactory_map ingest sensor_csv data/enose_run.csv --sensor
 
-# 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey（带限速与本地缓存）
+# 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey / IUPAC 名（带限速与本地缓存）
 .\.venv\Scripts\python.exe -m olfactory_map enrich --limit 50
 
 # 覆盖率、对齐情况、词表缺口
@@ -156,12 +156,14 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
 | `fetch olfactionbase [--max-pages N] [--delay S] [--out PATH]` | 抓取 OlfactionBase 的 OR–气味物质对表 |
-| `enrich [--limit N] [--cas ...] [--cache-dir PATH]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey |
+| `enrich [--limit N] [--cas ...] [--cache-dir PATH] [--refresh]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey / IUPAC 名 |
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
 | `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
 | `merge [--dry-run] [--keep CAS --drop CAS ...]` | 把 InChIKey 相同的重复 CAS 合并为一个分子（其余 CAS 记为别名） |
 
 `enrich` 默认优先用 PubChem 的同义词查询（`compound/name/<CAS>`），失败再回退到 `RegistryID` 交叉引用 —— 后者存在少量错误的 CAS 关联（例如 103-26-4 被指向顺式异构体），需要时用 `--refresh` 忽略缓存重新解析。
+
+缓存带 `version` 字段：请求的字段增加时（例如加入 `IUPACName`）版本号随之提升，旧缓存条目会被自动重新抓取，而不是带着空字段继续复用。
 | `fit` | 对全部 `(传感器, 分子)` 组合重拟合响应曲线 |
 | `stats` | 打印分子数、对齐率、描述词与曲线统计 |
 | `serve [--host] [--port] [--reload]` | 启动 HTTP API |
@@ -182,6 +184,7 @@ merge                      → 13 组并入 720 个分子，13 个 CAS 记为别
 concept 检索               → floral=71、fruity=102、citrus=38、meaty=16（中文概念同结果）
 受体轴：OlfactionBase       → 862 对 → 154 个受体、862 条证据，全部对齐
 补充 enrich + merge         → 859 个分子，846 条属性完整（98%），16 个 CAS 别名
+补齐 IUPAC 名               → 846 条系统名（843 补全 + 3 已有，13 条 PubChem 无记录）
 ```
 
 这一轮暴露并修掉的三类真实问题：
@@ -242,7 +245,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 
 | 表 | 作用 |
 | --- | --- |
-| `molecules` | CAS 唯一主键的分子；名称、分子式、SMILES、InChIKey 等可从上游补齐 |
+| `molecules` | CAS 唯一主键的分子；名称、IUPAC 名、分子式、SMILES、InChIKey 等可从上游补齐 |
 | `molecule_cas_aliases` | 同一物质的其他 CAS 号（合并后的重复登记），按任一 CAS 均可查到该分子 |
 | `sources` / `source_records` | 上游来源与其原始行；`(source_id, external_id)` 唯一，`molecule_id` 为空即未对齐 |
 | `descriptor_concepts` / `descriptors` / `molecule_descriptors` | 语言无关概念 → 具体语言词条 → 分子关联（含来源与排序） |
@@ -443,6 +446,8 @@ tests/            单元测试与 fixture 导出样例
 - [x] Postgres 兼容：方言编译测试 + 全套测试可跑在真实 PG 上
 - [x] 真实 Postgres 16.16 实测：迁移 / 全量导入 / 审计 / 界面 / 149 项测试全部通过
 - [x] CI：GitHub Actions 加入 postgres service，双后端测试 + 迁移漂移检查 + wheel 数据校验
+- [x] 检索增强：`q` 覆盖 CAS／名称／InChIKey／分子式／SMILES／描述词，并按相关度排序
+- [x] IUPAC 名：PubChem 补全 846 条（与分子式同覆盖率），系统名可直接检索
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

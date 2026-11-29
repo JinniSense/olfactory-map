@@ -199,6 +199,7 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
             "molecule": {
                 "cas": molecule.cas,
                 "preferred_name": molecule.preferred_name,
+                "iupac_name": molecule.iupac_name,
                 "formula": molecule.formula,
                 "molecular_weight": molecule.molecular_weight,
                 "smiles": molecule.smiles,

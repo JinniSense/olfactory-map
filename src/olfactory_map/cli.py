@@ -171,6 +171,7 @@ def _format_audit(report: AuditReport) -> str:
     lines = [
         f"coverage: molecules={coverage.total} formula={coverage.formula} "
         f"smiles={coverage.smiles} inchi_key={coverage.inchi_key} "
+        f"iupac_name={coverage.iupac_name} "
         f"complete={coverage.complete} ({coverage.complete_ratio:.0%})",
         _section_header("unmatched records", len(report.unmatched), report.unmatched_total),
     ]
