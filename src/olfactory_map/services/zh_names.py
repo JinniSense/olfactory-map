@@ -616,6 +616,20 @@ def _propose_from(name: str | None, *, established_only: bool = False) -> ZhName
     return None
 
 
+def _tier(proposal: ZhNameProposal) -> str:
+    """Confidence describes how solid the *name* is, not the row's data quality.
+
+    An industry name is ``high`` wherever it was found; a single rule gives
+    ``medium``; a name stitched together from fragments is ``low``. Data problems
+    (a truncated or contradictory English name) belong in ``note`` -- mixing the
+    two made ``method`` and ``confidence`` disagree, so 人工拟定 with ``low`` looked
+    like a contradiction.
+    """
+    if proposal.origin == ESTABLISHED_ORIGIN:
+        return "high"
+    return proposal.confidence
+
+
 def propose_zh_name(
     preferred_name: str | None, iupac_name: str | None = None
 ) -> ZhNameProposal | None:
@@ -644,17 +658,20 @@ def propose_zh_name(
         elif _is_unsaturated(english) != _is_unsaturated(iupac):
             note = "英文名与结构不一致，按 IUPAC 取名"
         if note:
-            return ZhNameProposal(from_iupac.zh, from_iupac.origin, "low", note)
+            return ZhNameProposal(from_iupac.zh, from_iupac.origin, _tier(from_iupac), note)
 
     if from_english is not None:
-        confidence = from_english.confidence
+        confidence = _tier(from_english)
         if not english or _looks_truncated(english):
             confidence = "low"
         return ZhNameProposal(from_english.zh, from_english.origin, confidence)
 
     if from_iupac is not None:
-        # Only the systematic name was usable: always the weaker tier.
-        return ZhNameProposal(from_iupac.zh, from_iupac.origin, "low", "仅有 IUPAC 名可用")
+        # The English name was missing or unusable, so the systematic name carried
+        # the translation. The note says so; the tier still reflects the name.
+        return ZhNameProposal(
+            from_iupac.zh, from_iupac.origin, _tier(from_iupac), "仅有 IUPAC 名可用"
+        )
     return None
 
 
@@ -775,11 +792,30 @@ def _row_note(molecule: Molecule, proposal: ZhNameProposal | None) -> str:
     return "；".join(dict.fromkeys(notes))
 
 
-def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
-    """Write one row per molecule for proofreading; returns ``(rows, suggested)``.
+@dataclass(slots=True)
+class SheetSummary:
+    """Counts for the generated sheet, printed so nobody has to recount by hand."""
+
+    rows: int = 0
+    suggested: int = 0
+    high: int = 0
+    medium: int = 0
+    low: int = 0
+
+    def describe(self) -> str:
+        blank = self.rows - self.suggested
+        return (
+            f"rows={self.rows} suggested={self.suggested} "
+            f"high={self.high} medium={self.medium} low={self.low} blank={blank}"
+        )
+
+
+def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
+    """Write one row per molecule for proofreading.
 
     Sorted best proposal first, so the reviewer sees what is already solid before
-    the machine-derived tail.
+    the machine-derived tail. The returned counts are the only place these numbers
+    come from: they were hand-copied into the docs once and were wrong.
     """
     entries: list[tuple[str, Molecule, ZhNameProposal | None]] = []
     for molecule in session.scalars(select(Molecule)):
@@ -789,7 +825,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
     entries.sort(key=lambda item: (_CONFIDENCE_ORDER[item[0]], item[1].cas))
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    suggested = 0
+    summary = SheetSummary(rows=len(entries))
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         # Quote every field: spreadsheet import dialogs guess the separator, and an
         # unquoted space inside a name ("phenyl cyanide") is enough to split a row.
@@ -807,7 +843,14 @@ def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
             ]
         )
         for confidence, molecule, proposal in entries:
-            suggested += proposal is not None
+            if proposal is not None:
+                summary.suggested += 1
+                if confidence == "high":
+                    summary.high += 1
+                elif confidence == "medium":
+                    summary.medium += 1
+                elif confidence == "low":
+                    summary.low += 1
             writer.writerow(
                 [
                     molecule.cas,
@@ -820,4 +863,4 @@ def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
                     _row_note(molecule, proposal),
                 ]
             )
-    return len(entries), suggested
+    return summary

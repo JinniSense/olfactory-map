@@ -512,7 +512,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 检索增强：`q` 覆盖 CAS／名称／InChIKey／分子式／SMILES／描述词，并按相关度排序
 - [x] IUPAC 名：PubChem 补全 846 条（与分子式同覆盖率），系统名可直接检索
 - [x] 词表相似度：整类检索（`?category=`）+ `vocab-suggest` 提议缺口与近似重复（只提议，不自动合并）
-- [x] 中文名建议表：`zh-names` 生成 859 行待校稿，454 条有建议（149 通用名 / 305 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
+- [x] 中文名建议表：`zh-names` 生成 859 行待校稿，454 条有建议（148 通用名 / 306 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
 - [x] 中文名落地：`zh-names-import` 写入 `molecule_names`（不覆盖上游英文名，中文可检索，详情页并排显示）
 - [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词

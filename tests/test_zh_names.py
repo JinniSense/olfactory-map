@@ -66,12 +66,46 @@ def test_rings_are_read_from_known_pieces() -> None:
     assert proposal.confidence == "low"
 
 
-def test_a_systematic_name_from_the_iupac_field_is_flagged_as_weaker() -> None:
+def test_a_systematic_name_from_the_iupac_field_carries_a_note() -> None:
     proposal = propose_zh_name("some upstream label", "butan-1-ol")
 
     assert proposal is not None
     assert proposal.zh == "1-丁醇"
-    assert proposal.confidence == "low"
+    assert proposal.confidence == "medium"
+    assert "IUPAC" in proposal.note
+
+
+def test_an_industry_name_is_high_wherever_it_was_found() -> None:
+    """己酸 is an industry name whether it came from 'caproic acid' or the structure."""
+    from_english = propose_zh_name("caproic acid", "hexanoic acid")
+    from_iupac_only = propose_zh_name("111-14-8", "hexanoic acid")
+
+    assert from_english is not None and from_iupac_only is not None
+    assert (from_english.zh, from_english.confidence) == ("己酸", "high")
+    assert (from_iupac_only.zh, from_iupac_only.confidence) == ("己酸", "high")
+
+
+def test_confidence_never_contradicts_the_method_column(session, tmp_path) -> None:
+    """A reviewer reading 'method=人工拟定, confidence=low' sees a bug, not nuance."""
+    session.add_all(
+        [
+            Molecule(cas="121-33-5", preferred_name="vanillin"),
+            Molecule(cas="142-62-1", preferred_name="caproic acid", iupac_name="hexanoic acid"),
+            Molecule(cas="111-14-8", preferred_name="111-14-8", iupac_name="heptanoic acid"),
+            Molecule(cas="123-38-6", preferred_name="propanal"),
+            Molecule(cas="123-32-0", preferred_name="2,5-dimethylpyrazine"),
+        ]
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    rows = list(csv.DictReader(io.StringIO(sheet.read_text(encoding="utf-8-sig"))))
+
+    pairs = {(row["method"], row["confidence"]) for row in rows if row["method"]}
+    assert ("人工拟定", "low") not in pairs
+    assert ("人工拟定", "medium") not in pairs
+    assert ("规则推导", "high") not in pairs
 
 
 def test_unknown_structure_stays_unnamed() -> None:

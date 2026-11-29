@@ -399,8 +399,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.duplicates:
                 print(_format_near_duplicates(find_near_duplicate_terms(session), limit=args.limit))
         elif args.command == "zh-names":
-            written, named = write_zh_name_sheet(session, args.out)
-            print(f"wrote {written} rows -> {args.out} ({named}/{written} with a suggestion)")
+            sheet = write_zh_name_sheet(session, args.out)
+            print(f"wrote {args.out}: {sheet.describe()}")
             print("proofread the suggested_zh column; nothing is applied automatically")
         elif args.command == "zh-names-import":
             reviewed = import_review_sheet(
