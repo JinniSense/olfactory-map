@@ -1,0 +1,380 @@
+"""Server-rendered pages: search, molecule detail, receptors, vocabulary, status."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+from urllib.parse import urlencode
+
+from fastapi import APIRouter, HTTPException, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
+from sqlalchemy import func, select
+from sqlalchemy.orm import selectinload
+
+from ..api.deps import SessionDep
+from ..models import (
+    Descriptor,
+    DescriptorConcept,
+    Molecule,
+    MoleculeDescriptor,
+    Receptor,
+    ReceptorActivity,
+    Source,
+)
+from ..services.audit import audit
+from ..services.merge import resolve_cas
+from ..services.search import (
+    MoleculeFilter,
+    find_molecule_by_cas,
+    resolve_concept_ids,
+    search_molecules,
+)
+from ..services.stats import collect_stats
+
+TEMPLATES_DIR = Path(__file__).parent / "templates"
+STATIC_DIR = Path(__file__).parent / "static"
+templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+router = APIRouter(include_in_schema=False, tags=["ui"])
+
+PAGE_SIZE = 20
+
+
+def _page_url(request: Request, offset: int) -> str:
+    params = dict(request.query_params)
+    params["offset"] = str(offset)
+    return f"{request.url.path}?{urlencode(params)}"
+
+
+def _card(molecule: Molecule) -> dict[str, Any]:
+    zh = [
+        link.descriptor.text for link in molecule.descriptor_links if link.descriptor.lang == "zh"
+    ]
+    en = [
+        link.descriptor.text for link in molecule.descriptor_links if link.descriptor.lang == "en"
+    ]
+    return {
+        "cas": molecule.cas,
+        "preferred_name": molecule.preferred_name,
+        "formula": molecule.formula,
+        "descriptors_zh": list(dict.fromkeys(zh))[:6],
+        "descriptors_en": list(dict.fromkeys(en))[:6],
+        "source_slugs": sorted({r.source.slug for r in molecule.source_records if r.source}),
+        "receptor_count": len(molecule.receptor_activities),
+    }
+
+
+def _descriptor_groups(molecule: Molecule) -> list[dict[str, Any]]:
+    """One group per concept, holding the language variants that were recorded."""
+    groups: dict[str, dict[str, Any]] = {}
+    order: list[str] = []
+    for link in molecule.descriptor_links:
+        descriptor = link.descriptor
+        concept = descriptor.concept
+        key = concept.slug if concept else "—"
+        group = groups.get(key)
+        if group is None:
+            group = {
+                "concept": concept.slug if concept else None,
+                "category": concept.category if concept else None,
+                "entries": {},
+            }
+            groups[key] = group
+            order.append(key)
+        entry = group["entries"].setdefault(
+            (descriptor.lang, descriptor.text),
+            {"lang": descriptor.lang, "text": descriptor.text, "sources": set()},
+        )
+        if link.source is not None:
+            entry["sources"].add(link.source.slug)
+
+    result: list[dict[str, Any]] = []
+    for key in order:
+        group = groups[key]
+        entries = list(group["entries"].values())
+        entries.sort(key=lambda entry: (entry["lang"] != "zh", entry["text"]))
+        for entry in entries:
+            entry["sources"] = sorted(entry["sources"])
+        result.append({**group, "entries": entries})
+    return result
+
+
+def _concept_label(session: SessionDep, term: str) -> str | None:
+    concept_ids = resolve_concept_ids(session, term)
+    if not concept_ids:
+        return None
+    concept = session.scalar(
+        select(DescriptorConcept).where(DescriptorConcept.id == concept_ids[0])
+    )
+    if concept is None:
+        return None
+    return f"{concept.category or concept.slug} ({concept.slug})"
+
+
+@router.get("/", response_class=HTMLResponse, name="search_page")
+def search_page(
+    request: Request,
+    session: SessionDep,
+    q: str | None = None,
+    concept: str | None = None,
+    descriptor: str | None = None,
+    lang: str | None = None,
+    source: str | None = None,
+    offset: int = 0,
+) -> HTMLResponse:
+    flt = MoleculeFilter(
+        q=q or None,
+        concept=concept or None,
+        descriptor=descriptor or None,
+        lang=lang or None,
+        source=source or None,
+        limit=PAGE_SIZE,
+        offset=max(offset, 0),
+    )
+    molecules, total = search_molecules(session, flt)
+
+    return templates.TemplateResponse(
+        request,
+        "index.html",
+        {
+            "items": [_card(molecule) for molecule in molecules],
+            "total": total,
+            "query": {
+                "q": q,
+                "concept": concept,
+                "descriptor": descriptor,
+                "lang": lang,
+                "source": source,
+                "offset": flt.offset,
+            },
+            "concepts": session.scalars(
+                select(DescriptorConcept).order_by(
+                    DescriptorConcept.category, DescriptorConcept.slug
+                )
+            ).all(),
+            "sources": [
+                {"slug": row.slug, "name": row.name}
+                for row in session.scalars(select(Source).order_by(Source.slug))
+            ],
+            "concept_label": _concept_label(session, concept) if concept else None,
+            "prev_url": _page_url(request, max(flt.offset - PAGE_SIZE, 0)) if flt.offset else None,
+            "next_url": (
+                _page_url(request, flt.offset + PAGE_SIZE)
+                if flt.offset + PAGE_SIZE < total
+                else None
+            ),
+        },
+    )
+
+
+@router.get("/molecules/{cas}", response_class=HTMLResponse, name="molecule_page")
+def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLResponse:
+    resolved = resolve_cas(session, cas.strip())
+    if resolved is None:
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+    molecule = find_molecule_by_cas(session, resolved.cas)
+    if molecule is None:  # pragma: no cover - resolve_cas just found it
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+
+    return templates.TemplateResponse(
+        request,
+        "molecule.html",
+        {
+            "molecule": {
+                "cas": molecule.cas,
+                "preferred_name": molecule.preferred_name,
+                "formula": molecule.formula,
+                "molecular_weight": molecule.molecular_weight,
+                "smiles": molecule.smiles,
+                "inchi_key": molecule.inchi_key,
+                "cas_aliases": sorted(alias.cas for alias in molecule.cas_aliases),
+                "external_refs": [
+                    {
+                        "source": record.source.slug if record.source else "?",
+                        "external_id": record.external_id,
+                        "match_method": record.match_method,
+                        "raw_name": record.raw_name,
+                    }
+                    for record in molecule.source_records
+                ],
+                "receptor_activities": [
+                    {
+                        "symbol": activity.receptor.symbol,
+                        "family": activity.receptor.family,
+                        "species": activity.receptor.species,
+                        "assay": activity.assay,
+                        "ec50_um": activity.ec50_um,
+                        "source": activity.source.slug if activity.source else None,
+                    }
+                    for activity in molecule.receptor_activities
+                ],
+                "sensor_curves": [
+                    {
+                        "device": curve.sensor.device,
+                        "channel": curve.sensor.channel,
+                        "sensor_type": curve.sensor.sensor_type,
+                        "model": curve.model,
+                        "a": curve.params.get("a"),
+                        "b": curve.params.get("b"),
+                        "r2": curve.r2,
+                        "n_points": curve.n_points,
+                    }
+                    for curve in molecule.sensor_curves
+                ],
+            },
+            "descriptor_groups": _descriptor_groups(molecule),
+        },
+    )
+
+
+@router.get("/receptors", response_class=HTMLResponse, name="receptors_page")
+def receptors_page(
+    request: Request,
+    session: SessionDep,
+    q: str | None = None,
+    species: str | None = None,
+) -> HTMLResponse:
+    counts = dict(
+        session.execute(
+            select(ReceptorActivity.receptor_id, func.count(ReceptorActivity.id)).group_by(
+                ReceptorActivity.receptor_id
+            )
+        ).all()
+    )
+    stmt = select(Receptor).order_by(Receptor.symbol)
+    if q:
+        stmt = stmt.where(Receptor.symbol.ilike(f"%{q.strip()}%"))
+    if species:
+        stmt = stmt.where(Receptor.species == species)
+    rows = [
+        {
+            "symbol": receptor.symbol,
+            "family": receptor.family,
+            "species": receptor.species,
+            "activities": int(counts.get(receptor.id, 0)),
+        }
+        for receptor in session.scalars(stmt)
+    ]
+    all_species = sorted(
+        {row for row in session.scalars(select(Receptor.species).distinct()) if row}
+    )
+    return templates.TemplateResponse(
+        request,
+        "receptors.html",
+        {"receptors": rows, "query": {"q": q, "species": species}, "species": all_species},
+    )
+
+
+@router.get("/receptors/{symbol}", response_class=HTMLResponse, name="receptor_page")
+def receptor_page(request: Request, symbol: str, session: SessionDep) -> HTMLResponse:
+    receptor = session.scalar(select(Receptor).where(Receptor.symbol == symbol))
+    if receptor is None:
+        raise HTTPException(status_code=404, detail=f"receptor '{symbol}' not found")
+
+    rows = session.execute(
+        select(ReceptorActivity, Molecule)
+        .join(Molecule, Molecule.id == ReceptorActivity.molecule_id)
+        .where(ReceptorActivity.receptor_id == receptor.id)
+        .order_by(Molecule.preferred_name)
+    ).all()
+    molecules = [
+        {
+            "cas": molecule.cas,
+            "preferred_name": molecule.preferred_name,
+            "formula": molecule.formula,
+            "assay": activity.assay,
+            "ec50_um": activity.ec50_um,
+        }
+        for activity, molecule in rows
+    ]
+    return templates.TemplateResponse(
+        request,
+        "receptor.html",
+        {
+            "receptor": {
+                "symbol": receptor.symbol,
+                "family": receptor.family,
+                "species": receptor.species,
+                "name": receptor.name,
+            },
+            "molecules": molecules,
+        },
+    )
+
+
+@router.get("/vocabulary", response_class=HTMLResponse, name="vocabulary_page")
+def vocabulary_page(request: Request, session: SessionDep) -> HTMLResponse:
+    concepts = session.scalars(
+        select(DescriptorConcept)
+        .options(selectinload(DescriptorConcept.descriptors))
+        .order_by(DescriptorConcept.category, DescriptorConcept.slug)
+    ).all()
+    usage = dict(
+        session.execute(
+            select(
+                Descriptor.concept_id,
+                func.count(func.distinct(MoleculeDescriptor.molecule_id)),
+            )
+            .join(MoleculeDescriptor, MoleculeDescriptor.descriptor_id == Descriptor.id)
+            .where(Descriptor.concept_id.is_not(None))
+            .group_by(Descriptor.concept_id)
+        ).all()
+    )
+    rows: list[dict[str, Any]] = []
+    alias_count = 0
+    for concept in concepts:
+        zh = sorted(
+            descriptor.text for descriptor in concept.descriptors if descriptor.lang == "zh"
+        )
+        en = sorted(
+            descriptor.text for descriptor in concept.descriptors if descriptor.lang == "en"
+        )
+        alias_count += len(zh) + len(en)
+        rows.append(
+            {
+                "slug": concept.slug,
+                "category": concept.category,
+                "zh": zh,
+                "en": en,
+                "molecule_count": int(usage.get(concept.id, 0)),
+            }
+        )
+    return templates.TemplateResponse(
+        request,
+        "vocabulary.html",
+        {"concepts": rows, "alias_count": alias_count},
+    )
+
+
+@router.get("/status", response_class=HTMLResponse, name="status_page")
+def status_page(request: Request, session: SessionDep) -> HTMLResponse:
+    stats = collect_stats(session)
+    report = audit(session, limit=5)
+    return templates.TemplateResponse(
+        request,
+        "status.html",
+        {
+            "stats": {
+                "molecules": stats.molecules,
+                "cas_aliases": stats.cas_aliases,
+                "descriptors": stats.descriptors,
+                "concepts": stats.concepts,
+                "receptors": stats.receptors,
+                "receptor_activities": stats.receptor_activities,
+                "sensor_points": stats.sensor_points,
+                "coverage_ratio": report.coverage.complete_ratio,
+                "sources": [
+                    {
+                        "slug": source.slug,
+                        "name": source.name,
+                        "records": source.records,
+                        "matched": source.matched,
+                        "unmatched": source.unmatched,
+                    }
+                    for source in stats.sources
+                ],
+            },
+            "report": report,
+        },
+    )

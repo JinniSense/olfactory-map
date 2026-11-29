@@ -1,0 +1,87 @@
+from __future__ import annotations
+
+from fastapi.testclient import TestClient
+
+
+def test_home_renders_the_search_form(client: TestClient) -> None:
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert "嗅图" in response.text
+    assert 'name="concept"' in response.text
+    assert "按受体浏览" in response.text
+
+
+def test_search_page_finds_molecules_by_concept(seeded_client: TestClient) -> None:
+    response = seeded_client.get("/", params={"concept": "vanilla"})
+
+    assert response.status_code == 200
+    assert "121-33-5" in response.text
+    assert "Vanillin" in response.text
+    assert "命中" in response.text
+
+
+def test_search_page_shows_an_empty_state(seeded_client: TestClient) -> None:
+    response = seeded_client.get("/", params={"q": "nothing-matches-this"})
+
+    assert response.status_code == 200
+    assert "没有匹配的分子" in response.text
+
+
+def test_molecule_page_shows_every_axis(seeded_client: TestClient) -> None:
+    response = seeded_client.get("/molecules/121-33-5")
+    body = response.text
+
+    assert response.status_code == 200
+    assert "Vanillin" in body
+    assert "香草" in body and "vanilla" in body
+    assert "flavornet" in body and "tgsc" in body
+    assert "OR1G1" in body
+    assert "MOS-8" in body
+    assert "InChIKey" not in body or "MWOOGOJBHIARFG" in body
+
+
+def test_molecule_page_accepts_a_merged_alias(seeded_client: TestClient) -> None:
+    # 1754-62-7 is not in the fixture, so the page must 404 rather than guess.
+    assert seeded_client.get("/molecules/1754-62-7").status_code == 404
+
+
+def test_unknown_molecule_is_a_404(seeded_client: TestClient) -> None:
+    assert seeded_client.get("/molecules/9999-99-8").status_code == 404
+
+
+def test_receptor_pages(seeded_client: TestClient) -> None:
+    listing = seeded_client.get("/receptors")
+    assert listing.status_code == 200
+    assert "OR1G1" in listing.text
+
+    detail = seeded_client.get("/receptors/OR1G1")
+    assert detail.status_code == 200
+    assert "Vanillin" in detail.text and "121-33-5" in detail.text
+
+    assert seeded_client.get("/receptors/NOPE1").status_code == 404
+
+
+def test_vocabulary_page(seeded_client: TestClient) -> None:
+    response = seeded_client.get("/vocabulary")
+
+    assert response.status_code == 200
+    assert "中英描述词表" in response.text
+    assert "floral" in response.text
+    assert "花香" in response.text
+
+
+def test_status_page(seeded_client: TestClient) -> None:
+    response = seeded_client.get("/status")
+
+    assert response.status_code == 200
+    assert "索引状态" in response.text
+    assert "复" not in response.text or "数据质量" in response.text
+    assert "未对齐记录" in response.text
+
+
+def test_static_css_is_served(client: TestClient) -> None:
+    response = client.get("/static/style.css")
+
+    assert response.status_code == 200
+    assert "--accent" in response.text

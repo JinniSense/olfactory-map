@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}嗅图 · Olfactory Map{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('search_page') }}">嗅图 <span>Olfactory Map</span></a>
+  <nav>
+    <a href="{{ url_for('search_page') }}">检索</a>
+    <a href="{{ url_for('receptors_page') }}">受体</a>
+    <a href="{{ url_for('vocabulary_page') }}">词表</a>
+    <a href="{{ url_for('status_page') }}">状态</a>
+    <a href="/docs" target="_blank" rel="noreferrer">API</a>
+  </nav>
+</header>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  跨库气味索引与规范化层 · 数据按 CAS 对齐，不镜像上游库
+</footer>
+</body>
+</html>

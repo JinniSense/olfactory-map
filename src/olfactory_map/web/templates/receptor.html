@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ receptor.symbol }} · 嗅图{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('receptors_page') }}">← 全部受体</a></p>
+
+<header class="molecule-head">
+  <h1>{{ receptor.symbol }}</h1>
+  <div class="head-meta">
+    <span class="tag">{{ receptor.family or '—' }}</span>
+    <span class="tag">{{ receptor.species }}</span>
+    <span class="tag accent">{{ molecules|length }} 个气味分子</span>
+  </div>
+  {% if receptor.name %}<p class="mono small">{{ receptor.name }}</p>{% endif %}
+</header>
+
+<section class="panel">
+  <h2>响应的分子</h2>
+  {% if molecules %}
+  <table class="table">
+    <thead><tr><th>分子</th><th>CAS</th><th>分子式</th><th>实验</th><th>EC50 (µM)</th></tr></thead>
+    <tbody>
+    {% for molecule in molecules %}
+      <tr>
+        <td><a href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.preferred_name }}</a></td>
+        <td class="mono">{{ molecule.cas }}</td>
+        <td>{{ molecule.formula or '—' }}</td>
+        <td>{{ molecule.assay }}</td>
+        <td>{{ '%.3g'|format(molecule.ec50_um) if molecule.ec50_um else '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">暂无记录。</p>
+  {% endif %}
+</section>
+{% endblock %}

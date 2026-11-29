@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}嗅图 · 检索{% endblock %}
+{% block content %}
+<form class="search" method="get" action="{{ url_for('search_page') }}">
+  <input type="search" name="q" value="{{ query.q or '' }}" placeholder="CAS 号、名称，或 IUPAC 片段" aria-label="检索">
+  <select name="concept" aria-label="气味概念">
+    <option value="">全部概念</option>
+    {% for concept in concepts %}
+      <option value="{{ concept.slug }}" {% if query.concept == concept.slug %}selected{% endif %}>
+        {{ concept.category or concept.slug }} · {{ concept.slug }}
+      </option>
+    {% endfor %}
+  </select>
+  <select name="lang" aria-label="语言">
+    <option value="">中英不限</option>
+    <option value="zh" {% if query.lang == 'zh' %}selected{% endif %}>中文</option>
+    <option value="en" {% if query.lang == 'en' %}selected{% endif %}>英文</option>
+  </select>
+  <select name="source" aria-label="来源">
+    <option value="">全部来源</option>
+    {% for item in sources %}
+      <option value="{{ item.slug }}" {% if query.source == item.slug %}selected{% endif %}>{{ item.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">检索</button>
+</form>
+
+<p class="meta">
+  命中 <strong>{{ total }}</strong> 个分子
+  {% if concept_label %}· 概念 <strong>{{ concept_label }}</strong>{% endif %}
+  {% if query.descriptor %}· 描述词 <strong>{{ query.descriptor }}</strong>{% endif %}
+  {% if query.q %}· 关键词 <strong>{{ query.q }}</strong>{% endif %}
+</p>
+
+{% if items %}
+<ul class="cards">
+  {% for molecule in items %}
+  <li class="card">
+    <div class="card-head">
+      <a class="name" href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.preferred_name }}</a>
+      <code class="cas">{{ molecule.cas }}</code>
+      {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
+    </div>
+    {% if molecule.descriptors_zh or molecule.descriptors_en %}
+    <div class="chips">
+      {% for text in molecule.descriptors_zh %}<span class="chip zh">{{ text }}</span>{% endfor %}
+      {% for text in molecule.descriptors_en %}<span class="chip en">{{ text }}</span>{% endfor %}
+    </div>
+    {% endif %}
+    <div class="tags">
+      {% for slug in molecule.source_slugs %}<span class="tag">{{ slug }}</span>{% endfor %}
+      {% if molecule.receptor_count %}<span class="tag accent">{{ molecule.receptor_count }} 个受体</span>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+
+<nav class="pager">
+  <span>{% if prev_url %}<a href="{{ prev_url }}">← 上一页</a>{% endif %}</span>
+  <span class="meta small">第 {{ query.offset + 1 }}–{{ [query.offset + items|length, total]|min }} 条，共 {{ total }} 条</span>
+  <span>{% if next_url %}<a href="{{ next_url }}">下一页 →</a>{% endif %}</span>
+</nav>
+{% elif query.q or query.concept or query.descriptor %}
+<p class="empty">没有匹配的分子。试试换个描述词，或到 <a href="{{ url_for('vocabulary_page') }}">词表</a> 看看有哪些概念。</p>
+{% else %}
+<p class="empty">
+  按 CAS 号、名称或气味概念开始检索，也可以
+  <a href="{{ url_for('receptors_page') }}">按受体浏览</a>。例如
+  <a href="{{ url_for('search_page') }}?q=121-33-5">121-33-5</a>、
+  <a href="{{ url_for('search_page') }}?concept=floral">floral（花香）</a>、
+  <a href="{{ url_for('search_page') }}?concept=meaty">meaty（肉香）</a>。
+</p>
+{% endif %}
+{% endblock %}

@@ -44,9 +44,19 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m olfactory_map stats
 .\.venv\Scripts\python.exe -m olfactory_map audit
 
-# 启动 API（OpenAPI 文档在 /docs）
+# 启动 API 与检索界面（OpenAPI 文档在 /docs，界面在 /）
 .\.venv\Scripts\python.exe -m olfactory_map serve --port 8000
 ```
+
+打开 <http://127.0.0.1:8000/> 就是检索界面：
+
+| 页面 | 作用 |
+| --- | --- |
+| `/` | 按 CAS／名称检索，或按气味概念筛选（`?concept=花香`），可分页 |
+| `/molecules/{cas}` | 分子详情：中英描述词（按概念分组）、上游来源、受体证据、传感器曲线；合并过的 CAS 也能打开 |
+| `/receptors` · `/receptors/{symbol}` | 按受体浏览，`OR1G1` 这类受体点进去就是它响应的分子列表 |
+| `/vocabulary` | 中英词表与每个概念的覆盖分子数 |
+| `/status` | 索引规模、来源覆盖率、四项数据质量检查 |
 
 也可以直接用控制台脚本 `olfactory-map <command>`（安装后进入 PATH）。
 
@@ -292,8 +302,9 @@ butanol,flavornet,78-92-2,2-butanol
 
 ```text
 src/olfactory_map/
-  api/            FastAPI 应用、路由、响应模型
-  ingest/         上游适配器、Flavornet 抓取、PubChem 补全、同名裁定 + CAS 对齐导入管线
+  api/            FastAPI 应用、JSON 路由、响应模型
+  web/            服务端渲染的检索界面（Jinja2 模板 + 一份 CSS，无构建步骤）
+  ingest/         上游适配器、Flavornet/OlfactionBase 抓取、PubChem 补全、同名裁定 + CAS 对齐导入管线
   services/       CAS 校验、描述词规范化、词表、曲线拟合、检索、统计、审计
   models.py       SQLAlchemy 模型（全部表定义）
   db.py           引擎/会话
@@ -312,6 +323,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 概念检索（`?concept=`）：`花香` 与 `floral` 命中同一批分子
 - [x] 受体活性数据源适配：OlfactionBase OR–气味物质对（862 对 / 154 受体）
 - [ ] 受体剂量数据（EC50）：OlfactionBase 只给结合证据，需另找带剂量表的来源
+- [x] 前端检索界面：服务端渲染（Jinja2），按概念/受体/CAS 检索，详情展示三条轴
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
 - [ ] 引入 Alembic 迁移，替代 `create_all`
 - [ ] 前端检索界面（按描述词反查分子、按分子看曲线）

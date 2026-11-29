@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ molecule.preferred_name }} · {{ molecule.cas }}{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('search_page') }}">← 返回检索</a></p>
+
+<header class="molecule-head">
+  <h1>{{ molecule.preferred_name }}</h1>
+  <div class="head-meta">
+    <code class="cas big">{{ molecule.cas }}</code>
+    {% for alias in molecule.cas_aliases %}<code class="cas alias" title="合并的重复登记">{{ alias }}</code>{% endfor %}
+    {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
+    {% if molecule.molecular_weight %}<span class="formula">{{ '%.2f'|format(molecule.molecular_weight) }} g/mol</span>{% endif %}
+  </div>
+  {% if molecule.inchi_key %}<p class="mono small">InChIKey {{ molecule.inchi_key }}</p>{% endif %}
+  {% if molecule.smiles %}
+  <details>
+    <summary>SMILES</summary>
+    <p class="mono small">{{ molecule.smiles }}</p>
+  </details>
+  {% endif %}
+</header>
+
+<div class="grid">
+  <section class="panel">
+    <h2>中英描述词</h2>
+    {% if descriptor_groups %}
+      {% for group in descriptor_groups %}
+      <div class="descriptor-group">
+        <div class="group-title">
+          <span class="chip concept">{{ group.category or group.concept or '未归类' }}</span>
+          <span class="mono small">{{ group.concept or '—' }}</span>
+        </div>
+        <div class="chips">
+          {% for entry in group.entries %}
+          <span class="chip {{ entry.lang }}" title="{{ entry.sources|join(', ') }}">{{ entry.text }}</span>
+          {% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="empty">还没有描述词。</p>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>上游来源</h2>
+    {% if molecule.external_refs %}
+    <table class="table">
+      <thead><tr><th>来源</th><th>外部 ID</th><th>对齐方式</th><th>原始行</th></tr></thead>
+      <tbody>
+      {% for ref in molecule.external_refs %}
+        <tr>
+          <td>{{ ref.source }}</td>
+          <td class="mono">{{ ref.external_id }}</td>
+          <td><span class="tag">{{ ref.match_method }}</span></td>
+          <td>{{ ref.raw_name or '—' }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <p class="empty">没有上游记录。</p>
+    {% endif %}
+  </section>
+</div>
+
+<section class="panel">
+  <h2>受体证据 <span class="count">{{ molecule.receptor_activities|length }}</span></h2>
+  {% if molecule.receptor_activities %}
+  <table class="table">
+    <thead><tr><th>受体</th><th>家族</th><th>物种</th><th>实验</th><th>EC50 (µM)</th><th>来源</th></tr></thead>
+    <tbody>
+    {% for activity in molecule.receptor_activities %}
+      <tr>
+        <td><a href="{{ url_for('receptor_page', symbol=activity.symbol) }}">{{ activity.symbol }}</a></td>
+        <td>{{ activity.family or '—' }}</td>
+        <td>{{ activity.species }}</td>
+        <td>{{ activity.assay }}</td>
+        <td>{{ '%.3g'|format(activity.ec50_um) if activity.ec50_um else '—' }}</td>
+        <td>{{ activity.source or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">暂无受体数据。</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <h2>传感器响应 <span class="count">{{ molecule.sensor_curves|length }}</span></h2>
+  {% if molecule.sensor_curves %}
+  <table class="table">
+    <thead><tr><th>仪器</th><th>通道</th><th>模型</th><th>参数</th><th>R²</th><th>点数</th></tr></thead>
+    <tbody>
+    {% for curve in molecule.sensor_curves %}
+      <tr>
+        <td>{{ curve.device }}</td>
+        <td>{{ curve.channel }} <span class="tag">{{ curve.sensor_type }}</span></td>
+        <td>{{ curve.model }}</td>
+        <td class="mono small">a={{ '%.4g'|format(curve.a) }}, b={{ '%.4g'|format(curve.b) }}</td>
+        <td>{{ '%.4f'|format(curve.r2) }}</td>
+        <td>{{ curve.n_points }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">暂无传感器数据（等待实验记录）。</p>
+  {% endif %}
+</section>
+{% endblock %}

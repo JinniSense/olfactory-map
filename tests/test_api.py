@@ -1,36 +1,13 @@
 from __future__ import annotations
 
-from pathlib import Path
-
 import pytest
 from fastapi.testclient import TestClient
 
 from olfactory_map.db import session_scope
-from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.olfactionbase_pairs import RawReceptorPair
 from olfactory_map.ingest.pipeline import Ingestor
 from olfactory_map.models import Molecule
 from olfactory_map.services.merge import merge_molecules
-
-
-@pytest.fixture()
-def seeded_client(client: TestClient, data_dir: Path) -> TestClient:
-    with session_scope(client.app.state.session_factory) as session:  # type: ignore[attr-defined]
-        ingestor = Ingestor(session)
-        for source, filename in (
-            ("flavornet", "flavornet_sample.tsv"),
-            ("tgsc", "tgsc_sample.csv"),
-            ("zh_supplement", "zh_sample.csv"),
-        ):
-            ingestor.ingest(
-                get_adapter(source).parse((data_dir / filename).read_text(encoding="utf-8"))
-            )
-        ingestor.ingest_sensor_points(
-            get_adapter("sensor_csv").parse_sensor_points(
-                (data_dir / "sensor_sample.csv").read_text(encoding="utf-8")
-            )
-        )
-    return client
 
 
 def test_health(client: TestClient) -> None:
@@ -252,6 +229,7 @@ def test_stats_and_sources(seeded_client: TestClient) -> None:
     alignment = seeded_client.get("/api/v1/stats/alignment").json()
     assert {entry["slug"]: (entry["matched"], entry["records"]) for entry in alignment} == {
         "flavornet": (3, 3),
+        "olfactionbase": (1, 1),
         "sensor_csv": (3, 3),
         "tgsc": (2, 3),
         "zh_supplement": (2, 2),
@@ -263,6 +241,7 @@ def test_stats_and_sources(seeded_client: TestClient) -> None:
         "tgsc",
         "zh_supplement",
         "sensor_csv",
+        "olfactionbase",
     }
 
     available = seeded_client.get("/api/v1/sources/available").json()

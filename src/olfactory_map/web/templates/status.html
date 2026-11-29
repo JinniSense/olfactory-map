@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}状态 · 嗅图{% endblock %}
+{% block content %}
+<h1>索引状态</h1>
+
+<div class="stat-grid">
+  <div class="stat"><span class="value">{{ stats.molecules }}</span><span class="label">分子</span></div>
+  <div class="stat"><span class="value">{{ stats.cas_aliases }}</span><span class="label">CAS 别名</span></div>
+  <div class="stat"><span class="value">{{ stats.descriptors }}</span><span class="label">描述词</span></div>
+  <div class="stat"><span class="value">{{ stats.concepts }}</span><span class="label">概念</span></div>
+  <div class="stat"><span class="value">{{ stats.receptors }}</span><span class="label">受体</span></div>
+  <div class="stat"><span class="value">{{ stats.receptor_activities }}</span><span class="label">受体证据</span></div>
+  <div class="stat"><span class="value">{{ stats.sensor_points }}</span><span class="label">传感器点</span></div>
+  <div class="stat"><span class="value">{{ '%.0f%%'|format(stats.coverage_ratio * 100) }}</span><span class="label">属性完整度</span></div>
+</div>
+
+<section class="panel">
+  <h2>来源覆盖</h2>
+  <table class="table">
+    <thead><tr><th>来源</th><th>贡献行数</th><th>已对齐</th><th>未对齐</th></tr></thead>
+    <tbody>
+    {% for source in stats.sources %}
+      <tr>
+        <td>{{ source.name }} <span class="mono small">{{ source.slug }}</span></td>
+        <td>{{ source.records }}</td>
+        <td>{{ source.matched }}</td>
+        <td class="{{ 'warn' if source.unmatched }}">{{ source.unmatched }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>数据质量</h2>
+  <ul class="checks">
+    <li class="{{ 'ok' if not report.unmatched_total else 'warn' }}">未对齐记录：{{ report.unmatched_total }}</li>
+    <li class="{{ 'ok' if not report.name_conflict_total else 'warn' }}">同名歧义：{{ report.name_conflict_total }}</li>
+    <li class="{{ 'ok' if not report.descriptor_gap_total else 'warn' }}">未归类描述词：{{ report.descriptor_gap_total }}</li>
+    <li class="{{ 'ok' if not report.duplicate_registrations else 'warn' }}">重复 CAS 登记：{{ report.duplicate_registrations|length }}</li>
+  </ul>
+  <p class="meta small">用 <code>olfactory-map audit</code> 查看明细，<code>conflicts --write</code> 导出待裁定表。</p>
+</section>
+{% endblock %}

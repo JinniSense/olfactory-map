@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import Engine
 
 from .. import __version__
@@ -10,6 +11,8 @@ from ..config import Settings, get_settings
 from ..db import create_db_engine, create_session_factory, init_db, session_scope
 from ..ingest.resolutions import seed_resolutions
 from ..services.vocabulary import seed_vocabulary
+from ..web.routes import STATIC_DIR
+from ..web.routes import router as web_router
 from .routes import api_router
 
 DESCRIPTION = """
@@ -50,4 +53,6 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         return {"status": "ok", "version": __version__}
 
     app.include_router(api_router, prefix=settings.api_prefix)
+    app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+    app.include_router(web_router)
     return app
