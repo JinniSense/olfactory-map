@@ -35,8 +35,16 @@ def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
 
 
 def test_bornyl_esters_read_as_acid_plus_borneol() -> None:
-    """丁酸龙脑酯, not 丁酸龙脑基酯: the trade-ester rule drops the 基."""
-    assert propose_zh_name("bornyl butyrate").zh == "丁酸龙脑酯"
+    """丁酸龙脑酯, not 丁酸龙脑基酯: the trade-ester rule drops the 基.
+
+    This name is composed by the rule rather than copied from a catalogue, so it
+    must not claim the confidence an attested trade name gets.
+    """
+    proposal = propose_zh_name("bornyl butyrate")
+    assert proposal is not None
+    assert proposal.zh == "丁酸龙脑酯"
+    assert proposal.origin == RULE_ORIGIN
+    assert proposal.confidence == "medium"
     assert propose_zh_name("isobornyl formate").zh == "甲酸异龙脑酯"
     assert propose_zh_name("bornyl isovalerate").zh == "异戊酸龙脑酯"
 

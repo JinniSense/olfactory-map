@@ -66,9 +66,6 @@ ESTABLISHED: dict[str, str] = {
     "phenylethanal": "苯乙醛",
     "hydrocinnamic alcohol": "3-苯丙醇",
     "eudesmol": "桉叶醇",
-    "bornyl butyrate": "丁酸龙脑酯",
-    # Hxchem files the same ester as 冰片基丁酸酯 (冰片 = 龙脑, 基 = -yl).
-    # ESTABLISHED_ALIASES carries that spelling; see below.
     "styrene": "苯乙烯",
     "phenyl cyanide": "苯甲腈",
     "benzonitrile": "苯甲腈",
@@ -280,8 +277,6 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "guaiene": ("愈创烯",),
     # 紫罗兰酮 is the formal spelling; these are the other two in circulation.
     "ionone": ("紫罗酮", "香堇酮"),
-    # 冰片 is the everyday name for 龙脑, so catalogues write this ester both ways.
-    "bornyl butyrate": ("冰片基丁酸酯", "丁酸冰片酯"),
 }
 
 _CHAINS = {
@@ -723,6 +718,10 @@ _CAS_ALIASES: dict[str, tuple[str, ...]] = {
     "123123-38-6": ("桉叶醇",),
     # ChemicalBook lists 甲位紫罗兰酮 (alpha-position) beside the trade name.
     "127-41-3": ("甲位紫罗兰酮",),
+    # 冰片 is the everyday name for 龙脑, so Hxchem files this ester as
+    # 冰片基丁酸酯. The row's own name comes from the rule (丁酸 + 龙脑 + 酯),
+    # not from a catalogue, so the alternative spellings live here by CAS.
+    "13109-70-1": ("冰片基丁酸酯", "丁酸冰片酯"),
 }
 
 
