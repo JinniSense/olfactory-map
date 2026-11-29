@@ -34,6 +34,12 @@ def data_dir() -> Path:
     return DATA_DIR
 
 
+@pytest.fixture(scope="session")
+def backend_name() -> str:
+    """Which backend the suite runs against: ``sqlite`` or ``postgresql``."""
+    return "postgresql" if POSTGRES_TEST_URL else "sqlite"
+
+
 def _new_engine() -> Engine:
     return (
         create_db_engine(POSTGRES_TEST_URL)

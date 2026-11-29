@@ -369,11 +369,15 @@ butanol,flavornet,78-92-2,2-butanol
 ## 开发
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest          # 测试（默认 SQLite）
+.\.venv\Scripts\pytest.exe                    # 测试（默认 SQLite；与 CI 相同的入口）
 .\.venv\Scripts\python.exe -m ruff check .    # 静态检查
 .\.venv\Scripts\python.exe -m ruff format .   # 格式化
 .\.venv\Scripts\python.exe -m mypy            # 类型检查
 ```
+
+> 用 `pytest` 入口而不是 `python -m pytest`：后者会把当前目录塞进 `sys.path`，
+> 于是 `from tests.conftest import ...` 这类跨模块引用在本地能过、在 CI 上直接
+> `ModuleNotFoundError`。测试之间共享的东西请用 `conftest.py` 里的 fixture。
 
 ### 持续集成
 
