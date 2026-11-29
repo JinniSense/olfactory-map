@@ -34,6 +34,12 @@ def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
     assert proposal is None or proposal.zh != "茴香醛"
 
 
+def test_ionone_is_a_parent_name_with_the_greek_as_prefix() -> None:
+    """α-/β-ionone share one base; 香堇酮 is the alias zh.wikipedia argues for."""
+    assert propose_zh_name("α-ionone").zh == "α-紫罗兰酮"
+    assert propose_zh_name("beta-ionone").zh == "β-紫罗兰酮"
+
+
 def test_a_terpene_family_takes_its_greek_prefix() -> None:
     """zh.wikipedia's C15H24 index ties each name to a CAS; the prefix rides along."""
     assert propose_zh_name("α-copaene").zh == "α-古巴烯"

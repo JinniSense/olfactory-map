@@ -130,8 +130,6 @@ ESTABLISHED: dict[str, str] = {
     "2-nonanone": "2-壬酮",
     "2-undecanone": "2-十一酮",
     "2-tridecanone": "2-十三酮",
-    "β-ionone": "β-紫罗兰酮",
-    "α-ionone": "α-紫罗兰酮",
     "β-damascone": "β-大马酮",
     "β-damascenone": "β-大马酮",
     "nootkatone": "圆柚酮",
@@ -218,6 +216,11 @@ ESTABLISHED: dict[str, str] = {
     "fenchyl alcohol": "葑醇",
     "carveol": "香芹醇",
     "terpineol": "松油醇",
+    # The Greek letter is a prefix here, not part of the name: α-/β-ionone are
+    # 紫罗兰酮's two isomers. zh.wikipedia titles the parent 香堇酮 and says the
+    # 紫罗兰 spelling is the common (if botanically loose) translation, so that
+    # spelling stays preferred and 香堇酮 travels as an alias.
+    "ionone": "紫罗兰酮",
     # sulfur, nitrogen, and the classic "off" notes
     "dimethyl sulfide": "二甲基硫醚",
     "dimethyl disulfide": "二甲基二硫醚",
@@ -271,6 +274,8 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "copaene": ("胡椒烯",),
     "selinene": ("蛇床烯",),
     "guaiene": ("愈创烯",),
+    # 香堇酮 is the name zh.wikipedia argues for (Ion = 香堇菜, not 紫罗兰).
+    "ionone": ("香堇酮",),
 }
 
 _CHAINS = {
