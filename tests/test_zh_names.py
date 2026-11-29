@@ -1,10 +1,15 @@
 from __future__ import annotations
 
+import csv
+import io
+
+from olfactory_map.models import Molecule
 from olfactory_map.services.zh_names import (
     ESTABLISHED_ORIGIN,
     RULE_ORIGIN,
     propose_zh_name,
     split_stereo,
+    write_zh_name_sheet,
 )
 
 
@@ -110,3 +115,35 @@ def test_a_more_specific_iupac_name_wins_over_a_vague_english_one() -> None:
     assert proposal is not None
     assert proposal.zh == "2,3-二乙基-5-甲基吡嗪"
     assert "定位号" in proposal.note
+
+
+def test_the_sheet_quotes_fields_that_contain_spaces_or_commas(session, tmp_path) -> None:
+    """A spreadsheet that splits on spaces must not split 'phenyl cyanide'."""
+    session.add(
+        Molecule(
+            cas="100-47-0",
+            preferred_name="phenyl cyanide",
+            iupac_name="benzonitrile",
+            formula="C7H5N",
+        )
+    )
+    session.add(
+        Molecule(
+            cas="18138-04-0",
+            preferred_name="diethylmethyl pyrazine",
+            iupac_name="2,3-diethyl-5-methylpyrazine",
+            formula="C9H14N2",
+        )
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    text = sheet.read_text(encoding="utf-8-sig")
+
+    assert '"phenyl cyanide"' in text
+    assert '"2,3-diethyl-5-methylpyrazine"' in text
+    rows = list(csv.DictReader(io.StringIO(text)))
+    by_cas = {row["cas"]: row for row in rows}
+    assert by_cas["100-47-0"]["en_name"] == "phenyl cyanide"
+    assert by_cas["18138-04-0"]["iupac_name"] == "2,3-diethyl-5-methylpyrazine"

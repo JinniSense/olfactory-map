@@ -693,7 +693,9 @@ def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
     path.parent.mkdir(parents=True, exist_ok=True)
     suggested = 0
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.writer(handle)
+        # Quote every field: spreadsheet import dialogs guess the separator, and an
+        # unquoted space inside a name ("phenyl cyanide") is enough to split a row.
+        writer = csv.writer(handle, quoting=csv.QUOTE_ALL)
         writer.writerow(
             [
                 "cas",

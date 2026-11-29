@@ -6,7 +6,10 @@
 
 ## 怎么用
 
-1. 用 Excel 打开 [zh-names.csv](./zh-names.csv)（UTF-8 BOM，中文不会乱码）；
+1. 用 Excel 或 OpenOffice 打开 [zh-names.csv](./zh-names.csv)。
+
+   文件是 **逗号分隔 + 每个字段都用双引号包裹** 的 CSV（UTF-8 BOM）。如果打开时弹出「导入／文本导入」对话框，**请只勾「逗号」，不要勾「空格」**——否则名字里的空格（`phenyl cyanide`）会被当成列分隔符，整行会错位。文本分隔符保持 `"`。
+
 2. 只改 `suggested_zh` 一列：认可就保留，觉得不对就改成你认为对的名字，认不出来的留空；
 3. `cas` 列别动（那是回填时的唯一键）；
 4. 改完发回给我，我生成 `zh_names.csv` 数据文件并接入。
