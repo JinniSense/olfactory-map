@@ -34,6 +34,18 @@ def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
     assert proposal is None or proposal.zh != "茴香醛"
 
 
+def test_a_family_name_yields_to_the_isomer_its_cas_names() -> None:
+    """Flavornet calls 123123-38-6 just "eudesmol"; the CAS is 7-epi-alpha."""
+    proposal = propose_zh_name("eudesmol", None, cas="123123-38-6")
+
+    assert proposal is not None
+    assert proposal.zh == "7-表-α-桉叶醇"
+    assert proposal.origin == ESTABLISHED_ORIGIN
+    # The family name still applies to a row with no CAS to settle it.
+    plain = propose_zh_name("eudesmol", None)
+    assert plain is not None and plain.zh == "桉叶醇"
+
+
 def test_a_trade_name_beats_a_systematic_reading() -> None:
     proposal = propose_zh_name("vanillin", "4-hydroxy-3-methoxybenzaldehyde")
 
@@ -279,6 +291,29 @@ def test_the_sheet_quotes_fields_that_contain_spaces_or_commas(session, tmp_path
     by_cas = {row["cas"]: row for row in rows}
     assert by_cas["100-47-0"]["en_name"] == "phenyl cyanide"
     assert by_cas["18138-04-0"]["iupac_name"] == "2,3-diethyl-5-methylpyrazine"
+
+
+def test_the_sheet_names_the_isomer_and_keeps_the_family_name_as_alias(session, tmp_path) -> None:
+    session.add(
+        Molecule(
+            cas="123123-38-6",
+            preferred_name="eudesmol",
+            iupac_name=(
+                "2-[(2S,4aR,8aR)-4a,8-dimethyl-2,3,4,5,6,8a-hexahydro-1H-naphthalen-2-yl]"
+                "propan-2-ol"
+            ),
+            formula="C15H26O",
+        )
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text(encoding="utf-8-sig")))))
+
+    assert row["suggested_zh"] == "7-表-α-桉叶醇"
+    assert row["alias_zh"] == "桉叶醇"
+    assert "eudesmol 是全族通名" in row["note"]
 
 
 def _reviewed_sheet(tmp_path: Path, rows: list[dict[str, str]], *, encoding: str) -> Path:

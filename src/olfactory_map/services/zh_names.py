@@ -657,6 +657,22 @@ _NAME_CONFLICTS: dict[str, str] = {
     "29837-12-5": (
         "PubChem 把该 CAS 指向 C8H4 的多环化合物，与 cadinadiene（C15 倍半萜）不符，需人工判定"
     ),
+    "123123-38-6": (
+        "英文名 eudesmol 是全族通名（α/β/γ 各有 CAS），该 CAS 实为 7-表-α-桉叶醇，"
+        "即 (−)-7-epi-α-eudesmol（PubChem CID 12304196）"
+    ),
+}
+
+# Where the CAS itself settles what the record is, because the upstream name is a
+# family name. The note above still travels with the row, so the mismatch stays
+# visible instead of being quietly repaired.
+_CAS_NAMES: dict[str, str] = {
+    "123123-38-6": "7-表-α-桉叶醇",
+}
+
+# Names the sources give that same molecule; written to the sheet's `alias_zh`.
+_CAS_ALIASES: dict[str, tuple[str, ...]] = {
+    "123123-38-6": ("桉叶醇",),
 }
 
 
@@ -734,7 +750,7 @@ def _tier(proposal: ZhNameProposal) -> str:
 
 
 def propose_zh_name(
-    preferred_name: str | None, iupac_name: str | None = None
+    preferred_name: str | None, iupac_name: str | None = None, *, cas: str | None = None
 ) -> ZhNameProposal | None:
     """Suggest a Chinese name, or ``None`` when there is nothing to stand on.
 
@@ -742,7 +758,14 @@ def propose_zh_name(
     IUPAC name is trusted over it where the two disagree, because the IUPAC string
     is derived from the structure while the English name is typed by a human
     somewhere upstream -- and upstream names are sometimes truncated or wrong.
+
+    ``cas`` only settles the rows whose upstream name is a family name; see
+    ``_CAS_NAMES``.
     """
+    settled = _CAS_NAMES.get(cas) if cas else None
+    if settled is not None:
+        return ZhNameProposal(settled, ESTABLISHED_ORIGIN, "high")
+
     english = preferred_name.strip() if preferred_name and preferred_name.strip() else ""
     iupac = iupac_name.strip() if iupac_name and iupac_name.strip() else ""
 
@@ -985,20 +1008,25 @@ def find_name_collisions(
     """
     by_name: dict[str, list[tuple[str, str]]] = {}
     for molecule in session.scalars(select(Molecule)):
-        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name)
+        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name, cas=molecule.cas)
         if proposal is None:
             continue
         by_name.setdefault(proposal.zh, []).append((molecule.cas, molecule.formula or "?"))
     return {name: entries for name, entries in by_name.items() if len(entries) > 1}
 
 
-def _known_aliases(preferred_name: str | None, proposal: ZhNameProposal | None) -> str:
+def _known_aliases(cas: str, preferred_name: str | None, proposal: ZhNameProposal | None) -> str:
     """Documented alternatives for this exact row, or nothing.
 
-    Only when the row really carries the self-located trade name: an alias list
-    belongs to 茴香醛, not to whatever an isomer ended up being called.
+    Only when the row really carries that name: an alias list belongs to 茴香醛, not
+    to whatever an isomer ended up being called.
     """
-    if proposal is None or not preferred_name:
+    if proposal is None:
+        return ""
+    settled = _CAS_ALIASES.get(cas)
+    if settled:
+        return "、".join(settled) if proposal.zh == _CAS_NAMES.get(cas) else ""
+    if not preferred_name:
         return ""
     descriptors, base = split_stereo(preferred_name)
     if [item for item in descriptors if item != "对-"]:
@@ -1018,7 +1046,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
     """
     entries: list[tuple[str, Molecule, ZhNameProposal | None]] = []
     for molecule in session.scalars(select(Molecule)):
-        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name)
+        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name, cas=molecule.cas)
         confidence = proposal.confidence if proposal else ""
         entries.append((confidence, molecule, proposal))
     entries.sort(key=lambda item: (_CONFIDENCE_ORDER[item[0]], item[1].cas))
@@ -1058,7 +1086,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
                     molecule.iupac_name or "",
                     molecule.formula or "",
                     proposal.zh if proposal else "",
-                    _known_aliases(molecule.preferred_name, proposal),
+                    _known_aliases(molecule.cas, molecule.preferred_name, proposal),
                     _METHODS.get(proposal.origin, "") if proposal else "",
                     confidence,
                     _row_note(molecule, proposal),
