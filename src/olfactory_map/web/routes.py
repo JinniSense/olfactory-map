@@ -27,6 +27,7 @@ from ..services.merge import resolve_cas
 from ..services.search import (
     MoleculeFilter,
     find_molecule_by_cas,
+    resolve_category,
     resolve_concept_ids,
     search_molecules,
 )
@@ -133,14 +134,19 @@ def search_page(
     session: SessionDep,
     q: str | None = None,
     concept: str | None = None,
+    whole_family: str | None = None,
     descriptor: str | None = None,
     lang: str | None = None,
     source: str | None = None,
     offset: int = 0,
 ) -> HTMLResponse:
+    # "Same family" turns the selected concept into its category, so 花香 reaches
+    # 紫罗兰 as well; without it the search stays on the one concept.
+    family = bool(whole_family) and bool(concept)
     flt = MoleculeFilter(
         q=q or None,
-        concept=concept or None,
+        concept=None if family else (concept or None),
+        category=concept if family else None,
         descriptor=descriptor or None,
         lang=lang or None,
         source=source or None,
@@ -158,6 +164,7 @@ def search_page(
             "query": {
                 "q": q,
                 "concept": concept,
+                "whole_family": whole_family,
                 "descriptor": descriptor,
                 "lang": lang,
                 "source": source,
@@ -173,6 +180,7 @@ def search_page(
                 for row in session.scalars(select(Source).order_by(Source.slug))
             ],
             "concept_label": _concept_label(session, concept) if concept else None,
+            "family_label": resolve_category(session, concept) if family and concept else None,
             "prev_url": _page_url(request, max(flt.offset - PAGE_SIZE, 0)) if flt.offset else None,
             "next_url": (
                 _page_url(request, flt.offset + PAGE_SIZE)

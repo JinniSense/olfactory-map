@@ -27,7 +27,13 @@ from .services.audit import AuditReport, NameConflict, audit
 from .services.merge import MergeResult, merge_all_duplicates, merge_molecules, resolve_cas
 from .services.portability import import_index, load_export, write_export
 from .services.stats import collect_stats
-from .services.vocabulary import seed_vocabulary
+from .services.vocabulary import (
+    GapSuggestion,
+    NearDuplicate,
+    find_near_duplicate_terms,
+    seed_vocabulary,
+    suggest_gap_concepts,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -95,6 +101,18 @@ def _build_parser() -> argparse.ArgumentParser:
     conflicts.add_argument(
         "--write", type=Path, default=None, help="append a CSV stub for human review"
     )
+
+    suggest = sub.add_parser(
+        "vocab-suggest", help="propose concepts for unclassified descriptor terms"
+    )
+    suggest.add_argument("--threshold", type=float, default=0.7, help="minimum similarity")
+    suggest.add_argument("--top", type=int, default=3, help="candidates per term")
+    suggest.add_argument(
+        "--duplicates",
+        action="store_true",
+        help="also list near-identical terms that sit in different concepts",
+    )
+    suggest.add_argument("--limit", type=int, default=30, help="max rows per section")
 
     export_cmd = sub.add_parser("export", help="write the whole index to a JSON dump")
     export_cmd.add_argument(
@@ -164,6 +182,37 @@ def _format_merge(results: list[MergeResult], *, dry_run: bool) -> str:
             f"/-{result.descriptors_dropped})"
         )
     return "\n".join(lines) or "no duplicate registrations found"
+
+
+def _format_suggestions(suggestions: Sequence[GapSuggestion], *, limit: int) -> str:
+    if not suggestions:
+        return "no unclassified descriptor terms"
+    lines = [f"unclassified terms: {len(suggestions)}"]
+    for item in suggestions[:limit]:
+        candidates = " | ".join(
+            f"{candidate.concept_slug} {candidate.score:.2f} ({candidate.matched_term})"
+            for candidate in item.candidates
+        )
+        lines.append(f"  [{item.lang}] {item.term!r} molecules={item.molecules} -> {candidates}")
+    if len(suggestions) > limit:
+        lines.append(f"  … {len(suggestions) - limit} more")
+    lines.append("nothing is applied automatically: add the term to the concept in")
+    lines.append("src/olfactory_map/data/vocab_zh_en.json, then run 'seed'.")
+    return "\n".join(lines)
+
+
+def _format_near_duplicates(duplicates: Sequence[NearDuplicate], *, limit: int) -> str:
+    if not duplicates:
+        return "no near-duplicate terms across concepts"
+    lines = [f"near-duplicate terms across concepts: {len(duplicates)}"]
+    for item in duplicates[:limit]:
+        lines.append(
+            f"  [{item.lang}] {item.term!r} ({item.concept_slug}) "
+            f"≈ {item.other_term!r} ({item.other_concept_slug}) {item.score:.2f}"
+        )
+    if len(duplicates) > limit:
+        lines.append(f"  … {len(duplicates) - limit} more")
+    return "\n".join(lines)
 
 
 def _format_audit(report: AuditReport) -> str:
@@ -321,6 +370,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"imported {summary}" if summary else "nothing imported (already up to date)")
         elif args.command == "audit":
             print(_format_audit(audit(session, limit=args.limit)))
+        elif args.command == "vocab-suggest":
+            print(
+                _format_suggestions(
+                    suggest_gap_concepts(session, threshold=args.threshold, per_term=args.top),
+                    limit=args.limit,
+                )
+            )
+            if args.duplicates:
+                print(_format_near_duplicates(find_near_duplicate_terms(session), limit=args.limit))
         elif args.command == "conflicts":
             report = audit(session, limit=args.limit)
             conflicts = report.name_conflicts

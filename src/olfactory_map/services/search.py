@@ -30,6 +30,7 @@ class MoleculeFilter:
     q: str | None = None
     descriptor: str | None = None
     concept: str | None = None
+    category: str | None = None
     lang: str | None = None
     source: str | None = None
     limit: int = 20
@@ -52,6 +53,31 @@ def resolve_concept_ids(session: Session, term: str) -> list[int]:
         )
     ).all()
     return sorted({int(concept_id) for concept_id in by_term if concept_id is not None})
+
+
+def resolve_category(session: Session, term: str) -> str | None:
+    """Resolve a category to its label.
+
+    Accepts the label itself (``花香``) or any concept inside it (``floral``), so
+    "everything in this family" is reachable from either end of the vocabulary.
+    """
+    value = (term or "").strip()
+    if not value:
+        return None
+    exact = session.scalar(
+        select(DescriptorConcept.category).where(DescriptorConcept.category == value).limit(1)
+    )
+    if exact:
+        return exact
+    by_concept = session.scalar(
+        select(DescriptorConcept.category)
+        .where(
+            DescriptorConcept.slug == normalize_term(value),
+            DescriptorConcept.category.is_not(None),
+        )
+        .limit(1)
+    )
+    return by_concept
 
 
 LIKE_ESCAPE = "\\"
@@ -176,6 +202,22 @@ def _base_query(session: Session, flt: MoleculeFilter) -> Select[Molecule]:
             members = members.join(Descriptor, Descriptor.id == MoleculeDescriptor.descriptor_id)
             members = members.where(Descriptor.lang == flt.lang)
         stmt = stmt.where(Molecule.id.in_(members))
+
+    if flt.category:
+        # "Everything in this family": a scent is rarely one concept, and a search
+        # for 花香 should reach 紫罗兰 too.
+        category = resolve_category(session, flt.category)
+        if category is None:
+            return stmt.where(false())
+        family = (
+            select(MoleculeDescriptor.molecule_id)
+            .join(Descriptor, Descriptor.id == MoleculeDescriptor.descriptor_id)
+            .join(DescriptorConcept, DescriptorConcept.id == Descriptor.concept_id)
+            .where(DescriptorConcept.category == category)
+        )
+        if flt.lang:
+            family = family.where(Descriptor.lang == flt.lang)
+        stmt = stmt.where(Molecule.id.in_(family))
 
     if flt.source:
         # A molecule may have several records in one source, so EXISTS keeps it unique.

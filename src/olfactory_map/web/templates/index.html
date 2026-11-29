@@ -2,15 +2,21 @@
 {% block title %}嗅图 · 检索{% endblock %}
 {% block content %}
 <form class="search" method="get" action="{{ url_for('search_page') }}">
-  <input type="search" name="q" value="{{ query.q or '' }}" placeholder="CAS 号、名称、分子式、InChIKey、SMILES 或气味词" aria-label="检索">
+  <input type="search" name="q" value="{{ query.q or '' }}" placeholder="CAS、名称、分子式、InChIKey 或气味词" aria-label="检索">
   <select name="concept" aria-label="气味概念">
     <option value="">全部概念</option>
-    {% for concept in concepts %}
-      <option value="{{ concept.slug }}" {% if query.concept == concept.slug %}selected{% endif %}>
-        {{ concept.category or concept.slug }} · {{ concept.slug }}
-      </option>
+    {% for category, group in concepts|groupby('category') %}
+    <optgroup label="{{ category or '未归类' }}">
+      {% for concept in group %}
+      <option value="{{ concept.slug }}" {% if query.concept == concept.slug %}selected{% endif %}>{{ concept.slug }}</option>
+      {% endfor %}
+    </optgroup>
     {% endfor %}
   </select>
+  <label class="inline-check" title="把选中的概念扩到它所属的整类，例如 花香 也包含 紫罗兰">
+    <input type="checkbox" name="whole_family" value="1" {% if query.whole_family %}checked{% endif %}>
+    含同类
+  </label>
   <select name="lang" aria-label="语言">
     <option value="">中英不限</option>
     <option value="zh" {% if query.lang == 'zh' %}selected{% endif %}>中文</option>
@@ -27,7 +33,7 @@
 
 <p class="meta">
   命中 <strong>{{ total }}</strong> 个分子
-  {% if concept_label %}· 概念 <strong>{{ concept_label }}</strong>{% endif %}
+  {% if family_label %}· 分类 <strong>{{ family_label }}</strong>（含同类）{% elif concept_label %}· 概念 <strong>{{ concept_label }}</strong>{% endif %}
   {% if query.descriptor %}· 描述词 <strong>{{ query.descriptor }}</strong>{% endif %}
   {% if query.q %}· 关键词 <strong>{{ query.q }}</strong>{% endif %}
 </p>

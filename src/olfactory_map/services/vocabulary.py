@@ -10,12 +10,13 @@ from __future__ import annotations
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from difflib import SequenceMatcher
 from importlib import resources
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..models import Descriptor, DescriptorConcept
+from ..models import Descriptor, DescriptorConcept, MoleculeDescriptor
 from .descriptors import normalize_term
 
 VOCAB_RESOURCE = "vocab_zh_en.json"
@@ -121,3 +122,125 @@ def seed_vocabulary(session: Session, concepts: Sequence[VocabConcept] | None = 
 
     session.flush()
     return SeedStats(concepts_created=concepts_created, descriptors_created=descriptors_created)
+
+
+@dataclass(frozen=True, slots=True)
+class Candidate:
+    """One concept that looks like the right home for an unclassified term."""
+
+    concept_slug: str
+    matched_term: str
+    score: float
+
+
+@dataclass(frozen=True, slots=True)
+class GapSuggestion:
+    """An unclassified descriptor term and the concepts it resembles."""
+
+    term: str
+    lang: str
+    molecules: int
+    candidates: tuple[Candidate, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class NearDuplicate:
+    """Two terms that claim different concepts but read almost the same."""
+
+    lang: str
+    term: str
+    concept_slug: str
+    other_term: str
+    other_concept_slug: str
+    score: float
+
+
+def _similarity(left: str, right: str) -> float:
+    """Cheap string similarity; containment counts as a strong hint."""
+    if left == right:
+        return 1.0
+    ratio = SequenceMatcher(None, left, right).ratio()
+    shorter, longer = (left, right) if len(left) <= len(right) else (right, left)
+    if len(shorter) >= 4 and shorter in longer:
+        ratio = max(ratio, 0.85)
+    return ratio
+
+
+def suggest_gap_concepts(
+    session: Session, *, threshold: float = 0.7, per_term: int = 3
+) -> list[GapSuggestion]:
+    """Propose a concept for every descriptor that has none.
+
+    Advisory only: a wrong merge silently makes a search return the wrong
+    molecules, so this proposes and a human confirms by editing the vocabulary.
+    """
+    known = session.execute(
+        select(Descriptor.lang, Descriptor.normalized, DescriptorConcept.slug)
+        .join(DescriptorConcept, DescriptorConcept.id == Descriptor.concept_id)
+        .order_by(Descriptor.lang, Descriptor.normalized)
+    ).all()
+
+    gaps = session.execute(
+        select(
+            Descriptor.lang,
+            Descriptor.normalized,
+            func.count(MoleculeDescriptor.molecule_id),
+        )
+        .join(MoleculeDescriptor, MoleculeDescriptor.descriptor_id == Descriptor.id, isouter=True)
+        .where(Descriptor.concept_id.is_(None))
+        .group_by(Descriptor.lang, Descriptor.normalized)
+        .order_by(func.count(MoleculeDescriptor.molecule_id).desc())
+    ).all()
+
+    suggestions: list[GapSuggestion] = []
+    for lang, normalized, molecules in gaps:
+        best: dict[str, Candidate] = {}
+        for other_lang, other_term, slug in known:
+            if other_lang != lang:
+                continue
+            score = _similarity(normalized, other_term)
+            if score < threshold:
+                continue
+            current = best.get(slug)
+            if current is None or score > current.score:
+                best[slug] = Candidate(concept_slug=slug, matched_term=other_term, score=score)
+        ranked = tuple(sorted(best.values(), key=lambda item: -item.score)[:per_term])
+        if ranked:
+            suggestions.append(
+                GapSuggestion(
+                    term=normalized, lang=lang, molecules=int(molecules or 0), candidates=ranked
+                )
+            )
+    return suggestions
+
+
+def find_near_duplicate_terms(session: Session, *, threshold: float = 0.9) -> list[NearDuplicate]:
+    """Find terms that sit in different concepts but read almost the same.
+
+    Two concepts for one idea split every search in half, so these pairs are
+    worth a look before the vocabulary grows further.
+    """
+    known = session.execute(
+        select(Descriptor.lang, Descriptor.normalized, DescriptorConcept.slug)
+        .join(DescriptorConcept, DescriptorConcept.id == Descriptor.concept_id)
+        .order_by(Descriptor.lang, Descriptor.normalized, DescriptorConcept.slug)
+    ).all()
+
+    found: list[NearDuplicate] = []
+    for index, (lang, term, slug) in enumerate(known):
+        for other_lang, other_term, other_slug in known[index + 1 :]:
+            if other_lang != lang or other_slug == slug:
+                continue
+            score = _similarity(term, other_term)
+            if score >= threshold:
+                found.append(
+                    NearDuplicate(
+                        lang=lang,
+                        term=term,
+                        concept_slug=slug,
+                        other_term=other_term,
+                        other_concept_slug=other_slug,
+                        score=score,
+                    )
+                )
+    return sorted(found, key=lambda item: -item.score)

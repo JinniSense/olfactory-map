@@ -119,10 +119,10 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 
 .search {
   display: grid; gap: 8px;
-  grid-template-columns: 2fr 1.4fr 0.8fr 1fr auto;
+  grid-template-columns: 3fr 1.2fr auto 0.6fr 0.8fr auto;
   background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 10px;
 }
-.search input, .search select, .search button {
+.search input[type="search"], .search select, .search button {
   font: inherit; padding: 8px 12px; border-radius: 4px;
   border: 1px solid var(--line); background: var(--bg); color: var(--ink);
 }
@@ -130,6 +130,11 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 .search input:focus, .search select:focus {
   outline: 1px solid var(--accent); outline-offset: -1px; border-color: var(--accent);
 }
+.inline-check {
+  display: flex; align-items: center; gap: 6px; white-space: nowrap;
+  font-size: 13px; color: var(--muted); cursor: pointer;
+}
+.inline-check input { accent-color: var(--accent); margin: 0; }
 .search button {
   background: var(--button); color: #fff; border-color: var(--button);
   cursor: pointer; font-weight: 600;

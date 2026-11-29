@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from olfactory_map.db import session_scope
+from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.olfactionbase_pairs import RawReceptorPair
 from olfactory_map.ingest.pipeline import Ingestor
 from olfactory_map.models import Molecule
@@ -126,6 +127,26 @@ def test_concept_filter_respects_language(seeded_client: TestClient) -> None:
 
     assert [item["cas"] for item in zh.json()["items"]] == ["121-33-5"]
     assert en.json()["total"] == 1
+
+
+def test_category_filter_covers_a_whole_scent_family(client: TestClient) -> None:
+    """A scent is rarely one concept: 花香 must reach 紫罗兰 as well as 玫瑰."""
+    with session_scope(client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        Ingestor(session).ingest(
+            get_adapter("flavornet").parse(
+                "CAS\tname\tdescriptors\n106-24-1\tgeraniol\trose\n108-95-2\tionone\tviolet\n"
+            )
+        )
+
+    narrow = client.get("/api/v1/molecules", params={"concept": "floral"}).json()
+    assert [item["cas"] for item in narrow["items"]] == ["106-24-1"]
+
+    # The family label and any concept inside it both resolve to the group.
+    for value in ("花香", "floral", "violet"):
+        family = client.get("/api/v1/molecules", params={"category": value}).json()
+        assert sorted(item["cas"] for item in family["items"]) == ["106-24-1", "108-95-2"], value
+
+    assert client.get("/api/v1/molecules", params={"category": "不存在的分类"}).json()["total"] == 0
 
 
 def test_sensor_endpoints(seeded_client: TestClient) -> None:

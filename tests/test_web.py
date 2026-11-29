@@ -1,6 +1,20 @@
 from __future__ import annotations
 
+import re
+
 from fastapi.testclient import TestClient
+
+from olfactory_map.db import session_scope
+from olfactory_map.ingest.adapters import get_adapter
+from olfactory_map.ingest.pipeline import Ingestor
+
+_HITS = re.compile(r"命中 <strong>(\d+)</strong>")
+
+
+def _hit_count(html: str) -> int:
+    match = _HITS.search(html)
+    assert match is not None, "search page did not render a hit count"
+    return int(match.group(1))
 
 
 def test_home_renders_the_search_form(client: TestClient) -> None:
@@ -19,6 +33,24 @@ def test_search_page_finds_molecules_by_concept(seeded_client: TestClient) -> No
     assert "121-33-5" in response.text
     assert "Vanillin" in response.text
     assert "命中" in response.text
+
+
+def test_search_page_widens_the_search_to_the_whole_family(seeded_client: TestClient) -> None:
+    """One concept is a narrow answer; the checkbox asks for everything nearby."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        Ingestor(session).ingest(
+            get_adapter("flavornet").parse(
+                "CAS\tname\tdescriptors\n106-24-1\tgeraniol\trose\n108-95-2\tionone\tviolet\n"
+            )
+        )
+
+    # rose is an alias of floral; violet is a separate concept in the same family.
+    narrow = _hit_count(seeded_client.get("/", params={"concept": "floral"}).text)
+    wide = _hit_count(
+        seeded_client.get("/", params={"concept": "floral", "whole_family": "1"}).text
+    )
+
+    assert (narrow, wide) == (1, 2)
 
 
 def test_search_page_shows_an_empty_state(seeded_client: TestClient) -> None:

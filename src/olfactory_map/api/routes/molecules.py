@@ -146,6 +146,13 @@ def list_molecules(
         default=None,
         description="Concept slug or any alias (e.g. floral, 花香): matches every term in it",
     ),
+    category: str | None = Query(
+        default=None,
+        description=(
+            "Whole scent family, by label (花香) or by any concept inside it (floral): "
+            "matches every concept in the group"
+        ),
+    ),
     lang: str | None = Query(default=None, description="Restrict descriptor language: zh | en"),
     source: str | None = Query(default=None, description="Only molecules covered by this source"),
     limit: int = Query(default=20, ge=1, le=200),
@@ -155,6 +162,7 @@ def list_molecules(
         q=q,
         descriptor=descriptor,
         concept=concept,
+        category=category,
         lang=lang,
         source=source,
         limit=limit,

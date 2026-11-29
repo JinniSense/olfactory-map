@@ -52,7 +52,7 @@ python -m venv .venv
 
 | 页面 | 作用 |
 | --- | --- |
-| `/` | 按 CAS／名称检索，或按气味概念筛选（`?concept=花香`），可分页 |
+| `/` | 按 CAS／名称检索，或按气味概念筛选（`?concept=花香`，可勾「含同类」扩到整类），可分页 |
 | `/molecules/{cas}` | 分子详情：中英描述词（按概念分组）、上游来源、受体证据、传感器曲线；合并过的 CAS 也能打开 |
 | `/receptors` · `/receptors/{symbol}` | 按受体浏览，`OR1G1` 这类受体点进去就是它响应的分子列表 |
 | `/vocabulary` | 中英词表与每个概念的覆盖分子数 |
@@ -159,6 +159,7 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | `enrich [--limit N] [--cas ...] [--cache-dir PATH] [--refresh]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey / IUPAC 名 |
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
 | `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
+| `vocab-suggest [--threshold S] [--top N] [--duplicates]` | 为未归类描述词提议概念；`--duplicates` 列出不同概念里的近似重复词 |
 | `merge [--dry-run] [--keep CAS --drop CAS ...]` | 把 InChIKey 相同的重复 CAS 合并为一个分子（其余 CAS 记为别名） |
 
 `enrich` 默认优先用 PubChem 的同义词查询（`compound/name/<CAS>`），失败再回退到 `RegistryID` 交叉引用 —— 后者存在少量错误的 CAS 关联（例如 103-26-4 被指向顺式异构体），需要时用 `--refresh` 忽略缓存重新解析。
@@ -199,7 +200,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 
 | 端点 | 说明 |
 | --- | --- |
-| `GET /molecules?q=&descriptor=&concept=&lang=&source=` | `q` 为自由文本（CAS／名称／InChIKey／分子式／SMILES／描述词），按相关度排序；其余为精确筛选。返回分页摘要 |
+| `GET /molecules?q=&descriptor=&concept=&category=&lang=&source=` | `q` 为自由文本（CAS／名称／InChIKey／分子式／SMILES／描述词），按相关度排序；`concept` 按概念、`category` 按整类；其余为精确筛选。返回分页摘要 |
 | `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases` |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
@@ -218,6 +219,8 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 GET /api/v1/molecules?descriptor=vanilla&lang=en        # 精确描述词（只匹配该词条）
 GET /api/v1/molecules?concept=花香&lang=zh              # 概念检索：花香/floral/rose/violet… 全命中
 GET /api/v1/molecules?concept=floral                    # 中文名与英文概念等价
+GET /api/v1/molecules?category=花香                     # 整类检索：连单独成概念的 violet 一起返回
+GET /api/v1/molecules?category=violet                   # 任一概念都能扩到它所属的分类
 GET /api/v1/molecules?q=121-33-5                      # CAS 精确检索（合并过的旧 CAS 同样命中）
 GET /api/v1/molecules?q=C8H8O3                        # 分子式
 GET /api/v1/molecules?q=MWOOGOJBHIARFG                # InChIKey（可只用前 14 位骨架）
@@ -369,10 +372,34 @@ butanol,flavornet,78-92-2,2-butanol
 `src/olfactory_map/data/vocab_zh_en.json` 是词表源文件（75 个概念、601 条中英别名），`seed`/`init-db` 会把它写进 `descriptor_concepts` + `descriptors`：
 
 - 导入时，描述词按 `(语言, 归一化文本)` 归到概念上（`sweet`、`甜香`、`honeyed` → `sweet`）；词表里没有的词照样入库，只是没有概念，`audit` 会把它们列出来，作为下一轮补词表的依据。
-- 检索时有两种粒度：
+- 检索时是**三层**粒度，从窄到宽：
   - `?descriptor=vanilla` —— **精确**匹配该词条；
-  - `?concept=花香` —— **概念**匹配，`花香` / `floral` / `rose` / `violet` / `lilac` 属于同一概念，返回同一批分子（实测 71 个）。
+  - `?concept=花香` —— **概念**匹配，`花香` / `floral` / `rose` / `lilac` 属于同一概念，返回同一批分子（实测 71 个）；
+  - `?category=花香` —— **整类**匹配，概念之上还有一层分类（花香、果香、木质……），所以 `?category=花香` 会连 `violet`（紫罗兰，单列为一个概念）一起返回（实测 72 个）。`category` 既接受分类名，也接受该分类里任一概念 slug（`?category=violet` 等价于整类）。网页上对应「含同类」勾选框。
 - 词表只增不改语义：加载时会检查同一别名是否被两个概念同时占用，冲突直接报错（`build_term_index`），避免导入时静默取最后一个。
+
+### 词表缺口与近似重复
+
+新来源会带来词表里没有的描述词。`vocab-suggest` 用字符串相似度**提议**该归到哪个概念，而不是自动归并：
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map.cli vocab-suggest --duplicates
+```
+
+实测（把 `citrussy`/`rosey`/`vanila`/`zzzz` 临时放进库里）：
+
+```text
+[en] 'citrussy'   -> citrus 0.86
+[en] 'rosey'      -> floral 0.89      # rose 是 floral 的别名，所以指向的是概念
+[en] 'vanila'     -> vanilla 0.92
+                                      # 'zzzz' 没有提议：宁可不提，也不猜错
+```
+
+`--duplicates` 列出"不同概念里读起来几乎一样"的词对，用来发现同一概念被拆成两个 slug 的情况。真实词表里目前只有一对：`hummus`（豆香，鹰嘴豆泥）≈ `humus`（土质，腐殖土）——**这正是不能自动合并的原因**：发音相同，意思无关。提议由人裁定，改 `vocab_zh_en.json` 后 `seed` 生效。
+
+### 已知缺口：中文描述词还没有真实数据
+
+种子词表里 601 条别名中有一半是中文，但真实索引的 1238 条分子–描述词关联**全部是英文**：Flavornet 只给英文，OlfactionBase 不提供描述词。也就是说中文能检索（靠概念映射），但分子详情页上还没有中文词可显示。补上这一条需要引入一个中文描述词来源。
 
 ## 受体数据（分子—受体轴）
 
@@ -448,6 +475,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] CI：GitHub Actions 加入 postgres service，双后端测试 + 迁移漂移检查 + wheel 数据校验
 - [x] 检索增强：`q` 覆盖 CAS／名称／InChIKey／分子式／SMILES／描述词，并按相关度排序
 - [x] IUPAC 名：PubChem 补全 846 条（与分子式同覆盖率），系统名可直接检索
-- [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
+- [x] 词表相似度：整类检索（`?category=`）+ `vocab-suggest` 提议缺口与近似重复（只提议，不自动合并）
+- [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线
