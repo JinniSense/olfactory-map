@@ -35,9 +35,28 @@ def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
 
 
 def test_ionone_is_a_parent_name_with_the_greek_as_prefix() -> None:
-    """α-/β-ionone share one base; 香堇酮 is the alias zh.wikipedia argues for."""
+    """α-/β-ionone share one base; the formal spelling is 紫罗兰酮."""
     assert propose_zh_name("α-ionone").zh == "α-紫罗兰酮"
     assert propose_zh_name("beta-ionone").zh == "β-紫罗兰酮"
+
+
+def test_ionone_rows_carry_every_spelling_in_circulation(session, tmp_path) -> None:
+    session.add(
+        Molecule(
+            cas="127-41-3",
+            preferred_name="α-ionone",
+            iupac_name="(E)-4-(2,6,6-trimethylcyclohex-2-en-1-yl)but-3-en-2-one",
+            formula="C13H20O",
+        )
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text(encoding="utf-8-sig")))))
+
+    assert row["suggested_zh"] == "α-紫罗兰酮"
+    assert row["alias_zh"] == "甲位紫罗兰酮、紫罗酮、香堇酮"
 
 
 def test_a_terpene_family_takes_its_greek_prefix() -> None:
@@ -177,8 +196,7 @@ def test_confidence_never_contradicts_the_method_column(session, tmp_path) -> No
 
 
 def test_a_greek_letter_stays_with_the_name_it_belongs_to() -> None:
-    """β-ionone keeps its Greek letter because it is part of the trade name."""
-    assert propose_zh_name("β-ionone").zh == "β-紫罗兰酮"
+    """α-pinene's Greek letter is part of the trade name, not a prefix we add."""
     assert propose_zh_name("alpha-pinene").zh == "α-蒎烯"
     # And a Greek letter that is not part of the trade name is added in front.
     assert propose_zh_name("β-farnesene").zh == "β-金合欢烯"

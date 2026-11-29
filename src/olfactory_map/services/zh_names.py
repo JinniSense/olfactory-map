@@ -217,9 +217,11 @@ ESTABLISHED: dict[str, str] = {
     "carveol": "香芹醇",
     "terpineol": "松油醇",
     # The Greek letter is a prefix here, not part of the name: α-/β-ionone are
-    # 紫罗兰酮's two isomers. zh.wikipedia titles the parent 香堇酮 and says the
-    # 紫罗兰 spelling is the common (if botanically loose) translation, so that
-    # spelling stays preferred and 香堇酮 travels as an alias.
+    # 紫罗兰酮's two isomers. ChemicalBook carries the same CAS under two product
+    # names -- "alpha-紫罗酮" and "α-紫罗兰酮", with one identical synonym list --
+    # so both are trade spellings; the formal one is preferred and the short one
+    # rides along as an alias, together with 香堇酮 (zh.wikipedia's title, since Ion
+    # is 香堇菜 and 紫罗兰 is a mistranslation of it).
     "ionone": "紫罗兰酮",
     # sulfur, nitrogen, and the classic "off" notes
     "dimethyl sulfide": "二甲基硫醚",
@@ -274,8 +276,8 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "copaene": ("胡椒烯",),
     "selinene": ("蛇床烯",),
     "guaiene": ("愈创烯",),
-    # 香堇酮 is the name zh.wikipedia argues for (Ion = 香堇菜, not 紫罗兰).
-    "ionone": ("香堇酮",),
+    # 紫罗兰酮 is the formal spelling; these are the other two in circulation.
+    "ionone": ("紫罗酮", "香堇酮"),
 }
 
 _CHAINS = {
@@ -711,6 +713,8 @@ _CAS_NAMES: dict[str, str] = {
 # Names the sources give that same molecule; written to the sheet's `alias_zh`.
 _CAS_ALIASES: dict[str, tuple[str, ...]] = {
     "123123-38-6": ("桉叶醇",),
+    # ChemicalBook lists 甲位紫罗兰酮 (alpha-position) beside the trade name.
+    "127-41-3": ("甲位紫罗兰酮",),
 }
 
 
@@ -1057,21 +1061,23 @@ def _known_aliases(cas: str, preferred_name: str | None, proposal: ZhNameProposa
     """Documented alternatives for this exact row, or nothing.
 
     Only when the row really carries that name: an alias list belongs to 茴香醛, not
-    to whatever an isomer ended up being called.
+    to whatever an isomer ended up being called. A CAS-keyed list is the more
+    specific one (甲位紫罗兰酮 is only the alpha row's name) and comes first.
     """
     if proposal is None:
         return ""
+    names: list[str] = []
     settled = _CAS_ALIASES.get(cas)
     if settled:
-        return "、".join(settled) if proposal.zh == _CAS_NAMES.get(cas) else ""
-    if not preferred_name:
-        return ""
-    _descriptors, base = split_stereo(preferred_name)
-    names = ESTABLISHED_ALIASES.get(base.lower(), ())
-    established = ESTABLISHED.get(base.lower(), "\0")
-    if not names or not proposal.zh.endswith(established):
-        return ""
-    return "、".join(names)
+        ruling = _CAS_NAMES.get(cas)
+        if ruling is None or proposal.zh == ruling:
+            names.extend(settled)
+    if preferred_name:
+        _descriptors, base = split_stereo(preferred_name)
+        established = ESTABLISHED.get(base.lower(), "\0")
+        if proposal.zh.endswith(established):
+            names.extend(ESTABLISHED_ALIASES.get(base.lower(), ()))
+    return "、".join(dict.fromkeys(names))
 
 
 def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
