@@ -4,6 +4,9 @@
 #   $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map"
 #   .\.venv\Scripts\python.exe -m olfactory_map db upgrade
 #
+# The test suite reuses that same URL but works in a separate "olfactory_map_test"
+# database, which it creates on first run, so a test run never touches this data.
+#
 # The app service sits behind a profile so `up -d db` starts only the database.
 services:
   db:

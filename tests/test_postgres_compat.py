@@ -8,6 +8,8 @@ issues with the PostgreSQL dialect catches backend-specific SQL (functions, cast
 
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import pytest
 from sqlalchemy import Engine, select
 from sqlalchemy.dialects import postgresql
@@ -118,3 +120,24 @@ def test_suite_engine_matches_the_requested_backend(engine: Engine, backend_name
     not exported) and the suite would report green while never touching Postgres.
     """
     assert engine.dialect.name == backend_name
+
+
+def test_test_database_url_moves_off_the_development_database(
+    isolate_url: Callable[[str], str],
+) -> None:
+    """The suite drops every table, so it must never open the real database."""
+    development = "postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map"
+
+    assert isolate_url(development) == (
+        "postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map_test"
+    )
+    # Already isolated: leave the chosen database alone.
+    isolated = "postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map_test"
+    assert isolate_url(isolated) == isolated
+
+
+def test_suite_runs_in_the_isolated_database(suite_database_name: str, backend_name: str) -> None:
+    if backend_name == "sqlite":
+        assert suite_database_name == ""
+    else:
+        assert suite_database_name.endswith("_test")

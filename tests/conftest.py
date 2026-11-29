@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import os
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine
+from sqlalchemy import Engine, create_engine, make_url, text
+from sqlalchemy.engine import URL
 from sqlalchemy.orm import Session, sessionmaker
 
 from olfactory_map.api.app import create_app
@@ -24,9 +25,44 @@ from olfactory_map.models import Base
 
 DATA_DIR = Path(__file__).parent / "data"
 
-# Set to e.g. postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map
-# to run the whole suite against Postgres (docker compose up -d db).
-POSTGRES_TEST_URL = os.environ.get("OLFACTORY_MAP_TEST_POSTGRES_URL", "").strip()
+# Point this at the development database; the suite moves itself to a separate
+# "<database>_test" database so a test run can never wipe the real index.
+# e.g. postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map
+_TEST_DATABASE_SUFFIX = "_test"
+_RAW_POSTGRES_URL = os.environ.get("OLFACTORY_MAP_TEST_POSTGRES_URL", "").strip()
+
+
+def isolate_database_url(url: str, suffix: str = _TEST_DATABASE_SUFFIX) -> str:
+    """Return the throwaway database URL derived from ``url``.
+
+    The suite drops and recreates every table, so it must never run against the
+    database someone has their data in. A URL that already names a ``_test``
+    database is left alone.
+    """
+    parsed = make_url(url)
+    if not parsed.database or parsed.database.endswith(suffix):
+        return url
+    isolated = parsed.set(database=f"{parsed.database}{suffix}")
+    # str(URL) masks the password as "***"; the suite has to be able to connect.
+    return isolated.render_as_string(hide_password=False)
+
+
+POSTGRES_TEST_URL = isolate_database_url(_RAW_POSTGRES_URL) if _RAW_POSTGRES_URL else ""
+
+
+def _create_database_if_missing(url: URL) -> None:
+    """Create the throwaway database, connecting to the maintenance database."""
+    admin = create_engine(url.set(database="postgres"), isolation_level="AUTOCOMMIT")
+    try:
+        with admin.connect() as connection:
+            exists = connection.execute(
+                text("SELECT 1 FROM pg_database WHERE datname = :name"),
+                {"name": url.database},
+            ).scalar()
+            if not exists:
+                connection.execute(text(f'CREATE DATABASE "{url.database}"'))
+    finally:
+        admin.dispose()
 
 
 @pytest.fixture()
@@ -35,9 +71,28 @@ def data_dir() -> Path:
 
 
 @pytest.fixture(scope="session")
+def prepare_database() -> None:
+    """Bring the throwaway Postgres database into existence before it is opened."""
+    if POSTGRES_TEST_URL:
+        _create_database_if_missing(make_url(POSTGRES_TEST_URL))
+
+
+@pytest.fixture(scope="session")
 def backend_name() -> str:
     """Which backend the suite runs against: ``sqlite`` or ``postgresql``."""
     return "postgresql" if POSTGRES_TEST_URL else "sqlite"
+
+
+@pytest.fixture(scope="session")
+def suite_database_name() -> str:
+    """Name of the database the suite runs in; empty for the in-memory SQLite run."""
+    return make_url(POSTGRES_TEST_URL).database or "" if POSTGRES_TEST_URL else ""
+
+
+@pytest.fixture(scope="session")
+def isolate_url() -> Callable[[str], str]:
+    """The URL-isolation rule, exposed so tests can pin it down."""
+    return isolate_database_url
 
 
 def _new_engine() -> Engine:
@@ -49,7 +104,7 @@ def _new_engine() -> Engine:
 
 
 @pytest.fixture()
-def engine() -> Iterator[Engine]:
+def engine(prepare_database: None) -> Iterator[Engine]:
     """SQLite in memory by default, or a real Postgres when its URL is provided.
 
     Both paths build the schema from the models, so the same tests cover both

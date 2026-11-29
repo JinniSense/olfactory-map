@@ -107,12 +107,14 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 
 ```powershell
 $env:OLFACTORY_MAP_TEST_POSTGRES_URL = "postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map"
-.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\pytest
 ```
+
+这里填**开发库**的 URL 即可。测试会把库名换成 `<库名>_test`（上例 → `olfactory_map_test`），库不存在时自动创建（需要建库权限），因此开发库里的数据不会被清空。URL 已指向 `_test` 库时原样使用。
 
 该变量没生效时测试会直接失败（`test_suite_engine_matches_the_requested_backend`），避免"以为跑了 PG 其实还是 SQLite"。
 
-**已在 PostgreSQL 16.16 上实测**：迁移建出 14 张表；导入全量导出后 `stats` / `audit` / `conflicts` 与 SQLite 完全一致（859 分子、733 来源记录、862 受体证据、四项审计全零）；界面与 API 在同一套 PG 数据上正常；149 项测试在两个后端均通过。
+**已在 PostgreSQL 16.16 上实测**：迁移建出 14 张表；导入全量导出后 `stats` / `audit` / `conflicts` 与 SQLite 完全一致（859 分子、733 来源记录、862 受体证据、四项审计全零）；界面与 API 在同一套 PG 数据上正常；161 项测试在两个后端均通过。
 
 ### 数据库迁移
 
