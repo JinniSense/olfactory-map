@@ -279,6 +279,51 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "ionone": ("紫罗酮", "香堇酮"),
 }
 
+# Where each name was actually checked, one entry per established name. A reviewer
+# asked to see provenance on the sheet instead of trusting the method column alone,
+# because "人工拟定" covered both names found in a source and names I typed from
+# general knowledge. Rule-derived rows say 构造 by definition; established names
+# missing here say 未核 -- written from knowledge, not yet checked against a source.
+PROVENANCE: dict[str, str] = {
+    # verified during this project's checks, with the source that was open
+    "farnesol": "GB 2760",
+    "farnesene": "GB 2760",
+    "farnesyl acetate": "GB 2760",
+    "anisaldehyde": "维基/ChemicalBook",
+    "eudesmol": "维基",
+    "ionone": "维基/ChemicalBook",
+    "cubebene": "维基",
+    "copaene": "维基",
+    "gurjunene": "维基",
+    "selinene": "维基",
+    "guaiene": "维基",
+    "cadinol": "维基",
+    "cadinene": "维基",
+    "zingiberene": "维基",
+    "bergamotene": "维基",
+    "curcumene": "维基",
+    "carene": "维基",
+    "3-carene": "维基",
+    "thujene": "维基",
+    "sabinene": "维基",
+    "sabinene hydrate": "维基",
+    "cyclocitral": "维基",
+    "fenchyl alcohol": "维基",
+    "carveol": "维基",
+    "terpineol": "维基",
+    "humulene": "维基",
+    "caryophyllene": "维基",
+    "elemene": "维基",
+    "patchoulol": "维基",
+    "valencene": "维基",
+    "α-pinene": "维基",
+    "β-pinene": "维基",
+    "α-terpinene": "维基",
+    "γ-terpinene": "维基",
+    "α-terpineol": "维基",
+}
+DEFAULT_PROVENANCE = "未核"
+
 _CHAINS = {
     "meth": "甲",
     "eth": "乙",
@@ -1009,6 +1054,18 @@ def import_review_sheet(
     return stats
 
 
+def _provenance(preferred_name: str | None, proposal: ZhNameProposal | None) -> str:
+    """Where the suggested name came from: a source, or the rule that built it."""
+    if proposal is None:
+        return ""
+    if proposal.origin == RULE_ORIGIN:
+        return "构造"
+    if not preferred_name:
+        return DEFAULT_PROVENANCE
+    _descriptors, base = split_stereo(preferred_name)
+    return PROVENANCE.get(base.lower(), DEFAULT_PROVENANCE)
+
+
 def _row_note(molecule: Molecule, proposal: ZhNameProposal | None) -> str:
     """Why this row needs a second look, beyond the naming itself."""
     notes: list[str] = []
@@ -1117,6 +1174,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
                 "alias_zh",
                 "method",
                 "confidence",
+                "provenance",
                 "note",
             ]
         )
@@ -1139,6 +1197,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
                     _known_aliases(molecule.cas, molecule.preferred_name, proposal),
                     _METHODS.get(proposal.origin, "") if proposal else "",
                     confidence,
+                    _provenance(molecule.preferred_name, proposal),
                     _row_note(molecule, proposal),
                 ]
             )

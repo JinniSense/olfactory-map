@@ -34,6 +34,41 @@ def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
     assert proposal is None or proposal.zh != "茴香醛"
 
 
+def test_the_sheet_says_where_each_name_came_from(session, tmp_path) -> None:
+    """A reviewer must be able to tell a checked name from a constructed one."""
+    session.add_all(
+        [
+            Molecule(
+                cas="123-11-5",
+                preferred_name="p-anisaldehyde",
+                iupac_name="4-methoxybenzaldehyde",
+                formula="C8H8O2",
+            ),
+            Molecule(
+                cas="13109-70-1",
+                preferred_name="bornyl butyrate",
+                iupac_name="[(1S,2R,4S)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] butanoate",
+                formula="C14H24O2",
+            ),
+            Molecule(
+                cas="121-33-5",
+                preferred_name="vanillin",
+                iupac_name="4-hydroxy-3-methoxybenzaldehyde",
+                formula="C8H8O3",
+            ),
+        ]
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    rows = {row["cas"]: row for row in csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))}
+
+    assert rows["123-11-5"]["provenance"] == "维基/ChemicalBook"
+    assert rows["13109-70-1"]["provenance"] == "构造"
+    assert rows["121-33-5"]["provenance"] == "未核"
+
+
 def test_bornyl_esters_read_as_acid_plus_borneol() -> None:
     """丁酸龙脑酯, not 丁酸龙脑基酯: the trade-ester rule drops the 基.
 
