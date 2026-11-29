@@ -194,7 +194,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 
 | 端点 | 说明 |
 | --- | --- |
-| `GET /molecules?q=&descriptor=&concept=&lang=&source=` | `q` 为自由文本（CAS／名称／InChIKey／分子式／SMILES／描述词）；其余为精确筛选。返回分页摘要 |
+| `GET /molecules?q=&descriptor=&concept=&lang=&source=` | `q` 为自由文本（CAS／名称／InChIKey／分子式／SMILES／描述词），按相关度排序；其余为精确筛选。返回分页摘要 |
 | `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases` |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
@@ -222,6 +222,19 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 ```
 
 `q` 里的 `%`、`_` 按字面处理，不会被当成通配符。分子式与 InChIKey 只做前缀匹配（两者本身就唯一定位一个分子），SMILES 与名称做包含匹配。
+
+带 `q` 时结果按相关度排序，而不是按字母：
+
+1. CAS 号（含合并前的旧号）——精确定位一个分子，排最前
+2. InChIKey 前缀——同样唯一
+3. 名称完全等于关键词
+4. 名称以关键词开头
+5. 分子式前缀
+6. 名称包含关键词
+7. IUPAC 名 / SMILES 包含关键词
+8. 只有描述词命中（如搜 `rose` 命中气味为玫瑰的分子）
+
+同一档内先看**被几个来源共同收录**（跨库一致的数据更可信），最后才按名称字母序。不带 `q` 的筛选（`concept=floral` 等）保持名称字母序，翻页稳定。
 
 ## 数据模型
 

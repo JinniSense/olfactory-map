@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Any
 
-from sqlalchemy import Select, false, func, or_, select
+from sqlalchemy import Select, case, false, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -65,30 +66,40 @@ def _escape_like(text: str) -> str:
     )
 
 
-def _text_conditions(text: str) -> list[ColumnElement[bool]]:
-    """Every field a free-text query should reach.
+def _text_matches(text: str) -> list[tuple[int, ColumnElement[bool]]]:
+    """Every field a free-text query should reach, with a relevance score each.
 
     People paste whatever they have: a CAS number, a name, an InChIKey from a
     paper, a molecular formula, a SMILES string, or just the smell they remember.
     Searching only names and CAS would return nothing for most of those.
+
+    The same list feeds both the WHERE clause and the ranking, so a field can
+    never be searchable but unranked. Scores are ordered best first because a
+    ``CASE`` stops at the first matching branch.
     """
-    escaped = _escape_like(text)
+    lowered = text.lower()
+    escaped = _escape_like(lowered)
     contains = f"%{escaped}%"
     prefix = f"{escaped}%"
-    conditions: list[ColumnElement[bool]] = [
-        Molecule.preferred_name.ilike(contains, escape=LIKE_ESCAPE),
-        Molecule.iupac_name.ilike(contains, escape=LIKE_ESCAPE),
-        # InChIKey is usually pasted in full or as the 14-character skeleton.
-        Molecule.inchi_key.ilike(prefix, escape=LIKE_ESCAPE),
-        Molecule.formula.ilike(prefix, escape=LIKE_ESCAPE),
-        Molecule.smiles.ilike(contains, escape=LIKE_ESCAPE),
+    name = func.lower(Molecule.preferred_name)
+
+    matches: list[tuple[int, ColumnElement[bool]]] = [
+        (90, Molecule.inchi_key.ilike(prefix, escape=LIKE_ESCAPE)),
+        (80, name == lowered),
+        (70, name.like(prefix, escape=LIKE_ESCAPE)),
+        (60, Molecule.formula.ilike(prefix, escape=LIKE_ESCAPE)),
+        (50, name.like(contains, escape=LIKE_ESCAPE)),
+        (40, Molecule.iupac_name.ilike(contains, escape=LIKE_ESCAPE)),
+        (30, Molecule.smiles.ilike(contains, escape=LIKE_ESCAPE)),
     ]
 
+    # A CAS number, current or merged away, pins down exactly one molecule, so it
+    # outranks every name match.
     cas = extract_cas(text)
     if cas:
-        conditions.append(Molecule.cas == cas)
-        conditions.append(
-            Molecule.id.in_(select(MoleculeCas.molecule_id).where(MoleculeCas.cas == cas))
+        matches.append((100, Molecule.cas == cas))
+        matches.append(
+            (100, Molecule.id.in_(select(MoleculeCas.molecule_id).where(MoleculeCas.cas == cas)))
         )
 
     # Descriptor text, so "rose" finds molecules described as rose even when the
@@ -100,16 +111,47 @@ def _text_conditions(text: str) -> list[ColumnElement[bool]]:
             .join(Descriptor, Descriptor.id == MoleculeDescriptor.descriptor_id)
             .where(Descriptor.normalized.ilike(f"%{_escape_like(normalized)}%", escape=LIKE_ESCAPE))
         )
-        conditions.append(Molecule.id.in_(described))
+        matches.append((20, Molecule.id.in_(described)))
 
-    return conditions
+    return matches
+
+
+def _relevance(matches: list[tuple[int, ColumnElement[bool]]]) -> ColumnElement[int]:
+    """Score a row by its best match; a ``CASE`` keeps the first true branch."""
+    return case(*[(condition, score) for score, condition in matches], else_=0)
+
+
+def _source_count() -> ColumnElement[int]:
+    """How many sources cover a molecule: a cross-source hit is the better answer."""
+    return (
+        select(func.count(func.distinct(SourceRecord.source_id)))
+        .where(SourceRecord.molecule_id == Molecule.id)
+        .correlate(Molecule)
+        .scalar_subquery()
+    )
+
+
+def _ordering(text: str | None) -> list[ColumnElement[Any]]:
+    """Relevance first for a search, plain alphabetical for browsing.
+
+    Without a query there is nothing to rank against, so filters such as
+    ``concept=floral`` keep their stable name ordering.
+    """
+    if text is None:
+        return [Molecule.preferred_name.asc(), Molecule.cas.asc()]
+    return [
+        _relevance(_text_matches(text)).desc(),
+        _source_count().desc(),
+        Molecule.preferred_name.asc(),
+        Molecule.cas.asc(),
+    ]
 
 
 def _base_query(session: Session, flt: MoleculeFilter) -> Select[Molecule]:
     stmt = select(Molecule)
 
     if flt.q and (text := flt.q.strip()):
-        stmt = stmt.where(or_(*_text_conditions(text)))
+        stmt = stmt.where(or_(*[condition for _, condition in _text_matches(text)]))
 
     if flt.descriptor:
         normalized = normalize_term(flt.descriptor)
@@ -149,6 +191,7 @@ def _base_query(session: Session, flt: MoleculeFilter) -> Select[Molecule]:
 
 def search_molecules(session: Session, flt: MoleculeFilter) -> tuple[list[Molecule], int]:
     """Return one page of matching molecules plus the unpaged total."""
+    text = flt.q.strip() if flt.q else ""
     stmt = _base_query(session, flt)
     total = session.scalar(select(func.count()).select_from(stmt.subquery())) or 0
     page_stmt = (
@@ -158,7 +201,7 @@ def search_molecules(session: Session, flt: MoleculeFilter) -> tuple[list[Molecu
             .selectinload(Descriptor.concept),
             selectinload(Molecule.source_records).selectinload(SourceRecord.source),
         )
-        .order_by(Molecule.preferred_name)
+        .order_by(*_ordering(text or None))
         .offset(flt.offset)
         .limit(flt.limit)
     )
