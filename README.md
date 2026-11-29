@@ -369,11 +369,23 @@ butanol,flavornet,78-92-2,2-butanol
 ## 开发
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest          # 测试
+.\.venv\Scripts\python.exe -m pytest          # 测试（默认 SQLite）
 .\.venv\Scripts\python.exe -m ruff check .    # 静态检查
 .\.venv\Scripts\python.exe -m ruff format .   # 格式化
 .\.venv\Scripts\python.exe -m mypy            # 类型检查
 ```
+
+### 持续集成
+
+`.github/workflows/ci.yml` 三个任务：
+
+| 任务 | 内容 |
+| --- | --- |
+| `quality` | ruff / ruff format / mypy + 构建 wheel 并校验运行时数据（模板、样式、词表、裁定表、迁移脚本）确实被打进包里 |
+| `test-sqlite` | Python 3.11 / 3.12 / 3.13 三档跑全套测试 |
+| `test-postgres` | 起 `postgres:16` service，验证 `db upgrade` → `seed` → `alembic check`（模型与迁移不漂移）→ `stats`/`audit` → 导出导入幂等 → 全套测试跑在真实 PG 上 |
+
+`alembic check` 是关键一环：改了模型却忘了写迁移时它会直接失败，否则线上库会悄悄缺列。
 
 目录结构：
 
@@ -405,7 +417,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] JSON 导出/导入：全量搬库与备份（含未对齐记录），可重复执行
 - [x] Postgres 兼容：方言编译测试 + 全套测试可跑在真实 PG 上
 - [x] 真实 Postgres 16.16 实测：迁移 / 全量导入 / 审计 / 界面 / 149 项测试全部通过
-- [ ] CI：GitHub Actions 增加 Postgres 服务，把双后端测试固化到流水线
+- [x] CI：GitHub Actions 加入 postgres service，双后端测试 + 迁移漂移检查 + wheel 数据校验
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

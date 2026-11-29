@@ -5,9 +5,60 @@ on:
     branches: [main]
   pull_request:
 
+# A new push to the same branch makes the previous run obsolete.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
 jobs:
-  test:
+  quality:
+    name: Lint, types, packaging
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Format check
+        run: ruff format --check .
+      - name: Type check
+        run: mypy
+
+      # The wheel must carry the non-Python payload: templates, stylesheet, seed
+      # vocabulary, name resolutions and the migration scripts. A broken hatch
+      # config otherwise only shows up when someone installs the package.
+      - name: Build wheel
+        run: python -m pip wheel . --no-deps -w dist
+      - name: Wheel ships runtime data
+        run: |
+          set -euo pipefail
+          listing=$(unzip -l dist/*.whl)
+          for path in \
+            "olfactory_map/migrations/versions/" \
+            "olfactory_map/migrations/env.py" \
+            "olfactory_map/web/templates/base.html" \
+            "olfactory_map/web/static/style.css" \
+            "olfactory_map/data/vocab_zh_en.json" \
+            "olfactory_map/data/name_resolutions.csv"; do
+            echo "$listing" | grep -q "$path" || { echo "missing from wheel: $path"; exit 1; }
+          done
+          echo "all runtime data present in the wheel"
+
+  test-sqlite:
+    name: pytest sqlite (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -22,11 +73,73 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           python -m pip install -e ".[dev]"
-      - name: Lint
-        run: ruff check .
-      - name: Format check
-        run: ruff format --check .
-      - name: Type check
-        run: mypy
       - name: Test
+        run: pytest
+
+  test-postgres:
+    # One Python version is enough here: this job proves the Postgres dialect and
+    # the migrations, neither of which varies across 3.11-3.13.
+    name: pytest + migrations (postgres)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: olfactory_map
+          POSTGRES_USER: olfactory
+          POSTGRES_PASSWORD: olfactory
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U olfactory -d olfactory_map"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      OLFACTORY_MAP_DATABASE_URL: postgresql+psycopg://olfactory:olfactory@127.0.0.1:5432/olfactory_map
+      OLFACTORY_MAP_TEST_POSTGRES_URL: postgresql+psycopg://olfactory:olfactory@127.0.0.1:5432/olfactory_map
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,postgres]"
+
+      - name: Migrations create the schema
+        run: |
+          olfactory-map db upgrade
+          olfactory-map db current
+
+      # Packaged seed data: deterministic and offline, so the round-trip below has
+      # something to carry without touching the network.
+      - name: Seed vocabulary
+        run: olfactory-map seed
+
+      # Fails when a model change was not accompanied by a migration, which is how
+      # the index would quietly break on an existing deployment.
+      - name: Models and migrations agree
+        run: alembic check
+
+      # These are the commands that failed when the schema went missing, so run
+      # them against a real server rather than only inside pytest.
+      - name: CLI reports read from Postgres
+        run: |
+          olfactory-map stats
+          olfactory-map audit
+
+      - name: Export/import round-trip
+        run: |
+          set -euo pipefail
+          olfactory-map export --out /tmp/index.json
+          python -c "import json; d=json.load(open('/tmp/index.json', encoding='utf-8')); assert d['format']=='olfactory-map'; print('export ok:', len(d['molecules']), 'molecules')"
+          # Importing the same dump twice must be a no-op, not an error.
+          olfactory-map import /tmp/index.json
+          olfactory-map import /tmp/index.json
+
+      - name: Test on Postgres
         run: pytest
