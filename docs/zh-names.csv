@@ -1,0 +1,860 @@
+﻿cas,en_name,iupac_name,formula,suggested_zh,method,confidence
+100-42-5,styrene,styrene,C8H8,苯乙烯,人工拟定,high
+100-47-0,phenyl cyanide,benzonitrile,C7H5N,苯甲腈,人工拟定,high
+100-51-6,benzyl alcohol,phenylmethanol,C7H8O,苯甲醇,人工拟定,high
+100-52-7,benzaldehyde,benzaldehyde,C7H6O,苯甲醛,人工拟定,high
+102322-83-8,filbertone,(E)-5-methylhept-2-en-4-one,C8H14O,榛子酮,人工拟定,high
+103-26-4,methyl cinnamate,methyl (E)-3-phenylprop-2-enoate,C10H10O2,肉桂酸甲酯,人工拟定,high
+103-36-6,ethyl cinnamate,ethyl (E)-3-phenylprop-2-enoate,C11H12O2,肉桂酸乙酯,人工拟定,high
+103-37-7,benzyl butanoate,benzyl butanoate,C11H14O2,丁酸苄酯,人工拟定,high
+103-82-2,phenylacetic acid,2-phenylacetic acid,C8H8O2,苯乙酸,人工拟定,high
+104-54-1,cinnamyl alcohol,(E)-3-phenylprop-2-en-1-ol,C9H10O,肉桂醇,人工拟定,high
+104-61-0,γ-nonalactone,5-pentyloxolan-2-one,C9H16O2,γ-壬内酯,人工拟定,high
+105-54-4,ethyl butyrate,ethyl butanoate,C6H12O2,丁酸乙酯,人工拟定,high
+105-87-3,geranyl acetate,"[(2E)-3,7-dimethylocta-2,6-dienyl] acetate",C12H20O2,乙酸香叶酯,人工拟定,high
+106-22-9,citronellol,"3,7-dimethyloct-6-en-1-ol",C10H20O,香茅醇,人工拟定,high
+106-24-1,geraniol,"(2E)-3,7-dimethylocta-2,6-dien-1-ol",C10H18O,香叶醇,人工拟定,high
+106-25-2,nerol,"(2Z)-3,7-dimethylocta-2,6-dien-1-ol",C10H18O,橙花醇,人工拟定,high
+106-28-5,(E)-farnesol,"(2E,6E)-3,7,11-trimethyldodeca-2,6,10-trien-1-ol",C15H26O,反式-金合欢醇,人工拟定,high
+106-29-6,geranyl butyrate,"[(2E)-3,7-dimethylocta-2,6-dienyl] butanoate",C14H24O2,丁酸香叶酯,人工拟定,high
+106-32-1,ethyl octanoate,ethyl octanoate,C10H20O2,辛酸乙酯,人工拟定,high
+107-92-6,butyric acid,butanoic acid,C4H8O2,丁酸,人工拟定,high
+109-21-7,109-21-7,butyl butanoate,C8H16O2,丁酸丁酯,人工拟定,high
+109-94-4,ethyl formate,ethyl formate,C3H6O2,甲酸乙酯,人工拟定,high
+110-38-3,ethyl decanoate,ethyl decanoate,C12H24O2,癸酸乙酯,人工拟定,high
+111-14-8,111-14-8,heptanoic acid,C7H14O2,庚酸,人工拟定,high
+111-71-7,heptanal,heptanal,C7H14O,庚醛,人工拟定,high
+112-05-0,nonanoic acid,nonanoic acid,C9H18O2,壬酸,人工拟定,high
+112-31-2,decanal,decanal,C10H20O,癸醛,人工拟定,high
+112-44-7,undecanaldehyde,undecanal,C11H22O,十一醛,人工拟定,high
+112-53-8,lauryl alcohol,dodecan-1-ol,C12H26O,十二醇,人工拟定,high
+112-54-9,lauric aldehyde,dodecanal,C12H24O,十二醛,人工拟定,high
+112-80-1,oleic acid,(Z)-octadec-9-enoic acid,C18H34O2,油酸,人工拟定,high
+115-95-7,linalyl acetate,"3,7-dimethylocta-1,6-dien-3-yl acetate",C12H20O2,乙酸芳樟酯,人工拟定,high
+116-53-0,methylbutyric acid,2-methylbutanoic acid,C5H10O2,2-甲基丁酸,人工拟定,high
+118-71-8,maltol,3-hydroxy-2-methylpyran-4-one,C6H6O3,麦芽酚,人工拟定,high
+119-36-8,methyl salicylate,methyl 2-hydroxybenzoate,C8H8O3,水杨酸甲酯,人工拟定,high
+120-72-9,indole,1H-indole,C8H7N,吲哚,人工拟定,high
+121-33-5,vanillin,4-hydroxy-3-methoxybenzaldehyde,C8H8O3,香兰素,人工拟定,high
+1211-29-6,methyl jasmonate,"methyl 2-[(1R,2R)-3-oxo-2-[(Z)-pent-2-enyl]cyclopentyl]acetate",C13H20O3,茉莉酸甲酯,人工拟定,high
+122-78-1,phenylethanal,2-phenylacetaldehyde,C8H8O,苯乙醛,人工拟定,high
+122-97-4,hydrocinnamic alcohol,3-phenylpropan-1-ol,C9H12O,3-苯丙醇,人工拟定,high
+123-11-5,p-anisaldehyde,4-methoxybenzaldehyde,C8H8O2,对-大茴香醛,人工拟定,high
+123-25-1,diethyl succinate,diethyl butanedioate,C8H14O4,丁二酸二乙酯,人工拟定,high
+123-35-3,myrcene,"7-methyl-3-methylideneocta-1,6-diene",C10H16,月桂烯,人工拟定,high
+123-66-0,ethyl hexanoate,ethyl hexanoate,C8H16O2,己酸乙酯,人工拟定,high
+123-92-2,isoamyl acetate,3-methylbutyl acetate,C7H14O2,乙酸异戊酯,人工拟定,high
+123123-38-6,eudesmol,"2-[(2S,4aR,8aR)-4a,8-dimethyl-2,3,4,5,6,8a-hexahydro-1H-naphthalen-2-yl]propan-2-ol",C15H26O,桉叶油醇,人工拟定,high
+124-07-2,octanoic acid,octanoic acid,C8H16O2,辛酸,人工拟定,high
+124-13-0,octanal,octanal,C8H16O,辛醛,人工拟定,high
+124-19-6,nonanal,nonanal,C9H18O,壬醛,人工拟定,high
+124-76-5,isoborneol,"(1R,2R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-ol",C10H18O,异龙脑,人工拟定,high
+127-41-3,α-ionone,"(E)-4-(2,6,6-trimethylcyclohex-2-en-1-yl)but-3-en-2-one",C13H20O,α-紫罗兰酮,人工拟定,high
+127-91-3,β-pinene,"6,6-dimethyl-2-methylidenebicyclo[3.1.1]heptane",C10H16,β-蒎烯,人工拟定,high
+13109-70-1,bornyl butyrate,"[(1S,2R,4S)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] butanoate",C14H24O2,丁酸龙脑酯,人工拟定,high
+134-20-3,methyl anthranilate,methyl 2-aminobenzoate,C8H9NO2,邻氨基苯甲酸甲酯,人工拟定,high
+1365-19-1,linalool oxide,2-(5-ethenyl-5-methyloxolan-2-yl)propan-2-ol,C10H18O2,芳樟醇氧化物,人工拟定,high
+137-32-6,2-methyl-1-butanol,2-methylbutan-1-ol,C5H12O,2-甲基-1-丁醇,人工拟定,high
+138-86-3,limonene,1-methyl-4-prop-1-en-2-ylcyclohexene,C10H16,柠檬烯,人工拟定,high
+140-10-3,cinnamic acid,(E)-3-phenylprop-2-enoic acid,C9H8O2,肉桂酸,人工拟定,high
+140-11-4,benzyl acetate,benzyl acetate,C9H10O2,乙酸苄酯,人工拟定,high
+140-67-0,estragole,1-methoxy-4-prop-2-enylbenzene,C10H12O,草蒿脑,人工拟定,high
+141-12-8,neryl acetate,"[(2Z)-3,7-dimethylocta-2,6-dienyl] acetate",C12H20O2,乙酸橙花酯,人工拟定,high
+141-78-6,ethyl acetate,ethyl acetate,C4H8O2,乙酸乙酯,人工拟定,high
+142-62-1,caproic acid,hexanoic acid,C6H12O2,己酸,人工拟定,high
+142-92-7,hexyl acetate,hexyl acetate,C8H16O2,乙酸己酯,人工拟定,high
+143-07-7,lauric acid,dodecanoic acid,C12H24O2,十二酸,人工拟定,high
+14371-10-9,(E)-cinnamaldehyde,(E)-3-phenylprop-2-enal,C9H8O,反式-肉桂醛,人工拟定,high
+150-84-5,citronellyl acetate,"3,7-dimethyloct-6-enyl acetate",C12H22O2,乙酸香茅酯,人工拟定,high
+1565-80-6,(S)-2-methyl-1-butanol,(2S)-2-methylbutan-1-ol,C5H12O,(S)-2-甲基-1-丁醇,人工拟定,high
+19700-21-1,geosmin,"(4S,4aS,8aR)-4,8a-dimethyl-1,2,3,4,5,6,7,8-octahydronaphthalen-4a-ol",C12H22O,土臭素,人工拟定,high
+2051-50-5,octyl acetate,octan-2-yl acetate,C10H20O2,乙酸辛酯,人工拟定,high
+21284-22-0,(-)-cubenol,"(1S,4R,4aR,8aR)-4,7-dimethyl-1-propan-2-yl-2,3,4,5,6,8a-hexahydro-1H-naphthalen-4a-ol",C15H26O,-古巴醇,人工拟定,high
+2243-33-6,(+)-α-phellandrene,"(5S)-2-methyl-5-propan-2-ylcyclohexa-1,3-diene",C10H16,(+)-α-水芹烯,人工拟定,high
+2244-16-8,(+)-carvone,(5S)-2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-one,C10H14O,(+)-香芹酮,人工拟定,high
+23726-91-2,(E)-β-damascone,"(E)-1-(2,6,6-trimethylcyclohexen-1-yl)but-2-en-1-one",C13H20O,反式-β-大马酮,人工拟定,high
+23726-93-4,β-damascenone,"(E)-1-(2,6,6-trimethylcyclohexa-1,3-dien-1-yl)but-2-en-1-one",C13H18O,β-大马酮,人工拟定,high
+27400-71-1,ocimene,"(3Z,5E)-3,7-dimethylocta-1,3,5-triene",C10H16,罗勒烯,人工拟定,high
+2825-91-4,(R)-δ-decalactone,(6R)-6-pentyloxan-2-one,C10H18O2,(R)-δ-癸内酯,人工拟定,high
+28664-35-9,sotolon,"4-hydroxy-2,3-dimethyl-2H-furan-5-one",C6H8O3,索托隆,人工拟定,high
+3033-23-6,(-)-cis-rose oxide,"(2S,4R)-4-methyl-2-(2-methylprop-1-enyl)oxane",C10H18O,-顺式-玫瑰醚,人工拟定,high
+3268-49-3,methional,3-methylsulfanylpropanal,C4H8OS,3-甲硫基丙醛,人工拟定,high
+3338-55-4,(Z)-ocimene,"(3Z)-3,7-dimethylocta-1,3,6-triene",C10H16,顺式-罗勒烯,人工拟定,high
+334-48-5,decanoic acid,decanoic acid,C10H20O2,癸酸,人工拟定,high
+34995-77-2,(E)-linalool oxide,"2-[(2R,5R)-5-ethenyl-5-methyloxolan-2-yl]propan-2-ol",C10H18O2,反式-芳樟醇氧化物,人工拟定,high
+3658-80-8,dimethyl trisulfide,(methyltrisulfanyl)methane,C2H6S3,二甲基三硫醚,人工拟定,high
+3790-78-1,(Z)-nerolidol,"(6Z)-3,7,11-trimethyldodeca-1,6,10-trien-3-ol",C15H26O,顺式-橙花叔醇,人工拟定,high
+38427-78-0,(-)-nootkatone,"(4S,4aR,6S)-4,4a-dimethyl-6-prop-1-en-2-yl-3,4,5,6,7,8-hexahydronaphthalen-2-one",C15H22O,-圆柚酮,人工拟定,high
+39638-67-0,(E)-oak lactone,"(4S,5R)-5-butyl-4-methyloxolan-2-one",C9H16O2,反式-橡木内酯,人工拟定,high
+40716-66-3,nerolidol,"(6E)-3,7,11-trimethyldodeca-1,6,10-trien-3-ol",C15H26O,橙花叔醇,人工拟定,high
+4128-17-0,"(E,E)-farnesyl acetate","[(2E,6E)-3,7,11-trimethyldodeca-2,6,10-trienyl] acetate",C17H28O2,"(E,E)-乙酸金合欢酯",人工拟定,high
+431-03-8,diacetyl,"butane-2,3-dione",C4H6O2,双乙酰,人工拟定,high
+4630-07-3,valencene,"(3R,4aS,5R)-4a,5-dimethyl-3-prop-1-en-2-yl-2,3,4,5,6,7-hexahydro-1H-naphthalene",C15H24,巴伦西亚橘烯,人工拟定,high
+4674-50-4,(+)-nootkatone,"(4R,4aS,6R)-4,4a-dimethyl-6-prop-1-en-2-yl-3,4,5,6,7,8-hexahydronaphthalen-2-one",C15H22O,(+)-圆柚酮,人工拟定,high
+470-82-6,"1,8-cineole","1,3,3-trimethyl-2-oxabicyclo[2.2.2]octane",C10H18O,"1,8-桉叶油素",人工拟定,high
+487-11-6,elemicin,"1,2,3-trimethoxy-5-prop-2-enylbenzene",C12H16O3,榄香素,人工拟定,high
+495-61-4,(-)-β-bisabolene,"(4S)-1-methyl-4-(6-methylhepta-1,5-dien-2-yl)cyclohexene",C15H24,-β-红没药烯,人工拟定,high
+503-74-2,isovaleric acid,3-methylbutanoic acid,C5H10O2,异戊酸,人工拟定,high
+507-70-0,borneol,"1,7,7-trimethylbicyclo[2.2.1]heptan-2-ol",C10H18O,龙脑,人工拟定,high
+513-86-0,acetoin,3-hydroxybutan-2-one,C4H8O2,乙偶姻,人工拟定,high
+5258-11-7,(E)-rose oxide,"(2R,4R)-4-methyl-2-(2-methylprop-1-enyl)oxane",C10H18O,反式-玫瑰醚,人工拟定,high
+5471-51-2,raspberry ketone,4-(4-hydroxyphenyl)butan-2-one,C10H12O2,覆盆子酮,人工拟定,high
+590-86-3,3-methylbutanal,3-methylbutanal,C5H10O,3-甲基丁醛,人工拟定,high
+5989-27-5,(+)-limonene,(4R)-1-methyl-4-prop-1-en-2-ylcyclohexene,C10H16,(+)-柠檬烯,人工拟定,high
+5989-33-3,(Z)-linalool oxide,"2-[(2R,5S)-5-ethenyl-5-methyloxolan-2-yl]propan-2-ol",C10H18O2,顺式-芳樟醇氧化物,人工拟定,high
+60-12-8,2-phenylethyl alcohol,2-phenylethanol,C8H10O,苯乙醇,人工拟定,high
+607-91-0,myristicin,"4-methoxy-6-prop-2-enyl-1,3-benzodioxole",C11H12O3,肉豆蔻醚,人工拟定,high
+620-02-0,5-methylfurfural,5-methylfuran-2-carbaldehyde,C6H6O2,5-甲基糠醛,人工拟定,high
+623-42-7,methyl butanoate,methyl butanoate,C5H10O2,丁酸甲酯,人工拟定,high
+624-92-0,dimethyl disulfide,(methyldisulfanyl)methane,C2H6S2,二甲基二硫醚,人工拟定,high
+64-17-5,ethanol,ethanol,C2H6O,乙醇,人工拟定,high
+64-19-7,acetic acid,acetic acid,C2H4O2,乙酸,人工拟定,high
+6485-40-1,(-)-carvone,(5R)-2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-one,C10H14O,-香芹酮,人工拟定,high
+65-85-0,benzoic acid,benzoic acid,C7H6O2,苯甲酸,人工拟定,high
+66-25-1,hexanal,hexanal,C6H12O,己醛,人工拟定,high
+705-86-2,δ-decalactone,6-pentyloxan-2-one,C10H18O2,δ-癸内酯,人工拟定,high
+706-14-9,γ-decalactone,5-hexyloxolan-2-one,C10H18O2,γ-癸内酯,人工拟定,high
+74-93-1,methanethiol,methanethiol,CH4S,甲硫醇,人工拟定,high
+75-18-3,dimethyl sulfide,methylsulfanylmethane,C2H6S,二甲基硫醚,人工拟定,high
+76-22-2,camphor,"1,7,7-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,樟脑,人工拟定,high
+78-70-6,linalool,"3,7-dimethylocta-1,6-dien-3-ol",C10H18O,芳樟醇,人工拟定,high
+78-84-2,isobutyraldehyde,2-methylpropanal,C4H8O,异丁醛,人工拟定,high
+79-77-6,β-ionone,"(E)-4-(2,6,6-trimethylcyclohexen-1-yl)but-3-en-2-one",C13H20O,β-紫罗兰酮,人工拟定,high
+79-92-5,camphene,"2,2-dimethyl-3-methylidenebicyclo[2.2.1]heptane",C10H16,莰烯,人工拟定,high
+80-26-2,terpinyl acetate,2-(4-methylcyclohex-3-en-1-yl)propan-2-yl acetate,C12H20O2,乙酸松油酯,人工拟定,high
+80-56-8,α-pinene,"2,6,6-trimethylbicyclo[3.1.1]hept-2-ene",C10H16,α-蒎烯,人工拟定,high
+80041-00-5,(Z)-whiskey lactone,"(4S,5S)-5-butyl-4-methyloxolan-2-one",C9H16O2,顺式-威士忌内酯,人工拟定,high
+83-34-1,skatole,3-methyl-1H-indole,C9H9N,粪臭素,人工拟定,high
+876-17-5,(+)-cis-rose oxide,"(2R,4S)-4-methyl-2-(2-methylprop-1-enyl)oxane",C10H18O,(+)-顺式-玫瑰醚,人工拟定,high
+89-80-5,"(2S,5R)-menthone","trans-(2S,5R)-5-methyl-2-propan-2-ylcyclohexan-1-one",C10H18O,"(2S,5R)-薄荷酮",人工拟定,high
+90-05-1,guaiacol,2-methoxyphenol,C7H8O2,愈创木酚,人工拟定,high
+91-64-5,coumarin,chromen-2-one,C9H6O2,香豆素,人工拟定,high
+928-94-9,2-hexenol,(Z)-hex-2-en-1-ol,C6H12O,2-己烯醇,人工拟定,high
+928-95-0,(E)-2-hexenol,(E)-hex-2-en-1-ol,C6H12O,反式-2-己烯醇,人工拟定,high
+928-96-1,(Z)-3-hexenol,(Z)-hex-3-en-1-ol,C6H12O,顺式-3-己烯醇,人工拟定,high
+928-97-2,(E)-3-hexenol,(E)-hex-3-en-1-ol,C6H12O,反式-3-己烯醇,人工拟定,high
+93-15-2,methyl eugenol,"1,2-dimethoxy-4-prop-2-enylbenzene",C11H14O2,甲基丁香酚,人工拟定,high
+94-59-7,safrole,"5-prop-2-enyl-1,3-benzodioxole",C10H10O2,黄樟素,人工拟定,high
+96-17-3,2-methylbutanal,2-methylbutanal,C5H10O,2-甲基丁醛,人工拟定,high
+96-48-0,γ-butyrolactone,oxolan-2-one,C4H6O2,γ-丁内酯,人工拟定,high
+97-53-0,eugenol,2-methoxy-4-prop-2-enylphenol,C10H12O2,丁香酚,人工拟定,high
+97-54-1,isoeugenol,2-methoxy-4-[(E)-prop-1-enyl]phenol,C10H12O2,异丁香酚,人工拟定,high
+97-64-3,ethyl lactate,ethyl 2-hydroxypropanoate,C5H10O3,乳酸乙酯,人工拟定,high
+98-01-1,furfural,furan-2-carbaldehyde,C5H4O2,糠醛,人工拟定,high
+98-55-5,α-terpineol,2-(4-methylcyclohex-3-en-1-yl)propan-2-ol,C10H18O,α-松油醇,人工拟定,high
+98-86-2,acetophenone,1-phenylethanone,C8H8O,苯乙酮,人工拟定,high
+99-83-2,α-phellandrene,"2-methyl-5-propan-2-ylcyclohexa-1,3-diene",C10H16,α-水芹烯,人工拟定,high
+99-85-4,γ-terpinene,"1-methyl-4-propan-2-ylcyclohexa-1,4-diene",C10H16,γ-松油烯,人工拟定,high
+99-86-5,α-terpinene,"1-methyl-4-propan-2-ylcyclohexa-1,3-diene",C10H16,α-松油烯,人工拟定,high
+101-97-3,ethyl phenylacetate,ethyl 2-phenylacetate,C10H12O2,苯乙酸乙酯,规则推导,medium
+10486-19-8,tridecanal,tridecanal,C13H26O,十三醛,规则推导,medium
+105-37-3,ethyl propionate,ethyl propanoate,C5H10O2,丙酸乙酯,规则推导,medium
+105-66-8,propyl butyrate,propyl butanoate,C7H14O2,丁酸丙酯,规则推导,medium
+105683-99-6,(Z)-6-decenal,(Z)-dec-6-enal,C10H18O,顺式-6-癸烯醛,规则推导,medium
+106-36-5,propyl propanoate,propyl propanoate,C6H12O2,丙酸丙酯,规则推导,medium
+106-68-3,3-octanone,octan-3-one,C8H16O,3-辛酮,规则推导,medium
+106-70-7,methyl hexanoate,methyl hexanoate,C7H14O2,己酸甲酯,规则推导,medium
+107-87-9,2-pentanone,pentan-2-one,C5H10O,2-戊酮,规则推导,medium
+109-52-4,pentanoic acid,pentanoic acid,C5H10O2,戊酸,规则推导,medium
+110-19-0,isobutyl acetate,2-methylpropyl acetate,C6H12O2,乙酸异丁酯,规则推导,medium
+110-42-9,methyl decanoate,methyl decanoate,C11H22O2,癸酸甲酯,规则推导,medium
+110-62-3,pentanal,pentanal,C5H10O,戊醛,规则推导,medium
+111-11-5,methyl octanoate,methyl octanoate,C9H18O2,辛酸甲酯,规则推导,medium
+111-13-7,2-octanone,octan-2-one,C8H16O,2-辛酮,规则推导,medium
+111-70-6,1-heptanol,heptan-1-ol,C7H16O,1-庚醇,规则推导,medium
+111-87-5,1-octanol,octan-1-ol,C8H18O,1-辛醇,规则推导,medium
+1117-55-1,hexyl octanoate,hexyl octanoate,C14H28O2,辛酸己酯,规则推导,medium
+112-61-8,methyl octadecenoate,methyl octadecanoate,C19H38O2,十八烯酸甲酯,规则推导,medium
+118-61-6,ethyl salicylate,ethyl 2-hydroxybenzoate,C9H10O3,水杨酸乙酯,规则推导,medium
+120-51-4,benzyl benzoate,benzyl benzoate,C14H12O2,苯甲酸苄酯,规则推导,medium
+123-38-6,propanal,propanal,C3H6O,丙醛,规则推导,medium
+123-72-8,butanal,butanal,C4H8O,丁醛,规则推导,medium
+123-86-4,butyl acetate,butyl acetate,C6H12O2,乙酸丁酯,规则推导,medium
+123-96-6,2-octanol,octan-2-ol,C8H18O,2-辛醇,规则推导,medium
+124-06-1,ethyl tetradecanoate,ethyl tetradecanoate,C16H32O2,十四酸乙酯,规则推导,medium
+124-10-7,methyl tetradecanoate,methyl tetradecanoate,C15H30O2,十四酸甲酯,规则推导,medium
+13419-69-7,(E)-2-hexenoic acid,(E)-hex-2-enoic acid,C6H10O2,反式-2-己烯酸,规则推导,medium
+136-60-7,butyl benzoate,butyl benzoate,C11H14O2,苯甲酸丁酯,规则推导,medium
+147159-48-6,(E)-6-decenal,(E)-dec-6-enal,C10H18O,反式-6-癸烯醛,规则推导,medium
+16491-36-4,(Z)-3-hexenyl butanoate,[(Z)-hex-3-enyl] butanoate,C10H18O2,丁酸顺式-3-己烯酯,规则推导,medium
+1731-84-6,methyl nonanoate,methyl nonanoate,C10H20O2,壬酸甲酯,规则推导,medium
+20407-84-5,2-dodecenal,(E)-dodec-2-enal,C12H22O,2-十二烯醛,规则推导,medium
+20664-46-4,(Z)-2-octenal,(Z)-oct-2-enal,C8H14O,顺式-2-辛烯醛,规则推导,medium
+21662-09-9,(Z)-4-decenal,(Z)-dec-4-enal,C10H18O,顺式-4-癸烯醛,规则推导,medium
+2351-90-8,ethyl octenoate,ethyl (E)-oct-2-enoate,C10H18O2,辛烯酸乙酯,规则推导,medium
+2363-89-5,(E)-2-octenal,(E)-oct-2-enal,C8H14O,反式-2-辛烯醛,规则推导,medium
+2463-53-8,(E)-2-nonenal,(E)-non-2-enal,C9H16O,反式-2-壬烯醛,规则推导,medium
+2463-77-6,2-undecenal,undec-2-enal,C11H20O,2-十一烯醛,规则推导,medium
+2497-25-8,(Z)-2-decenal,(Z)-dec-2-enal,C10H18O,顺式-2-癸烯醛,规则推导,medium
+25152-83-4,"(2E,4Z)-deca-2,4-dienal","(2E,4Z)-deca-2,4-dienal",C10H16O,"(2E,4Z)-2,4-癸二烯醛",规则推导,medium
+25152-84-5,"(2E,4E)-deca-2,4-dienal","(2E,4E)-deca-2,4-dienal",C10H16O,"(2E,4E)-2,4-癸二烯醛",规则推导,medium
+2639-63-6,hexyl butanoate,hexyl butanoate,C10H20O2,丁酸己酯,规则推导,medium
+2765-11-9,pentadecanal,pentadecanal,C15H30O,十五醛,规则推导,medium
+30673-36-0,butyl decanoate,butyl decanoate,C14H28O2,癸酸丁酯,规则推导,medium
+31501-11-8,(Z)-3-hexenyl hexanoate,[(Z)-hex-3-enyl] hexanoate,C12H22O2,己酸顺式-3-己烯酯,规则推导,medium
+31823-43-5,3-nonenal,non-3-enal,C9H16O,3-壬烯醛,规则推导,medium
+3391-86-4,oct-1-en-3-ol,oct-1-en-3-ol,C8H16O,1-辛烯-3-醇,规则推导,medium
+3913-71-1,(E)-2-decenal,(E)-dec-2-enal,C10H18O,反式-2-癸烯醛,规则推导,medium
+4313-02-4,"(2E,4Z)-hepta-2,4-dienal","(2E,4Z)-hepta-2,4-dienal",C7H10O,"(2E,4Z)-2,4-庚二烯醛",规则推导,medium
+4313-03-5,"(2E,4E)-hepta-2,4-dienal","(2E,4E)-hepta-2,4-dienal",C7H10O,"(2E,4E)-2,4-庚二烯醛",规则推导,medium
+4798-44-1,1-hexenol,hex-1-en-3-ol,C6H12O,1-己烯醇,规则推导,medium
+505-57-7,2-hexenal,(E)-hex-2-enal,C6H10O,2-己烯醛,规则推导,medium
+50746-10-6,mercaptomethylbutyl formate,(3-methyl-3-sulfanylbutyl) formate,C6H12O2S,甲酸巯基甲基丁酯,规则推导,medium
+53448-07-0,(E)-2-undecenal,(E)-undec-2-enal,C11H20O,反式-2-十一烯醛,规则推导,medium
+539-82-2,ethyl valerate,ethyl pentanoate,C7H14O2,戊酸乙酯,规则推导,medium
+540-18-1,pentyl butanoate,pentyl butanoate,C9H18O2,丁酸戊酯,规则推导,medium
+543-49-7,2-heptanol,heptan-2-ol,C7H16O,2-庚醇,规则推导,medium
+584-02-1,3-pentanol,pentan-3-ol,C5H12O,3-戊醇,规则推导,medium
+589-38-8,3-hexanone,hexan-3-one,C6H12O,3-己酮,规则推导,medium
+589-75-3,butyl octanoate,butyl octanoate,C12H24O2,辛酸丁酯,规则推导,medium
+589-82-2,3-heptanol,heptan-3-ol,C7H16O,3-庚醇,规则推导,medium
+589-98-0,3-octanol,octan-3-ol,C8H18O,3-辛醇,规则推导,medium
+591-78-6,2-hexanone,hexan-2-one,C6H12O,2-己酮,规则推导,medium
+5910-87-2,"(2E,4E)-nona-2,4-dienal","(2E,4E)-nona-2,4-dienal",C9H14O,"(2E,4E)-2,4-壬二烯醛",规则推导,medium
+6032-29-7,2-pentanol,pentan-2-ol,C5H12O,2-戊醇,规则推导,medium
+60784-31-8,(Z)-2-nonenal,(Z)-non-2-enal,C9H16O,顺式-2-壬烯醛,规则推导,medium
+626-77-7,propyl hexanoate,propyl hexanoate,C9H18O2,己酸丙酯,规则推导,medium
+626-82-4,butyl hexanoate,butyl hexanoate,C10H20O2,己酸丁酯,规则推导,medium
+627-90-7,ethyl undecanoate,ethyl undecanoate,C13H26O2,十一酸乙酯,规则推导,medium
+628-97-7,ethyl hexadecanoate,ethyl hexadecanoate,C18H36O2,十六酸乙酯,规则推导,medium
+628-99-9,2-nonanol,nonan-2-ol,C9H20O,2-壬醇,规则推导,medium
+6378-65-0,hexyl hexanoate,hexyl hexanoate,C12H24O2,己酸己酯,规则推导,medium
+6728-31-0,4-heptenal,(Z)-hept-4-enal,C7H12O,4-庚烯醛,规则推导,medium
+6789-80-6,3-hexenal,(Z)-hex-3-enal,C6H10O,3-己烯醛,规则推导,medium
+71-36-3,1-butanol,butan-1-ol,C4H10O,1-丁醇,规则推导,medium
+71-41-0,1-pentanol,pentan-1-ol,C5H12O,1-戊醇,规则推导,medium
+75-07-0,ethanal,acetaldehyde,C2H4O,乙醛,规则推导,medium
+78-92-2,2-butanol,butan-2-ol,C4H10O,2-丁醇,规则推导,medium
+79-09-4,propanoic acid,propanoic acid,C3H6O2,丙酸,规则推导,medium
+85761-70-2,(E)-2-hexenal,hex-2-enal,C6H10O,反式-2-己烯醛,规则推导,medium
+93-58-3,methyl benzoate,methyl benzoate,C8H8O2,苯甲酸甲酯,规则推导,medium
+93-89-0,ethyl benzoate,ethyl benzoate,C9H10O2,苯甲酸乙酯,规则推导,medium
+939-48-0,isopropyl benzoate,propan-2-yl benzoate,C10H12O2,苯甲酸异丙酯,规则推导,medium
+96-22-0,3-pentanone,pentan-3-one,C5H10O,3-戊酮,规则推导,medium
+97-62-1,ethyl isobutyrate,ethyl 2-methylpropanoate,C6H12O2,异丁酸乙酯,规则推导,medium
+100-06-1,100-06-1,1-(4-methoxyphenyl)ethanone,C9H10O2,1-(4-甲氧基苯基)乙酮,规则推导,low
+100-66-3,100-66-3,anisole,C7H8O,苯甲醚,规则推导,low
+100-71-0,2-ethylpyridine,2-ethylpyridine,C7H9N,2-乙基吡啶,规则推导,low
+104-09-6,104-09-6,2-(4-methylphenyl)acetaldehyde,C9H10O,2-(4-甲基苯基)乙醛,规则推导,low
+104-53-0,104-53-0,3-phenylpropanal,C9H10O,3-苯基丙醛,规则推导,low
+104-76-7,2-ethylhexanol,2-ethylhexan-1-ol,C8H18O,2-乙基己醇,规则推导,low
+104-93-8,104-93-8,1-methoxy-4-methylbenzene,C8H10O,1-甲氧基-4-甲基苯,规则推导,low
+105-13-5,p-anisyl alcohol,(4-methoxyphenyl)methanol,C8H10O2,(4-甲氧基苯基)甲醇,规则推导,low
+106-18-3,butyl laurate,butyl dodecanoate,C16H32O2,十二酸丁酯,规则推导,low
+106-30-9,ethyl heptylate,ethyl heptanoate,C9H18O2,庚酸乙酯,规则推导,low
+106-33-2,ethyl laurate,ethyl dodecanoate,C14H28O2,十二酸乙酯,规则推导,low
+106-35-4,106-35-4,heptan-3-one,C7H14O,3-庚酮,规则推导,low
+106-44-5,p-cresol,4-methylphenol,C7H8O,4-甲基酚,规则推导,low
+106-72-9,dimethylheptenal,"2,6-dimethylhept-5-enal",C9H16O,二甲基庚烯醛,规则推导,low
+106-73-0,106-73-0,methyl heptanoate,C8H16O2,庚酸甲酯,规则推导,low
+1072-83-9,2-acetylpyrrole,1-(1H-pyrrol-2-yl)ethanone,C6H7NO,2-乙酰基吡咯,规则推导,low
+108-39-4,m-cresol,3-methylphenol,C7H8O,3-甲基酚,规则推导,low
+108-50-9,"2,6-dimethylpyrazine","2,6-dimethylpyrazine",C6H8N2,"2,6-二甲基吡嗪",规则推导,low
+108-88-3,toluene,toluene,C7H8,甲苯,规则推导,low
+108-95-2,phenol,phenol,C6H6O,酚,规则推导,low
+109-06-8,o-picoline,2-methylpyridine,C6H7N,2-甲基吡啶,规则推导,low
+109-08-0,methyl pyrazine,2-methylpyrazine,C5H6N2,甲基吡嗪,规则推导,low
+109-66-0,pentane,pentane,C5H12,戊烷,规则推导,low
+110-02-1,thiophene,thiophene,C4H4S,噻吩,规则推导,low
+110-39-4,110-39-4,octyl butanoate,C12H24O2,丁酸辛酯,规则推导,low
+110-41-8,110-41-8,2-methylundecanal,C12H24O,2-甲基十一醛,规则推导,low
+110-43-0,heptanone,heptan-2-one,C7H14O,庚酮,规则推导,low
+110-54-3,hexane,hexane,C6H14,己烷,规则推导,low
+110-86-1,azine,pyridine,C5H5N,吡啶,规则推导,low
+110516-60-4,ethyl-4-hydroxymethyl- 3(2H)-Furanone,2-ethyl-4-(hydroxymethyl)furan-3-one,C7H10O3,2-乙基-4-(羟基甲基)呋喃-3-酮,规则推导,low
+111-27-3,hexanol,hexan-1-ol,C6H14O,己醇,规则推导,low
+111-31-9,hexanethiol,hexane-1-thiol,C6H14S,己烷硫醇,规则推导,low
+111-35-3,ethoxypropanol,3-ethoxypropan-1-ol,C5H12O2,乙氧基丙醇,规则推导,low
+111-65-9,octane,octane,C8H18,辛烷,规则推导,low
+111-82-0,methyl laurate,methyl dodecanoate,C13H26O2,十二酸甲酯,规则推导,low
+111-84-2,nonane,nonane,C9H20,壬烷,规则推导,low
+111-88-6,111-88-6,octane-1-thiol,C8H18S,辛烷-1-硫醇,规则推导,low
+1115-11-3,methyl-2-butenal,2-methylbut-2-enal,C5H8O,甲基-2-丁烯醛,规则推导,low
+112-12-9,undecanone,undecan-2-one,C11H22O,十一酮,规则推导,low
+112-30-1,decanol,decan-1-ol,C10H22O,癸醇,规则推导,low
+112-37-8,undecylic acid,undecanoic acid,C11H22O2,十一酸,规则推导,low
+112-40-3,dodecane,dodecane,C12H26,十二烷,规则推导,low
+112-42-5,undecanol,undecan-1-ol,C11H24O,十一醇,规则推导,low
+112-70-9,tridecanol,tridecan-1-ol,C13H28O,十三醇,规则推导,low
+112-72-1,tetradecanol,tetradecan-1-ol,C14H30O,十四醇,规则推导,low
+112-92-5,stearyl alcohol,octadecan-1-ol,C18H38O,1-十八醇,规则推导,low
+1120-21-4,undecane,undecane,C11H24,十一烷,规则推导,low
+1122-62-9,acetylpyridine,1-pyridin-2-ylethanone,C7H7NO,乙酰基吡啶,规则推导,low
+115-18-4,methylbutenol,2-methylbut-3-en-2-ol,C5H10O,甲基丁烯醇,规则推导,low
+1192-62-7,acetylfuran,1-(furan-2-yl)ethanone,C6H6O2,乙酰基呋喃,规则推导,low
+121-32-4,121-32-4,3-ethoxy-4-hydroxybenzaldehyde,C9H10O3,3-乙氧基-4-羟基苯甲醛,规则推导,low
+122-00-9,4-acetyltoluene,1-(4-methylphenyl)ethanone,C9H10O,4-乙酰基甲苯,规则推导,low
+122-79-2,122-79-2,phenyl acetate,C8H8O2,乙酸苯酯,规则推导,low
+123-07-9,p-hydroethylbenzene,4-ethylphenol,C8H10O,4-乙基酚,规则推导,low
+123-32-0,"2,5-dimethylpyrazine","2,5-dimethylpyrazine",C6H8N2,"2,5-二甲基吡嗪",规则推导,low
+123-51-3,3-methyl-1-butanol,3-methylbutan-1-ol,C5H12O,3-甲基-1-丁醇,规则推导,low
+123-73-9,trans-crotonaldehyde,(E)-but-2-enal,C4H6O,反式-2-丁烯醛,规则推导,low
+123-75-1,pyrrolidine,pyrrolidine,C4H9N,吡咯烷,规则推导,low
+124-12-9,124-12-9,octanenitrile,C8H15N,辛烷腈,规则推导,low
+124-18-5,decane,decane,C10H22,癸烷,规则推导,low
+124-25-4,tetradecyl aldehyde,tetradecanal,C14H28O,十四醛,规则推导,low
+128386-31-2,epoxy-2-nonenal,(E)-3-(3-butyloxiran-2-yl)prop-2-enal,C9H14O2,环氧-2-壬烯醛,规则推导,low
+13019-22-2,13019-22-2,dec-9-en-1-ol,C10H20O,9-癸烯-1-醇,规则推导,low
+13360-64-0,ethylmethyl pyrazine,2-ethyl-5-methylpyrazine,C7H10N2,乙基甲基吡嗪,规则推导,low
+13360-65-1,"2,5-dimethyl-3-ethylpyrazine","3-ethyl-2,5-dimethylpyrazine",C8H12N2,"2,5-二甲基-3-乙基吡嗪",规则推导,low
+134346-43-3,epoxy-2-undecenal,,,环氧-2-十一烯醛,规则推导,low
+134452-45-2,epoxy-2-octenal,3-(3-propyloxiran-2-yl)prop-2-enal,C8H12O2,环氧-2-辛烯醛,规则推导,low
+134454-31-2,epoxy-2-decenal,"(E)-3-[(2S,3S)-3-pentyloxiran-2-yl]prop-2-enal",C10H16O2,环氧-2-癸烯醛,规则推导,low
+13623-11-5,trimethylthiazole,"2,4,5-trimethyl-1,3-thiazole",C6H9NS,三甲基噻唑,规则推导,low
+13679-70-4,formylmethyl thiophene,5-methylthiophene-2-carbaldehyde,C6H6OS,甲酰基甲基噻吩,规则推导,low
+13925-00-3,ethyl pyrazine,2-ethylpyrazine,C6H8N2,乙基吡嗪,规则推导,low
+13925-05-8,5-isopropyl-2-methylpyrazine,2-methyl-5-propan-2-ylpyrazine,C8H12N2,5-异丙基-2-甲基吡嗪,规则推导,low
+13925-07-0,"2-ethyl-3,5-dimethylpyrazine","2-ethyl-3,5-dimethylpyrazine",C8H12N2,"2-乙基-3,5-二甲基吡嗪",规则推导,low
+142-82-5,heptane,heptane,C7H16,庚烷,规则推导,low
+143-08-8,nonanol,nonan-1-ol,C9H20O,壬醇,规则推导,low
+1455-21-6,1455-21-6,nonane-1-thiol,C9H20S,壬烷-1-硫醇,规则推导,low
+14667-55-1,trimethyl-pyrazine,"2,3,5-trimethylpyrazine",C7H10N2,三甲基-吡嗪,规则推导,low
+15186-51-3,(methylbutenyl)-methylfuran,3-methyl-2-(3-methylbut-2-enyl)furan,C10H14O,(methylbutenyl)-甲基呋喃,规则推导,low
+1569-50-2,alpha,pent-3-en-2-ol,C5H10O,3-戊烯-2-醇,规则推导,low
+15707-23-0,methylethyl pyrazine,2-ethyl-3-methylpyrazine,C7H10N2,甲基乙基吡嗪,规则推导,low
+15707-34-3,"5-ethyl-2,3-dimethylpyrazine","5-ethyl-2,3-dimethylpyrazine",C8H12N2,"5-乙基-2,3-二甲基吡嗪",规则推导,low
+1576-87-0,pentenal,(E)-pent-2-enal,C5H8O,戊烯醛,规则推导,low
+1576-95-0,(Z)-2-penten-1-ol,(Z)-pent-2-en-1-ol,C5H10O,顺式-2-戊烯-1-醇,规则推导,low
+1576-96-1,(E)-2-penten-1-ol,(E)-pent-2-en-1-ol,C5H10O,反式-2-戊烯-1-醇,规则推导,low
+157615-33-3,ethenyl-dimethylpyrazine,"2-ethenyl-3,5-dimethylpyrazine",C8H10N2,乙烯基-二甲基吡嗪,规则推导,low
+16251-77-7,16251-77-7,3-phenylbutanal,C10H12O,3-苯基丁醛,规则推导,low
+17042-24-9,2-mercapto-3-pentanone,2-sulfanylpentan-3-one,C5H10OS,2-巯基-3-戊酮,规则推导,low
+18127-01-0,18127-01-0,3-(4-tert-butylphenyl)propanal,C13H18O,3-(4-叔丁基苯基)丙醛,规则推导,low
+18138-04-0,diethylmethyl pyrazine,"2,3-diethyl-5-methylpyrazine",C9H14N2,二乙基甲基吡嗪,规则推导,low
+18138-05-1,diethylmethylpyrazine,"3,5-diethyl-2-methylpyrazine",C9H14N2,二乙基甲基吡嗪,规则推导,low
+181589-32-2,ethenyl-ethylmethylpyrazine,2-ethenyl-3-ethyl-5-methylpyrazine,C9H12N2,乙烯基-乙基甲基吡嗪,规则推导,low
+18409-17-1,(E)-2-octen-1-ol,(E)-oct-2-en-1-ol,C8H16O,反式-2-辛烯-1-醇,规则推导,low
+18433-98-2,isopentyldimethylpyrazine,"2,5-dimethyl-3-(3-methylbutyl)pyrazine",C11H18N2,"2,5-二甲基-3-(3-甲基丁基)吡嗪",规则推导,low
+18640-74-9,isobutyl thiazole,"2-(2-methylpropyl)-1,3-thiazole",C7H11NS,异丁基噻唑,规则推导,low
+18679-18-0,(Z)-6-dodecene-γ-lactone,5-[(Z)-oct-2-enyl]oxolan-2-one,C12H20O2,顺式-6-十二烯-γ-内酯,规则推导,low
+1871-67-6,1871-67-6,(E)-oct-2-enoic acid,C8H14O2,反式-2-辛烯酸,规则推导,low
+18787-63-8,hexadecanone,hexadecan-2-one,C16H32O,十六酮,规则推导,low
+19322-27-1,norfuraneol,4-hydroxy-5-methylfuran-3-one,C5H6O3,4-羟基-5-甲基呋喃-3-酮,规则推导,low
+19846-22-1,2-methoxy-3,"3-methoxy-2,5-dimethylpyrazine",C7H10N2O,2-甲氧基-3,规则推导,low
+19872-52-7,4-mercapto-4-methyl-2-pentanone,4-methyl-4-sulfanylpentan-2-one,C6H12OS,4-巯基-4-甲基-2-戊酮,规则推导,low
+20125-84-2,20125-84-2,(Z)-oct-3-en-1-ol,C8H16O,顺式-3-辛烯-1-醇,规则推导,low
+21661-99-4,"(E,Z)-2,4-nonadienal","(2E,4Z)-nona-2,4-dienal",C9H14O,"(2E,4Z)-2,4-壬二烯醛",规则推导,low
+21944-83-2,"3,6-nonadienal","(3Z,6Z)-nona-3,6-dienal",C9H14O,"(3Z,6Z)-3,6-壬二烯醛",规则推导,low
+22047-25-2,acetylpyrazine,1-pyrazin-2-ylethanone,C6H6N2O,乙酰基吡嗪,规则推导,low
+2277-19-2,2277-19-2,(Z)-non-6-enal,C9H16O,顺式-6-壬烯醛,规则推导,low
+2294-76-0,pentylpyridine,2-pentylpyridine,C10H15N,戊基吡啶,规则推导,low
+24168-70-5,butylmethoxypyrazine,2-butan-2-yl-3-methoxypyrazine,C9H14N2O,丁基甲氧基吡嗪,规则推导,low
+24295-03-2,acetylthiazole,"1-(1,3-thiazol-2-yl)ethanone",C5H5NOS,乙酰基噻唑,规则推导,low
+2463-63-0,2-hepten-1-al,(E)-hept-2-enal,C7H12O,反式-2-庚烯醛,规则推导,low
+24683-00-9,isobutylmethoxypyrazine,2-methoxy-3-(2-methylpropyl)pyrazine,C9H14N2O,异丁基甲氧基吡嗪,规则推导,low
+2527-76-6,methyl-thiophenethiol,2-methylthiophene-3-thiol,C5H6S2,甲基-噻吩硫醇,规则推导,low
+25343-57-1,2-acetyl-1,"1-(1,2,3,4-tetrahydropyridin-6-yl)ethanone",C7H11NO,2-乙酰基-1,规则推导,low
+25773-40-4,isopropylmethoxypyrazine,2-methoxy-3-propan-2-ylpyrazine,C8H12N2O,异丙基甲氧基吡嗪,规则推导,low
+2628-17-3,4-vinylphenol,4-ethenylphenol,C8H8O,4-乙烯基酚,规则推导,low
+27300-27-2,2-acetyl-3,"1-(2,3,4,5-tetrahydropyridin-6-yl)ethanone",C7H11NO,2-乙酰基-3,规则推导,low
+27538-09-6,methyl furaneol,5-ethyl-4-hydroxy-2-methylfuran-3-one,C7H10O3,5-乙基-4-羟基-2-甲基呋喃-3-酮,规则推导,low
+27538-10-9,homofuraneol,2-ethyl-4-hydroxy-5-methylfuran-3-one,C7H10O3,2-乙基-4-羟基-5-甲基呋喃-3-酮,规则推导,low
+2785-87-7,4-propyl-guaiacol,2-methoxy-4-propylphenol,C10H14O2,2-甲氧基-4-丙基酚,规则推导,low
+2785-89-9,4-ethylguaiacol,4-ethyl-2-methoxyphenol,C9H12O2,4-乙基-2-甲氧基酚,规则推导,low
+28588-74-1,methylfuranthiol,2-methylfuran-3-thiol,C5H6OS,甲基呋喃硫醇,规则推导,low
+288-47-1,288-47-1,"1,3-thiazole",C3H3NS,"1,3-噻唑",规则推导,low
+290-37-9,290-37-9,pyrazine,C4H4N2,吡嗪,规则推导,low
+29354-98-1,hexadecanol,hexadecan-1-ol,C16H34O,十六醇,规则推导,low
+29414-47-9,29414-47-9,methylsulfanylmethanethiol,C2H6S2,甲基硫基甲烷硫醇,规则推导,low
+30361-28-5,"2,4-octadienal","(2E,4E)-octa-2,4-dienal",C8H12O,"(2E,4E)-2,4-辛二烯醛",规则推导,low
+30390-50-2,30390-50-2,dec-4-enal,C10H18O,4-癸烯醛,规则推导,low
+31331-53-0,1-(methylthio)ethanethiol,1-methylsulfanylethanethiol,C3H8S2,1-(甲硫基)乙烷硫醇,规则推导,low
+3142-66-3,3-hydroxy-2-pentanone,3-hydroxypentan-2-one,C5H10O2,3-羟基-2-戊酮,规则推导,low
+31539-84-1,4-mercapto-4-methyl-2-pentanol,4-methyl-4-sulfanylpentan-2-ol,C6H14OS,4-巯基-4-甲基-2-戊醇,规则推导,low
+33504-66-4,methylethylpyrazine,,,甲基乙基吡嗪,规则推导,low
+34047-39-7,4-methylthio-2-butanone,4-methylsulfanylbutan-2-one,C5H10OS,4-甲硫基-2-丁酮,规则推导,low
+34300-94-2,mercaptomethylbutanol,3-methyl-3-sulfanylbutan-1-ol,C5H12OS,巯基甲基丁醇,规则推导,low
+3581-91-7,"4,5-dimethylthiazole","4,5-dimethyl-1,3-thiazole",C5H7NS,"4,5-二甲基噻唑",规则推导,low
+35854-86-5,35854-86-5,(Z)-non-6-en-1-ol,C9H18O,顺式-6-壬烯-1-醇,规则推导,low
+3658-77-3,furaneol™,"4-hydroxy-2,5-dimethylfuran-3-one",C6H8O3,"4-羟基-2,5-二甲基呋喃-3-酮",规则推导,low
+3777-69-3,pentylfuran,2-pentylfuran,C9H14O,戊基呋喃,规则推导,low
+38205-61-7,ethyldimethylthiazole,"5-ethyl-2,4-dimethyl-1,3-thiazole",C7H11NS,乙基二甲基噻唑,规则推导,low
+4077-47-8,dimethylmethoxyfuranone,"4-methoxy-2,5-dimethylfuran-3-one",C7H10O3,二甲基甲氧基呋喃酮,规则推导,low
+40789-98-8,mercaptobutanone,3-sulfanylbutan-2-one,C4H8OS,巯基丁酮,规则推导,low
+4124-63-4,mercaptoacetaldehyde,2-sulfanylacetaldehyde,C2H4OS,巯基乙醛,规则推导,low
+41496-43-9,41496-43-9,2-methyl-3-(4-methylphenyl)propanal,C11H14O,2-甲基-3-(4-甲基苯基)丙醛,规则推导,low
+43160-78-7,oxodecanal,4-oxodecanal,C10H18O2,氧代癸醛,规则推导,low
+4410-99-5,phenylethylthiol,2-phenylethanethiol,C8H10S,苯基乙基硫醇,规则推导,low
+4748-78-1,ethylbenzaldehyde,4-ethylbenzaldehyde,C9H10O,乙基苯甲醛,规则推导,low
+4861-58-9,2-pentylthiophene,2-pentylthiophene,C9H14S,2-戊基噻吩,规则推导,low
+498-02-2,acetovanillone,1-(4-hydroxy-3-methoxyphenyl)ethanone,C9H10O3,1-(4-羟基-3-甲氧基苯基)乙酮,规则推导,low
+51755-83-0,3-mercaptohexanol,3-sulfanylhexan-1-ol,C6H14OS,3-巯基己醇,规则推导,low
+538-86-3,benzylmethyl ether,methoxymethylbenzene,C8H10O,苄基甲基醚,规则推导,low
+540-07-8,540-07-8,pentyl hexanoate,C11H22O2,己酸戊酯,规则推导,low
+541-58-2,"2,4-dimethylthiazole","2,4-dimethyl-1,3-thiazole",C5H7NS,"2,4-二甲基噻唑",规则推导,low
+54290-12-9,7-heptadecene,heptadec-7-ene,C17H34,7-十七烯,规则推导,low
+5435-64-3,5435-64-3,"3,5,5-trimethylhexanal",C9H18O,"3,5,5-三甲基己醛",规则推导,low
+544-76-3,hexadecane,hexadecane,C16H34,十六烷,规则推导,low
+551-93-9,o-aminoacetophenone,1-(2-aminophenyl)ethanone,C8H9NO,1-(2-氨基苯基)乙酮,规则推导,low
+556-82-1,methyl-2-butenol,3-methylbut-2-en-1-ol,C5H10O,甲基-2-丁烯醇,规则推导,low
+557-48-2,"2,6-nonadienal","(2E,6Z)-nona-2,6-dienal",C9H14O,"(2E,6Z)-2,6-壬二烯醛",规则推导,low
+55764-23-3,dimethylfuranthiol,"2,5-dimethylfuran-3-thiol",C6H8OS,二甲基呋喃硫醇,规则推导,low
+563-80-4,methylbutanone,3-methylbutan-2-one,C5H10O,甲基丁酮,规则推导,low
+565-69-5,methylpentanone,2-methylpentan-3-one,C6H12O,甲基戊酮,规则推导,low
+5704-20-1,2-hydroxy-3-pentanone,2-hydroxypentan-3-one,C5H10O2,2-羟基-3-戊酮,规则推导,low
+578-58-5,2-methyl anisole,1-methoxy-2-methylbenzene,C8H10O,2-甲基苯甲醚,规则推导,low
+581-42-0,"2,6-dimethylnaphthalene","2,6-dimethylnaphthalene",C12H12,"2,6-二甲基萘",规则推导,low
+590-36-3,methylpentanol,2-methylpentan-2-ol,C6H14O,甲基戊醇,规则推导,low
+5910-89-4,"2,3-dimethylpyrazine","2,3-dimethylpyrazine",C6H8N2,"2,3-二甲基吡嗪",规则推导,low
+59121-25-4,5-(methylthio)-valeronitrile,5-methylsulfanylpentanenitrile,C6H11NS,5-甲基硫基戊烷腈,规则推导,low
+592-84-7,592-84-7,butyl formate,C5H10O2,甲酸丁酯,规则推导,low
+593-45-3,octadecane,octadecane,C18H38,十八烷,规则推导,low
+5988-91-0,5988-91-0,"3,7-dimethyloctanal",C10H20O,"3,7-二甲基辛醛",规则推导,low
+60-29-7,60-29-7,ethoxyethane,C4H10O,乙氧基乙烷,规则推导,low
+6125-24-2,nitro-phenylethane,2-nitroethylbenzene,C8H9NO2,硝基-苯基乙烷,规则推导,low
+616-25-1,pentenol,pent-1-en-3-ol,C5H10O,戊烯醇,规则推导,low
+620-17-7,ethylphenol,3-ethylphenol,C8H10O,乙基酚,规则推导,low
+624-89-5,methyl ethyl sulfide,methylsulfanylethane,C3H8S,甲基乙基硫醚,规则推导,low
+628-63-7,628-63-7,pentyl acetate,C7H14O2,乙酸戊酯,规则推导,low
+629-33-4,629-33-4,hexyl formate,C7H14O2,甲酸己酯,规则推导,low
+629-50-5,tridecane,tridecane,C13H28,十三烷,规则推导,low
+629-59-4,tetradecane,tetradecane,C14H30,十四烷,规则推导,low
+629-62-9,pentadecane,pentadecane,C15H32,十五烷,规则推导,low
+629-78-7,heptadecane,heptadecane,C17H36,十七烷,规则推导,low
+629-80-1,palmitaldehyde,hexadecanal,C16H32O,十六醛,规则推导,low
+637-69-4,p-methoxystyrene,1-ethenyl-4-methoxybenzene,C9H10O,1-乙烯基-4-甲氧基苯,规则推导,low
+638-66-4,octadecanaldehyde,octadecanal,C18H36O,十八醛,规则推导,low
+64275-73-6,64275-73-6,(Z)-oct-5-en-1-ol,C8H16O,顺式-5-辛烯-1-醇,规则推导,low
+65405-70-1,65405-70-1,(E)-dec-4-enal,C10H18O,反式-4-癸烯醛,规则推导,low
+65909-91-3,"2,4-decadienal","(2Z,4Z)-deca-2,4-dienal",C10H16O,"(2Z,4Z)-2,4-癸二烯醛",规则推导,low
+6750-03-4,"2,4-nonadienal","nona-2,4-dienal",C9H14O,"2,4-壬二烯醛",规则推导,low
+67633-97-0,3-mercapto-2-pentanone,3-sulfanylpentan-2-one,C5H10OS,3-巯基-2-戊酮,规则推导,low
+67634-15-5,67634-15-5,"3-(4-ethylphenyl)-2,2-dimethylpropanal",C13H18O,"3-(4-乙基苯基)-2,2-二甲基丙醛",规则推导,low
+69064-37-5,(E)-2-dodecen-1-ol,(E)-dodec-2-en-1-ol,C12H24O,反式-2-十二烯-1-醇,规则推导,low
+693-54-9,693-54-9,decan-2-one,C10H20O,2-癸酮,规则推导,low
+693-95-8,4-methylthiazole,"4-methyl-1,3-thiazole",C4H5NS,4-甲基噻唑,规则推导,low
+69300-15-8,69300-15-8,2-methyldecanenitrile,C11H21N,2-甲基癸烷腈,规则推导,low
+71-23-8,propanol,propan-1-ol,C3H8O,丙醇,规则推导,low
+75-50-3,trimethylamine,"N,N-dimethylmethanamine",C3H9N,三甲基胺,规则推导,low
+75832-79-0,mercaptomethylpentanone,4-methyl-3-sulfanylpentan-2-one,C6H12OS,巯基甲基戊酮,规则推导,low
+75853-49-5,12-methyltridecanal,12-methyltridecanal,C14H28O,12-甲基十三醛,规则推导,low
+7774-73-4,3-mercaptothiophene,thiophene-3-thiol,C4H4S2,3-巯基噻吩,规则推导,low
+7774-82-5,7774-82-5,(E)-tridec-2-enal,C13H24O,反式-2-十三烯醛,规则推导,low
+7786-61-0,p-vinylguaiacol,4-ethenyl-2-methoxyphenol,C9H10O2,4-乙烯基-2-甲氧基酚,规则推导,low
+78-83-1,isobutanol,2-methylpropan-1-ol,C4H10O,2-甲基-1-丙醇,规则推导,low
+78-93-3,methyl ethyl ketone,butan-2-one,C4H8O,2-丁酮,规则推导,low
+80-54-6,80-54-6,3-(4-tert-butylphenyl)-2-methylpropanal,C14H20O,3-(4-叔丁基苯基)-2-甲基丙醛,规则推导,low
+80466-34-8,"2,4-hexadienal","(2E,4E)-hexa-2,4-dienal",C6H8O,"(2E,4E)-2,4-己二烯醛",规则推导,low
+818-49-5,4-methylhexanol,4-methylhexan-1-ol,C7H16O,4-甲基己醇,规则推导,low
+821-55-6,nonanone,nonan-2-one,C9H18O,壬酮,规则推导,low
+85213-22-5,acetylpyrroline,"1-(3,4-dihydro-2H-pyrrol-5-yl)ethanone",C6H9NO,乙酰基吡咯啉,规则推导,low
+88-15-3,acetylthiophene,1-thiophen-2-ylethanone,C6H6OS,乙酰基噻吩,规则推导,low
+91-20-3,naphthalene,naphthalene,C10H8,萘,规则推导,low
+91-22-5,91-22-5,quinoline,C9H7N,喹啉,规则推导,low
+92356-06-4,(epoxymethylbutyl)-methylfuran,"2-[(3,3-dimethyloxiran-2-yl)methyl]-3-methylfuran",C10H14O2,(epoxymethylbutyl)-甲基呋喃,规则推导,low
+925-78-0,925-78-0,nonan-3-one,C9H18O,3-壬酮,规则推导,low
+93-51-6,93-51-6,2-methoxy-4-methylphenol,C8H10O2,2-甲氧基-4-甲基酚,规则推导,low
+94087-83-9,methoxymethylbutanethiol,4-methoxy-2-methylbutane-2-thiol,C6H14OS,甲氧基甲基丁烷硫醇,规则推导,low
+95-48-7,o-cresol,2-methylphenol,C7H8O,2-甲基酚,规则推导,low
+95-63-6,methyl-p-xylene,"1,2,4-trimethylbenzene",C9H12,"1,2,4-三甲基苯",规则推导,low
+95-93-2,durene,"1,2,4,5-tetramethylbenzene",C10H14,"1,2,4,5-四甲基苯",规则推导,low
+98-03-3,2-formylthiophene,thiophene-2-carbaldehyde,C5H4OS,2-甲酰基噻吩,规则推导,low
+10032-15-2,hexyl methylbutyrate,hexyl 2-methylbutanoate,C11H22O2,,,
+101-86-0,101-86-0,(2E)-2-benzylideneoctanal,C15H20O,,,
+10208-80-7,α-muurolene,"(1S,4aS,8aR)-4,7-dimethyl-1-propan-2-yl-1,2,4a,5,6,8a-hexahydronaphthalene",C15H24,,,
+103-45-7,β-phenethyl acetate,2-phenylethyl acetate,C10H12O2,,,
+103-60-6,103-60-6,2-phenoxyethyl 2-methylpropanoate,C12H16O3,,,
+10307-61-6,(2S)-2-methyl-ethyl ester-butanoic acid,ethyl (2S)-2-methylbutanoate,C7H14O2,,,
+10321-71-8,10321-71-8,(Z)-4-methylpent-2-enoic acid,C6H10O2,,,
+10339-55-6,10339-55-6,"(6E)-3,7-dimethylnona-1,6-dien-3-ol",C11H20O,,,
+10395-54-7,bornyl methyl ether,,,,,
+104-21-2,104-21-2,(4-methoxyphenyl)methyl acetate,C10H12O3,,,
+104-50-7,γ-octalactone,5-butyloxolan-2-one,C8H14O2,,,
+104-65-4,104-65-4,[(E)-3-phenylprop-2-enyl] formate,C10H10O2,,,
+104-67-6,γ-undecalactone,5-heptyloxolan-2-one,C11H20O2,,,
+10402-47-8,geranyl valerate,"[(2E)-3,7-dimethylocta-2,6-dienyl] pentanoate",C15H26O2,,,
+10458-14-7,p-menthan-3-one,5-methyl-2-propan-2-ylcyclohexan-1-one,C10H18O,,,
+10471-96-2,linalyl valerate,"3,7-dimethylocta-1,6-dien-3-yl pentanoate",C15H26O2,,,
+105-21-5,γ-heptalactone,5-propyloxolan-2-one,C7H12O2,,,
+105-53-3,diethyl malonate,diethyl propanedioate,C7H12O4,,,
+105-57-7,diethyl acetal,"1,1-diethoxyethane",C6H14O2,,,
+105-86-2,105-86-2,"[(2E)-3,7-dimethylocta-2,6-dienyl] formate",C11H18O2,,,
+105-90-8,105-90-8,"[(2E)-3,7-dimethylocta-2,6-dienyl] propanoate",C13H22O2,,,
+105-95-3,105-95-3,"1,4-dioxacycloheptadecane-5,17-dione",C15H26O4,,,
+106-21-8,106-21-8,"3,7-dimethyloctan-1-ol",C10H22O,,,
+106-23-0,citronellal,"3,7-dimethyloct-6-enal",C10H18O,,,
+106-26-3,neral,"(2Z)-3,7-dimethylocta-2,6-dienal",C10H16O,,,
+1073-26-3,Propionylpyrrole,1-(1H-pyrrol-2-yl)propan-1-one,C7H9NO,,,
+108-38-3,m-xylene,"1,3-xylene",C8H10,,,
+108-64-5,ethyl 3-methylbutanoate,ethyl 3-methylbutanoate,C7H14O2,,,
+108-94-1,108-94-1,cyclohexanone,C6H10O,,,
+109-20-6,geranyl isovalerate,"[(2E)-3,7-dimethylocta-2,6-dienyl] 3-methylbutanoate",C15H26O2,,,
+110-01-0,thiophane,thiolane,C4H8S,,,
+110-93-0,methylisohexenyl ketone,6-methylhept-5-en-2-one,C8H14O,,,
+11050-62-7,11050-62-7,2-methyl-3-pent-2-enylcyclopent-2-en-1-one,C11H16O,,,
+111-20-6,111-20-6,decanedioic acid,C10H18O4,,,
+111-66-0,111-66-0,oct-1-ene,C8H16,,,
+1117-52-8,"(E,E)-farnesylacetone","(5E,9E)-6,10,14-trimethylpentadeca-5,9,13-trien-2-one",C18H30O,,,
+1117-61-9,1117-61-9,"(3R)-3,7-dimethyloct-6-en-1-ol",C10H20O,,,
+1118-27-0,linalyl isovalerate,"3,7-dimethylocta-1,6-dien-3-yl 3-methylbutanoate",C15H26O2,,,
+112-17-4,decyl alcohol,decyl acetate,C12H24O2,,,
+112-23-2,112-23-2,heptyl formate,C8H16O2,,,
+112-32-3,112-32-3,octyl formate,C9H18O2,,,
+112-95-8,eicosane,icosane,C20H42,,,
+1126-51-8,4-Carbethoxybutyrolactone,ethyl 5-oxooxolane-2-carboxylate,C7H10O4,,,
+1128-08-1,1128-08-1,3-methyl-2-pentylcyclopent-2-en-1-one,C11H18O,,,
+113486-29-6,methylnonanedione,"3-methylnonane-2,4-dione",C10H18O2,,,
+1139-30-6,caryophyllene oxide,"(1R,4R,6R,10S)-4,12,12-trimethyl-9-methylidene-5-oxatricyclo[8.2.0.04,6]dodecane",C15H24O,,,
+114791-16-1,cadina-1,"(4aR,5S,8S)-3,8-dimethyl-5-propan-2-yl-2,4a,5,6,7,8-hexahydronaphthalen-2-ol",C15H24O,,,
+115-99-1,linalyl formate,"3,7-dimethylocta-1,6-dien-3-yl formate",C11H18O2,,,
+116-26-7,safranal,"2,6,6-trimethylcyclohexa-1,3-diene-1-carbaldehyde",C10H14O,,,
+118-65-0,isocaryophyllene,"(1R,4Z,9S)-4,11,11-trimethyl-8-methylidenebicyclo[7.2.0]undec-4-ene",C15H24,,,
+1189-09-9,methyl geranate,"methyl (2E)-3,7-dimethylocta-2,6-dienoate",C11H18O2,,,
+119-61-9,119-61-9,diphenylmethanone,C13H10O,,,
+1191-16-8,1191-16-8,3-methylbut-2-enyl acetate,C7H12O2,,,
+1195-32-0,α-p-dimethylstyrene,1-methyl-4-prop-1-en-2-ylbenzene,C10H12,,,
+1195-79-5,1195-79-5,"1,3,3-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,,,
+1195-92-2,limonene oxide,1-methyl-4-prop-1-en-2-yl-7-oxabicyclo[4.1.0]heptane,C10H16O,,,
+1197-01-9,p-cymenol,2-(4-methylphenyl)propan-2-ol,C10H14O,,,
+1197-06-4,(Z)-carveol,"(1R,5R)-2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-ol",C10H16O,,,
+1197-07-5,(E)-carveol,"(1S,5R)-2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-ol",C10H16O,,,
+1197-15-5,"1,3-p-menthadien-7-al","4-propan-2-ylcyclohexa-1,3-diene-1-carbaldehyde",C10H14O,,,
+120-57-0,120-57-0,"1,3-benzodioxole-5-carbaldehyde",C8H6O3,,,
+120-58-1,120-58-1,"5-[(E)-prop-1-enyl]-1,3-benzodioxole",C10H10O2,,,
+1200-67-5,isobornyl formate,"[(1R,2R,4R)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] formate",C11H18O2,,,
+120021-96-7,δ-muurolene,"(1R)-7-methyl-4-methylidene-1-propan-2-yl-2,3,4a,5,6,8a-hexahydro-1H-naphthalene",C15H24,,,
+1205-17-0,1205-17-0,"3-(1,3-benzodioxol-5-yl)-2-methylpropanal",C11H12O3,,,
+1209-71-8,uncineol,"2-[(2R,4aR)-4a,8-dimethyl-2,3,4,5,6,7-hexahydro-1H-naphthalen-2-yl]propan-2-ol",C15H26O,,,
+121-34-6,121-34-6,4-hydroxy-3-methoxybenzoic acid,C8H8O4,,,
+121-39-1,121-39-1,ethyl 3-phenyloxirane-2-carboxylate,C11H12O3,,,
+122-03-2,cumin aldehyde,4-propan-2-ylbenzaldehyde,C10H12O,,,
+122-63-4,122-63-4,benzyl propanoate,C10H12O2,,,
+122-74-7,122-74-7,3-phenylpropyl propanoate,C12H16O2,,,
+125109-85-5,125109-85-5,3-(3-propan-2-ylphenyl)butanal,C13H18O,,,
+125811-37-2,(R)-linden ether,,,,,
+13074-65-2,13074-65-2,2-hexylcyclopentan-1-one,C11H20O,,,
+131092-10-9,dimethoxytoluene,,,,,
+131671-56-2,4-ethyl-6-hepten-3-one,4-ethylhept-6-en-3-one,C9H16O,,,
+133447-37-7,propionylpyrroline,"1-(3,4-dihydro-2H-pyrrol-5-yl)propan-1-one",C7H11NO,,,
+13466-78-9,δ-3-carene,"3,7,7-trimethylbicyclo[4.1.0]hept-3-ene",C10H16,,,
+13474-59-4,(E)-α-bergamotene,"(1S,5S,6R)-2,6-dimethyl-6-(4-methylpent-3-enyl)bicyclo[3.1.1]hept-2-ene",C15H24,,,
+13678-68-7,S-(2-furfuryl)-ethanethioate,S-(furan-2-ylmethyl) ethanethioate,C7H8O2S,,,
+13679-85-1,methyldihydrothiophenone,2-methylthiolan-3-one,C5H8OS,,,
+136954-20-6,3-mercaptohexyl-acetate,3-sulfanylhexyl acetate,C8H16O2S,,,
+137-00-8,sulfurol,"2-(4-methyl-1,3-thiazol-5-yl)ethanol",C6H9NOS,,,
+13744-15-5,β-cubebene,"(1R,5S,6R,7S,10R)-10-methyl-4-methylidene-7-propan-2-yltricyclo[4.4.0.01,5]decane",C15H24,,,
+138-87-4,β-terpineol,1-methyl-4-prop-1-en-2-ylcyclohexan-1-ol,C10H18O,,,
+13837-75-7,(Z)-limonene oxide,"(1R,4R,6S)-1-methyl-4-prop-1-en-2-yl-7-oxabicyclo[4.1.0]heptane",C10H16O,,,
+13955-48-1,epoxy-p-menthene,"(3R,3aS,7aR)-3,6-dimethyl-2,3,3a,4,5,7a-hexahydro-1-benzofuran",C10H16O,,,
+14009-71-3,cis-linalool pyran oxide,"(3S,6S)-6-ethenyl-2,2,6-trimethyloxan-3-ol",C10H18O2,,,
+14049-11-7,epoxylinalool,"6-ethenyl-2,2,6-trimethyloxan-3-ol",C10H18O2,,,
+141-16-2,citronellyl butyrate,"3,7-dimethyloct-6-enyl butanoate",C14H26O2,,,
+141-27-5,geranial,"(2E)-3,7-dimethylocta-2,6-dienal",C10H16O,,,
+141-79-7,4-methyl-3-penten-2-one,4-methylpent-3-en-2-one,C6H10O,,,
+142-19-8,142-19-8,prop-2-enyl heptanoate,C10H18O2,,,
+142-91-6,isopropyl palmitate,propan-2-yl hexadecanoate,C19H38O2,,,
+143-13-5,nonyl acetate,nonyl acetate,C11H22O2,,,
+14575-74-7,α-fenchyl alcohol,"(1R,2R,4S)-1,3,3-trimethylbicyclo[2.2.1]heptan-2-ol",C10H18O,,,
+1490-04-6,1490-04-6,5-methyl-2-propan-2-ylcyclohexan-1-ol,C10H20O,,,
+150-86-7,phytol,"(E,7R,11R)-3,7,11,15-tetramethylhexadec-2-en-1-ol",C20H40O,,,
+15051-81-7,10-epi-γ-eudesmol,"2-[(2R,4aS)-4a,8-dimethyl-2,3,4,5,6,7-hexahydro-1H-naphthalen-2-yl]propan-2-ol",C15H26O,,,
+15174-47-7,15174-47-7,(E)-2-methyl-3-phenylprop-2-enal,C10H10O,,,
+15352-77-9,β-bisabolol,(1S)-4-methyl-1-[(2S)-6-methylhept-5-en-2-yl]cyclohex-3-en-1-ol,C15H26O,,,
+15423-57-1,germacrene B,"(1E,5E)-1,5-dimethyl-8-propan-2-ylidenecyclodeca-1,5-diene",C15H24,,,
+15456-69-6,(Z)-6-dodecen-γ-lactone,5-oct-2-enyloxolan-2-one,C12H20O2,,,
+15537-55-0,cis-sabinene hydrate,"(1R,2S,5S)-2-methyl-5-propan-2-ylbicyclo[3.1.0]hexan-2-ol",C10H18O,,,
+15706-73-7,butyl methylbutyrate,butyl 2-methylbutanoate,C9H18O2,,,
+1618-26-4,methylene bis(methyl sulfide),bis(methylsulfanyl)methane,C3H8S2,,,
+1629-58-9,pentenone,pent-1-en-3-one,C5H8O,,,
+1629-60-3,hexenone,hex-1-en-3-one,C6H10O,,,
+1632-73-1,fenchyl alcohol,"1,3,3-trimethylbicyclo[2.2.1]heptan-2-ol",C10H18O,,,
+16630-66-3,methyl-2-(methylthio)acetate,methyl 2-methylsulfanylacetate,C4H8O2S,,,
+1669-44-9,3-octen-2-one,(E)-oct-3-en-2-one,C8H14O,,,
+16721-39-4,piperitol,"(1R,6R)-3-methyl-6-propan-2-ylcyclohex-2-en-1-ol",C10H18O,,,
+168564-54-3,pinenol,"4,6,6-trimethylbicyclo[3.1.1]hept-3-en-1-ol",C10H16O,,,
+17066-67-0,β-selinene,"(3R,4aS,8aR)-8a-methyl-5-methylidene-3-prop-1-en-2-yl-1,2,3,4,4a,6,7,8-octahydronaphthalene",C15H24,,,
+17699-14-8,α-cubebene,"(1R,5S,6R,7S,10R)-4,10-dimethyl-7-propan-2-yltricyclo[4.4.0.01,5]dec-3-ene",C15H24,,,
+17699-16-0,trans-sabinene hydrate,"(1R,2R,5S)-2-methyl-5-propan-2-ylbicyclo[3.1.0]hexan-2-ol",C10H18O,,,
+1786-08-9,nerol oxide,"4-methyl-2-(2-methylprop-1-enyl)-3,6-dihydro-2H-pyran",C10H16O,,,
+1797-74-6,1797-74-6,prop-2-enyl 2-phenylacetate,C11H12O2,,,
+18031-40-8,perillaldehyde,(4S)-4-prop-1-en-2-ylcyclohexene-1-carbaldehyde,C10H14O,,,
+18060-79-2,4-pentenyl isothiocyanate,5-isothiocyanatopent-1-ene,C6H9NS,,,
+182699-77-0,wine lactone,"(3S,3aS,7aR)-3,6-dimethyl-3a,4,5,7a-tetrahydro-3H-1-benzofuran-2-one",C10H14O2,,,
+18368-95-1,p-menthatriene,"1-methyl-4-prop-1-en-2-ylcyclohexa-1,3-diene",C10H14,,,
+18479-49-7,dihydrolinalool,"3,7-dimethyloct-1-en-3-ol",C10H20O,,,
+18479-57-7,18479-57-7,"2,6-dimethyloctan-2-ol",C10H22O,,,
+18479-58-8,dihydromyrcenol,"2,6-dimethyloct-7-en-2-ol",C10H20O,,,
+18479-68-0,p-menth-1-en-9-ol,2-(4-methylcyclohex-3-en-1-yl)propan-1-ol,C10H18O,,,
+18607-93-7,asaricin,"5-methoxy-6-prop-2-enyl-1,3-benzodioxole",C11H12O3,,,
+18675-35-9,isodihydrocarveol,"(1S,2S,5R)-2-methyl-5-prop-1-en-2-ylcyclohexan-1-ol",C10H18O,,,
+18794-84-8,β-farnesene,"(6E)-7,11-dimethyl-3-methylidenedodeca-1,6,10-triene",C15H24,,,
+1885-38-7,1885-38-7,(E)-3-phenylprop-2-enenitrile,C9H7N,,,
+19788-49-9,ethyl mercaptopropionate,ethyl 2-sulfanylpropanoate,C5H10O2S,,,
+19888-33-6,humulene oxide,"(4Z,7Z)-1,5,9,9-tetramethyl-12-oxabicyclo[9.1.0]dodeca-4,7-diene",C15H24O,,,
+19912-62-0,T-muurolol,"(1S,4S,4aR,8aS)-1,6-dimethyl-4-propan-2-yl-3,4,4a,7,8,8a-hexahydro-2H-naphthalen-1-ol",C15H26O,,,
+20053-88-7,hotrienol,"(3R,5E)-3,7-dimethylocta-1,5,7-trien-3-ol",C10H16O,,,
+2021-28-5,ethyl dihydrocinnamate,ethyl 3-phenylpropanoate,C11H14O2,,,
+20307-83-9,β-sesquiphellandrene,(3R)-3-[(2S)-6-methylhept-5-en-2-yl]-6-methylidenecyclohexene,C15H24,,,
+20307-84-0,δ-elemene,4-ethenyl-4-methyl-1-propan-2-yl-3-prop-1-en-2-ylcyclohexene,C15H24,,,
+20777-49-5,dihydrocarvyl acetate,(2-methyl-5-prop-1-en-2-ylcyclohexyl) acetate,C12H20O2,,,
+2111-75-3,perilla aldehyde,4-prop-1-en-2-ylcyclohexene-1-carbaldehyde,C10H14O,,,
+21391-99-1,α-calacorene,"(1S)-4,7-dimethyl-1-propan-2-yl-1,2-dihydronaphthalene",C15H20,,,
+21834-92-4,21834-92-4,(E)-5-methyl-2-phenylhex-2-enal,C13H16O,,,
+21835-00-7,hydroxydimethylcyclopentenone,"2-hydroxy-3,4-dimethylcyclopent-2-en-1-one",C7H10O2,,,
+2216-51-5,l-menthol,"(1R,2S,5R)-5-methyl-2-propan-2-ylcyclohexan-1-ol",C10H20O,,,
+22451-73-6,bulnesol,"2-(3,8-dimethyl-1,2,3,3a,4,5,6,7-octahydroazulen-5-yl)propan-2-ol",C15H26O,,,
+2305-05-7,γ-dodecalactone,5-octyloxolan-2-one,C12H22O2,,,
+2305-25-1,ethylhydroxyhexanoate,ethyl 3-hydroxyhexanoate,C8H16O3,,,
+2306-78-7,2306-78-7,"[(6E)-3,7,11-trimethyldodeca-1,6,10-trien-3-yl] acetate",C17H28O2,,,
+23089-26-1,levomenol,(2S)-6-methyl-2-[(1S)-4-methylcyclohex-3-en-1-yl]hept-5-en-2-ol,C15H26O,,,
+2311-46-8,isopropyl hexanoate,propan-2-yl hexanoate,C9H18O2,,,
+2313-01-1,5-ethyl-3H-furan-2-one,5-ethyl-3H-furan-2-one,C6H8O2,,,
+23267-57-4,epoxy-β-ionone,"(E)-4-(2,2,6-trimethyl-7-oxabicyclo[4.1.0]heptan-1-yl)but-3-en-2-one",C13H20O2,,,
+2371-42-8,methylisoborneol,"(1R,2R,4R)-1,2,7,7-tetramethylbicyclo[2.2.1]heptan-2-ol",C11H20O,,,
+23727-16-4,myrtenal,"(1S,5R)-6,6-dimethylbicyclo[3.1.1]hept-2-ene-2-carbaldehyde",C10H14O,,,
+23747-48-0,dihydromethylcyclopentapyrazine,"5-methyl-6,7-dihydro-5H-cyclopenta[b]pyrazine",C8H10N2,,,
+23986-74-5,germacrene D,"(1E,6E,8S)-1-methyl-5-methylidene-8-propan-2-ylcyclodeca-1,6-diene",C15H24,,,
+2407-43-4,5-ethyl-2(5H)-furanone,2-ethyl-2H-furan-5-one,C6H8O2,,,
+2432-51-1,2432-51-1,S-methyl butanethioate,C5H10OS,,,
+24415-26-7,non-1-en-3-one,non-1-en-3-one,C9H16O,,,
+24703-35-3,bicyclogermacrene,"(1S,2E,6E,10R)-3,7,11,11-tetramethylbicyclo[8.1.0]undeca-2,6-diene",C15H24,,,
+24851-98-7,24851-98-7,methyl 2-(3-oxo-2-pentylcyclopentyl)acetate,C13H22O3,,,
+25246-27-9,alloaromadendrene,"(1aR,4aS,7R,7aR,7bS)-1,1,7-trimethyl-4-methylidene-2,3,4a,5,6,7,7a,7b-octahydro-1aH-cyclopropa[e]azulene",C15H24,,,
+25415-67-2,ethyl isohexanoate,ethyl 4-methylpentanoate,C8H16O2,,,
+2550-26-7,2550-26-7,4-phenylbutan-2-one,C10H12O,,,
+2550-40-5,2550-40-5,(cyclohexyldisulfanyl)cyclohexane,C12H22S2,,,
+25634-93-9,25634-93-9,2-methyl-5-phenylpentan-1-ol,C12H18O,,,
+25779-13-9,styrene glycol,"(1S)-1-phenylethane-1,2-diol",C8H10O2,,,
+26486-13-5,methyldihydrofuranthiol,"5-methyl-2,3-dihydrofuran-4-thiol",C5H8OS,,,
+26548-78-7,methyltetrahydrofuranthiol,"(2S,3R)-2-methyloxolane-3-thiol",C5H10OS,,,
+26927-90-2,bornyl benzoate,"[(1S,4S)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] benzoate",C17H22O2,,,
+2705-87-5,2705-87-5,prop-2-enyl 3-cyclohexylpropanoate,C12H20O2,,,
+2721-22-4,2721-22-4,6-nonyloxan-2-one,C14H26O2,,,
+2756-56-1,isobornyl propionate,"[(1R,2R,4R)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] propanoate",C13H22O2,,,
+27576-03-0,"p, a -dimethylstyrol",,,,,
+28069-72-9,nonadienol,"(2E,6Z)-nona-2,6-dien-1-ol",C9H16O,,,
+28231-03-0,cedrenol,"2,6,6-trimethyl-8-methylidenetricyclo[5.3.1.01,5]undecan-9-ol",C15H24O,,,
+28588-75-2,bis(2-methyl-3-furyl)disulphide,2-methyl-3-[(2-methylfuran-3-yl)disulfanyl]furan,C10H10O2S2,,,
+2867-05-2,α-thujene,2-methyl-5-propan-2-ylbicyclo[3.1.0]hex-2-ene,C10H16,,,
+28839-13-6,p-menth-1-en-9-yl acetate,2-(4-methylcyclohex-3-en-1-yl)propyl acetate,C12H20O2,,,
+28973-97-9,(Z)-β-Farnesene,"(6Z)-7,11-dimethyl-3-methylidenedodeca-1,6,10-triene",C15H24,,,
+28982-60-7,dehydrocarveol,,,,,
+2918-13-0,heptenone,hept-1-en-3-one,C7H12O,,,
+29790-29-2,oxo-β-ionone,"2,4,4-trimethyl-3-[(E)-3-oxobut-1-enyl]cyclohex-2-en-1-one",C13H18O2,,,
+29837-12-5,cadinadiene,"pentacyclo[4.2.0.02,5.03,8.04,7]octa-1,3-diene",C8H4,,,
+29873-99-2,(-)-γ-elemene,"cis-(1R,2R)-1-ethenyl-1-methyl-4-propan-2-ylidene-2-prop-1-en-2-ylcyclohexane",C15H24,,,
+29887-38-5,artemisia alcohol,"3,3,6-trimethylhepta-1,5-dien-4-ol",C10H18O,,,
+29926-41-8,acetylthiazoline,"1-(4,5-dihydro-1,3-thiazol-2-yl)ethanone",C5H7NOS,,,
+300-57-2,300-57-2,prop-2-enylbenzene,C9H10,,,
+30021-74-0,γ-muurolene,"(1S,4aS,8aR)-7-methyl-4-methylidene-1-propan-2-yl-2,3,4a,5,6,8a-hexahydro-1H-naphthalene",C15H24,,,
+3025-30-7,ethyl-(E,"ethyl (2E,4Z)-deca-2,4-dienoate",C12H20O2,,,
+30364-38-6,dehydro-ar-ionene,"1,1,6-trimethyl-2H-naphthalene",C13H16,,,
+31906-04-4,31906-04-4,4-(4-hydroxy-4-methylpentyl)cyclohex-3-ene-1-carbaldehyde,C13H22O2,,,
+31983-27-4,31983-27-4,"(2Z)-3,7-dimethylocta-2,6-dienenitrile",C10H15N,,,
+32495-14-0,p-mentha-dien-hydroperoxide,4-hydroperoxy-1-methyl-4-prop-1-en-2-ylcyclohexene,C10H16O2,,,
+3289-28-9,ethyl cyclohexanoate,ethyl cyclohexanecarboxylate,C9H16O2,,,
+3301-94-8,3301-94-8,6-butyloxan-2-one,C9H16O2,,,
+33467-73-1,33467-73-1,[(Z)-hex-3-enyl] formate,C7H12O2,,,
+33580-05-1,fucoserratene,"(3E,5Z)-octa-1,3,5-triene",C8H12,,,
+33673-62-0,33673-62-0,4-methyl-5-pentyloxolan-2-one,C10H18O2,,,
+3387-41-5,sabinene,4-methylidene-1-propan-2-ylbicyclo[3.1.0]hexane,C10H16,,,
+33880-83-0,β-elemene,"1-ethenyl-1-methyl-2,4-bis(prop-1-en-2-yl)cyclohexane",C15H24,,,
+34318-21-3,3-oxo-α-ionol,"4-[(E)-3-hydroxybut-1-enyl]-3,5,5-trimethylcyclohex-2-en-1-one",C13H20O2,,,
+359794-78-8,"1,5-octadienone",,,,,
+36564-42-8,δ-cadinol,,,,,
+3681-71-8,hexenyl acetate,[(Z)-hex-3-enyl] acetate,C8H14O2,,,
+3691-12-1,α-guaiene,"(1S,4S,7R)-1,4-dimethyl-7-prop-1-en-2-yl-1,2,3,4,5,6,7,8-octahydroazulene",C15H24,,,
+37172-53-5,37172-53-5,methyl 2-hexyl-3-oxocyclopentane-1-carboxylate,C13H22O3,,,
+37677-14-8,37677-14-8,4-(4-methylpent-3-enyl)cyclohex-3-ene-1-carbaldehyde,C13H20O,,,
+3779-61-1,(E)-β-ocimene,"(3E)-3,7-dimethylocta-1,3,6-triene",C10H16,,,
+3792-53-8,(Z)-dihydrocarvone,"cis-(2R,5S)-2-methyl-5-prop-1-en-2-ylcyclohexan-1-one",C10H16O,,,
+3796-70-1,geranyl acetone,"(5E)-6,10-dimethylundeca-5,9-dien-2-one",C13H22O,,,
+38284-27-4,"3,5-octadienone","(3E,5E)-octa-3,5-dien-2-one",C8H12O,,,
+3848-24-6,3848-24-6,"hexane-2,3-dione",C6H10O2,,,
+3856-25-5,α-copaene,"(1R,2S,6S,7S,8S)-1,3-dimethyl-8-propan-2-yltricyclo[4.4.0.02,7]dec-3-ene",C15H24,,,
+39029-41-9,γ-cadinene,"(1S,4aR,8aR)-7-methyl-4-methylidene-1-propan-2-yl-2,3,4a,5,6,8a-hexahydro-1H-naphthalene",C15H24,,,
+39255-32-8,39255-32-8,ethyl 2-methylpentanoate,C8H16O2,,,
+3943-74-6,methyl vanillate,methyl 4-hydroxy-3-methoxybenzoate,C9H10O4,,,
+39647-11-5,methyl dihydroepijasmonate,"methyl 2-[(1R,2S)-3-oxo-2-pentylcyclopentyl]acetate",C13H22O3,,,
+4166-20-5,acetyloxy-dimethylfuranone,"(2,5-dimethyl-4-oxofuran-3-yl) acetate",C8H10O4,,,
+4180-23-8,4180-23-8,1-methoxy-4-[(E)-prop-1-enyl]benzene,C10H12O,,,
+43052-87-5,43052-87-5,"1-(2,6,6-trimethylcyclohex-2-en-1-yl)but-3-en-1-one",C13H20O,,,
+4312-99-6,octenone,oct-1-en-3-one,C8H14O,,,
+432-25-7,β-cyclocitral,"2,6,6-trimethylcyclohexene-1-carbaldehyde",C10H16O,,,
+4430-36-8,erucin,1-isothiocyanato-4-methylsulfanylbutane,C6H11NS2,,,
+4430-42-6,berteroin,1-isothiocyanato-5-methylsulfanylpentane,C7H13NS2,,,
+4437-20-1,4437-20-1,2-[(furan-2-ylmethyldisulfanyl)methyl]furan,C10H10O2S2,,,
+4437-51-8,4437-51-8,"hexane-3,4-dione",C6H10O2,,,
+4586-22-5,α-caryophyllene alcohol,"1,4,4,7-tetramethyltricyclo[5.3.1.02,6]undecan-11-ol",C15H26O,,,
+4630-82-4,methyl cyclohexanecarboxylate,methyl cyclohexanecarboxylate,C8H14O2,,,
+464-48-2,464-48-2,"(1S,4S)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,,,
+464-49-3,464-49-3,"(1R,4R)-1,7,7-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,,,
+465-31-6,camphene hydrate,"2,3,3-trimethylbicyclo[2.2.1]heptan-2-ol",C10H18O,,,
+4695-62-9,4695-62-9,"(1S,4R)-1,3,3-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,,,
+470-67-7,"1,4-cineole",1-methyl-4-propan-2-yl-7-oxabicyclo[2.2.1]heptane,C10H18O,,,
+472-97-9,β-caryophyllene alcohol,"4,4,8-trimethyltricyclo[6.3.1.02,5]dodecan-1-ol",C15H26O,,,
+473-15-4,β-eudesmol,"2-[(2R,4aR,8aS)-4a-methyl-8-methylidene-1,2,3,4,5,6,7,8a-octahydronaphthalen-2-yl]propan-2-ol",C15H26O,,,
+481-34-5,α-cadinol,"(1R,4S,4aR,8aR)-1,6-dimethyl-4-propan-2-yl-3,4,4a,7,8,8a-hexahydro-2H-naphthalen-1-ol",C15H26O,,,
+4819-67-4,4819-67-4,2-pentylcyclopentan-1-one,C10H18O,,,
+483-76-1,δ-cadinene,"(1S,8aR)-4,7-dimethyl-1-propan-2-yl-1,2,3,5,6,8a-hexahydronaphthalene",C15H24,,,
+483-77-2,calamenene,"(1S,4S)-1,6-dimethyl-4-propan-2-yl-1,2,3,4-tetrahydronaphthalene",C15H22,,,
+484-31-1,dill apiol,"4,5-dimethoxy-6-prop-2-enyl-1,3-benzodioxole",C12H14O4,,,
+4864-61-3,4864-61-3,octan-3-yl acetate,C10H20O2,,,
+489-39-4,aromadendrene,"(1aR,4aR,7R,7aR,7bS)-1,1,7-trimethyl-4-methylidene-2,3,4a,5,6,7,7a,7b-octahydro-1aH-cyclopropa[e]azulene",C15H24,,,
+489-40-7,α-gurjunene,"(1aR,4R,4aR,7bS)-1,1,4,7-tetramethyl-1a,2,3,4,4a,5,6,7b-octahydrocyclopropa[e]azulene",C15H24,,,
+489-86-1,guaiol,"2-[(3S,5R,8S)-3,8-dimethyl-1,2,3,4,5,6,7,8-octahydroazulen-5-yl]propan-2-ol",C15H26O,,,
+491-02-1,neoisomenthol,"(1R,2R,5R)-5-methyl-2-propan-2-ylcyclohexan-1-ol",C10H20O,,,
+491-04-3,(Z)-piperitol,"4-[(3S,3aR,6S,6aR)-3-(1,3-benzodioxol-5-yl)-1,3,3a,4,6,6a-hexahydrofuro[3,4-c]furan-6-yl]-2-methoxyphenol",C20H20O6,,,
+495-60-3,α-zingiberene,"(5R)-2-methyl-5-[(2S)-6-methylhept-5-en-2-yl]cyclohexa-1,3-diene",C15H24,,,
+4955-29-7,pinocarveol,"[(1S,3R,5S)-6,6-dimethyl-2-methylidene-3-bicyclo[3.1.1]heptanyl] acetate",C12H18O2,,,
+4959-35-7,(E)-limonene oxide,"(1R,4S,6S)-1-methyl-4-prop-1-en-2-yl-7-oxabicyclo[4.1.0]heptane",C10H16O,,,
+498-16-8,lavandulol,(2R)-5-methyl-2-prop-1-en-2-ylhex-4-en-1-ol,C10H18O,,,
+5009-32-5,non-8-en-2-one,non-8-en-2-one,C9H16O,,,
+501-52-0,hydrocinnamic acid,3-phenylpropanoic acid,C9H10O2,,,
+501-92-8,chavicol,4-prop-2-enylphenol,C9H10O,,,
+501-98-4,p-coumaric acid,(E)-3-(4-hydroxyphenyl)prop-2-enoic acid,C9H8O3,,,
+502-61-4,α-farnesene,"(3E,6E)-3,7,11-trimethyldodeca-1,3,6,10-tetraene",C15H24,,,
+502-69-2,perhydrofarnesylacetone,"6,10,14-trimethylpentadecan-2-one",C18H36O,,,
+502-99-8,α-ocimene,"(3E)-3,7-dimethylocta-1,3,7-triene",C10H16,,,
+505-10-2,methionol,3-methylsulfanylpropan-1-ol,C4H10OS,,,
+50862-12-9,heptyl 2-methylbutyrate,heptyl 2-methylbutanoate,C12H24O2,,,
+51193-77-2,3-octenone,(Z)-oct-3-en-2-one,C8H14O,,,
+513-85-9,butanediol,"butane-2,3-diol",C4H10O2,,,
+515-17-3,γ-selinene,"(4aS,8aR)-8a-methyl-4-methylidene-6-propan-2-ylidene-2,3,4a,5,7,8-hexahydro-1H-naphthalene",C15H24,,,
+515-69-5,α-bisabolol,(2R)-6-methyl-2-[(1R)-4-methylcyclohex-3-en-1-yl]hept-5-en-2-ol,C15H26O,,,
+51566-62-2,51566-62-2,"3,7-dimethyloct-6-enenitrile",C10H17N,,,
+5208-59-3,β-bourbonene,"(1S,2R,6S,7R,8S)-1-methyl-5-methylidene-8-propan-2-yltricyclo[5.3.0.02,6]decane",C15H24,,,
+52558-99-3,methylthiazoline,"4-methyl-2,5-dihydro-1,3-thiazole",C4H7NS,,,
+5273-85-8,(E)-isoelemicin,"1,2,3-trimethoxy-5-[(E)-prop-1-enyl]benzene",C12H16O3,,,
+5287-45-6,methylbutenthiol,3-methylbut-2-ene-1-thiol,C5H10S,,,
+531-59-9,7-methoxycoumarin,7-methoxychromen-2-one,C10H8O3,,,
+53398-78-0,53398-78-0,[(E)-hex-2-enyl] formate,C7H12O2,,,
+53398-85-9,(Z)-3-hexenyl-2-methylbutanoate,[(Z)-hex-3-enyl] 2-methylbutanoate,C11H20O2,,,
+536-60-7,cuminic alcohol,(4-propan-2-ylphenyl)methanol,C10H14O,,,
+539-52-6,perillen,3-(4-methylpent-3-enyl)furan,C10H14O,,,
+5405-41-4,ethyl 3-hydroxybutanoate,ethyl 3-hydroxybutanoate,C6H12O3,,,
+543-39-5,543-39-5,2-methyl-6-methylideneoct-7-en-2-ol,C10H18O,,,
+546-49-6,artemisia ketone,"3,3,6-trimethylhepta-1,5-dien-4-one",C10H16O,,,
+547-63-7,methyl methylpropanoate,methyl 2-methylpropanoate,C5H10O2,,,
+54814-64-1,R-δ-decenolactone,"(2R)-2-pentyl-2,3-dihydropyran-6-one",C10H16O2,,,
+55013-32-6,(Z)-oak-lactone,"(4R,5R)-5-butyl-4-methyloxolan-2-one",C9H16O2,,,
+55041-85-5,acetylpyrrolizine,"1-(6,7-dihydro-5H-pyrrolizin-3-yl)ethanone",C9H11NO,,,
+55066-48-3,55066-48-3,3-methyl-5-phenylpentan-1-ol,C12H18O,,,
+552-02-3,viridiflorol,"(1aR,4S,4aS,7R,7aS,7bS)-1,1,4,7-tetramethyl-2,3,4a,5,6,7,7a,7b-octahydro-1aH-cyclopropa[e]azulen-4-ol",C15H26O,,,
+554-14-3,methylthiophene,2-methylthiophene,C5H6S,,,
+554-60-9,β-carene,"(1R,6S)-7,7-dimethyl-3-methylidenebicyclo[4.1.0]heptane",C10H16,,,
+55418-52-5,55418-52-5,"4-(1,3-benzodioxol-5-yl)butan-2-one",C11H12O3,,,
+555-10-2,β-phellandrene,3-methylidene-6-propan-2-ylcyclohexene,C10H16,,,
+556-24-1,methyl methylbutanoate,methyl 3-methylbutanoate,C6H12O2,,,
+556-64-9,methyl thiocyanate,methyl thiocyanate,C2H3NS,,,
+55764-25-5,3-(acetylthio)-2-methylfuran,S-(2-methylfuran-3-yl) ethanethioate,C7H8O2S,,,
+5616-51-3,methyldithiolane,"2-methyl-1,3-dithiolane",C4H8S2,,,
+562-74-3,1-terpinen-4-ol,4-methyl-1-propan-2-ylcyclohex-3-en-1-ol,C10H18O,,,
+56747-96-7,caryophyllene alcohol,"(1R,2S,5R,8S)-4,4,8-trimethyltricyclo[6.3.1.02,5]dodecan-1-ol",C15H26O,,,
+56805-23-3,"(E,Z)-3,6-nonadien-1-ol","(3E,6Z)-nona-3,6-dien-1-ol",C9H16O,,,
+57-06-7,allyl isothiocyanate,3-isothiocyanatoprop-1-ene,C4H5NS,,,
+57461-21-9,"(E)-4-(2,3,6-trimethylphenyl)but-3-en-2-one","(E)-4-(2,3,6-trimethylphenyl)but-3-en-2-one",C13H16O,,,
+57500-00-2,furfurylmethyldisulphide,2-[(methyldisulfanyl)methyl]furan,C6H8OS2,,,
+5756-24-1,dimethyl tetrasulfide,(methyltetrasulfanyl)methane,C2H6S4,,,
+58181-76-3,β-farnesol,,,,,
+58334-55-7,zingiberenol,1-methyl-4-(6-methylhept-5-en-2-yl)cyclohex-2-en-1-ol,C15H26O,,,
+586-62-9,δ-terpinene,1-methyl-4-propan-2-ylidenecyclohexene,C10H16,,,
+586-82-3,3-terpinen-1-ol,1-methyl-4-propan-2-ylcyclohex-3-en-1-ol,C10H18O,,,
+58615-39-7,isopiperitone,,,,,
+58985-18-5,dihydroterpinyl acetate,2-(4-methylcyclohexyl)propan-2-yl acetate,C12H22O2,,,
+592-82-5,butyl isothiocyanate,1-isothiocyanatobutane,C5H9NS,,,
+59303-05-8,methylfurfurylthiol,(5-methylfuran-2-yl)methanethiol,C6H8OS,,,
+5944-20-7,isogeraniol,"(3Z)-3,7-dimethylocta-3,6-dien-1-ol",C10H18O,,,
+5948-04-9,(E)-dihydrocarvone,"trans-(2R,5R)-2-methyl-5-prop-1-en-2-ylcyclohexan-1-one",C10H16O,,,
+599-04-2,pantolactone,"(3R)-3-hydroxy-4,4-dimethyloxolan-2-one",C6H10O3,,,
+600-14-6,"2,3-pentadione","pentane-2,3-dione",C5H8O2,,,
+60066-88-8,β-sinensal,"(2E,6E)-2,6-dimethyl-10-methylidenedodeca-2,6,11-trienal",C15H22O,,,
+617-05-0,ethyl vanillate,ethyl 4-hydroxy-3-methoxybenzoate,C10H12O4,,,
+619-01-2,dihydrocarveol,2-methyl-5-prop-1-en-2-ylcyclohexan-1-ol,C10H18O,,,
+619-62-5,p-2-menthen-1-ol,1-methyl-4-propan-2-ylcyclohex-2-en-1-ol,C10H18O,,,
+624-41-9,2-methylbutyl acetate,2-methylbutyl acetate,C7H14O2,,,
+6258-63-5,thenylthiol,thiophen-2-ylmethanethiol,C5H6S2,,,
+629-92-5,nonadecane,nonadecane,C19H40,,,
+629-94-7,heneicosane,henicosane,C21H44,,,
+629-97-0,docosane,docosane,C22H46,,,
+638-11-9,isopropyl butanoate,propan-2-yl butanoate,C7H14O2,,,
+638-67-5,tricosane,tricosane,C23H48,,,
+6380-24-1,6380-24-1,"1,2-dimethoxy-4-[(Z)-prop-1-enyl]benzene",C11H14O2,,,
+639-99-6,elemol,"2-[(1R,3S,4S)-4-ethenyl-4-methyl-3-prop-1-en-2-ylcyclohexyl]propan-2-ol",C15H26O,,,
+644-30-4,α-curcumene,1-methyl-4-(6-methylhept-5-en-2-yl)benzene,C15H22,,,
+65128-99-6,methylcyclopentapyrazine,5-methyl-5H-cyclopenta[b]pyrazine,C8H8N2,,,
+65416-14-0,65416-14-0,(2-methyl-4-oxopyran-3-yl) 2-methylpropanoate,C10H12O4,,,
+65505-17-1,methyl-(methyldithio)furan,2-methyl-3-(methyldisulfanyl)furan,C6H8OS2,,,
+65767-22-8,octadienone,"(5Z)-octa-1,5-dien-3-one",C8H12O,,,
+6627-88-9,6-Methoxyeugenol,"2,6-dimethoxy-4-prop-2-enylphenol",C11H14O3,,,
+67-47-0,5-oxymethylfurfurole,5-(hydroxymethyl)furan-2-carbaldehyde,C6H6O3,,,
+67-68-5,syntexan,methylsulfinylmethane,C2H6OS,,,
+67-71-0,dimethyl sulfone,methylsulfonylmethane,C2H6O2S,,,
+6750-60-3,spathulenol,"(1aR,4aR,7S,7aR,7bR)-1,1,7-trimethyl-4-methylidene-1a,2,3,4a,5,6,7a,7b-octahydrocyclopropa[h]azulen-7-ol",C15H24O,,,
+6753-98-6,α-humulene,"(1E,4E,8E)-2,6,6,9-tetramethylcycloundeca-1,4,8-triene",C15H24,,,
+67952-60-7,2-methyl-2-(methyldithio)propanal,2-methyl-2-(methyldisulfanyl)propanal,C5H10OS2,,,
+68039-26-9,pentyl methylbutyrate,pentyl 2-methylbutanoate,C10H20O2,,,
+68039-47-4,68039-47-4,2-propan-2-yloxyethylbenzene,C11H16O,,,
+6909-30-4,(+)-(E)-limonene oxide,"(1S,4R,6R)-1-methyl-4-prop-1-en-2-yl-7-oxabicyclo[4.1.0]heptane",C10H16O,,,
+69134-53-8,Diethyl 2-hydroxyglutarate,diethyl 2-hydroxypentanedioate,C9H16O5,,,
+695-06-7,4-hexanolide,5-ethyloxolan-2-one,C6H10O2,,,
+698-10-2,abhexone,2-ethyl-4-hydroxy-3-methyl-2H-furan-5-one,C7H10O3,,,
+698-76-0,5-octanolide,6-propyloxan-2-one,C8H14O2,,,
+70286-20-3,acetylmethylcyclohexene,1-(4-methylcyclohex-3-en-1-yl)ethanone,C9H14O,,,
+710-04-3,δ-undecalactone,6-hexyloxan-2-one,C11H20O2,,,
+71159-90-5,p-menthenethiol,2-(4-methylcyclohex-3-en-1-yl)propane-2-thiol,C10H18S,,,
+713-95-1,δ-dodecalactone,6-heptyloxan-2-one,C12H22O2,,,
+7212-40-0,(E)-p-mentha-2,"(1R,4R)-1-methyl-4-prop-1-en-2-ylcyclohex-2-en-1-ol",C10H16O,,,
+72203-97-5,cis-isocitral,"(3Z)-3,7-dimethylocta-3,6-dienal",C10H16O,,,
+72203-98-6,dimethyloctadienal,"(3E)-3,7-dimethylocta-3,6-dienal",C10H16O,,,
+7251-61-8,methyl quinoxaline,2-methylquinoxaline,C9H8N2,,,
+72755-76-1,octenhydroperoxide,3-hydroperoxyoct-1-ene,C8H16O2,,,
+7370-92-5,7370-92-5,6-octyloxan-2-one,C13H24O2,,,
+73744-93-1,sesquiphellandrene,3-(6-methylhept-5-en-2-yl)-6-methylidenecyclohexene,C15H24,,,
+74410-10-9,dill ether,"(3S,3aS,7aR)-3,6-dimethyl-2,3,3a,4,5,7a-hexahydro-1-benzofuran",C10H16O,,,
+7452-79-1,ethyl methylbutyrate,ethyl 2-methylbutanoate,C7H14O2,,,
+7492-41-3,bornyl formate,"(1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl) formate",C11H18O2,,,
+7492-66-2,7492-66-2,"(2E)-1,1-diethoxy-3,7-dimethylocta-2,6-diene",C14H26O2,,,
+7492-67-3,7492-67-3,"2-(3,7-dimethyloct-6-enoxy)acetaldehyde",C12H22O2,,,
+7492-70-8,7492-70-8,(1-butoxy-1-oxopropan-2-yl) butanoate,C11H20O4,,,
+7540-51-4,7540-51-4,"(3S)-3,7-dimethyloct-6-en-1-ol",C10H20O,,,
+7540-53-6,citronellyl valerate,"3,7-dimethyloct-6-enyl pentanoate",C15H28O2,,,
+7549-37-3,7549-37-3,"1,1-dimethoxy-3,7-dimethylocta-2,6-diene",C12H22O2,,,
+7554-12-3,diethyl malate,diethyl 2-hydroxybutanedioate,C8H14O5,,,
+76-50-6,bornyl isovalerate,"[(1S,2R,4S)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] 3-methylbutanoate",C15H26O2,,,
+77026-83-6,2-hydroperoxy-1-methylidene-4-(prop-1-en-2-yl)cyclohexane,2-hydroperoxy-1-methylidene-4-prop-1-en-2-ylcyclohexane,C10H16O2,,,
+77026-84-7,"(2S,4S)-2-hydroperoxy-1-methylidene-4-(prop-1-en-2-yl)cyclohexane","trans-(2S,4S)-2-hydroperoxy-1-methylidene-4-prop-1-en-2-ylcyclohexane",C10H16O2,,,
+7756-96-9,7756-96-9,butyl 2-aminobenzoate,C11H15NO2,,,
+7786-44-9,"2,6-nonadienol","nona-2,6-dien-1-ol",C9H16O,,,
+7786-58-5,7786-58-5,octyl 3-methylbutanoate,C13H26O2,,,
+7787-20-4,7787-20-4,"(1R,4S)-1,3,3-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,,,
+78-36-4,linalyl butyrate,"3,7-dimethylocta-1,6-dien-3-yl butanoate",C14H24O2,,,
+78-69-3,78-69-3,"3,7-dimethyloctan-3-ol",C10H22O,,,
+79-31-2,isobutyric acid,2-methylpropanoic acid,C4H8O2,,,
+8007-80-5,8007-80-5,,,,,
+8022-96-6,8022-96-6,,,,,
+81018-77-1,"(Z)-4-(2,3,6-trimethylphenyl)but-3-en-2-one","(Z)-4-(2,3,6-trimethylphenyl)but-3-en-2-one",C13H16O,,,
+83861-74-9,"1,5-octadien-3-ol","octa-1,5-dien-3-ol",C8H14O,,,
+83926-73-2,83926-73-2,4-cyclohexyl-2-methylbutan-2-ol,C11H22O,,,
+868-57-5,methyl methylbutyrate,methyl 2-methylbutanoate,C6H12O2,,,
+87-44-5,β-caryophyllene,"(1R,4E,9S)-4,11,11-trimethyl-8-methylidenebicyclo[7.2.0]undec-4-ene",C15H24,,,
+87-91-2,diethyl tartrate,"diethyl (2R,3R)-2,3-dihydroxybutanedioate",C8H14O6,,,
+88-84-6,β-guaiene,"(1S,4S)-1,4-dimethyl-7-propan-2-ylidene-2,3,4,5,6,8-hexahydro-1H-azulene",C15H24,,,
+89-43-0,89-43-0,"methyl 2-[(7-hydroxy-3,7-dimethyloctylidene)amino]benzoate",C18H27NO3,,,
+89-49-6,isopulegyl acetate,(5-methyl-2-prop-1-en-2-ylcyclohexyl) acetate,C12H20O2,,,
+89-81-6,piperitone,3-methyl-6-propan-2-ylcyclohex-2-en-1-one,C10H16O,,,
+89-83-8,89-83-8,5-methyl-2-propan-2-ylphenol,C10H14O,,,
+91-10-1,syringol,"2,6-dimethoxyphenol",C8H10O3,,,
+92760-25-3,"2,3-dehydro-1,8-cineole","1,3,3-trimethyl-2-oxabicyclo[2.2.2]oct-5-ene",C10H16O,,,
+93-08-3,93-08-3,1-naphthalen-2-ylethanone,C12H10O,,,
+93-16-3,93-16-3,"1,2-dimethoxy-4-[(E)-prop-1-enyl]benzene",C11H14O2,,,
+93-28-7,93-28-7,(2-methoxy-4-prop-2-enylphenyl) acetate,C12H14O3,,,
+93-29-8,93-29-8,(2-methoxy-4-prop-1-enylphenyl) acetate,C12H14O3,,,
+93-60-7,93-60-7,methyl pyridine-3-carboxylate,C7H7NO2,,,
+93-92-5,93-92-5,1-phenylethyl acetate,C10H12O2,,,
+930-68-7,1-cyclohexen-3-one,cyclohex-2-en-1-one,C6H8O,,,
+931-57-7,"2,3,4,5-tetrahydroanisole",1-methoxycyclohexene,C7H12O,,,
+94-30-4,94-30-4,ethyl 4-methoxybenzoate,C10H12O3,,,
+94268-57-2,2-hydroperoxy-1-methyl-4-(prop-1-en-2-yl)cyclohex-1-ene,2-hydroperoxy-1-methyl-4-prop-1-en-2-ylcyclohexene,C10H16O2,,,
+95-16-9,benzothiazole,"1,3-benzothiazole",C7H5NS,,,
+95-47-6,o-xylene,"1,2-xylene",C8H10,,,
+95722-42-2,methyl epijasmonate,"methyl 2-[(1R,2S)-3-oxo-2-[(Z)-pent-2-enyl]cyclopentyl]acetate",C13H20O3,,,
+95908-33-1,hydroxycalamenene,"(5S,8R)-3,8-dimethyl-5-propan-2-yl-5,6,7,8-tetrahydronaphthalen-1-ol",C15H22O,,,
+97-42-7,carvyl acetate,(2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-yl) acetate,C12H18O2,,,
+97-89-2,citronellyl isobutyrate,"3,7-dimethyloct-6-enyl 2-methylpropanoate",C14H26O2,,,
+98-00-0,furfuryl alcohol,furan-2-ylmethanol,C5H6O2,,,
+98-02-2,fufuryl mercaptan,furan-2-ylmethanethiol,C5H6OS,,,
+99-48-9,carveol,2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-ol,C10H16O,,,
+99-49-0,DL-carvone,2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-one,C10H14O,,,
+99-87-6,p-cymene,1-methyl-4-propan-2-ylbenzene,C10H14,,,
+999-10-0,ethyl hydroxybutanoate,ethyl 4-hydroxybutanoate,C6H12O3,,,

@@ -1,0 +1,582 @@
+"""Propose Chinese names for molecules that only carry an English one.
+
+A Chinese molecule name is a chemistry claim, so nothing here is applied
+automatically: it produces proposals for a human to proofread. Two sources, in
+order of trust:
+
+1. an established name for a common odorant (香兰素, 柠檬烯, 芳樟醇…);
+2. a rule-based reading of a regular chain name (hex-2-enal → 2-己烯醛), which
+   is where most of the long tail sits.
+
+Anything else stays unnamed rather than guessed.
+"""
+
+from __future__ import annotations
+
+import csv
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from ..models import Molecule
+
+ESTABLISHED_ORIGIN = "established"
+RULE_ORIGIN = "rule"
+
+# Established Chinese names, keyed by the English name without stereo prefixes.
+# Only names used by the flavour and fragrance trade are listed: a systematic
+# reading of an obscure compound is a different (and weaker) kind of claim.
+ESTABLISHED: dict[str, str] = {
+    # alcohols and phenols
+    "ethanol": "乙醇",
+    "benzyl alcohol": "苯甲醇",
+    "phenylethyl alcohol": "苯乙醇",
+    "2-phenylethanol": "苯乙醇",
+    "geraniol": "香叶醇",
+    "nerol": "橙花醇",
+    "linalool": "芳樟醇",
+    "citronellol": "香茅醇",
+    "nerolidol": "橙花叔醇",
+    "farnesol": "金合欢醇",
+    "α-terpineol": "α-松油醇",
+    "terpinen-4-ol": "松油烯-4-醇",
+    "menthol": "薄荷醇",
+    "borneol": "龙脑",
+    "isoborneol": "异龙脑",
+    "eugenol": "丁香酚",
+    "isoeugenol": "异丁香酚",
+    "guaiacol": "愈创木酚",
+    "4-vinylguaiacol": "4-乙烯基愈创木酚",
+    "thymol": "百里香酚",
+    "carvacrol": "香芹酚",
+    "3-hexenol": "3-己烯醇",
+    "2-hexenol": "2-己烯醇",
+    "1-octen-3-ol": "1-辛烯-3-醇",
+    "acetoin": "乙偶姻",
+    "2-methyl-1-butanol": "2-甲基-1-丁醇",
+    # aldehydes
+    "benzaldehyde": "苯甲醛",
+    "cinnamaldehyde": "肉桂醛",
+    "phenylacetaldehyde": "苯乙醛",
+    "phenylethanal": "苯乙醛",
+    "hydrocinnamic alcohol": "3-苯丙醇",
+    "eudesmol": "桉叶油醇",
+    "bornyl butyrate": "丁酸龙脑酯",
+    "styrene": "苯乙烯",
+    "phenyl cyanide": "苯甲腈",
+    "benzonitrile": "苯甲腈",
+    "acetophenone": "苯乙酮",
+    "salicylaldehyde": "水杨醛",
+    "cinnamyl alcohol": "肉桂醇",
+    "cinnamyl acetate": "乙酸肉桂酯",
+    "benzyl butanoate": "丁酸苄酯",
+    "benzyl butyrate": "丁酸苄酯",
+    "benzyl salicylate": "水杨酸苄酯",
+    "phenylacetic acid": "苯乙酸",
+    "benzoic acid": "苯甲酸",
+    "salicylic acid": "水杨酸",
+    "oleic acid": "油酸",
+    "linoleic acid": "亚油酸",
+    "palmitic acid": "十六酸",
+    "stearic acid": "十八酸",
+    "myristic acid": "十四酸",
+    "lauric acid": "十二酸",
+    "heptanoic acid": "庚酸",
+    "nonanoic acid": "壬酸",
+    "isobutyraldehyde": "异丁醛",
+    "propionaldehyde": "丙醛",
+    "butyraldehyde": "丁醛",
+    "lauryl alcohol": "十二醇",
+    "citronellyl acetate": "乙酸香茅酯",
+    "neryl acetate": "乙酸橙花酯",
+    "bornyl acetate": "乙酸龙脑酯",
+    "terpinyl acetate": "乙酸松油酯",
+    "hexyl acetate": "乙酸己酯",
+    "octyl acetate": "乙酸辛酯",
+    "propyl acetate": "乙酸丙酯",
+    "geranyl butyrate": "丁酸香叶酯",
+    "amyl butyrate": "丁酸戊酯",
+    "eugenyl acetate": "乙酸丁香酚酯",
+    "filbertone": "榛子酮",
+    "vanillin": "香兰素",
+    "ethylvanillin": "乙基香兰素",
+    "ethyl vanillin": "乙基香兰素",
+    "anisaldehyde": "大茴香醛",
+    "heliotropin": "洋茉莉醛",
+    "piperonal": "洋茉莉醛",
+    "hexanal": "己醛",
+    "heptanal": "庚醛",
+    "octanal": "辛醛",
+    "nonanal": "壬醛",
+    "decanal": "癸醛",
+    "undecanal": "十一醛",
+    "dodecanal": "十二醛",
+    "furfural": "糠醛",
+    "5-methylfurfural": "5-甲基糠醛",
+    "methional": "3-甲硫基丙醛",
+    "3-methylbutanal": "3-甲基丁醛",
+    "2-methylbutanal": "2-甲基丁醛",
+    # ketones
+    "2-heptanone": "2-庚酮",
+    "2-nonanone": "2-壬酮",
+    "2-undecanone": "2-十一酮",
+    "2-tridecanone": "2-十三酮",
+    "β-ionone": "β-紫罗兰酮",
+    "α-ionone": "α-紫罗兰酮",
+    "β-damascone": "β-大马酮",
+    "β-damascenone": "β-大马酮",
+    "nootkatone": "圆柚酮",
+    "carvone": "香芹酮",
+    "menthone": "薄荷酮",
+    "camphor": "樟脑",
+    "raspberry ketone": "覆盆子酮",
+    "diacetyl": "双乙酰",
+    "2,3-butanedione": "双乙酰",
+    "furaneol": "呋喃酮",
+    "maltol": "麦芽酚",
+    "ethyl maltol": "乙基麦芽酚",
+    "theaspirane": "茶螺烷",
+    # esters and lactones
+    "ethyl acetate": "乙酸乙酯",
+    "ethyl formate": "甲酸乙酯",
+    "ethyl butanoate": "丁酸乙酯",
+    "ethyl butyrate": "丁酸乙酯",
+    "ethyl hexanoate": "己酸乙酯",
+    "ethyl octanoate": "辛酸乙酯",
+    "ethyl decanoate": "癸酸乙酯",
+    "ethyl lactate": "乳酸乙酯",
+    "methyl butanoate": "丁酸甲酯",
+    "butyl butanoate": "丁酸丁酯",
+    "isoamyl acetate": "乙酸异戊酯",
+    "amyl acetate": "乙酸戊酯",
+    "benzyl acetate": "乙酸苄酯",
+    "phenylethyl acetate": "乙酸苯乙酯",
+    "linalyl acetate": "乙酸芳樟酯",
+    "geranyl acetate": "乙酸香叶酯",
+    "farnesyl acetate": "乙酸金合欢酯",
+    "methyl salicylate": "水杨酸甲酯",
+    "methyl anthranilate": "邻氨基苯甲酸甲酯",
+    "methyl cinnamate": "肉桂酸甲酯",
+    "ethyl cinnamate": "肉桂酸乙酯",
+    "methyl jasmonate": "茉莉酸甲酯",
+    "diethyl succinate": "丁二酸二乙酯",
+    "γ-nonalactone": "γ-壬内酯",
+    "γ-decalactone": "γ-癸内酯",
+    "δ-decalactone": "δ-癸内酯",
+    "γ-butyrolactone": "γ-丁内酯",
+    "whiskey lactone": "威士忌内酯",
+    "oak lactone": "橡木内酯",
+    "coumarin": "香豆素",
+    "sotolon": "索托隆",
+    # terpenes and other hydrocarbons
+    "limonene": "柠檬烯",
+    "α-phellandrene": "α-水芹烯",
+    "α-pinene": "α-蒎烯",
+    "β-pinene": "β-蒎烯",
+    "camphene": "莰烯",
+    "myrcene": "月桂烯",
+    "ocimene": "罗勒烯",
+    "α-terpinene": "α-松油烯",
+    "γ-terpinene": "γ-松油烯",
+    "caryophyllene": "石竹烯",
+    "humulene": "葎草烯",
+    "α-bisabolene": "α-红没药烯",
+    "β-bisabolene": "β-红没药烯",
+    "farnesene": "法尼烯",
+    "elemene": "榄香烯",
+    "cadinene": "杜松烯",
+    "valencene": "巴伦西亚橘烯",
+    "cubenol": "古巴醇",
+    "patchoulol": "广藿香醇",
+    # sulfur, nitrogen, and the classic "off" notes
+    "dimethyl sulfide": "二甲基硫醚",
+    "dimethyl disulfide": "二甲基二硫醚",
+    "dimethyl trisulfide": "二甲基三硫醚",
+    "methanethiol": "甲硫醇",
+    "2-furanmethanethiol": "糠基硫醇",
+    "indole": "吲哚",
+    "skatole": "粪臭素",
+    "3-methylindole": "粪臭素",
+    "geosmin": "土臭素",
+    "2-methylisoborneol": "2-甲基异莰醇",
+    "cineole": "桉叶油素",
+    "1,8-cineole": "1,8-桉叶油素",
+    "eucalyptol": "桉叶油素",
+    "rose oxide": "玫瑰醚",
+    "linalool oxide": "芳樟醇氧化物",
+    # acids
+    "acetic acid": "乙酸",
+    "butanoic acid": "丁酸",
+    "butyric acid": "丁酸",
+    "hexanoic acid": "己酸",
+    "octanoic acid": "辛酸",
+    "decanoic acid": "癸酸",
+    "dodecanoic acid": "十二酸",
+    "lactic acid": "乳酸",
+    "3-methylbutanoic acid": "异戊酸",
+    "2-methylbutanoic acid": "2-甲基丁酸",
+    "cinnamic acid": "肉桂酸",
+    # anise, wood, and assorted
+    "anethole": "茴香脑",
+    "estragole": "草蒿脑",
+    "safrole": "黄樟素",
+    "methyl eugenol": "甲基丁香酚",
+    "elemicin": "榄香素",
+    "myristicin": "肉豆蔻醚",
+}
+
+_CHAINS = {
+    "meth": "甲",
+    "eth": "乙",
+    "prop": "丙",
+    "but": "丁",
+    "pent": "戊",
+    "hex": "己",
+    "hept": "庚",
+    "oct": "辛",
+    "non": "壬",
+    "dec": "癸",
+    "undec": "十一",
+    "dodec": "十二",
+    "tridec": "十三",
+    "tetradec": "十四",
+    "pentadec": "十五",
+    "hexadec": "十六",
+    "heptadec": "十七",
+    "octadec": "十八",
+}
+_ROOT_ALTS = "|".join(sorted(_CHAINS, key=len, reverse=True))
+_ROOT = f"(?P<root>{_ROOT_ALTS})"
+
+# Locants keep their numbers, which is how Chinese flavour chemistry writes these
+# names (2-己烯醛, not 己-2-烯醛). Both the trade spelling (2-hexenal) and the
+# IUPAC spelling (hex-2-enal) appear in the index.
+_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(rf"^(?P<a>\d+),(?P<b>\d+)-(?P<root>{_ROOT_ALTS})dienal$"), "{a},{b}-{root}二烯醛"),
+    (
+        re.compile(rf"^(?P<root>{_ROOT_ALTS})a-(?P<a>\d+),(?P<b>\d+)-dienal$"),
+        "{a},{b}-{root}二烯醛",
+    ),
+    (re.compile(rf"^(?P<a>\d+)-(?P<root>{_ROOT_ALTS})enal$"), "{a}-{root}烯醛"),
+    (re.compile(rf"^(?P<root>{_ROOT_ALTS})-(?P<a>\d+)-enal$"), "{a}-{root}烯醛"),
+    (re.compile(rf"^(?P<a>\d+)-(?P<root>{_ROOT_ALTS})enol$"), "{a}-{root}烯醇"),
+    (
+        re.compile(rf"^(?P<root>{_ROOT_ALTS})-(?P<a>\d+)-en-(?P<b>\d+)-ol$"),
+        "{a}-{root}烯-{b}-醇",
+    ),
+    (re.compile(rf"^(?P<a>\d+)-(?P<root>{_ROOT_ALTS})anol$"), "{a}-{root}醇"),
+    (re.compile(rf"^(?P<root>{_ROOT_ALTS})an-(?P<a>\d+)-ol$"), "{a}-{root}醇"),
+    (
+        re.compile(rf"^(?P<p>\d+)-methyl(?P<root>{_ROOT_ALTS})an-(?P<a>\d+)-ol$"),
+        "{p}-甲基-{a}-{root}醇",
+    ),
+    (re.compile(rf"^(?P<root>{_ROOT_ALTS})anal$"), "{root}醛"),
+    (re.compile(rf"^(?P<a>\d+)-(?P<root>{_ROOT_ALTS})anone$"), "{a}-{root}酮"),
+    (re.compile(rf"^(?P<root>{_ROOT_ALTS})an-(?P<a>\d+)-one$"), "{a}-{root}酮"),
+    (re.compile(rf"^(?P<root>{_ROOT_ALTS})anoic acid$"), "{root}酸"),
+    (re.compile(rf"^(?P<a>\d+)-(?P<root>{_ROOT_ALTS})enoic acid$"), "{a}-{root}烯酸"),
+    (re.compile(rf"^(?P<root>{_ROOT_ALTS})-(?P<a>\d+)-enoic acid$"), "{a}-{root}烯酸"),
+    (
+        re.compile(rf"^(?P<a>\d+)-(?P<alkyl>{_ROOT_ALTS})enyl (?P<root>{_ROOT_ALTS})anoate$"),
+        "{root}酸{stereo}{a}-{alkyl}烯酯",
+    ),
+    (
+        re.compile(rf"^(?P<alkyl>{_ROOT_ALTS})yl (?P<root>{_ROOT_ALTS})anoate$"),
+        "{root}酸{stereo}{alkyl}酯",
+    ),
+    (
+        re.compile(rf"^(?P<alkyl>{_ROOT_ALTS})yl (?P<root>{_ROOT_ALTS})enoate$"),
+        "{root}烯酸{stereo}{alkyl}酯",
+    ),
+)
+
+# Trade-style esters: "butyl acetate" → 乙酸丁酯, where the acid keeps its common
+# name instead of an "-oate" ending.
+_ESTER_ACIDS = {
+    "acetate": "乙酸",
+    "formate": "甲酸",
+    "propionate": "丙酸",
+    "butyrate": "丁酸",
+    "isobutyrate": "异丁酸",
+    "valerate": "戊酸",
+    "isovalerate": "异戊酸",
+    "benzoate": "苯甲酸",
+    "phenylacetate": "苯乙酸",
+    "cinnamate": "肉桂酸",
+    "salicylate": "水杨酸",
+    "lactate": "乳酸",
+    "tiglate": "惕各酸",
+    "crotonate": "巴豆酸",
+}
+_TRADE_ESTER = re.compile(r"^(?P<alkyl>[a-z][a-z-]*)yl (?P<acid>[a-z]+)$")
+
+_LEADING = re.compile(
+    r"^\s*(?:\((?P<desig>[0-9A-Za-z,]+)\)-|\((?P<sign>[+\-±])\)-|(?P<cis>cis|trans)-"
+    r"|(?P<locant>[pom])-|(?P<normal>n)-)",
+    re.IGNORECASE,
+)
+
+_LOCANTS = {"p": "对-", "o": "邻-", "m": "间-"}
+
+# Fallback for names built only from known pieces (2,5-dimethylpyrazine →
+# 2,5-二甲基吡嗪). Substitution is all-or-nothing: if any Latin letters survive,
+# the name is left unnamed rather than half-translated.
+_FRAGMENTS: tuple[tuple[str, str], ...] = tuple(
+    sorted(
+        {
+            # multipliers, then substituents
+            "dimethyl": "二甲基",
+            "trimethyl": "三甲基",
+            "tetramethyl": "四甲基",
+            "diethyl": "二乙基",
+            "methyl": "甲基",
+            "ethyl": "乙基",
+            "propyl": "丙基",
+            "butyl": "丁基",
+            "pentyl": "戊基",
+            "hexyl": "己基",
+            "isopropyl": "异丙基",
+            "isobutyl": "异丁基",
+            "tert-butyl": "叔丁基",
+            "sec-butyl": "仲丁基",
+            "methoxy": "甲氧基",
+            "ethoxy": "乙氧基",
+            "hydroxy": "羟基",
+            "oxo": "氧代",
+            "amino": "氨基",
+            "chloro": "氯",
+            "fluoro": "氟",
+            "bromo": "溴",
+            "iodo": "碘",
+            "nitro": "硝基",
+            "mercapto": "巯基",
+            "sulfanyl": "硫基",
+            "methylthio": "甲硫基",
+            "acetyl": "乙酰基",
+            "formyl": "甲酰基",
+            "vinyl": "乙烯基",
+            "ethenyl": "乙烯基",
+            "propenyl": "丙烯基",
+            "isopropenyl": "异丙烯基",
+            "phenyl": "苯基",
+            "benzyl": "苄基",
+            # rings
+            "pyrazine": "吡嗪",
+            "pyridine": "吡啶",
+            "pyrimidine": "嘧啶",
+            "pyrrolidine": "吡咯烷",
+            "pyrroline": "吡咯啉",
+            "pyrrole": "吡咯",
+            "furan": "呋喃",
+            "thiophene": "噻吩",
+            "thiazole": "噻唑",
+            "oxazole": "噁唑",
+            "imidazole": "咪唑",
+            "indole": "吲哚",
+            "quinoline": "喹啉",
+            "naphthalene": "萘",
+            "benzene": "苯",
+            "anisole": "苯甲醚",
+            "phenol": "酚",
+            "aniline": "苯胺",
+            "toluene": "甲苯",
+            # functional groups
+            "anisaldehyde": "大茴香醛",
+            "benzaldehyde": "苯甲醛",
+            "cinnamaldehyde": "肉桂醛",
+            "acetaldehyde": "乙醛",
+            "ethanal": "乙醛",
+            "aldehyde": "醛",
+            "anone": "酮",
+            "one": "酮",
+            "ol": "醇",
+            "oxide": "氧化物",
+            "disulfide": "二硫醚",
+            "trisulfide": "三硫醚",
+            "sulfide": "硫醚",
+            "thiol": "硫醇",
+            "lactone": "内酯",
+            "ether": "醚",
+            "amine": "胺",
+            "nitrile": "腈",
+            **{f"{root}ane": f"{zh}烷" for root, zh in _CHAINS.items()},
+            **{f"{root}ene": f"{zh}烯" for root, zh in _CHAINS.items()},
+            **{f"{root}anal": f"{zh}醛" for root, zh in _CHAINS.items()},
+            **{f"{root}enal": f"{zh}烯醛" for root, zh in _CHAINS.items()},
+            **{f"{root}enol": f"{zh}烯醇" for root, zh in _CHAINS.items()},
+            **{f"{root}anol": f"{zh}醇" for root, zh in _CHAINS.items()},
+            **{f"{root}anone": f"{zh}酮" for root, zh in _CHAINS.items()},
+            "epoxy": "环氧",
+        }.items(),
+        key=lambda pair: len(pair[0]),
+        reverse=True,
+    )
+)
+
+
+@dataclass(frozen=True, slots=True)
+class ZhNameProposal:
+    """One suggested Chinese name, and how it was produced."""
+
+    zh: str
+    origin: str
+    confidence: str
+
+
+def split_stereo(name: str) -> tuple[list[str], str]:
+    """Split leading stereo descriptors off an English molecule name."""
+    descriptors: list[str] = []
+    rest = name.strip()
+    while True:
+        match = _LEADING.match(rest)
+        if not match:
+            break
+        rest = rest[match.end() :].strip()
+        designators = match.group("desig")
+        sign = match.group("sign")
+        cis = match.group("cis")
+        locant = match.group("locant")
+        normal = match.group("normal")
+        if designators:
+            descriptors.append(
+                designators.upper() if designators.lower() in {"e", "z"} else designators
+            )
+        elif sign:
+            descriptors.append(sign)
+        elif cis:
+            descriptors.append("顺式" if cis.lower() == "cis" else "反式")
+        elif locant:
+            descriptors.append(_LOCANTS[locant.lower()])
+        elif normal:
+            descriptors.append("正-")
+    return descriptors, rest
+
+
+def _stereo_prefix(descriptors: list[str]) -> str:
+    parts: list[str] = []
+    for descriptor in descriptors:
+        if descriptor == "E":
+            parts.append("反式-")
+        elif descriptor == "Z":
+            parts.append("顺式-")
+        elif descriptor in {"顺式", "反式"}:
+            parts.append(f"{descriptor}-")
+        elif descriptor.endswith("-"):
+            parts.append(descriptor)
+        else:
+            parts.append(f"({descriptor})-")
+    return "".join(parts)
+
+
+def _translate_fragments(name: str) -> str | None:
+    """Translate a name made only of known pieces, or give up.
+
+    Leftover Latin letters mean the name has structure this table does not cover;
+    returning half a translation would be worse than returning nothing.
+    """
+    text = name
+    for fragment, zh in _FRAGMENTS:
+        if fragment in text:
+            text = text.replace(fragment, zh)
+    if re.search(r"[A-Za-z]", text) or text == name:
+        return None
+    return text
+
+
+def _render_rule(name: str, stereo: str) -> str | None:
+    """Read a regular chain name; ``{stereo}`` in a template places the prefix."""
+    for pattern, template in _RULES:
+        match = pattern.match(name)
+        if match is None:
+            continue
+        fields = {
+            key: _CHAINS.get(value, value) if value is not None else ""
+            for key, value in match.groupdict().items()
+        }
+        if "{stereo}" in template:
+            return template.format(stereo=stereo, **fields)
+        return f"{stereo}{template.format(**fields)}"
+
+    trade = _TRADE_ESTER.match(name)
+    if trade is not None:
+        acid = _ESTER_ACIDS.get(trade.group("acid"))
+        alkyl = _translate_fragments(f"{trade.group('alkyl')}yl")
+        if acid and alkyl:
+            return f"{acid}{stereo}{alkyl.removesuffix('基')}酯"
+    return None
+
+
+def _tidy(text: str) -> str:
+    """Chinese molecule names carry no spaces; the English source often does."""
+    return re.sub(r"\s+", "", text)
+
+
+def propose_zh_name(
+    preferred_name: str | None, iupac_name: str | None = None
+) -> ZhNameProposal | None:
+    """Suggest a Chinese name, or ``None`` when there is nothing to stand on."""
+    candidates = [name.strip() for name in (preferred_name, iupac_name) if name and name.strip()]
+    for index, candidate in enumerate(candidates):
+        descriptors, rest = split_stereo(candidate)
+        base = rest.lower()
+        if not base:
+            continue
+        prefix = _stereo_prefix(descriptors)
+
+        established = ESTABLISHED.get(base)
+        if established:
+            return ZhNameProposal(f"{prefix}{established}", ESTABLISHED_ORIGIN, "high")
+
+        ruled = _render_rule(base, prefix)
+        if ruled:
+            # Read straight off the IUPAC string: weaker than a trade name, and
+            # weaker still when the English name itself was already systematic.
+            return ZhNameProposal(_tidy(ruled), RULE_ORIGIN, "medium" if index == 0 else "low")
+
+        pieces = _translate_fragments(base)
+        if pieces:
+            return ZhNameProposal(_tidy(f"{prefix}{pieces}"), RULE_ORIGIN, "low")
+    return None
+
+
+_CONFIDENCE_ORDER = {"high": 0, "medium": 1, "low": 2, "": 3}
+_METHODS = {ESTABLISHED_ORIGIN: "人工拟定", RULE_ORIGIN: "规则推导"}
+
+
+def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
+    """Write one row per molecule for proofreading; returns ``(rows, suggested)``.
+
+    Sorted best proposal first, so the reviewer sees what is already solid before
+    the machine-derived tail.
+    """
+    entries: list[tuple[str, Molecule, ZhNameProposal | None]] = []
+    for molecule in session.scalars(select(Molecule)):
+        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name)
+        confidence = proposal.confidence if proposal else ""
+        entries.append((confidence, molecule, proposal))
+    entries.sort(key=lambda item: (_CONFIDENCE_ORDER[item[0]], item[1].cas))
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    suggested = 0
+    with path.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(
+            ["cas", "en_name", "iupac_name", "formula", "suggested_zh", "method", "confidence"]
+        )
+        for confidence, molecule, proposal in entries:
+            suggested += proposal is not None
+            writer.writerow(
+                [
+                    molecule.cas,
+                    molecule.preferred_name or "",
+                    molecule.iupac_name or "",
+                    molecule.formula or "",
+                    proposal.zh if proposal else "",
+                    _METHODS.get(proposal.origin, "") if proposal else "",
+                    confidence,
+                ]
+            )
+    return len(entries), suggested

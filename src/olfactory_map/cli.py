@@ -34,6 +34,7 @@ from .services.vocabulary import (
     seed_vocabulary,
     suggest_gap_concepts,
 )
+from .services.zh_names import write_zh_name_sheet
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -113,6 +114,16 @@ def _build_parser() -> argparse.ArgumentParser:
         help="also list near-identical terms that sit in different concepts",
     )
     suggest.add_argument("--limit", type=int, default=30, help="max rows per section")
+
+    zh_names = sub.add_parser(
+        "zh-names", help="write a review sheet of proposed Chinese molecule names"
+    )
+    zh_names.add_argument(
+        "--out",
+        type=Path,
+        default=Path("docs/zh-names.csv"),
+        help="output CSV (open it in a spreadsheet and proofread the suggested_zh column)",
+    )
 
     export_cmd = sub.add_parser("export", help="write the whole index to a JSON dump")
     export_cmd.add_argument(
@@ -379,6 +390,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             )
             if args.duplicates:
                 print(_format_near_duplicates(find_near_duplicate_terms(session), limit=args.limit))
+        elif args.command == "zh-names":
+            written, named = write_zh_name_sheet(session, args.out)
+            print(f"wrote {written} rows -> {args.out} ({named}/{written} with a suggestion)")
+            print("proofread the suggested_zh column; nothing is applied automatically")
         elif args.command == "conflicts":
             report = audit(session, limit=args.limit)
             conflicts = report.name_conflicts
