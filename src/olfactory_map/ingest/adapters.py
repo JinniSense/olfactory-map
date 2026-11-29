@@ -19,6 +19,7 @@ from typing import Any, ClassVar
 from ..services.cas import extract_cas
 from ..services.descriptors import split_terms
 from .flavornet_html import FlavornetInfo, parse_odorant_index, parse_odorant_info
+from .olfactionbase_pairs import RawReceptorPair, parse_pairs_csv
 
 
 @dataclass(frozen=True, slots=True)
@@ -94,6 +95,9 @@ class SourceAdapter(ABC):
 
     def parse_sensor_points(self, text: str) -> list[RawSensorPoint]:
         raise NotImplementedError(f"source '{self.slug}' carries odor records, not sensor data")
+
+    def parse_pairs(self, text: str) -> list[RawReceptorPair]:
+        raise NotImplementedError(f"source '{self.slug}' carries odor records, not receptor pairs")
 
 
 class CsvOdorAdapter(SourceAdapter):
@@ -199,6 +203,10 @@ class OlfactionBaseAdapter(CsvOdorAdapter):
     slug = "olfactionbase"
     name = "OlfactionBase"
     license_note = "仅通过 CAS 对齐索引；请遵守上游数据的使用条款。"
+
+    def parse_pairs(self, text: str) -> list[RawReceptorPair]:
+        """Parse the OR–odorant pair CSV produced by ``fetch olfactionbase``."""
+        return parse_pairs_csv(text)
 
 
 class ZhSupplementAdapter(CsvOdorAdapter):

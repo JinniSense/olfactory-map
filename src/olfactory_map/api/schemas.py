@@ -53,6 +53,23 @@ class ReceptorActivityOut(BaseModel):
     source: str | None = None
 
 
+class ReceptorOut(BaseModel):
+    symbol: str
+    name: str | None = None
+    family: str | None = None
+    species: str
+    activities: int
+
+
+class ReceptorActivityDetailOut(BaseModel):
+    receptor: str
+    cas: str
+    molecule: str
+    assay: str
+    ec50_um: float | None = None
+    source: str | None = None
+
+
 class SensorCurveOut(BaseModel):
     device: str
     channel: str
@@ -131,4 +148,6 @@ class StatsOut(BaseModel):
     sensors: int
     sensor_points: int
     sensor_curves: int
+    receptors: int
+    receptor_activities: int
     sources: list[SourceCoverageOut] = Field(default_factory=list)

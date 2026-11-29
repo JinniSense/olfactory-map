@@ -12,6 +12,8 @@ from ..models import (
     DescriptorConcept,
     Molecule,
     MoleculeCas,
+    Receptor,
+    ReceptorActivity,
     Sensor,
     SensorResponseCurve,
     SensorResponsePoint,
@@ -43,6 +45,8 @@ class IndexStats:
     sensors: int
     sensor_points: int
     sensor_curves: int
+    receptors: int
+    receptor_activities: int
     sources: list[SourceCoverage] = field(default_factory=list)
 
 
@@ -73,9 +77,8 @@ def collect_stats(session: Session) -> IndexStats:
     for slug, name, records, matched in record_rows:
         coverage[str(slug)] = _Coverage(str(name), int(records), int(matched))
 
-    # Sensor exports are stored as measurements, not SourceRecord rows, but they
-    # are still rows that source contributed; count them so coverage matches
-    # what an operator sees in the export file.
+    # Sensor exports and receptor pairs are stored as measurements rather than
+    # SourceRecord rows, but they are still rows that source contributed.
     point_rows = session.execute(
         select(Source.slug, Source.name, func.count(SensorResponsePoint.id))
         .join(SensorResponsePoint, SensorResponsePoint.source_id == Source.id)
@@ -85,6 +88,16 @@ def collect_stats(session: Session) -> IndexStats:
         entry = coverage.setdefault(str(slug), _Coverage(str(name)))
         entry.records += int(points)
         entry.matched += int(points)
+
+    activity_rows = session.execute(
+        select(Source.slug, Source.name, func.count(ReceptorActivity.id))
+        .join(ReceptorActivity, ReceptorActivity.source_id == Source.id)
+        .group_by(Source.id)
+    ).all()
+    for slug, name, activities in activity_rows:
+        entry = coverage.setdefault(str(slug), _Coverage(str(name)))
+        entry.records += int(activities)
+        entry.matched += int(activities)
 
     sources = [
         SourceCoverage(
@@ -124,5 +137,7 @@ def collect_stats(session: Session) -> IndexStats:
         sensors=_count(session, Sensor),
         sensor_points=_count(session, SensorResponsePoint),
         sensor_curves=_count(session, SensorResponseCurve),
+        receptors=_count(session, Receptor),
+        receptor_activities=_count(session, ReceptorActivity),
         sources=sources,
     )

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from typing import Any
@@ -15,6 +16,8 @@ from ..models import (
     DescriptorConcept,
     Molecule,
     MoleculeDescriptor,
+    Receptor,
+    ReceptorActivity,
     Sensor,
     SensorResponseCurve,
     SensorResponsePoint,
@@ -27,9 +30,18 @@ from ..services.descriptors import detect_lang, normalize_term
 from ..services.merge import resolve_cas
 from ..services.vocabulary import build_term_index
 from .adapters import ADAPTERS, RawRecord, RawSensorPoint
+from .olfactionbase_pairs import RawReceptorPair
 from .resolutions import NameResolver
 
 logger = logging.getLogger(__name__)
+
+FAMILY_RE = re.compile(r"^[A-Za-z]+")
+
+
+def _receptor_family(symbol: str) -> str | None:
+    """``OR52D1`` -> ``OR``, ``MOR261-1`` -> ``MOR``."""
+    match = FAMILY_RE.match(symbol)
+    return match.group(0).upper() if match else None
 
 
 @dataclass(slots=True)
@@ -48,6 +60,8 @@ class IngestStats:
     names_resolved: int = 0
     sensor_points: int = 0
     curves_fitted: int = 0
+    receptors_created: int = 0
+    receptor_activities: int = 0
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -63,6 +77,8 @@ class IngestStats:
             "names_resolved": self.names_resolved,
             "sensor_points": self.sensor_points,
             "curves_fitted": self.curves_fitted,
+            "receptors_created": self.receptors_created,
+            "receptor_activities": self.receptor_activities,
         }
 
 
@@ -278,6 +294,59 @@ class Ingestor:
             fitted += 1
         self.session.flush()
         return fitted
+
+    def ingest_receptor_pairs(self, pairs: Iterable[RawReceptorPair]) -> IngestStats:
+        """Store receptor–odorant evidence; potency stays NULL when the source has none."""
+        stats = IngestStats()
+        receptor_cache: dict[str, Receptor] = {}
+        for pair in pairs:
+            stats.source = "olfactionbase"
+            stats.seen += 1
+            source = self.ensure_source("olfactionbase")
+            molecule, _method = self._resolve_molecule(pair.cas, None, stats, source.slug)
+            if molecule is None:
+                stats.unmatched += 1
+                continue
+
+            receptor = receptor_cache.get(pair.receptor)
+            if receptor is None:
+                receptor = self.session.scalar(
+                    select(Receptor).where(Receptor.symbol == pair.receptor)
+                )
+                if receptor is None:
+                    receptor = Receptor(
+                        symbol=pair.receptor,
+                        family=_receptor_family(pair.receptor),
+                        species=pair.organism or "Homo sapiens",
+                    )
+                    self.session.add(receptor)
+                    self.session.flush()
+                    stats.receptors_created += 1
+                receptor_cache[pair.receptor] = receptor
+
+            assay = "OR-odorant pair"
+            existing = self.session.scalar(
+                select(ReceptorActivity).where(
+                    ReceptorActivity.molecule_id == molecule.id,
+                    ReceptorActivity.receptor_id == receptor.id,
+                    ReceptorActivity.assay == assay,
+                )
+            )
+            if existing is None:
+                self.session.add(
+                    ReceptorActivity(
+                        molecule_id=molecule.id,
+                        receptor_id=receptor.id,
+                        assay=assay,
+                        source_id=source.id,
+                    )
+                )
+                stats.receptor_activities += 1
+            else:
+                stats.skipped += 1
+
+        self.session.flush()
+        return stats
 
     def _sensor_molecule_pairs(self) -> list[tuple[int, int]]:
         rows = self.session.execute(

@@ -11,6 +11,7 @@ from .config import get_settings
 from .db import create_db_engine, create_session_factory, init_db, session_scope
 from .ingest.adapters import ADAPTERS, get_adapter
 from .ingest.fetch import fetch_flavornet
+from .ingest.olfactionbase_pairs import fetch_pairs
 from .ingest.pipeline import Ingestor, IngestStats
 from .ingest.pubchem import PubChemClient, enrich_molecules
 from .ingest.resolutions import seed_resolutions
@@ -36,6 +37,9 @@ def _build_parser() -> argparse.ArgumentParser:
     ingest.add_argument("file", type=Path, help="export file to read")
     ingest.add_argument("--encoding", default="utf-8-sig", help="file encoding (default utf-8-sig)")
     ingest.add_argument("--sensor", action="store_true", help="the file holds sensor measurements")
+    ingest.add_argument(
+        "--pairs", action="store_true", help="the file holds receptor–odorant pairs"
+    )
     ingest.add_argument("--force", action="store_true", help="re-apply records already ingested")
     ingest.add_argument(
         "--no-resolve",
@@ -48,11 +52,12 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_parser("stats", help="print index coverage")
 
     fetch = sub.add_parser("fetch", help="download a source that has no export format")
-    fetch.add_argument("source", choices=["flavornet"], help="source to download")
+    fetch.add_argument("source", choices=["flavornet", "olfactionbase"], help="source to download")
     fetch.add_argument("--limit", type=int, default=None, help="stop after N odorants")
-    fetch.add_argument("--delay", type=float, default=0.5, help="seconds between detail pages")
+    fetch.add_argument("--max-pages", type=int, default=None, help="stop after N pair pages")
+    fetch.add_argument("--delay", type=float, default=0.5, help="seconds between requests")
     fetch.add_argument(
-        "--out", type=Path, default=Path("data/raw/flavornet.tsv"), help="output TSV path"
+        "--out", type=Path, default=None, help="output file (a default per source is used)"
     )
 
     enrich = sub.add_parser("enrich", help="fill molecule properties from PubChem by CAS")
@@ -193,16 +198,29 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.command == "fetch":
-        print("downloading flavornet pages ...", flush=True)
-        tsv, result = fetch_flavornet(limit=args.limit, delay=args.delay)
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(tsv, encoding="utf-8")
+        if args.source == "flavornet":
+            print("downloading flavornet pages ...", flush=True)
+            tsv, result = fetch_flavornet(limit=args.limit, delay=args.delay)
+            out = args.out or Path("data/raw/flavornet.tsv")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(tsv, encoding="utf-8")
+            print(
+                f"flavornet: rows={result.rows} detail_pages={result.detail_pages} "
+                f"failed={len(result.failed)} -> {out}"
+            )
+            if result.failed:
+                print("failed CAS: " + ", ".join(result.failed))
+            return 0
+
+        print("downloading olfactionbase OR-odorant pairs ...", flush=True)
+        csv_text, pairs_result = fetch_pairs(max_pages=args.max_pages, delay=args.delay)
+        out = args.out or Path("data/raw/olfactionbase_pairs.csv")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(csv_text, encoding="utf-8")
         print(
-            f"flavornet: rows={result.rows} detail_pages={result.detail_pages} "
-            f"failed={len(result.failed)} -> {args.out}"
+            f"olfactionbase: pairs={pairs_result.rows} pages={pairs_result.pages} "
+            f"failed_pages={pairs_result.failed_pages} -> {out}"
         )
-        if result.failed:
-            print("failed CAS: " + ", ".join(result.failed))
         return 0
 
     engine = create_db_engine(settings.database_url)
@@ -235,6 +253,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 print(
                     _format_stats(ingestor.ingest_sensor_points(adapter.parse_sensor_points(text)))
                 )
+            elif args.pairs:
+                print(_format_stats(ingestor.ingest_receptor_pairs(adapter.parse_pairs(text))))
             else:
                 print(_format_stats(ingestor.ingest(adapter.parse(text), force=args.force)))
         elif args.command == "fit":
@@ -323,7 +343,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"multi_source={snapshot.multi_source_molecules} "
                 f"descriptors={snapshot.descriptors} concepts={snapshot.concepts} "
                 f"sensors={snapshot.sensors} points={snapshot.sensor_points} "
-                f"curves={snapshot.sensor_curves}"
+                f"curves={snapshot.sensor_curves} "
+                f"receptors={snapshot.receptors} activities={snapshot.receptor_activities}"
             )
             for source in snapshot.sources:
                 print(

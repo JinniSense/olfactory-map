@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 
 from olfactory_map.db import session_scope
 from olfactory_map.ingest.adapters import get_adapter
+from olfactory_map.ingest.olfactionbase_pairs import RawReceptorPair
 from olfactory_map.ingest.pipeline import Ingestor
 from olfactory_map.models import Molecule
 from olfactory_map.services.merge import merge_molecules
@@ -161,6 +162,44 @@ def test_sensor_endpoints(seeded_client: TestClient) -> None:
     assert curves.json()[0]["n_points"] == 3
 
     assert seeded_client.get("/api/v1/sensor-curves", params={"cas": "138-86-3"}).json() == []
+
+
+def test_receptor_endpoints_expose_pairs(client: TestClient) -> None:
+    with session_scope(client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        Ingestor(session).ingest_receptor_pairs(
+            [
+                RawReceptorPair(cas="121-33-5", receptor="OR1G1", organism="Human"),
+                RawReceptorPair(cas="121-33-5", receptor="OR52D1", organism="Human"),
+            ]
+        )
+
+    receptors = client.get("/api/v1/receptors").json()
+    assert [entry["symbol"] for entry in receptors] == ["OR1G1", "OR52D1"]
+    assert {entry["family"] for entry in receptors} == {"OR"}
+    assert all(entry["activities"] == 1 for entry in receptors)
+
+    filtered = client.get("/api/v1/receptors", params={"q": "52"}).json()
+    assert [entry["symbol"] for entry in filtered] == ["OR52D1"]
+
+    activities = client.get("/api/v1/receptor-activities", params={"receptor": "OR1G1"}).json()
+    assert activities == [
+        {
+            "receptor": "OR1G1",
+            "cas": "121-33-5",
+            "molecule": "121-33-5",
+            "assay": "OR-odorant pair",
+            "ec50_um": None,
+            "source": "olfactionbase",
+        }
+    ]
+
+    assert client.get("/api/v1/receptor-activities", params={"cas": "64-17-5"}).json() == []
+
+    detail = client.get("/api/v1/molecules/121-33-5").json()
+    assert {entry["receptor"] for entry in detail["receptor_activities"]} == {
+        "OR1G1",
+        "OR52D1",
+    }
 
 
 def test_merged_cas_alias_resolves_in_the_api(client: TestClient) -> None:

@@ -64,8 +64,9 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://user:pass@localhost/olfa
 | --- | --- |
 | `init-db` | 建缺失的表，并载入中英描述词表（幂等） |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
-| `ingest <source> <file> [--sensor] [--force] [--no-resolve]` | 导入上游导出文件；`--no-resolve` 关闭同名裁定 |
+| `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
+| `fetch olfactionbase [--max-pages N] [--delay S] [--out PATH]` | 抓取 OlfactionBase 的 OR–气味物质对表 |
 | `enrich [--limit N] [--cas ...] [--cache-dir PATH]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey |
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
 | `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
@@ -90,6 +91,8 @@ audit                      → 未对齐 0；同名歧义 0（27 组已裁定）
 merge                      → 13 组并入 720 个分子，13 个 CAS 记为别名
 词表补全（按 audit 缺口）    → 75 个概念 / 601 条别名，未归类描述词 0
 concept 检索               → floral=71、fruity=102、citrus=38、meaty=16（中文概念同结果）
+受体轴：OlfactionBase       → 862 对 → 154 个受体、862 条证据，全部对齐
+补充 enrich + merge         → 859 个分子，846 条属性完整（98%），16 个 CAS 别名
 ```
 
 这一轮暴露并修掉的三类真实问题：
@@ -108,6 +111,8 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases` |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
+| `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |
+| `GET /receptor-activities?receptor=&cas=` | 受体–分子证据，可按受体或分子过滤 |
 | `GET /name-resolutions` | 同名歧义裁定表（`raw_name` → CAS + 统一首选名） |
 | `GET /sensors` | 仪器/通道列表及点数、曲线数 |
 | `GET /sensor-curves?cas=&device=` | 已拟合的响应曲线 |
@@ -134,7 +139,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 | `sources` / `source_records` | 上游来源与其原始行；`(source_id, external_id)` 唯一，`molecule_id` 为空即未对齐 |
 | `descriptor_concepts` / `descriptors` / `molecule_descriptors` | 语言无关概念 → 具体语言词条 → 分子关联（含来源与排序） |
 | `name_resolutions` | 人工裁定的同名歧义表：`(raw_name, source)` → CAS + 统一首选名 |
-| `receptors` / `receptor_activities` | 嗅觉受体与 EC50／效能测量 |
+| `receptors` / `receptor_activities` | 嗅觉受体与活性证据；OlfactionBase 的 OR–气味物质对只给"是否结合"，`ec50_um` 留空 |
 | `sensors` / `sensor_response_points` / `sensor_response_curves` | 仪器通道、浓度–响应点、幂律拟合结果 `response = a * concentration_ppm ** b` |
 
 对齐规则（严格按顺序，绝不跨步合并）：
@@ -258,6 +263,22 @@ butanol,flavornet,78-92-2,2-butanol
   - `?concept=花香` —— **概念**匹配，`花香` / `floral` / `rose` / `violet` / `lilac` 属于同一概念，返回同一批分子（实测 71 个）。
 - 词表只增不改语义：加载时会检查同一别名是否被两个概念同时占用，冲突直接报错（`build_term_index`），避免导入时静默取最后一个。
 
+## 受体数据（分子—受体轴）
+
+来源是 **OlfactionBase** 的 OR–Odorant Pairs 表：它的"气味物质"列就是 **CAS 号**，与本项目的索引键天然对齐，不需要任何模糊匹配。
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map fetch olfactionbase          # 35 页，约 860 对
+.\.venv\Scripts\python.exe -m olfactory_map ingest olfactionbase data/raw/olfactionbase_pairs.csv --pairs
+```
+
+- 只存事实：`CAS + 受体 + 物种 + UniProt + GenBank + 证据引用`（`olfactionbase:化学ID:受体ID`），不复制站点的描述性文字。
+- **不给 EC50**：该表只说明"这个受体对这个分子有响应"，没有剂量数据，所以 `ec50_um` 保持 `NULL`，API 里如实返回 `null`，不用别的字段凑数。
+- 受体条目少而准：`symbol` 来自上游（如 `OR1G1`、`MOR261-1`），`family` 取字母前缀（`OR`/`MOR`），`species` 用上游的物种名。
+- 表里出现但索引里没有的分子会**按 CAS 建桩**，随后 `enrich` 会用 PubChem 补齐属性；桩同样参与 `merge`（本次就因此在合并后少了 3 条重复登记）。
+
+实测：862 对 → 154 个受体、862 条证据，全部对齐；OR1G1 的配体包括苯甲醇、苯甲醛、2-乙基己醇、十三醛、丁酸乙酯。
+
 ## 开发
 
 ```powershell
@@ -289,7 +310,8 @@ tests/            单元测试与 fixture 导出样例
 - [x] 重复 CAS 合并：13 组按 InChIKey 合并，别名 CAS 可查
 - [x] 词表补全：108 个缺口全部归并（新增 17 个概念），未归类描述词降到 0
 - [x] 概念检索（`?concept=`）：`花香` 与 `floral` 命中同一批分子
-- [ ] 受体活性数据源适配（如 OlfactionBase 的 OR 响应数据）
+- [x] 受体活性数据源适配：OlfactionBase OR–气味物质对（862 对 / 154 受体）
+- [ ] 受体剂量数据（EC50）：OlfactionBase 只给结合证据，需另找带剂量表的来源
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
 - [ ] 引入 Alembic 迁移，替代 `create_all`
 - [ ] 前端检索界面（按描述词反查分子、按分子看曲线）

@@ -25,6 +25,8 @@ def get_stats(session: SessionDep) -> StatsOut:
         sensors=stats.sensors,
         sensor_points=stats.sensor_points,
         sensor_curves=stats.sensor_curves,
+        receptors=stats.receptors,
+        receptor_activities=stats.receptor_activities,
         sources=[
             SourceCoverageOut(
                 slug=source.slug,
