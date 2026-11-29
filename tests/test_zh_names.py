@@ -34,6 +34,13 @@ def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
     assert proposal is None or proposal.zh != "茴香醛"
 
 
+def test_bornyl_esters_read_as_acid_plus_borneol() -> None:
+    """丁酸龙脑酯, not 丁酸龙脑基酯: the trade-ester rule drops the 基."""
+    assert propose_zh_name("bornyl butyrate").zh == "丁酸龙脑酯"
+    assert propose_zh_name("isobornyl formate").zh == "甲酸异龙脑酯"
+    assert propose_zh_name("bornyl isovalerate").zh == "异戊酸龙脑酯"
+
+
 def test_ionone_is_a_parent_name_with_the_greek_as_prefix() -> None:
     """α-/β-ionone share one base; the formal spelling is 紫罗兰酮."""
     assert propose_zh_name("α-ionone").zh == "α-紫罗兰酮"

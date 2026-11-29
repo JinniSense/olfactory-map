@@ -67,6 +67,8 @@ ESTABLISHED: dict[str, str] = {
     "hydrocinnamic alcohol": "3-苯丙醇",
     "eudesmol": "桉叶醇",
     "bornyl butyrate": "丁酸龙脑酯",
+    # Hxchem files the same ester as 冰片基丁酸酯 (冰片 = 龙脑, 基 = -yl).
+    # ESTABLISHED_ALIASES carries that spelling; see below.
     "styrene": "苯乙烯",
     "phenyl cyanide": "苯甲腈",
     "benzonitrile": "苯甲腈",
@@ -278,6 +280,8 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "guaiene": ("愈创烯",),
     # 紫罗兰酮 is the formal spelling; these are the other two in circulation.
     "ionone": ("紫罗酮", "香堇酮"),
+    # 冰片 is the everyday name for 龙脑, so catalogues write this ester both ways.
+    "bornyl butyrate": ("冰片基丁酸酯", "丁酸冰片酯"),
 }
 
 _CHAINS = {
@@ -429,6 +433,10 @@ _FRAGMENTS: tuple[tuple[str, str], ...] = tuple(
             "isobutyl": "异丁基",
             "tert-butyl": "叔丁基",
             "sec-butyl": "仲丁基",
+            # Bornyl esters read 某酸龙脑酯: the -yl becomes 龙脑, not 龙脑基, which
+            # the trade-ester rule handles by dropping the trailing 基.
+            "isobornyl": "异龙脑基",
+            "bornyl": "龙脑基",
             "methoxy": "甲氧基",
             "ethoxy": "乙氧基",
             "hydroxy": "羟基",
