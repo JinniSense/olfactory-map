@@ -19,6 +19,7 @@ def get_stats(session: SessionDep) -> StatsOut:
         source_records=stats.source_records,
         unmatched_records=stats.unmatched_records,
         multi_source_molecules=stats.multi_source_molecules,
+        cas_aliases=stats.cas_aliases,
         descriptors=stats.descriptors,
         concepts=stats.concepts,
         sensors=stats.sensors,

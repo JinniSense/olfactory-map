@@ -15,6 +15,7 @@ from .ingest.pipeline import Ingestor, IngestStats
 from .ingest.pubchem import PubChemClient, enrich_molecules
 from .ingest.resolutions import seed_resolutions
 from .services.audit import AuditReport, NameConflict, audit
+from .services.merge import MergeResult, merge_all_duplicates, merge_molecules, resolve_cas
 from .services.stats import collect_stats
 from .services.vocabulary import seed_vocabulary
 
@@ -76,6 +77,13 @@ def _build_parser() -> argparse.ArgumentParser:
         "--write", type=Path, default=None, help="append a CSV stub for human review"
     )
 
+    merge = sub.add_parser("merge", help="fold molecules that share an InChIKey into one record")
+    merge.add_argument("--dry-run", action="store_true", help="show what would be merged")
+    merge.add_argument(
+        "--keep", default=None, help="keep this CAS as the surviving record (single pair)"
+    )
+    merge.add_argument("--drop", nargs="+", default=None, help="CAS numbers to merge into --keep")
+
     serve = sub.add_parser("serve", help="run the HTTP API")
     serve.add_argument("--host", default="127.0.0.1")
     serve.add_argument("--port", type=int, default=8000)
@@ -115,6 +123,22 @@ def _conflict_stub(conflicts: list[NameConflict]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def _format_merge(results: list[MergeResult], *, dry_run: bool) -> str:
+    if not results:
+        return "no duplicate registrations found"
+    prefix = "would merge" if dry_run else "merged"
+    lines = []
+    for result in results:
+        if not result.merged_cas:
+            continue
+        lines.append(
+            f"{prefix} {', '.join(result.merged_cas)} -> {result.primary_cas} "
+            f"(records +{result.records_moved}, descriptors +{result.descriptors_moved}"
+            f"/-{result.descriptors_dropped})"
+        )
+    return "\n".join(lines) or "no duplicate registrations found"
+
+
 def _format_audit(report: AuditReport) -> str:
     coverage = report.coverage
     lines = [
@@ -141,6 +165,9 @@ def _format_audit(report: AuditReport) -> str:
     )
     for gap in report.descriptor_gaps:
         lines.append(f"  ({gap.lang}) {gap.text!r} used by {gap.molecules} molecule(s)")
+    lines.append(f"duplicate registrations: {len(report.duplicate_registrations)}")
+    for group in report.duplicate_registrations:
+        lines.append(f"  {group.inchi_key}: {', '.join(group.cas_numbers)}")
     return "\n".join(lines)
 
 
@@ -252,10 +279,46 @@ def main(argv: Sequence[str] | None = None) -> int:
                 args.write.parent.mkdir(parents=True, exist_ok=True)
                 args.write.write_text(stub, encoding="utf-8")
                 print(f"adjudication stub written to {args.write} (fill in preferred_name)")
+        elif args.command == "merge":
+            if args.keep and args.drop:
+                primary = resolve_cas(session, args.keep)
+                if primary is None:
+                    print(f"unknown CAS: {args.keep}")
+                    return 1
+                merge_targets = []
+                for cas in args.drop:
+                    duplicate = resolve_cas(session, cas)
+                    if duplicate is None:
+                        print(f"unknown CAS: {cas}")
+                        return 1
+                    merge_targets.append(duplicate)
+                if args.dry_run:
+                    print(
+                        _format_merge(
+                            [MergeResult(primary_cas=primary.cas, merged_cas=list(args.drop))],
+                            dry_run=True,
+                        )
+                    )
+                else:
+                    print(
+                        _format_merge(
+                            [merge_molecules(session, primary, merge_targets)], dry_run=False
+                        )
+                    )
+            elif args.keep or args.drop:
+                print("use --keep and --drop together, or neither for every duplicate group")
+                return 1
+            else:
+                print(
+                    _format_merge(
+                        merge_all_duplicates(session, dry_run=args.dry_run), dry_run=args.dry_run
+                    )
+                )
         elif args.command == "stats":
             snapshot = collect_stats(session)
             print(
-                f"molecules={snapshot.molecules} source_records={snapshot.source_records} "
+                f"molecules={snapshot.molecules} cas_aliases={snapshot.cas_aliases} "
+                f"source_records={snapshot.source_records} "
                 f"unmatched={snapshot.unmatched_records} "
                 f"multi_source={snapshot.multi_source_molecules} "
                 f"descriptors={snapshot.descriptors} concepts={snapshot.concepts} "

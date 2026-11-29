@@ -74,6 +74,30 @@ class Molecule(TimestampMixin, Base):
     sensor_curves: Mapped[list[SensorResponseCurve]] = relationship(
         back_populates="molecule", cascade="all, delete-orphan"
     )
+    cas_aliases: Mapped[list[MoleculeCas]] = relationship(
+        back_populates="molecule", cascade="all, delete-orphan"
+    )
+
+
+class MoleculeCas(TimestampMixin, Base):
+    """Additional CAS numbers that denote the same substance.
+
+    PubChem registers some compounds twice (same InChIKey, two CAS numbers). The
+    merge step keeps one molecule and records the other CAS here, so lookups by
+    either number land on the same record while the numbers themselves stay
+    traceable.
+    """
+
+    __tablename__ = "molecule_cas_aliases"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    molecule_id: Mapped[int] = mapped_column(
+        ForeignKey("molecules.id", ondelete="CASCADE"), index=True
+    )
+    cas: Mapped[str] = mapped_column(String(32), unique=True, index=True)
+    note: Mapped[str | None] = mapped_column(String(256))
+
+    molecule: Mapped[Molecule] = relationship(back_populates="cas_aliases")
 
 
 class Source(TimestampMixin, Base):

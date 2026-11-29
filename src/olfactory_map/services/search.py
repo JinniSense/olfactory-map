@@ -8,9 +8,17 @@ from sqlalchemy import Select, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.sql.elements import ColumnElement
 
-from ..models import Descriptor, Molecule, MoleculeDescriptor, Source, SourceRecord
+from ..models import (
+    Descriptor,
+    Molecule,
+    MoleculeCas,
+    MoleculeDescriptor,
+    Source,
+    SourceRecord,
+)
 from .cas import extract_cas
 from .descriptors import normalize_term
+from .merge import resolve_cas
 
 
 @dataclass(frozen=True, slots=True)
@@ -34,6 +42,9 @@ def _base_query(flt: MoleculeFilter) -> Select[Molecule]:
         cas = extract_cas(text)
         if cas:
             conditions.append(Molecule.cas == cas)
+            conditions.append(
+                Molecule.id.in_(select(MoleculeCas.molecule_id).where(MoleculeCas.cas == cas))
+            )
         conditions.append(Molecule.iupac_name.ilike(f"%{text}%"))
         stmt = stmt.where(or_(*conditions))
 
@@ -78,10 +89,16 @@ def search_molecules(session: Session, flt: MoleculeFilter) -> tuple[list[Molecu
 
 
 def find_molecule_by_cas(session: Session, cas: str) -> Molecule | None:
-    """Load a molecule with every relation the detail endpoint exposes."""
+    """Load a molecule with every relation the detail endpoint exposes.
+
+    A CAS number that was merged away resolves to the surviving molecule.
+    """
+    molecule = resolve_cas(session, cas)
+    if molecule is None:
+        return None
     stmt = (
         select(Molecule)
-        .where(Molecule.cas == cas)
+        .where(Molecule.id == molecule.id)
         .options(
             selectinload(Molecule.descriptor_links)
             .selectinload(MoleculeDescriptor.descriptor)
@@ -89,6 +106,7 @@ def find_molecule_by_cas(session: Session, cas: str) -> Molecule | None:
             selectinload(Molecule.source_records).selectinload(SourceRecord.source),
             selectinload(Molecule.receptor_activities),
             selectinload(Molecule.sensor_curves),
+            selectinload(Molecule.cas_aliases),
         )
     )
     return session.scalars(stmt).unique().first()

@@ -69,6 +69,7 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://user:pass@localhost/olfa
 | `enrich [--limit N] [--cas ...] [--cache-dir PATH]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey |
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
 | `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
+| `merge [--dry-run] [--keep CAS --drop CAS ...]` | 把 InChIKey 相同的重复 CAS 合并为一个分子（其余 CAS 记为别名） |
 
 `enrich` 默认优先用 PubChem 的同义词查询（`compound/name/<CAS>`），失败再回退到 `RegistryID` 交叉引用 —— 后者存在少量错误的 CAS 关联（例如 103-26-4 被指向顺式异构体），需要时用 `--refresh` 忽略缓存重新解析。
 | `fit` | 对全部 `(传感器, 分子)` 组合重拟合响应曲线 |
@@ -85,14 +86,15 @@ Flavornet 全量 738 条（733 个 CAS）的链路与结果：
 fetch flavornet            → rows=738 detail_pages=733 failed=0
 ingest flavornet ...       → seen=737 matched=737 unmatched=0，470 个不同描述词
 enrich --refresh           → 721 补全 + 11 条 PubChem 无记录，属性完整度 98%
-audit                      → 未对齐 0；同名歧义 0（27 组已裁定）；重复 CAS 7 组；词表缺口 108
+audit                      → 未对齐 0；同名歧义 0（27 组已裁定）；重复 CAS 13 组
+merge                      → 13 组并入 720 个分子，13 个 CAS 记为别名
 ```
 
 这一轮暴露并修掉的三类真实问题：
 
 1. **索引页把名字按逗号截断**：`2,5-dimethyl-3-ethylpyrazine` 变成 `2`（26 条分子受影响）。名字改用详情页标题（单一名），并允许同一来源重导时纠正自身旧名。
 2. **PubChem 的 `RegistryID` 交叉引用有错**：CAS 103-26-4（反式肉桂酸甲酯）在那里指向顺式异构体。改为同义词查询优先、`RegistryID` 兜底，并提供 `enrich --refresh` 重解析。
-3. **同名不等于同一物质，也不等于不同物质**：27 组是真异构体（顺反/位置异构，已写进裁定表）；另有 7 组在 PubChem 里 InChIKey 完全相同 —— 那是同一物质登记了多个 CAS，需要的是合并策略而不是改名，`conflicts` 会把它们单独标注。
+3. **同名不等于同一物质，也不等于不同物质**：27 组是真异构体（顺反/位置异构，已写进裁定表）；另有 13 组在 PubChem 里 InChIKey 完全相同 —— 那是同一物质登记了多个 CAS，已由 `merge` 合并，CAS 号保留为别名（其中 6 组名字相同、7 组名字不同，所以只看名字发现不了）。
 
 ## API 一览
 
@@ -101,7 +103,7 @@ audit                      → 未对齐 0；同名歧义 0（27 组已裁定）
 | 端点 | 说明 |
 | --- | --- |
 | `GET /molecules?q=&descriptor=&lang=&source=` | 按 CAS／名称／描述词／来源检索，返回分页摘要 |
-| `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线 |
+| `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases` |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /name-resolutions` | 同名歧义裁定表（`raw_name` → CAS + 统一首选名） |
@@ -124,6 +126,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 | 表 | 作用 |
 | --- | --- |
 | `molecules` | CAS 唯一主键的分子；名称、分子式、SMILES、InChIKey 等可从上游补齐 |
+| `molecule_cas_aliases` | 同一物质的其他 CAS 号（合并后的重复登记），按任一 CAS 均可查到该分子 |
 | `sources` / `source_records` | 上游来源与其原始行；`(source_id, external_id)` 唯一，`molecule_id` 为空即未对齐 |
 | `descriptor_concepts` / `descriptors` / `molecule_descriptors` | 语言无关概念 → 具体语言词条 → 分子关联（含来源与排序） |
 | `name_resolutions` | 人工裁定的同名歧义表：`(raw_name, source)` → CAS + 统一首选名 |
@@ -226,6 +229,21 @@ butanol,flavornet,78-92-2,2-butanol
 
 `ingest` 默认应用裁定表（导入即规范化）；需要看原始名称时加 `--no-resolve`。
 
+## 一物多号：重复 CAS 的合并
+
+同一物质有时被登记成多个 CAS（例如肉桂酸甲酯 103-26-4 与 1754-62-7），于是同一分子会被拆成两条记录，描述词证据也被拆散。合并**只依据 InChIKey**，绝不按名字：
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map merge --dry-run   # 先看会发生什么
+.\.venv\Scripts\python.exe -m olfactory_map merge             # 执行
+```
+
+- 保留哪条：**上游记录最多者优先**；打平时取 CAS 号最小者（CAS 按注册先后分配，最小号通常是最早的登记）。
+- 被合并的 CAS 写入 `molecule_cas_aliases`，`GET /api/v1/molecules/{任何别名}` 与检索都仍能命中同一分子，详情里返回 `cas_aliases`。
+- 子表（来源记录、描述词、传感器点/曲线、受体活性）整体迁移；与主记录冲突的重叠项去重后丢弃，计数会打印出来。
+- 两个分子 InChIKey 不同时**拒绝合并**并抛错 —— 宁可不合并，也不能错合并。
+- 合并是幂等的，重复导入也不会把别名 CAS 重新建成分子（`match_method=cas_alias`）。
+
 ## 开发
 
 ```powershell
@@ -254,7 +272,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] Flavornet 抽样链路（30 条）打通：抓取 → 导入 → PubChem 补全 → 审计
 - [x] Flavornet 全量 738 条导入：未对齐 0，属性完整度 98%
 - [x] 同名歧义裁定表：27 组异构体已裁定（`butanol`、顺反异构、位置异构）
-- [ ] 重复 CAS 合并策略：7 组同一 InChIKey 不同 CAS 的分子需要合并为「一物多号」
+- [x] 重复 CAS 合并：13 组按 InChIKey 合并，别名 CAS 可查
 - [ ] 词表补全：108 个无概念描述词（`alkane`/`must`/`oil`/`fresh` 等高频词优先）
 - [ ] 受体活性数据源适配（如 OlfactionBase 的 OR 响应数据）
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）

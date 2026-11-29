@@ -93,6 +93,10 @@ class MoleculeDetailOut(MoleculeSummaryOut):
     molecular_weight: float | None = None
     smiles: str | None = None
     inchi_key: str | None = None
+    cas_aliases: list[str] = Field(
+        default_factory=list,
+        description="Other CAS numbers that denote the same substance (merged registrations)",
+    )
     descriptors: list[MoleculeDescriptorOut] = Field(default_factory=list)
     external_refs: list[SourceRefOut] = Field(default_factory=list)
     receptor_activities: list[ReceptorActivityOut] = Field(default_factory=list)
@@ -121,6 +125,7 @@ class StatsOut(BaseModel):
     source_records: int
     unmatched_records: int
     multi_source_molecules: int
+    cas_aliases: int
     descriptors: int
     concepts: int
     sensors: int

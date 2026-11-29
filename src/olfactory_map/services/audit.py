@@ -8,6 +8,7 @@ from sqlalchemy import case, func, select
 from sqlalchemy.orm import Session
 
 from ..models import Descriptor, Molecule, MoleculeDescriptor, Source, SourceRecord
+from .merge import DuplicateGroup, duplicate_groups
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,6 +81,7 @@ class AuditReport:
     name_conflict_total: int = 0
     descriptor_gaps: list[DescriptorGap] = field(default_factory=list)
     descriptor_gap_total: int = 0
+    duplicate_registrations: list[DuplicateGroup] = field(default_factory=list)
     coverage: PropertyCoverage = PropertyCoverage(0, 0, 0, 0, 0)
 
 
@@ -234,5 +236,6 @@ def audit(
         name_conflict_total=_name_conflict_total(session),
         descriptor_gaps=_descriptor_gaps(session, limit),
         descriptor_gap_total=_descriptor_gap_total(session),
+        duplicate_registrations=duplicate_groups(session),
         coverage=_coverage(session),
     )

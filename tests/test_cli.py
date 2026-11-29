@@ -62,6 +62,33 @@ def test_ingest_cli_resolves_names_by_default(cli_db: Path) -> None:
     engine.dispose()
 
 
+def test_merge_cli_dry_run_then_commit(cli_db: Path) -> None:
+    url = f"sqlite+pysqlite:///{(cli_db / 'cli.db').as_posix()}"
+    assert main(["init-db"]) == 0
+    engine = create_db_engine(url)
+    with session_scope(create_session_factory(engine)) as session:
+        session.add_all(
+            [
+                Molecule(cas="103-26-4", preferred_name="methyl cinnamate", inchi_key="KEY"),
+                Molecule(cas="1754-62-7", preferred_name="methyl cinnamate", inchi_key="KEY"),
+            ]
+        )
+    engine.dispose()
+
+    assert main(["merge", "--dry-run"]) == 0
+    engine = create_db_engine(url)
+    with session_scope(create_session_factory(engine)) as session:
+        assert len(session.scalars(select(Molecule)).all()) == 2
+    engine.dispose()
+
+    assert main(["merge"]) == 0
+    engine = create_db_engine(url)
+    with session_scope(create_session_factory(engine)) as session:
+        molecules = session.scalars(select(Molecule)).all()
+        assert [m.cas for m in molecules] == ["103-26-4"]
+    engine.dispose()
+
+
 def test_ingest_cli_can_skip_resolution(cli_db: Path) -> None:
     assert main(["init-db"]) == 0
     export = cli_db / "flavornet.tsv"

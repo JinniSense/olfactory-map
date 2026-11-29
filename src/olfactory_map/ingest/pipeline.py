@@ -24,6 +24,7 @@ from ..models import (
 from ..services.cas import extract_cas
 from ..services.curve import fit_power_law
 from ..services.descriptors import detect_lang, normalize_term
+from ..services.merge import resolve_cas
 from ..services.vocabulary import build_term_index
 from .adapters import ADAPTERS, RawRecord, RawSensorPoint
 from .resolutions import NameResolver
@@ -307,11 +308,12 @@ class Ingestor:
                 stats.names_resolved += 1
 
         if cas:
-            molecule = self.session.scalar(select(Molecule).where(Molecule.cas == cas))
+            molecule = resolve_cas(self.session, cas)
             if molecule is not None:
                 stats.molecules_matched += 1
                 self._apply_preferred_name(molecule, name, source_slug, cas)
-                return molecule, method
+                match = method if molecule.cas == cas else "cas_alias"
+                return molecule, match
             preferred = self._resolved_preferred_name(name, source_slug, cas)
             molecule = Molecule(cas=cas, preferred_name=preferred or (name or "").strip() or cas)
             self.session.add(molecule)

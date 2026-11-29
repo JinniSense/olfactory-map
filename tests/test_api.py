@@ -8,6 +8,8 @@ from fastapi.testclient import TestClient
 from olfactory_map.db import session_scope
 from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.pipeline import Ingestor
+from olfactory_map.models import Molecule
+from olfactory_map.services.merge import merge_molecules
 
 
 @pytest.fixture()
@@ -131,6 +133,34 @@ def test_sensor_endpoints(seeded_client: TestClient) -> None:
     assert curves.json()[0]["n_points"] == 3
 
     assert seeded_client.get("/api/v1/sensor-curves", params={"cas": "138-86-3"}).json() == []
+
+
+def test_merged_cas_alias_resolves_in_the_api(client: TestClient) -> None:
+    with session_scope(client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        primary = Molecule(
+            cas="103-26-4",
+            preferred_name="methyl cinnamate",
+            inchi_key="CCRCUPLGCSFEDV-BQYQJAHWSA-N",
+            formula="C10H10O2",
+        )
+        duplicate = Molecule(
+            cas="1754-62-7",
+            preferred_name="methyl cinnamate",
+            inchi_key="CCRCUPLGCSFEDV-BQYQJAHWSA-N",
+        )
+        session.add_all([primary, duplicate])
+        session.flush()
+        merge_molecules(session, primary, [duplicate])
+
+    detail = client.get("/api/v1/molecules/1754-62-7")
+    assert detail.status_code == 200
+    body = detail.json()
+    assert body["cas"] == "103-26-4"
+    assert body["cas_aliases"] == ["1754-62-7"]
+    assert body["formula"] == "C10H10O2"
+
+    search = client.get("/api/v1/molecules", params={"q": "1754-62-7"})
+    assert [item["cas"] for item in search.json()["items"]] == ["103-26-4"]
 
 
 def test_name_resolutions_endpoint(client: TestClient) -> None:

@@ -88,6 +88,7 @@ def _detail(molecule: Molecule) -> MoleculeDetailOut:
         molecular_weight=molecule.molecular_weight,
         smiles=molecule.smiles,
         inchi_key=molecule.inchi_key,
+        cas_aliases=sorted(alias.cas for alias in molecule.cas_aliases),
         descriptors=_molecule_descriptors(molecule),
         external_refs=[
             SourceRefOut(

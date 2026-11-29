@@ -11,6 +11,7 @@ from ..models import (
     Descriptor,
     DescriptorConcept,
     Molecule,
+    MoleculeCas,
     Sensor,
     SensorResponseCurve,
     SensorResponsePoint,
@@ -36,6 +37,7 @@ class IndexStats:
     source_records: int
     unmatched_records: int
     multi_source_molecules: int
+    cas_aliases: int
     descriptors: int
     concepts: int
     sensors: int
@@ -116,6 +118,7 @@ def collect_stats(session: Session) -> IndexStats:
             or 0
         ),
         multi_source_molecules=multi_source,
+        cas_aliases=_count(session, MoleculeCas),
         descriptors=_count(session, Descriptor),
         concepts=_count(session, DescriptorConcept),
         sensors=_count(session, Sensor),
