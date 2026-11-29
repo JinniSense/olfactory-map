@@ -63,7 +63,7 @@ ESTABLISHED: dict[str, str] = {
     "phenylacetaldehyde": "苯乙醛",
     "phenylethanal": "苯乙醛",
     "hydrocinnamic alcohol": "3-苯丙醇",
-    "eudesmol": "桉叶油醇",
+    "eudesmol": "桉叶醇",
     "bornyl butyrate": "丁酸龙脑酯",
     "styrene": "苯乙烯",
     "phenyl cyanide": "苯甲腈",
@@ -75,6 +75,10 @@ ESTABLISHED: dict[str, str] = {
     "benzyl butanoate": "丁酸苄酯",
     "benzyl butyrate": "丁酸苄酯",
     "benzyl salicylate": "水杨酸苄酯",
+    "methyl octadecanoate": "十八酸甲酯",
+    "methyl stearate": "十八酸甲酯",
+    "ethyl octadecanoate": "十八酸乙酯",
+    "ethyl stearate": "十八酸乙酯",
     "phenylacetic acid": "苯乙酸",
     "benzoic acid": "苯甲酸",
     "salicylic acid": "水杨酸",
@@ -310,16 +314,35 @@ _ESTER_ACIDS = {
     "lactate": "乳酸",
     "tiglate": "惕各酸",
     "crotonate": "巴豆酸",
+    "octadecanoate": "十八酸",
+    "stearate": "十八酸",
+    "octadecenoate": "十八烯酸",
+    "hexadecanoate": "十六酸",
+    "palmitate": "十六酸",
+    "tetradecanoate": "十四酸",
+    "myristate": "十四酸",
+    "dodecanoate": "十二酸",
+    "laurate": "十二酸",
+    "nonanoate": "壬酸",
+    "heptanoate": "庚酸",
+    "pentanoate": "戊酸",
 }
 _TRADE_ESTER = re.compile(r"^(?P<alkyl>[a-z][a-z-]*)yl (?P<acid>[a-z]+)$")
 
 _LEADING = re.compile(
-    r"^\s*(?:\((?P<desig>[0-9A-Za-z,]+)\)-|\((?P<sign>[+\-±])\)-|(?P<cis>cis|trans)-"
+    r"^\s*(?:\((?P<sign>[+\-±])\)-|\((?P<desig>[^()]+)\)-|(?P<cis>cis|trans)-"
     r"|(?P<locant>[pom])-|(?P<normal>n)-)",
     re.IGNORECASE,
 )
 
 _LOCANTS = {"p": "对-", "o": "邻-", "m": "间-"}
+
+
+def _is_stereo_designator(text: str) -> bool:
+    """True for (E), (2E,4E), (R), (2S,4aR,8aR) -- not for (epoxymethylbutyl)."""
+    core = re.sub(r"[0-9,\sab]", "", text)
+    return bool(core) and set(core.upper()) <= {"E", "Z", "R", "S"}
+
 
 # Fallback for names built only from known pieces (2,5-dimethylpyrazine →
 # 2,5-二甲基吡嗪). Substitution is all-or-nothing: if any Latin letters survive,
@@ -365,17 +388,32 @@ _FRAGMENTS: tuple[tuple[str, str], ...] = tuple(
             "benzyl": "苄基",
             # rings
             "pyrazine": "吡嗪",
+            "pyrazin": "吡嗪",
             "pyridine": "吡啶",
+            "pyridin": "吡啶",
             "pyrimidine": "嘧啶",
+            "pyrimidin": "嘧啶",
             "pyrrolidine": "吡咯烷",
+            "tetrahydropyridine": "四氢吡啶",
+            "tetrahydropyridin": "四氢吡啶",
+            "dihydropyridine": "二氢吡啶",
+            "dihydropyridin": "二氢吡啶",
+            "tetrahydropyran": "四氢吡喃",
+            "oxirane": "环氧乙烷",
+            "ethanone": "乙酮",
+            "thiazole": "噻唑",
+            "thiazol": "噻唑",
+            "oxazole": "噁唑",
+            "oxazol": "噁唑",
+            "imidazole": "咪唑",
+            "imidazol": "咪唑",
+            "indole": "吲哚",
+            "indol": "吲哚",
+            "yl": "基",
             "pyrroline": "吡咯啉",
             "pyrrole": "吡咯",
             "furan": "呋喃",
             "thiophene": "噻吩",
-            "thiazole": "噻唑",
-            "oxazole": "噁唑",
-            "imidazole": "咪唑",
-            "indole": "吲哚",
             "quinoline": "喹啉",
             "naphthalene": "萘",
             "benzene": "苯",
@@ -424,6 +462,7 @@ class ZhNameProposal:
     zh: str
     origin: str
     confidence: str
+    note: str = ""
 
 
 def split_stereo(name: str) -> tuple[list[str], str]:
@@ -434,8 +473,12 @@ def split_stereo(name: str) -> tuple[list[str], str]:
         match = _LEADING.match(rest)
         if not match:
             break
-        rest = rest[match.end() :].strip()
         designators = match.group("desig")
+        if designators is not None and not _is_stereo_designator(designators):
+            # A leading bracketed substituent, not a stereo descriptor: leave it
+            # in the name so the fragment pass can translate it.
+            break
+        rest = rest[match.end() :].strip()
         sign = match.group("sign")
         cis = match.group("cis")
         locant = match.group("locant")
@@ -445,7 +488,7 @@ def split_stereo(name: str) -> tuple[list[str], str]:
                 designators.upper() if designators.lower() in {"e", "z"} else designators
             )
         elif sign:
-            descriptors.append(sign)
+            descriptors.append(f"({sign})")
         elif cis:
             descriptors.append("顺式" if cis.lower() == "cis" else "反式")
         elif locant:
@@ -463,6 +506,9 @@ def _stereo_prefix(descriptors: list[str]) -> str:
         elif descriptor == "Z":
             parts.append("顺式-")
         elif descriptor in {"顺式", "反式"}:
+            parts.append(f"{descriptor}-")
+        elif descriptor.startswith("(") and descriptor.endswith(")"):
+            # (±) and (R)-style descriptors are already complete.
             parts.append(f"{descriptor}-")
         elif descriptor.endswith("-"):
             parts.append(descriptor)
@@ -514,36 +560,121 @@ def _tidy(text: str) -> str:
     return re.sub(r"\s+", "", text)
 
 
+_TRUNCATED = re.compile(r"-\d+$")
+_GREEK_ONLY = re.compile(r"^(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|-|un)$", re.IGNORECASE)
+_UNSATURATED = re.compile(r"(?:ene|eno|enyl|enol|enal|yne|yno)")
+
+# Upstream English names that are known to misdescribe their own record. The
+# reviewer's sheet flagged these; the note travels with the row instead of the
+# name being silently trusted.
+_NAME_CONFLICTS: dict[str, str] = {
+    "112-61-8": "英文名多写 eno（分子式 C19H38O2 是饱和的十八酸甲酯），按 IUPAC 取名",
+    "2051-50-5": "英文名 octyl（默认 1-位）与 IUPAC 的 octan-2-yl 不一致，需回上游核实",
+    "29837-12-5": (
+        "PubChem 把该 CAS 指向 C8H4 的多环化合物，与 cadinadiene（C15 倍半萜）不符，需人工判定"
+    ),
+}
+
+
+def _looks_truncated(name: str) -> bool:
+    """A name ending in a bare locant was cut off by a comma somewhere upstream."""
+    return bool(_TRUNCATED.search(name.strip())) or bool(_GREEK_ONLY.match(name.strip()))
+
+
+def _has_locants(name: str) -> bool:
+    return bool(re.search(r"\d", name))
+
+
+def _is_unsaturated(name: str) -> bool:
+    return bool(_UNSATURATED.search(name.lower()))
+
+
+def _propose_from(name: str | None, *, established_only: bool = False) -> ZhNameProposal | None:
+    if not name or not name.strip():
+        return None
+    descriptors, rest = split_stereo(name)
+    base = rest.lower()
+    if not base:
+        return None
+    prefix = _stereo_prefix(descriptors)
+
+    established = ESTABLISHED.get(base)
+    if established:
+        return ZhNameProposal(f"{prefix}{established}", ESTABLISHED_ORIGIN, "high")
+    if established_only:
+        return None
+
+    ruled = _render_rule(base, prefix)
+    if ruled:
+        return ZhNameProposal(_tidy(ruled), RULE_ORIGIN, "medium")
+
+    pieces = _translate_fragments(base)
+    if pieces:
+        return ZhNameProposal(_tidy(f"{prefix}{pieces}"), RULE_ORIGIN, "low")
+    return None
+
+
 def propose_zh_name(
     preferred_name: str | None, iupac_name: str | None = None
 ) -> ZhNameProposal | None:
-    """Suggest a Chinese name, or ``None`` when there is nothing to stand on."""
-    candidates = [name.strip() for name in (preferred_name, iupac_name) if name and name.strip()]
-    for index, candidate in enumerate(candidates):
-        descriptors, rest = split_stereo(candidate)
-        base = rest.lower()
-        if not base:
-            continue
-        prefix = _stereo_prefix(descriptors)
+    """Suggest a Chinese name, or ``None`` when there is nothing to stand on.
 
-        established = ESTABLISHED.get(base)
-        if established:
-            return ZhNameProposal(f"{prefix}{established}", ESTABLISHED_ORIGIN, "high")
+    The English name wins when it is an established trade name. Otherwise the
+    IUPAC name is trusted over it where the two disagree, because the IUPAC string
+    is derived from the structure while the English name is typed by a human
+    somewhere upstream -- and upstream names are sometimes truncated or wrong.
+    """
+    english = preferred_name.strip() if preferred_name and preferred_name.strip() else ""
+    iupac = iupac_name.strip() if iupac_name and iupac_name.strip() else ""
 
-        ruled = _render_rule(base, prefix)
-        if ruled:
-            # Read straight off the IUPAC string: weaker than a trade name, and
-            # weaker still when the English name itself was already systematic.
-            return ZhNameProposal(_tidy(ruled), RULE_ORIGIN, "medium" if index == 0 else "low")
+    trade_name = _propose_from(english, established_only=True)
+    if trade_name is not None:
+        return trade_name
 
-        pieces = _translate_fragments(base)
-        if pieces:
-            return ZhNameProposal(_tidy(f"{prefix}{pieces}"), RULE_ORIGIN, "low")
+    note = ""
+    from_english = None if _looks_truncated(english) else _propose_from(english)
+    from_iupac = _propose_from(iupac)
+
+    if from_english and from_iupac and from_english.zh != from_iupac.zh:
+        # The structure is more specific, or contradicts the label: follow it.
+        if _has_locants(iupac) and not _has_locants(english):
+            note = "英文名没有定位号，按 IUPAC 取名"
+        elif _is_unsaturated(english) != _is_unsaturated(iupac):
+            note = "英文名与结构不一致，按 IUPAC 取名"
+        if note:
+            return ZhNameProposal(from_iupac.zh, from_iupac.origin, "low", note)
+
+    if from_english is not None:
+        confidence = from_english.confidence
+        if not english or _looks_truncated(english):
+            confidence = "low"
+        return ZhNameProposal(from_english.zh, from_english.origin, confidence)
+
+    if from_iupac is not None:
+        # Only the systematic name was usable: always the weaker tier.
+        return ZhNameProposal(from_iupac.zh, from_iupac.origin, "low", "仅有 IUPAC 名可用")
     return None
 
 
 _CONFIDENCE_ORDER = {"high": 0, "medium": 1, "low": 2, "": 3}
 _METHODS = {ESTABLISHED_ORIGIN: "人工拟定", RULE_ORIGIN: "规则推导"}
+
+
+def _row_note(molecule: Molecule, proposal: ZhNameProposal | None) -> str:
+    """Why this row needs a second look, beyond the naming itself."""
+    notes: list[str] = []
+    known = _NAME_CONFLICTS.get(molecule.cas)
+    if known:
+        notes.append(known)
+    if molecule.preferred_name == molecule.cas:
+        notes.append("上游没有给英文名（en 列就是 CAS）")
+    elif molecule.preferred_name and _looks_truncated(molecule.preferred_name):
+        notes.append("上游英文名被截断（逗号切断），已改用 IUPAC 名取名")
+    if not molecule.formula and not molecule.iupac_name:
+        notes.append("PubChem 无记录（可能是混合物或未登记物质）")
+    if proposal is not None and proposal.note:
+        notes.append(proposal.note)
+    return "；".join(dict.fromkeys(notes))
 
 
 def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
@@ -564,7 +695,16 @@ def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.writer(handle)
         writer.writerow(
-            ["cas", "en_name", "iupac_name", "formula", "suggested_zh", "method", "confidence"]
+            [
+                "cas",
+                "en_name",
+                "iupac_name",
+                "formula",
+                "suggested_zh",
+                "method",
+                "confidence",
+                "note",
+            ]
         )
         for confidence, molecule, proposal in entries:
             suggested += proposal is not None
@@ -577,6 +717,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> tuple[int, int]:
                     proposal.zh if proposal else "",
                     _METHODS.get(proposal.origin, "") if proposal else "",
                     confidence,
+                    _row_note(molecule, proposal),
                 ]
             )
     return len(entries), suggested
