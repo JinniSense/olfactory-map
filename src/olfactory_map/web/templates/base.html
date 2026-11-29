@@ -1,10 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="zh" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
   <title>{% block title %}嗅图 · Olfactory Map{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}">
+  <script>
+    // Apply the saved theme before paint so the page never flashes the wrong colours.
+    (function () {
+      try {
+        var saved = localStorage.getItem("olfactory-map-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (error) { /* storage disabled */ }
+    })();
+  </script>
 </head>
 <body>
 <header class="topbar">
@@ -15,6 +27,7 @@
     <a href="{{ url_for('vocabulary_page') }}">词表</a>
     <a href="{{ url_for('status_page') }}">状态</a>
     <a href="/docs" target="_blank" rel="noreferrer">API</a>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色">浅色</button>
   </nav>
 </header>
 <main class="wrap">
@@ -23,5 +36,28 @@
 <footer class="foot">
   跨库气味索引与规范化层 · 数据按 CAS 对齐，不镜像上游库
 </footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var button = document.getElementById("theme-toggle");
+    if (!button) return;
+
+    function sync() {
+      var light = root.dataset.theme === "light";
+      button.textContent = light ? "深色" : "浅色";
+      button.title = light ? "切换到深色" : "切换到浅色";
+    }
+
+    button.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+      try {
+        localStorage.setItem("olfactory-map-theme", root.dataset.theme);
+      } catch (error) { /* storage disabled */ }
+      sync();
+    });
+
+    sync();
+  })();
+</script>
 </body>
 </html>

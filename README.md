@@ -58,6 +58,8 @@ python -m venv .venv
 | `/vocabulary` | 中英词表与每个概念的覆盖分子数 |
 | `/status` | 索引规模、来源覆盖率、四项数据质量检查 |
 
+界面默认是 VS Code Dark+ 深色主题（`#1e1e1e` 背景、`#252526` 面板），顶栏按钮可切浅色，选择存在 `localStorage` 里、首屏不闪。Web 路由不进入 OpenAPI schema，`/docs` 仍是纯 API 文档。
+
 也可以直接用控制台脚本 `olfactory-map <command>`（安装后进入 PATH）。
 
 数据库默认是本目录下的 `olfactory_map.db`，可用环境变量切换：
