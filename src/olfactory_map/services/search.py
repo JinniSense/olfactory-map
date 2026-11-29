@@ -53,20 +53,63 @@ def resolve_concept_ids(session: Session, term: str) -> list[int]:
     return sorted({int(concept_id) for concept_id in by_term if concept_id is not None})
 
 
+LIKE_ESCAPE = "\\"
+
+
+def _escape_like(text: str) -> str:
+    """Escape LIKE wildcards so a literal ``%`` or ``_`` in a query stays literal."""
+    return (
+        text.replace(LIKE_ESCAPE, LIKE_ESCAPE * 2)
+        .replace("%", f"{LIKE_ESCAPE}%")
+        .replace("_", f"{LIKE_ESCAPE}_")
+    )
+
+
+def _text_conditions(text: str) -> list[ColumnElement[bool]]:
+    """Every field a free-text query should reach.
+
+    People paste whatever they have: a CAS number, a name, an InChIKey from a
+    paper, a molecular formula, a SMILES string, or just the smell they remember.
+    Searching only names and CAS would return nothing for most of those.
+    """
+    escaped = _escape_like(text)
+    contains = f"%{escaped}%"
+    prefix = f"{escaped}%"
+    conditions: list[ColumnElement[bool]] = [
+        Molecule.preferred_name.ilike(contains, escape=LIKE_ESCAPE),
+        Molecule.iupac_name.ilike(contains, escape=LIKE_ESCAPE),
+        # InChIKey is usually pasted in full or as the 14-character skeleton.
+        Molecule.inchi_key.ilike(prefix, escape=LIKE_ESCAPE),
+        Molecule.formula.ilike(prefix, escape=LIKE_ESCAPE),
+        Molecule.smiles.ilike(contains, escape=LIKE_ESCAPE),
+    ]
+
+    cas = extract_cas(text)
+    if cas:
+        conditions.append(Molecule.cas == cas)
+        conditions.append(
+            Molecule.id.in_(select(MoleculeCas.molecule_id).where(MoleculeCas.cas == cas))
+        )
+
+    # Descriptor text, so "rose" finds molecules described as rose even when the
+    # name says nothing about it.
+    normalized = normalize_term(text)
+    if normalized:
+        described = (
+            select(MoleculeDescriptor.molecule_id)
+            .join(Descriptor, Descriptor.id == MoleculeDescriptor.descriptor_id)
+            .where(Descriptor.normalized.ilike(f"%{_escape_like(normalized)}%", escape=LIKE_ESCAPE))
+        )
+        conditions.append(Molecule.id.in_(described))
+
+    return conditions
+
+
 def _base_query(session: Session, flt: MoleculeFilter) -> Select[Molecule]:
     stmt = select(Molecule)
 
-    if flt.q:
-        text = flt.q.strip()
-        conditions: list[ColumnElement[bool]] = [Molecule.preferred_name.ilike(f"%{text}%")]
-        cas = extract_cas(text)
-        if cas:
-            conditions.append(Molecule.cas == cas)
-            conditions.append(
-                Molecule.id.in_(select(MoleculeCas.molecule_id).where(MoleculeCas.cas == cas))
-            )
-        conditions.append(Molecule.iupac_name.ilike(f"%{text}%"))
-        stmt = stmt.where(or_(*conditions))
+    if flt.q and (text := flt.q.strip()):
+        stmt = stmt.where(or_(*_text_conditions(text)))
 
     if flt.descriptor:
         normalized = normalize_term(flt.descriptor)

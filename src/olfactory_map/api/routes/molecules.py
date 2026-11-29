@@ -132,7 +132,13 @@ def _detail(molecule: Molecule) -> MoleculeDetailOut:
 @router.get("", response_model=MoleculePageOut, summary="Search the cross-source index")
 def list_molecules(
     session: SessionDep,
-    q: str | None = Query(default=None, description="CAS number, name or IUPAC fragment"),
+    q: str | None = Query(
+        default=None,
+        description=(
+            "Free text: CAS number (or alias), name, InChIKey, molecular formula, "
+            "SMILES fragment, or odor descriptor"
+        ),
+    ),
     descriptor: str | None = Query(
         default=None, description="Exact descriptor term, zh or en (e.g. vanilla)"
     ),

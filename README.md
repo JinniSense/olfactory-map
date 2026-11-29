@@ -194,7 +194,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 
 | 端点 | 说明 |
 | --- | --- |
-| `GET /molecules?q=&descriptor=&concept=&lang=&source=` | 按 CAS／名称／描述词／概念／来源检索，返回分页摘要 |
+| `GET /molecules?q=&descriptor=&concept=&lang=&source=` | `q` 为自由文本（CAS／名称／InChIKey／分子式／SMILES／描述词）；其余为精确筛选。返回分页摘要 |
 | `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases` |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
@@ -213,9 +213,15 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 GET /api/v1/molecules?descriptor=vanilla&lang=en        # 精确描述词（只匹配该词条）
 GET /api/v1/molecules?concept=花香&lang=zh              # 概念检索：花香/floral/rose/violet… 全命中
 GET /api/v1/molecules?concept=floral                    # 中文名与英文概念等价
-GET /api/v1/molecules?q=121-33-5                      # CAS 精确检索
+GET /api/v1/molecules?q=121-33-5                      # CAS 精确检索（合并过的旧 CAS 同样命中）
+GET /api/v1/molecules?q=C8H8O3                        # 分子式
+GET /api/v1/molecules?q=MWOOGOJBHIARFG                # InChIKey（可只用前 14 位骨架）
+GET /api/v1/molecules?q=ccc1O                         # SMILES 片段
+GET /api/v1/molecules?q=rose                          # 描述词文本：不必知道名字也能找味道
 GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的分子
 ```
+
+`q` 里的 `%`、`_` 按字面处理，不会被当成通配符。分子式与 InChIKey 只做前缀匹配（两者本身就唯一定位一个分子），SMILES 与名称做包含匹配。
 
 ## 数据模型
 
