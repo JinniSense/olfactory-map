@@ -122,6 +122,34 @@ def test_descriptor_vocabulary_endpoints(seeded_client: TestClient) -> None:
     assert langs == {"zh", "en"}
 
 
+def test_concept_filter_matches_every_term_in_the_concept(seeded_client: TestClient) -> None:
+    # Every vanilla-ish molecule is reachable from either language.
+    by_slug = seeded_client.get("/api/v1/molecules", params={"concept": "vanilla"})
+    by_zh = seeded_client.get("/api/v1/molecules", params={"concept": "香草"})
+    assert [item["cas"] for item in by_zh.json()["items"]] == [
+        item["cas"] for item in by_slug.json()["items"]
+    ]
+    assert by_zh.json()["total"] >= 1
+
+    # "floral" has no direct term in the fixture, only the concept.
+    floral = seeded_client.get("/api/v1/molecules", params={"concept": "floral"})
+    assert floral.status_code == 200
+    assert floral.json()["total"] == 0
+
+    assert (
+        seeded_client.get("/api/v1/molecules", params={"concept": "不存在的概念"}).json()["total"]
+        == 0
+    )
+
+
+def test_concept_filter_respects_language(seeded_client: TestClient) -> None:
+    zh = seeded_client.get("/api/v1/molecules", params={"concept": "vanilla", "lang": "zh"})
+    en = seeded_client.get("/api/v1/molecules", params={"concept": "vanilla", "lang": "en"})
+
+    assert [item["cas"] for item in zh.json()["items"]] == ["121-33-5"]
+    assert en.json()["total"] == 1
+
+
 def test_sensor_endpoints(seeded_client: TestClient) -> None:
     sensors = seeded_client.get("/api/v1/sensors")
     assert sensors.json() == [

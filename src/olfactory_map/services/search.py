@@ -4,12 +4,13 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from sqlalchemy import Select, func, or_, select
+from sqlalchemy import Select, false, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 from sqlalchemy.sql.elements import ColumnElement
 
 from ..models import (
     Descriptor,
+    DescriptorConcept,
     Molecule,
     MoleculeCas,
     MoleculeDescriptor,
@@ -27,13 +28,32 @@ class MoleculeFilter:
 
     q: str | None = None
     descriptor: str | None = None
+    concept: str | None = None
     lang: str | None = None
     source: str | None = None
     limit: int = 20
     offset: int = 0
 
 
-def _base_query(flt: MoleculeFilter) -> Select[Molecule]:
+def resolve_concept_ids(session: Session, term: str) -> list[int]:
+    """Resolve a concept slug (``floral``) or any of its terms (``花香``) to concept ids."""
+    key = normalize_term(term)
+    if not key:
+        return []
+    by_slug = session.scalars(
+        select(DescriptorConcept.id).where(DescriptorConcept.slug == key)
+    ).all()
+    if by_slug:
+        return [int(concept_id) for concept_id in by_slug]
+    by_term = session.scalars(
+        select(Descriptor.concept_id).where(
+            Descriptor.normalized == key, Descriptor.concept_id.is_not(None)
+        )
+    ).all()
+    return sorted({int(concept_id) for concept_id in by_term if concept_id is not None})
+
+
+def _base_query(session: Session, flt: MoleculeFilter) -> Select[Molecule]:
     stmt = select(Molecule)
 
     if flt.q:
@@ -58,6 +78,20 @@ def _base_query(flt: MoleculeFilter) -> Select[Molecule]:
             descriptor_ids = descriptor_ids.where(Descriptor.lang == flt.lang)
         stmt = stmt.where(Molecule.id.in_(descriptor_ids))
 
+    if flt.concept:
+        concept_ids = resolve_concept_ids(session, flt.concept)
+        if not concept_ids:
+            return stmt.where(false())
+        members = select(MoleculeDescriptor.molecule_id).where(
+            MoleculeDescriptor.descriptor_id.in_(
+                select(Descriptor.id).where(Descriptor.concept_id.in_(concept_ids))
+            )
+        )
+        if flt.lang:
+            members = members.join(Descriptor, Descriptor.id == MoleculeDescriptor.descriptor_id)
+            members = members.where(Descriptor.lang == flt.lang)
+        stmt = stmt.where(Molecule.id.in_(members))
+
     if flt.source:
         # A molecule may have several records in one source, so EXISTS keeps it unique.
         stmt = stmt.where(
@@ -72,7 +106,7 @@ def _base_query(flt: MoleculeFilter) -> Select[Molecule]:
 
 def search_molecules(session: Session, flt: MoleculeFilter) -> tuple[list[Molecule], int]:
     """Return one page of matching molecules plus the unpaged total."""
-    stmt = _base_query(flt)
+    stmt = _base_query(session, flt)
     total = session.scalar(select(func.count()).select_from(stmt.subquery())) or 0
     page_stmt = (
         stmt.options(

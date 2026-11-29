@@ -5,350 +5,1203 @@
     {
       "slug": "floral",
       "category": "花香",
-      "zh": ["花香", "花香味", "花香调", "玫瑰", "玫瑰香", "茉莉", "紫丁香"],
-      "en": ["floral", "flower", "flowery", "rose", "rosy", "jasmine", "lilac"]
+      "zh": [
+        "花香",
+        "花香味",
+        "花香调",
+        "玫瑰",
+        "玫瑰香",
+        "茉莉",
+        "紫丁香",
+        "风信子",
+        "百合",
+        "木兰",
+        "山楂花",
+        "铃兰",
+        "洋甘菊",
+        "天竺葵"
+      ],
+      "en": [
+        "floral",
+        "flower",
+        "flowery",
+        "rose",
+        "rosy",
+        "jasmine",
+        "lilac",
+        "hyacinth",
+        "lily",
+        "magnolia",
+        "hawthorne",
+        "muguet",
+        "camomile",
+        "geranium"
+      ]
     },
     {
       "slug": "fruity",
       "category": "果香",
-      "zh": ["果香", "水果香", "果味", "苹果", "香蕉", "梨", "覆盆子", "树莓"],
-      "en": ["fruity", "fruit", "apple", "banana", "pear", "pineapple", "raspberry"]
+      "zh": [
+        "果香",
+        "水果香",
+        "果味",
+        "苹果",
+        "香蕉",
+        "梨",
+        "覆盆子",
+        "树莓",
+        "草莓",
+        "黑加仑",
+        "李子",
+        "西梅",
+        "苹果皮"
+      ],
+      "en": [
+        "fruity",
+        "fruit",
+        "apple",
+        "banana",
+        "pear",
+        "pineapple",
+        "raspberry",
+        "strawberry",
+        "black currant",
+        "plum",
+        "prune",
+        "apple peel",
+        "ester"
+      ]
     },
     {
       "slug": "citrus",
       "category": "柑橘",
-      "zh": ["柑橘", "柠檬", "橙子", "柚子", "青柠"],
-      "en": ["citrus", "lemon", "orange", "grapefruit", "lime", "bergamot"]
+      "zh": [
+        "柑橘",
+        "柠檬",
+        "橙子",
+        "柚子",
+        "青柠",
+        "橙皮",
+        "橘子"
+      ],
+      "en": [
+        "citrus",
+        "lemon",
+        "orange",
+        "grapefruit",
+        "lime",
+        "bergamot",
+        "orange peel",
+        "mandarin",
+        "tart lime"
+      ]
     },
     {
       "slug": "peach",
       "category": "果香",
-      "zh": ["桃子", "桃香", "杏"],
-      "en": ["peach", "apricot", "nectarine"]
+      "zh": [
+        "桃子",
+        "桃香",
+        "杏"
+      ],
+      "en": [
+        "peach",
+        "apricot",
+        "nectarine"
+      ]
     },
     {
       "slug": "grape",
       "category": "果香",
-      "zh": ["葡萄", "葡萄香"],
-      "en": ["grape", "grapey"]
+      "zh": [
+        "葡萄",
+        "葡萄香",
+        "狐香"
+      ],
+      "en": [
+        "grape",
+        "grapey",
+        "foxy"
+      ]
     },
     {
       "slug": "green",
       "category": "青香",
-      "zh": ["青草", "草香", "青香", "绿叶"],
-      "en": ["green", "grassy", "grass", "leafy"]
+      "zh": [
+        "青草",
+        "草香",
+        "青香",
+        "绿叶",
+        "叶",
+        "黄杨"
+      ],
+      "en": [
+        "green",
+        "grassy",
+        "grass",
+        "leafy",
+        "leaf",
+        "green leaf",
+        "box tree"
+      ]
     },
     {
       "slug": "herbal",
       "category": "药草",
-      "zh": ["药草", "草本", "香草植物", "薰衣草"],
-      "en": ["herbal", "herbaceous", "herb", "lavender"]
+      "zh": [
+        "药草",
+        "草本",
+        "香草植物",
+        "薰衣草",
+        "罗勒",
+        "百里香",
+        "香菜"
+      ],
+      "en": [
+        "herbal",
+        "herbaceous",
+        "herb",
+        "lavender",
+        "basil",
+        "thyme",
+        "coriander"
+      ]
     },
     {
       "slug": "woody",
       "category": "木质",
-      "zh": ["木质", "木香", "松木", "雪松", "檀香"],
-      "en": ["woody", "wood", "cedar", "sandalwood", "pine"]
+      "zh": [
+        "木质",
+        "木香",
+        "松木",
+        "雪松",
+        "檀香"
+      ],
+      "en": [
+        "woody",
+        "wood",
+        "cedar",
+        "sandalwood",
+        "pine"
+      ]
     },
     {
       "slug": "resinous",
       "category": "树脂",
-      "zh": ["树脂", "松香", "乳香树脂", "松节油"],
-      "en": ["resinous", "resin", "pine resin", "turpentine"]
+      "zh": [
+        "树脂",
+        "松香",
+        "乳香树脂",
+        "松节油"
+      ],
+      "en": [
+        "resinous",
+        "resin",
+        "pine resin",
+        "turpentine",
+        "terpentine"
+      ]
     },
     {
       "slug": "balsamic",
       "category": "香脂",
-      "zh": ["香脂", "香膏", "安息香"],
-      "en": ["balsamic", "balm", "benzoin"]
+      "zh": [
+        "香脂",
+        "香膏",
+        "安息香"
+      ],
+      "en": [
+        "balsamic",
+        "balm",
+        "benzoin"
+      ]
     },
     {
       "slug": "spicy",
       "category": "辛香",
-      "zh": ["辛辣", "辛香", "肉桂", "丁香", "胡椒"],
-      "en": ["spicy", "spice", "cinnamon", "clove", "pepper"]
+      "zh": [
+        "辛辣",
+        "辛香",
+        "肉桂",
+        "丁香",
+        "胡椒",
+        "咖喱",
+        "肉豆蔻",
+        "微辛"
+      ],
+      "en": [
+        "spicy",
+        "spice",
+        "cinnamon",
+        "clove",
+        "pepper",
+        "curry",
+        "nutmeg",
+        "weak spice"
+      ]
     },
     {
       "slug": "sweet",
       "category": "甜香",
-      "zh": ["甜香", "甜味", "甜气", "蜜香"],
-      "en": ["sweet", "sugary", "honeyed", "honey"]
+      "zh": [
+        "甜香",
+        "甜味",
+        "甜气",
+        "蜜香",
+        "棉花糖"
+      ],
+      "en": [
+        "sweet",
+        "sugary",
+        "honeyed",
+        "honey",
+        "marshmallow"
+      ]
     },
     {
       "slug": "vanilla",
       "category": "香草",
-      "zh": ["香草", "香兰素", "云呢拿"],
-      "en": ["vanilla", "vanillin"]
+      "zh": [
+        "香草",
+        "香兰素",
+        "云呢拿"
+      ],
+      "en": [
+        "vanilla",
+        "vanillin"
+      ]
     },
     {
       "slug": "caramel",
       "category": "焦糖",
-      "zh": ["焦糖", "糖蜜", "太妃糖", "红糖"],
-      "en": ["caramel", "toffee", "molasses", "brown sugar"]
+      "zh": [
+        "焦糖",
+        "糖蜜",
+        "太妃糖",
+        "红糖",
+        "黄油糖",
+        "枫糖"
+      ],
+      "en": [
+        "caramel",
+        "toffee",
+        "molasses",
+        "brown sugar",
+        "burnt sugar",
+        "butterscotch",
+        "maple",
+        "cotton candy"
+      ]
     },
     {
       "slug": "creamy",
       "category": "奶香",
-      "zh": ["奶香", "奶油", "乳香", "黄油"],
-      "en": ["creamy", "milky", "butter", "buttery", "dairy"]
+      "zh": [
+        "奶香",
+        "奶油",
+        "乳香",
+        "黄油",
+        "热牛奶",
+        "内酯"
+      ],
+      "en": [
+        "creamy",
+        "milky",
+        "butter",
+        "buttery",
+        "dairy",
+        "cream",
+        "hot milk",
+        "lactone"
+      ]
     },
     {
       "slug": "nutty",
       "category": "坚果",
-      "zh": ["坚果", "杏仁", "核桃", "榛子", "花生"],
-      "en": ["nutty", "nut", "almond", "walnut", "hazelnut", "peanut"]
+      "zh": [
+        "坚果",
+        "杏仁",
+        "核桃",
+        "榛子",
+        "花生",
+        "花生酱",
+        "杏仁壳",
+        "苦杏仁",
+        "烤坚果"
+      ],
+      "en": [
+        "nutty",
+        "nut",
+        "almond",
+        "walnut",
+        "hazelnut",
+        "peanut",
+        "peanut butter",
+        "almond shell",
+        "bitter almond",
+        "roasted nut"
+      ]
     },
     {
       "slug": "roasted",
       "category": "焙烤",
-      "zh": ["焙烤", "烘焙", "烤香"],
-      "en": ["roasted", "roast", "toasted", "baked"]
+      "zh": [
+        "焙烤",
+        "烘焙",
+        "烤香"
+      ],
+      "en": [
+        "roasted",
+        "roast",
+        "toasted",
+        "baked"
+      ]
     },
     {
       "slug": "coffee",
       "category": "焙烤",
-      "zh": ["咖啡", "咖啡香"],
-      "en": ["coffee", "coffeelike"]
+      "zh": [
+        "咖啡",
+        "咖啡香"
+      ],
+      "en": [
+        "coffee",
+        "coffeelike"
+      ]
     },
     {
       "slug": "cocoa",
       "category": "焙烤",
-      "zh": ["可可", "巧克力"],
-      "en": ["cocoa", "chocolate"]
+      "zh": [
+        "可可",
+        "巧克力"
+      ],
+      "en": [
+        "cocoa",
+        "chocolate"
+      ]
     },
     {
       "slug": "smoky",
       "category": "烟熏",
-      "zh": ["烟熏", "烟味", "焦味"],
-      "en": ["smoky", "smoke", "burnt", "charred", "phenolic"]
+      "zh": [
+        "烟熏",
+        "烟味",
+        "焦味",
+        "焦油",
+        "苯酚"
+      ],
+      "en": [
+        "smoky",
+        "smoke",
+        "burnt",
+        "charred",
+        "phenolic",
+        "tar",
+        "phenol"
+      ]
     },
     {
       "slug": "tobacco",
       "category": "烟熏",
-      "zh": ["烟草", "烟叶"],
-      "en": ["tobacco", "cigarette"]
+      "zh": [
+        "烟草",
+        "烟叶"
+      ],
+      "en": [
+        "tobacco",
+        "cigarette"
+      ]
     },
     {
       "slug": "earthy",
       "category": "土质",
-      "zh": ["泥土", "土味", "壤香"],
-      "en": ["earthy", "earth", "soil", "humus"]
+      "zh": [
+        "泥土",
+        "土味",
+        "壤香",
+        "甜菜"
+      ],
+      "en": [
+        "earthy",
+        "earth",
+        "soil",
+        "humus",
+        "beet"
+      ]
     },
     {
       "slug": "mossy",
       "category": "土质",
-      "zh": ["苔藓", "苔香", "橡苔"],
-      "en": ["mossy", "moss", "oakmoss"]
+      "zh": [
+        "苔藓",
+        "苔香",
+        "橡苔"
+      ],
+      "en": [
+        "mossy",
+        "moss",
+        "oakmoss"
+      ]
     },
     {
       "slug": "mushroom",
       "category": "土质",
-      "zh": ["蘑菇", "菌菇"],
-      "en": ["mushroom", "fungal"]
+      "zh": [
+        "蘑菇",
+        "菌菇",
+        "松露"
+      ],
+      "en": [
+        "mushroom",
+        "fungal",
+        "truffle"
+      ]
     },
     {
       "slug": "animal",
       "category": "动物",
-      "zh": ["动物", "动物香", "粪臭"],
-      "en": ["animal", "animalic", "fecal", "faecal"]
+      "zh": [
+        "动物",
+        "动物香",
+        "粪臭",
+        "猫味",
+        "虫臭",
+        "汗味"
+      ],
+      "en": [
+        "animal",
+        "animalic",
+        "fecal",
+        "faecal",
+        "cat",
+        "crushed bug",
+        "sweat"
+      ]
     },
     {
       "slug": "musky",
       "category": "麝香",
-      "zh": ["麝香", "麝香调"],
-      "en": ["musky", "musk"]
+      "zh": [
+        "麝香",
+        "麝香调"
+      ],
+      "en": [
+        "musky",
+        "musk"
+      ]
     },
     {
       "slug": "amber",
       "category": "琥珀",
-      "zh": ["琥珀", "琥珀香", "劳丹脂"],
-      "en": ["amber", "ambery", "labdanum"]
+      "zh": [
+        "琥珀",
+        "琥珀香",
+        "劳丹脂"
+      ],
+      "en": [
+        "amber",
+        "ambery",
+        "labdanum"
+      ]
     },
     {
       "slug": "powdery",
       "category": "粉香",
-      "zh": ["粉香", "粉末感"],
-      "en": ["powdery", "powder"]
+      "zh": [
+        "粉香",
+        "粉末感",
+        "鸢尾"
+      ],
+      "en": [
+        "powdery",
+        "powder",
+        "orris"
+      ]
     },
     {
       "slug": "aldehydic",
       "category": "醛香",
-      "zh": ["醛香", "脂肪醛"],
-      "en": ["aldehydic", "aldehyde"]
+      "zh": [
+        "醛香",
+        "脂肪醛"
+      ],
+      "en": [
+        "aldehydic",
+        "aldehyde"
+      ]
     },
     {
       "slug": "alcoholic",
       "category": "酒香",
-      "zh": ["酒香", "酒精", "发酵", "酒味"],
-      "en": ["alcoholic", "alcohol", "winey", "fermented", "wine"]
+      "zh": [
+        "酒香",
+        "酒精",
+        "发酵",
+        "酒味",
+        "干邑",
+        "威士忌"
+      ],
+      "en": [
+        "alcoholic",
+        "alcohol",
+        "winey",
+        "fermented",
+        "wine",
+        "cognac",
+        "whiskey"
+      ]
     },
     {
       "slug": "ethereal",
       "category": "醚香",
-      "zh": ["醚香", "溶剂感"],
-      "en": ["ethereal", "ether", "solvent"]
+      "zh": [
+        "醚香",
+        "溶剂感"
+      ],
+      "en": [
+        "ethereal",
+        "ether",
+        "solvent"
+      ]
     },
     {
       "slug": "minty",
       "category": "清凉",
-      "zh": ["薄荷", "清凉"],
-      "en": ["minty", "mint", "menthol", "cooling"]
+      "zh": [
+        "薄荷",
+        "清凉",
+        "胡椒薄荷",
+        "绿薄荷",
+        "冬青"
+      ],
+      "en": [
+        "minty",
+        "mint",
+        "menthol",
+        "cooling",
+        "peppermint",
+        "spearmint",
+        "wintergreen"
+      ]
     },
     {
       "slug": "camphor",
       "category": "清凉",
-      "zh": ["樟脑", "樟木"],
-      "en": ["camphor", "camphoraceous"]
+      "zh": [
+        "樟脑",
+        "樟木",
+        "樟脑丸"
+      ],
+      "en": [
+        "camphor",
+        "camphoraceous",
+        "mothball"
+      ]
     },
     {
       "slug": "sulfurous",
       "category": "硫味",
-      "zh": ["硫味", "硫化", "臭蛋", "卷心菜"],
-      "en": ["sulfurous", "sulphurous", "sulfur", "rotten egg", "cabbage"]
+      "zh": [
+        "硫味",
+        "硫化",
+        "臭蛋",
+        "卷心菜"
+      ],
+      "en": [
+        "sulfurous",
+        "sulphurous",
+        "sulfur",
+        "rotten egg",
+        "cabbage"
+      ]
     },
     {
       "slug": "garlic",
       "category": "硫味",
-      "zh": ["蒜味", "大蒜"],
-      "en": ["garlic", "alliaceous"]
+      "zh": [
+        "蒜味",
+        "大蒜",
+        "洋葱",
+        "葱"
+      ],
+      "en": [
+        "garlic",
+        "alliaceous",
+        "onion"
+      ]
     },
     {
       "slug": "putrid",
       "category": "腐败",
-      "zh": ["腐败", "腐臭", "腐烂"],
-      "en": ["putrid", "rotten", "decayed", "rancid"]
+      "zh": [
+        "腐败",
+        "腐臭",
+        "腐烂"
+      ],
+      "en": [
+        "putrid",
+        "rotten",
+        "decayed",
+        "rancid"
+      ]
     },
     {
       "slug": "fishy",
       "category": "腐败",
-      "zh": ["鱼腥", "腥味"],
-      "en": ["fishy", "fish", "amine"]
+      "zh": [
+        "鱼腥",
+        "腥味"
+      ],
+      "en": [
+        "fishy",
+        "fish",
+        "amine"
+      ]
     },
     {
       "slug": "leather",
       "category": "皮革",
-      "zh": ["皮革", "皮具"],
-      "en": ["leather", "leathery"]
+      "zh": [
+        "皮革",
+        "皮具"
+      ],
+      "en": [
+        "leather",
+        "leathery"
+      ]
     },
     {
       "slug": "waxy",
       "category": "蜡质",
-      "zh": ["蜡质", "蜡香"],
-      "en": ["waxy", "wax"]
+      "zh": [
+        "蜡质",
+        "蜡香"
+      ],
+      "en": [
+        "waxy",
+        "wax"
+      ]
     },
     {
       "slug": "soapy",
       "category": "皂香",
-      "zh": ["皂香", "肥皂"],
-      "en": ["soapy", "soap"]
+      "zh": [
+        "皂香",
+        "肥皂"
+      ],
+      "en": [
+        "soapy",
+        "soap"
+      ]
     },
     {
       "slug": "marine",
       "category": "海洋",
-      "zh": ["海洋", "海风", "海水", "海藻"],
-      "en": ["marine", "oceanic", "sea", "seaweed"]
+      "zh": [
+        "海洋",
+        "海风",
+        "海水",
+        "海藻"
+      ],
+      "en": [
+        "marine",
+        "oceanic",
+        "sea",
+        "seaweed"
+      ]
     },
     {
       "slug": "metallic",
       "category": "金属",
-      "zh": ["金属", "铁锈"],
-      "en": ["metallic", "metal", "rusty"]
+      "zh": [
+        "金属",
+        "铁锈"
+      ],
+      "en": [
+        "metallic",
+        "metal",
+        "rusty"
+      ]
     },
     {
       "slug": "chemical",
       "category": "化学",
-      "zh": ["化学", "塑料", "橡胶"],
-      "en": ["chemical", "plastic", "rubber"]
+      "zh": [
+        "化学",
+        "塑料",
+        "橡胶",
+        "油漆",
+        "乙烯基",
+        "农药",
+        "碱味"
+      ],
+      "en": [
+        "chemical",
+        "plastic",
+        "rubber",
+        "paint",
+        "vinyl",
+        "pesticide",
+        "alkaline"
+      ]
     },
     {
       "slug": "sour",
       "category": "酸",
-      "zh": ["酸", "酸味", "醋酸"],
-      "en": ["sour", "acidic", "vinegar"]
+      "zh": [
+        "酸",
+        "酸味",
+        "醋酸"
+      ],
+      "en": [
+        "sour",
+        "acidic",
+        "acid",
+        "vinegar"
+      ]
     },
     {
       "slug": "bitter",
       "category": "苦",
-      "zh": ["苦", "苦味"],
-      "en": ["bitter"]
+      "zh": [
+        "苦",
+        "苦味"
+      ],
+      "en": [
+        "bitter"
+      ]
     },
     {
       "slug": "fatty",
       "category": "脂肪",
-      "zh": ["脂肪", "油脂", "油哈", "牛羊脂"],
-      "en": ["fatty", "fat", "greasy", "oily", "tallow"]
+      "zh": [
+        "脂肪",
+        "油脂",
+        "油哈",
+        "牛羊脂",
+        "油"
+      ],
+      "en": [
+        "fatty",
+        "fat",
+        "greasy",
+        "oily",
+        "tallow",
+        "oil"
+      ]
     },
     {
       "slug": "coconut",
       "category": "果香",
-      "zh": ["椰子", "椰香"],
-      "en": ["coconut"]
+      "zh": [
+        "椰子",
+        "椰香"
+      ],
+      "en": [
+        "coconut"
+      ]
     },
     {
       "slug": "tea",
       "category": "茶香",
-      "zh": ["茶香", "茶叶"],
-      "en": ["tea", "tealike"]
+      "zh": [
+        "茶香",
+        "茶叶",
+        "绿茶"
+      ],
+      "en": [
+        "tea",
+        "tealike",
+        "green tea"
+      ]
     },
     {
       "slug": "hay",
       "category": "青香",
-      "zh": ["干草", "稻草"],
-      "en": ["hay", "straw"]
+      "zh": [
+        "干草",
+        "稻草",
+        "香豆素"
+      ],
+      "en": [
+        "hay",
+        "straw",
+        "coumarin"
+      ]
     },
     {
       "slug": "pungent",
       "category": "辛辣",
-      "zh": ["刺鼻", "呛鼻", "冲鼻"],
-      "en": ["pungent", "sharp", "acrid"]
+      "zh": [
+        "刺鼻",
+        "呛鼻",
+        "冲鼻"
+      ],
+      "en": [
+        "pungent",
+        "sharp",
+        "acrid"
+      ]
     },
     {
       "slug": "medicinal",
       "category": "药草",
-      "zh": ["药味", "药水味", "消毒水"],
-      "en": ["medicinal", "medicine", "pharmaceutical"]
+      "zh": [
+        "药味",
+        "药水味",
+        "消毒水"
+      ],
+      "en": [
+        "medicinal",
+        "medicine",
+        "pharmaceutical"
+      ]
     },
     {
       "slug": "gasoline",
       "category": "化学",
-      "zh": ["汽油", "燃油"],
-      "en": ["gasoline", "petrol", "fuel"]
+      "zh": [
+        "汽油",
+        "燃油"
+      ],
+      "en": [
+        "gasoline",
+        "petrol",
+        "fuel"
+      ]
     },
     {
       "slug": "cheesy",
       "category": "发酵",
-      "zh": ["奶酪", "芝士", "干酪"],
-      "en": ["cheese", "cheesy"]
+      "zh": [
+        "奶酪",
+        "芝士",
+        "干酪"
+      ],
+      "en": [
+        "cheese",
+        "cheesy"
+      ]
     },
     {
       "slug": "cardboard",
       "category": "纸板",
-      "zh": ["纸板", "纸盒", "硬纸板"],
-      "en": ["cardboard", "papery"]
+      "zh": [
+        "纸板",
+        "纸盒",
+        "硬纸板",
+        "纸"
+      ],
+      "en": [
+        "cardboard",
+        "papery",
+        "paper"
+      ]
     },
     {
       "slug": "malty",
       "category": "焙烤",
-      "zh": ["麦芽", "麦香"],
-      "en": ["malt", "malty"]
+      "zh": [
+        "麦芽",
+        "麦香"
+      ],
+      "en": [
+        "malt",
+        "malty"
+      ]
     },
     {
       "slug": "soy",
       "category": "豆香",
-      "zh": ["大豆", "豆香", "酱油"],
-      "en": ["soy", "soya", "soy sauce"]
+      "zh": [
+        "大豆",
+        "豆香",
+        "酱油",
+        "鹰嘴豆泥"
+      ],
+      "en": [
+        "soy",
+        "soya",
+        "soy sauce",
+        "hummus"
+      ]
     },
     {
       "slug": "urinous",
       "category": "动物",
-      "zh": ["尿味", "尿骚"],
-      "en": ["urine", "urinous"]
+      "zh": [
+        "尿味",
+        "尿骚"
+      ],
+      "en": [
+        "urine",
+        "urinous"
+      ]
     },
     {
       "slug": "violet",
       "category": "花香",
-      "zh": ["紫罗兰"],
-      "en": ["violet"]
+      "zh": [
+        "紫罗兰"
+      ],
+      "en": [
+        "violet"
+      ]
+    },
+    {
+      "slug": "fresh",
+      "category": "清新",
+      "zh": [
+        "清新",
+        "清爽"
+      ],
+      "en": [
+        "fresh",
+        "freshness"
+      ]
+    },
+    {
+      "slug": "warm",
+      "category": "温暖",
+      "zh": [
+        "温暖",
+        "温感"
+      ],
+      "en": [
+        "warm",
+        "warming"
+      ]
+    },
+    {
+      "slug": "alkane",
+      "category": "石油",
+      "zh": [
+        "烷烃",
+        "石油",
+        "石蜡"
+      ],
+      "en": [
+        "alkane",
+        "petroleum",
+        "paraffin",
+        "mineral oil"
+      ]
+    },
+    {
+      "slug": "vegetal",
+      "category": "蔬菜",
+      "zh": [
+        "蔬菜",
+        "黄瓜",
+        "芹菜",
+        "青豆",
+        "生菜",
+        "西兰花",
+        "豌豆",
+        "青椒",
+        "胡萝卜"
+      ],
+      "en": [
+        "vegetable",
+        "vegetal",
+        "cucumber",
+        "celery",
+        "green bean",
+        "lettuce",
+        "broccoli",
+        "pea",
+        "carrot",
+        "green pepper",
+        "cooked vegetable",
+        "boiled vegetable"
+      ]
+    },
+    {
+      "slug": "meaty",
+      "category": "肉香",
+      "zh": [
+        "肉香",
+        "炖肉",
+        "烤肉",
+        "肉汤",
+        "牛肉"
+      ],
+      "en": [
+        "meat",
+        "meaty",
+        "cooked meat",
+        "roasted meat",
+        "meat broth",
+        "roast beef",
+        "broth"
+      ]
+    },
+    {
+      "slug": "fried",
+      "category": "油炸",
+      "zh": [
+        "油炸",
+        "煎炸"
+      ],
+      "en": [
+        "fried",
+        "frying"
+      ]
+    },
+    {
+      "slug": "popcorn",
+      "category": "米香",
+      "zh": [
+        "爆米花",
+        "米香"
+      ],
+      "en": [
+        "popcorn"
+      ]
+    },
+    {
+      "slug": "potato",
+      "category": "土质",
+      "zh": [
+        "土豆",
+        "马铃薯"
+      ],
+      "en": [
+        "potato",
+        "cooked potato"
+      ]
+    },
+    {
+      "slug": "bready",
+      "category": "焙烤",
+      "zh": [
+        "面包",
+        "饼干",
+        "面团"
+      ],
+      "en": [
+        "bread",
+        "bready",
+        "biscuit"
+      ]
+    },
+    {
+      "slug": "yeasty",
+      "category": "发酵",
+      "zh": [
+        "酵母",
+        "发酵味",
+        "维生素"
+      ],
+      "en": [
+        "yeast",
+        "yeasty",
+        "thiamin"
+      ]
+    },
+    {
+      "slug": "melon",
+      "category": "瓜香",
+      "zh": [
+        "甜瓜",
+        "西瓜",
+        "瓜香"
+      ],
+      "en": [
+        "melon",
+        "watermelon"
+      ]
+    },
+    {
+      "slug": "tomato",
+      "category": "蔬菜",
+      "zh": [
+        "番茄",
+        "西红柿",
+        "番茄叶"
+      ],
+      "en": [
+        "tomato",
+        "tomato leaf"
+      ]
+    },
+    {
+      "slug": "mustard",
+      "category": "辛辣",
+      "zh": [
+        "芥末",
+        "辣根",
+        "山葵"
+      ],
+      "en": [
+        "mustard",
+        "horseradish",
+        "wasabi"
+      ]
+    },
+    {
+      "slug": "anise",
+      "category": "辛香",
+      "zh": [
+        "茴香",
+        "八角",
+        "甘草",
+        "莳萝",
+        "葛缕子"
+      ],
+      "en": [
+        "anise",
+        "aniseed",
+        "fennel",
+        "licorice",
+        "liquorice",
+        "dill",
+        "caraway"
+      ]
+    },
+    {
+      "slug": "dusty",
+      "category": "土质",
+      "zh": [
+        "灰尘",
+        "尘土"
+      ],
+      "en": [
+        "dust",
+        "dusty",
+        "chalky"
+      ]
+    },
+    {
+      "slug": "moldy",
+      "category": "霉味",
+      "zh": [
+        "霉味",
+        "发霉",
+        "潮湿"
+      ],
+      "en": [
+        "mold",
+        "mould",
+        "mildew",
+        "must",
+        "musty",
+        "wet cloth"
+      ]
+    },
+    {
+      "slug": "perfumy",
+      "category": "香水",
+      "zh": [
+        "香水",
+        "古龙水"
+      ],
+      "en": [
+        "cologne",
+        "perfumy",
+        "perfume"
+      ]
     }
   ]
 }

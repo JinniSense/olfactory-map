@@ -88,6 +88,8 @@ ingest flavornet ...       → seen=737 matched=737 unmatched=0，470 个不同�
 enrich --refresh           → 721 补全 + 11 条 PubChem 无记录，属性完整度 98%
 audit                      → 未对齐 0；同名歧义 0（27 组已裁定）；重复 CAS 13 组
 merge                      → 13 组并入 720 个分子，13 个 CAS 记为别名
+词表补全（按 audit 缺口）    → 75 个概念 / 601 条别名，未归类描述词 0
+concept 检索               → floral=71、fruity=102、citrus=38、meaty=16（中文概念同结果）
 ```
 
 这一轮暴露并修掉的三类真实问题：
@@ -102,7 +104,7 @@ merge                      → 13 组并入 720 个分子，13 个 CAS 记为别
 
 | 端点 | 说明 |
 | --- | --- |
-| `GET /molecules?q=&descriptor=&lang=&source=` | 按 CAS／名称／描述词／来源检索，返回分页摘要 |
+| `GET /molecules?q=&descriptor=&concept=&lang=&source=` | 按 CAS／名称／描述词／概念／来源检索，返回分页摘要 |
 | `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases` |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
@@ -116,7 +118,9 @@ merge                      → 13 组并入 720 个分子，13 个 CAS 记为别
 示例：
 
 ```text
-GET /api/v1/molecules?descriptor=花香&lang=zh          # 中文描述词检索
+GET /api/v1/molecules?descriptor=vanilla&lang=en        # 精确描述词（只匹配该词条）
+GET /api/v1/molecules?concept=花香&lang=zh              # 概念检索：花香/floral/rose/violet… 全命中
+GET /api/v1/molecules?concept=floral                    # 中文名与英文概念等价
 GET /api/v1/molecules?q=121-33-5                      # CAS 精确检索
 GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的分子
 ```
@@ -187,7 +191,7 @@ MOS-8,1,MOS,121-33-5,10,1.27
 
 **仓库内自建数据**
 
-- `src/olfactory_map/data/vocab_zh_en.json`（58 个气味概念、362 条中英别名）由本项目编写，随仓库以 Apache-2.0 发布。
+- `src/olfactory_map/data/vocab_zh_en.json`（75 个气味概念、601 条中英别名）由本项目编写，随仓库以 Apache-2.0 发布。
 - `tests/data/` 下的样例文件为手写示例，不对应任何上游导出。
 
 **免责**
@@ -244,6 +248,16 @@ butanol,flavornet,78-92-2,2-butanol
 - 两个分子 InChIKey 不同时**拒绝合并**并抛错 —— 宁可不合并，也不能错合并。
 - 合并是幂等的，重复导入也不会把别名 CAS 重新建成分子（`match_method=cas_alias`）。
 
+## 中英描述词表与概念检索
+
+`src/olfactory_map/data/vocab_zh_en.json` 是词表源文件（75 个概念、601 条中英别名），`seed`/`init-db` 会把它写进 `descriptor_concepts` + `descriptors`：
+
+- 导入时，描述词按 `(语言, 归一化文本)` 归到概念上（`sweet`、`甜香`、`honeyed` → `sweet`）；词表里没有的词照样入库，只是没有概念，`audit` 会把它们列出来，作为下一轮补词表的依据。
+- 检索时有两种粒度：
+  - `?descriptor=vanilla` —— **精确**匹配该词条；
+  - `?concept=花香` —— **概念**匹配，`花香` / `floral` / `rose` / `violet` / `lilac` 属于同一概念，返回同一批分子（实测 71 个）。
+- 词表只增不改语义：加载时会检查同一别名是否被两个概念同时占用，冲突直接报错（`build_term_index`），避免导入时静默取最后一个。
+
 ## 开发
 
 ```powershell
@@ -273,7 +287,8 @@ tests/            单元测试与 fixture 导出样例
 - [x] Flavornet 全量 738 条导入：未对齐 0，属性完整度 98%
 - [x] 同名歧义裁定表：27 组异构体已裁定（`butanol`、顺反异构、位置异构）
 - [x] 重复 CAS 合并：13 组按 InChIKey 合并，别名 CAS 可查
-- [ ] 词表补全：108 个无概念描述词（`alkane`/`must`/`oil`/`fresh` 等高频词优先）
+- [x] 词表补全：108 个缺口全部归并（新增 17 个概念），未归类描述词降到 0
+- [x] 概念检索（`?concept=`）：`花香` 与 `floral` 命中同一批分子
 - [ ] 受体活性数据源适配（如 OlfactionBase 的 OR 响应数据）
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
 - [ ] 引入 Alembic 迁移，替代 `create_all`

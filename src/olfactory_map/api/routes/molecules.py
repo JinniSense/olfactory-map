@@ -133,14 +133,26 @@ def _detail(molecule: Molecule) -> MoleculeDetailOut:
 def list_molecules(
     session: SessionDep,
     q: str | None = Query(default=None, description="CAS number, name or IUPAC fragment"),
-    descriptor: str | None = Query(default=None, description="Descriptor term, zh or en"),
+    descriptor: str | None = Query(
+        default=None, description="Exact descriptor term, zh or en (e.g. vanilla)"
+    ),
+    concept: str | None = Query(
+        default=None,
+        description="Concept slug or any alias (e.g. floral, 花香): matches every term in it",
+    ),
     lang: str | None = Query(default=None, description="Restrict descriptor language: zh | en"),
     source: str | None = Query(default=None, description="Only molecules covered by this source"),
     limit: int = Query(default=20, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
 ) -> MoleculePageOut:
     flt = MoleculeFilter(
-        q=q, descriptor=descriptor, lang=lang, source=source, limit=limit, offset=offset
+        q=q,
+        descriptor=descriptor,
+        concept=concept,
+        lang=lang,
+        source=source,
+        limit=limit,
+        offset=offset,
     )
     molecules, total = search_molecules(session, flt)
     return MoleculePageOut(

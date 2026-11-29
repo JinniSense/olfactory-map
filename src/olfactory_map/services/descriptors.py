@@ -11,7 +11,7 @@ import re
 import unicodedata
 
 _CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
-_SPLIT_RE = re.compile(r"[,;，；、/|｜·•]+")
+_SPLIT_RE = re.compile(r"[,;，；、/|｜·•]+|\.\s+")
 _AND_RE = re.compile(r"\s+(?:and|&)\s+", re.IGNORECASE)
 _WHITESPACE_RE = re.compile(r"\s+")
 _TRIM_CHARS = " \t\r\n.,;:!?，。；：、!！?？()（）[]【】\"'“”‘’"

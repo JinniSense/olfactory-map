@@ -57,14 +57,25 @@ def load_vocab() -> tuple[VocabConcept, ...]:
 def build_term_index(
     concepts: Sequence[VocabConcept] | None = None,
 ) -> dict[tuple[str, str], str]:
-    """Map ``(lang, normalized_term) -> concept_slug`` for ingest-time resolution."""
+    """Map ``(lang, normalized_term) -> concept_slug`` for ingest-time resolution.
+
+    Raises ``ValueError`` if two concepts claim the same alias: an ambiguous
+    vocabulary would make ingest silently pick whichever concept loaded last.
+    """
     index: dict[tuple[str, str], str] = {}
     for concept in concepts if concepts is not None else load_vocab():
         for lang, aliases in concept.terms.items():
             for alias in aliases:
                 normalized = normalize_term(alias)
-                if normalized:
-                    index[(lang, normalized)] = concept.slug
+                if not normalized:
+                    continue
+                owner = index.get((lang, normalized))
+                if owner is not None and owner != concept.slug:
+                    raise ValueError(
+                        f"descriptor alias {alias!r} ({lang}) is claimed by both "
+                        f"{owner!r} and {concept.slug!r}"
+                    )
+                index[(lang, normalized)] = concept.slug
     return index
 
 
