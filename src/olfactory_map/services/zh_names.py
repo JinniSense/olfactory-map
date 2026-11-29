@@ -347,6 +347,7 @@ _TRADE_ESTER = re.compile(r"^(?P<alkyl>[a-z][a-z-]*)yl (?P<acid>[a-z]+)$")
 
 _LEADING = re.compile(
     r"^\s*(?:\((?P<sign>[+\-±])\)-|\((?P<desig>[^()]+)\)-|(?P<cis>cis|trans)-"
+    r"|(?:(?P<epi_locant>\d+[a-z]?(?:,\d+[a-z]?)*)-)?(?P<epi>epi)-"
     r"|(?P<greek>alpha|beta|gamma|delta|epsilon|omega|[α-ω])-"
     r"|(?P<locant>[pom])-|(?P<normal>n)-)",
     re.IGNORECASE,
@@ -513,7 +514,10 @@ def split_stereo(name: str) -> tuple[list[str], str]:
             break
         rest = rest[match.end() :].strip()
         sign = match.group("sign")
+        designators = match.group("desig")
         cis = match.group("cis")
+        epi = match.group("epi")
+        epi_locant = match.group("epi_locant")
         greek = match.group("greek")
         locant = match.group("locant")
         normal = match.group("normal")
@@ -525,6 +529,10 @@ def split_stereo(name: str) -> tuple[list[str], str]:
             descriptors.append(f"({sign})")
         elif cis:
             descriptors.append("顺式" if cis.lower() == "cis" else "反式")
+        elif epi:
+            # 10-epi-γ-eudesmol is 10-表-γ-桉叶醇: "epi" flips one centre and keeps
+            # the locant in front of it, the way Chinese names write it.
+            descriptors.append(f"{epi_locant}-表-" if epi_locant else "表-")
         elif greek:
             descriptors.append(_greek(greek))
         elif locant:

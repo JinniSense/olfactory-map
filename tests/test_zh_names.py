@@ -34,6 +34,13 @@ def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
     assert proposal is None or proposal.zh != "茴香醛"
 
 
+def test_an_epi_prefix_keeps_its_locant() -> None:
+    """10-epi-γ-eudesmol is 10-表-γ-桉叶醇, not a lost "epi" or a bare γ-桉叶醇."""
+    assert propose_zh_name("10-epi-γ-eudesmol").zh == "10-表-γ-桉叶醇"
+    assert propose_zh_name("7-epi-alpha-eudesmol").zh == "7-表-α-桉叶醇"
+    assert split_stereo("10-epi-γ-eudesmol") == (["10-表-", "γ"], "eudesmol")
+
+
 def test_a_family_name_yields_to_the_isomer_its_cas_names() -> None:
     """Flavornet calls 123123-38-6 just "eudesmol"; the CAS is 7-epi-alpha."""
     proposal = propose_zh_name("eudesmol", None, cas="123123-38-6")
