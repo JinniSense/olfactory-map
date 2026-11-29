@@ -25,6 +25,7 @@ from .ingest.pubchem import PubChemClient, enrich_molecules
 from .ingest.resolutions import seed_resolutions
 from .services.audit import AuditReport, NameConflict, audit
 from .services.merge import MergeResult, merge_all_duplicates, merge_molecules, resolve_cas
+from .services.portability import import_index, load_export, write_export
 from .services.stats import collect_stats
 from .services.vocabulary import seed_vocabulary
 
@@ -94,6 +95,14 @@ def _build_parser() -> argparse.ArgumentParser:
     conflicts.add_argument(
         "--write", type=Path, default=None, help="append a CSV stub for human review"
     )
+
+    export_cmd = sub.add_parser("export", help="write the whole index to a JSON dump")
+    export_cmd.add_argument(
+        "--out", type=Path, default=Path("data/export/olfactory-map.json"), help="output path"
+    )
+
+    import_cmd = sub.add_parser("import", help="load a JSON dump into the database")
+    import_cmd.add_argument("file", type=Path, help="dump produced by 'export'")
 
     merge = sub.add_parser("merge", help="fold molecules that share an InChIKey into one record")
     merge.add_argument("--dry-run", action="store_true", help="show what would be merged")
@@ -299,6 +308,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"already_complete={stats.already_complete} "
                 f"not_found={stats.not_found} failed={stats.failed}"
             )
+        elif args.command == "export":
+            count = write_export(session, args.out)
+            print(f"exported {count} molecules -> {args.out}")
+        elif args.command == "import":
+            payload = load_export(args.file)
+            imported = import_index(session, payload)
+            summary = " ".join(
+                f"{key}={value}" for key, value in imported.as_dict().items() if value
+            )
+            print(f"imported {summary}" if summary else "nothing imported (already up to date)")
         elif args.command == "audit":
             print(_format_audit(audit(session, limit=args.limit)))
         elif args.command == "conflicts":

@@ -1,0 +1,44 @@
+# Postgres service for local development.
+#
+#   docker compose up -d db
+#   $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map"
+#   .\.venv\Scripts\python.exe -m olfactory_map db upgrade
+#
+# The app service sits behind a profile so `up -d db` starts only the database.
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: olfactory-map-db
+    environment:
+      POSTGRES_DB: olfactory_map
+      POSTGRES_USER: olfactory
+      POSTGRES_PASSWORD: olfactory
+    ports:
+      - "5433:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U olfactory -d olfactory_map"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  app:
+    build: .
+    container_name: olfactory-map-app
+    environment:
+      OLFACTORY_MAP_DATABASE_URL: postgresql+psycopg://olfactory:olfactory@db:5432/olfactory_map
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - raw-data:/app/data/raw
+      - cache-data:/app/data/cache
+    profiles: ["app"]
+
+volumes:
+  db-data:
+  raw-data:
+  cache-data:

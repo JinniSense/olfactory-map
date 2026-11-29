@@ -24,3 +24,5 @@ htmlcov/
 data/raw/
 # HTTP responses cached from upstream APIs (PubChem, ...)
 data/cache/
+# Full-index exports are data, not source
+data/export/

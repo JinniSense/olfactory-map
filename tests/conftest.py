@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -19,8 +20,13 @@ from olfactory_map.db import (
 from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.olfactionbase_pairs import RawReceptorPair
 from olfactory_map.ingest.pipeline import Ingestor
+from olfactory_map.models import Base
 
 DATA_DIR = Path(__file__).parent / "data"
+
+# Set to e.g. postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map
+# to run the whole suite against Postgres (docker compose up -d db).
+POSTGRES_TEST_URL = os.environ.get("OLFACTORY_MAP_TEST_POSTGRES_URL", "").strip()
 
 
 @pytest.fixture()
@@ -28,11 +34,28 @@ def data_dir() -> Path:
     return DATA_DIR
 
 
+def _new_engine() -> Engine:
+    return (
+        create_db_engine(POSTGRES_TEST_URL)
+        if POSTGRES_TEST_URL
+        else create_db_engine("sqlite+pysqlite:///:memory:")
+    )
+
+
 @pytest.fixture()
 def engine() -> Iterator[Engine]:
-    engine = create_db_engine("sqlite+pysqlite:///:memory:")
+    """SQLite in memory by default, or a real Postgres when its URL is provided.
+
+    Both paths build the schema from the models, so the same tests cover both
+    backends; the Postgres run is what catches dialect-specific SQL.
+    """
+    engine = _new_engine()
+    if POSTGRES_TEST_URL:
+        Base.metadata.drop_all(engine)
     init_db(engine)
     yield engine
+    if POSTGRES_TEST_URL:
+        Base.metadata.drop_all(engine)
     engine.dispose()
 
 
@@ -50,7 +73,7 @@ def session(session_factory: sessionmaker[Session]) -> Iterator[Session]:
 @pytest.fixture()
 def client(engine: Engine) -> Iterator[TestClient]:
     settings = Settings(
-        database_url="sqlite+pysqlite:///:memory:",
+        database_url=POSTGRES_TEST_URL or "sqlite+pysqlite:///:memory:",
         seed_vocab_on_startup=True,
     )
     app = create_app(settings=settings, engine=engine)

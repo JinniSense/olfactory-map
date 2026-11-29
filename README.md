@@ -70,7 +70,40 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://user:pass@localhost/olfa
 
 生产部署请额外安装驱动：`pip install -e ".[postgres]"`。
 
-## 数据库迁移
+## Postgres 与搬迁
+
+生产用 Postgres（开发默认 SQLite），两者共用同一套模型和迁移：
+
+```powershell
+docker compose up -d db          # postgres:16，映射到本机 5433
+$env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map"
+.\.venv\Scripts\python.exe -m pip install -e ".[postgres]"
+.\.venv\Scripts\python.exe -m olfactory_map db upgrade
+.\.venv\Scripts\python.exe -m olfactory_map import data\export\olfactory-map.json   # 或重新抓取
+```
+
+整套服务也能容器化：`docker compose --profile app up -d`（构建 `Dockerfile`，起 API/界面在 8000）。
+
+**JSON 导出/导入**用来搬库或备份 —— 重新抓取上游约需半小时（35 页 Flavornet + 约 860 次 PubChem），导出一次就能随时重建：
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map export --out data\export\olfactory-map.json
+.\.venv\Scripts\python.exe -m olfactory_map import data\export\olfactory-map.json
+```
+
+- 单文件 JSON，按 CAS 排序，可读可 diff；实测全量 859 分子约 1 MB。
+- **未对齐的来源记录也会导出**（`unmatched_records`），否则导入后的索引会比实际的"干净"，审计就失真了。
+- 导入按自然键 upsert，**可重复执行**：已存在的行跳过并计入 `skipped`。
+- 导出文件属数据，`data/export/` 已在 `.gitignore` 中。
+
+**Postgres 兼容性检查**：`tests/test_postgres_compat.py` 用 PostgreSQL 方言编译全部建表 DDL 与应用查询（搜索、聚合、审计），在没有服务器的情况下也能发现 SQLite 专属写法。设置 `OLFACTORY_MAP_TEST_POSTGRES_URL` 后，**整个测试套件会跑在真实 Postgres 上**：
+
+```powershell
+$env:OLFACTORY_MAP_TEST_POSTGRES_URL = "postgresql+psycopg://olfactory:olfactory@127.0.0.1:5433/olfactory_map"
+.\.venv\Scripts\python.exe -m pytest
+```
+
+### 数据库迁移
 
 Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/migrations/`），所以装好的 wheel 也能升级：
 
@@ -103,6 +136,8 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | --- | --- |
 | `init-db` | 建表（必要时自动迁移）+ 载入词表、同名裁定表（幂等） |
 | `db upgrade` / `db current` / `db head` | 应用迁移 / 查看当前版本 / 查看最新版本 |
+| `export [--out PATH]` | 把整个索引导成一个 JSON（含未对齐记录） |
+| `import <file>` | 把 JSON 导入当前数据库（可重复执行，已存在的跳过） |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
@@ -355,6 +390,9 @@ tests/            单元测试与 fixture 导出样例
 - [ ] 受体剂量数据（EC50）：OlfactionBase 只给结合证据，需另找带剂量表的来源
 - [x] 前端检索界面：服务端渲染（Jinja2），按概念/受体/CAS 检索，详情展示三条轴
 - [x] Alembic 迁移：初始基线 + 启动时自动 `ensure_schema`（空库建表 / 旧库认领 / 已管理库升级）
+- [x] JSON 导出/导入：全量搬库与备份（含未对齐记录），可重复执行
+- [x] Postgres 兼容：方言编译测试 + 可用 `OLFACTORY_MAP_TEST_POSTGRES_URL` 让全套测试跑在真实 PG 上
+- [ ] 真实 Postgres 验证（需要 WSL2 才能起 Docker 容器）
 - [ ] 描述词相似度 / 同义合并（当前只在种子词表内做别名归一）
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线
