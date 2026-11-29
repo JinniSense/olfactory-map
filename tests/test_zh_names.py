@@ -109,6 +109,38 @@ def test_confidence_never_contradicts_the_method_column(session, tmp_path) -> No
     assert ("规则推导", "high") not in pairs
 
 
+def test_a_greek_letter_stays_with_the_name_it_belongs_to() -> None:
+    """β-ionone keeps its Greek letter because it is part of the trade name."""
+    assert propose_zh_name("β-ionone").zh == "β-紫罗兰酮"
+    assert propose_zh_name("alpha-pinene").zh == "α-蒎烯"
+    # And a Greek letter that is not part of the trade name is added in front.
+    assert propose_zh_name("β-farnesene").zh == "β-金合欢烯"
+
+
+def test_several_e_z_designators_become_chinese_words() -> None:
+    """(E,E) reads 反式,反式-; locanted designators keep their locants."""
+    assert propose_zh_name("(E,E)-farnesyl acetate").zh == "反式,反式-乙酸金合欢酯"
+    assert propose_zh_name("(2E,4E)-deca-2,4-dienal").zh == "(2E,4E)-2,4-癸二烯醛"
+    assert propose_zh_name("(Z,Z)-something", None) is None
+
+
+def test_more_specific_stereo_comes_from_the_structure() -> None:
+    """106-28-5 is called '(E)-farnesol' but is (2E,6E): one 反式 loses a bond."""
+    proposal = propose_zh_name("(E)-farnesol", "(2E,6E)-3,7,11-trimethyldodeca-2,6,10-trien-1-ol")
+
+    assert proposal is not None
+    assert proposal.zh == "(2E,6E)-金合欢醇"
+    assert "IUPAC" in proposal.note
+
+
+def test_a_less_specific_structure_does_not_downgrade_the_label() -> None:
+    """(E)-2-hexenal with a stereo-free IUPAC name keeps the 反式."""
+    proposal = propose_zh_name("(E)-2-hexenal", "hex-2-enal")
+
+    assert proposal is not None
+    assert proposal.zh == "反式-2-己烯醛"
+
+
 def test_unknown_structure_stays_unnamed() -> None:
     """Half a translation would be worse than none."""
     assert propose_zh_name("bornyl unknownate") is None

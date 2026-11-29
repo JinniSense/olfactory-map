@@ -191,7 +191,7 @@ ESTABLISHED: dict[str, str] = {
     "humulene": "葎草烯",
     "α-bisabolene": "α-红没药烯",
     "β-bisabolene": "β-红没药烯",
-    "farnesene": "法尼烯",
+    "farnesene": "金合欢烯",
     "elemene": "榄香烯",
     "cadinene": "杜松烯",
     "valencene": "巴伦西亚橘烯",
@@ -333,9 +333,24 @@ _TRADE_ESTER = re.compile(r"^(?P<alkyl>[a-z][a-z-]*)yl (?P<acid>[a-z]+)$")
 
 _LEADING = re.compile(
     r"^\s*(?:\((?P<sign>[+\-±])\)-|\((?P<desig>[^()]+)\)-|(?P<cis>cis|trans)-"
+    r"|(?P<greek>alpha|beta|gamma|delta|epsilon|omega|[α-ω])-"
     r"|(?P<locant>[pom])-|(?P<normal>n)-)",
     re.IGNORECASE,
 )
+
+_GREEK: dict[str, str] = {
+    "alpha": "α",
+    "beta": "β",
+    "gamma": "γ",
+    "delta": "δ",
+    "epsilon": "ε",
+    "omega": "ω",
+}
+
+
+def _greek(token: str) -> str:
+    return _GREEK.get(token.lower(), token)
+
 
 _LOCANTS = {"p": "对-", "o": "邻-", "m": "间-"}
 
@@ -416,6 +431,8 @@ _FRAGMENTS: tuple[tuple[str, str], ...] = tuple(
             "pyrrole": "吡咯",
             "furan": "呋喃",
             "thiophene": "噻吩",
+            "terpinene": "松油烯",
+            "phellandrene": "水芹烯",
             "quinoline": "喹啉",
             "naphthalene": "萘",
             "benzene": "苯",
@@ -483,6 +500,7 @@ def split_stereo(name: str) -> tuple[list[str], str]:
         rest = rest[match.end() :].strip()
         sign = match.group("sign")
         cis = match.group("cis")
+        greek = match.group("greek")
         locant = match.group("locant")
         normal = match.group("normal")
         if designators:
@@ -493,6 +511,8 @@ def split_stereo(name: str) -> tuple[list[str], str]:
             descriptors.append(f"({sign})")
         elif cis:
             descriptors.append("顺式" if cis.lower() == "cis" else "反式")
+        elif greek:
+            descriptors.append(_greek(greek))
         elif locant:
             descriptors.append(_LOCANTS[locant.lower()])
         elif normal:
@@ -500,14 +520,29 @@ def split_stereo(name: str) -> tuple[list[str], str]:
     return descriptors, rest
 
 
+_EZ_TOKENS = re.compile(r"^\d*[EZ](?:,\d*[EZ])*$")
+
+
+def _is_ez_designators(descriptor: str) -> bool:
+    return bool(_EZ_TOKENS.match(descriptor.upper()))
+
+
+def _ez_chinese(descriptor: str) -> str:
+    """(2E,4E) stays as locants; (E,E) becomes 反式,反式 -- both are Chinese usage."""
+    tokens = [token.strip().upper() for token in descriptor.split(",")]
+    locanted = any(token[:-1].isdigit() for token in tokens)
+    if locanted:
+        return "(" + ",".join(tokens) + ")-"
+    words = ["反式" if token.endswith("E") else "顺式" for token in tokens]
+    return ",".join(words) + "-"
+
+
 def _stereo_prefix(descriptors: list[str]) -> str:
     parts: list[str] = []
     for descriptor in descriptors:
-        if descriptor == "E":
-            parts.append("反式-")
-        elif descriptor == "Z":
-            parts.append("顺式-")
-        elif descriptor in {"顺式", "反式"}:
+        if descriptor in {"E", "Z"} or _is_ez_designators(descriptor):
+            parts.append(_ez_chinese(descriptor))
+        elif descriptor in {"顺式", "反式"} or descriptor in _GREEK.values():
             parts.append(f"{descriptor}-")
         elif descriptor.startswith("(") and descriptor.endswith(")"):
             # (±) and (R)-style descriptors are already complete.
@@ -517,6 +552,39 @@ def _stereo_prefix(descriptors: list[str]) -> str:
         else:
             parts.append(f"({descriptor})-")
     return "".join(parts)
+
+
+def _ez_letters(descriptors: list[str]) -> list[str]:
+    letters: list[str] = []
+    for descriptor in descriptors:
+        for token in descriptor.upper().split(","):
+            if token and token[-1] in {"E", "Z"}:
+                letters.append(token[-1])
+    return letters
+
+
+def _stereo_upgrade(english: str, iupac: str) -> list[str] | None:
+    """Take the IUPAC stereo when it is more specific than the English label.
+
+    The index calls 106-28-5 "(E)-farnesol" while its structure is (2E,6E): two
+    double bonds, both trans. Naming that 反式-金合欢醇 loses one of them, so the
+    structure wins here the same way it does for the base name.
+    """
+    english_stereo, _ = split_stereo(english)
+    iupac_stereo, _ = split_stereo(iupac)
+    english_letters = _ez_letters(english_stereo)
+    iupac_letters = _ez_letters(iupac_stereo)
+    if not english_letters or not iupac_letters:
+        return None
+    if len(iupac_letters) <= len(english_letters):
+        return None
+    remaining = list(iupac_letters)
+    for letter in english_letters:
+        if letter in remaining:
+            remaining.remove(letter)
+        else:
+            return None
+    return iupac_stereo
 
 
 def _translate_fragments(name: str) -> str | None:
@@ -598,21 +666,35 @@ def _propose_from(name: str | None, *, established_only: bool = False) -> ZhName
     base = rest.lower()
     if not base:
         return None
-    prefix = _stereo_prefix(descriptors)
+    greek = [item for item in descriptors if item in _GREEK.values()]
+    others = [item for item in descriptors if item not in _GREEK.values()]
+    prefix = _stereo_prefix(others)
 
     established = ESTABLISHED.get(base)
+    if established is None and greek:
+        # A Greek letter can be part of the trade name itself (α-ionone), in which
+        # case stripping it and looking up "ionone" would lose the name entirely.
+        named_with_greek = ESTABLISHED.get(f"{greek[0]}-{base}")
+        if named_with_greek is not None:
+            trailing = _stereo_prefix(greek[1:])
+            return ZhNameProposal(
+                f"{prefix}{trailing}{named_with_greek}", ESTABLISHED_ORIGIN, "high"
+            )
     if established:
-        return ZhNameProposal(f"{prefix}{established}", ESTABLISHED_ORIGIN, "high")
+        return ZhNameProposal(
+            f"{prefix}{_stereo_prefix(greek)}{established}", ESTABLISHED_ORIGIN, "high"
+        )
     if established_only:
         return None
 
-    ruled = _render_rule(base, prefix)
+    greek_prefix = _stereo_prefix(greek)
+    ruled = _render_rule(base, prefix + greek_prefix)
     if ruled:
         return ZhNameProposal(_tidy(ruled), RULE_ORIGIN, "medium")
 
     pieces = _translate_fragments(base)
     if pieces:
-        return ZhNameProposal(_tidy(f"{prefix}{pieces}"), RULE_ORIGIN, "low")
+        return ZhNameProposal(_tidy(f"{prefix}{greek_prefix}{pieces}"), RULE_ORIGIN, "low")
     return None
 
 
@@ -642,6 +724,17 @@ def propose_zh_name(
     """
     english = preferred_name.strip() if preferred_name and preferred_name.strip() else ""
     iupac = iupac_name.strip() if iupac_name and iupac_name.strip() else ""
+
+    upgraded = _stereo_upgrade(english, iupac)
+    if upgraded is not None:
+        # Re-run the English name with the structure's stereo descriptors, so an
+        # under-specified label cannot drop one of the molecule's double bonds.
+        _unused, english_rest = split_stereo(english)
+        rebuilt = _propose_from(f"{_stereo_prefix(upgraded)}{english_rest}")
+        if rebuilt is not None:
+            return ZhNameProposal(
+                rebuilt.zh, rebuilt.origin, _tier(rebuilt), "立体构型按 IUPAC 名补全"
+            )
 
     trade_name = _propose_from(english, established_only=True)
     if trade_name is not None:

@@ -537,7 +537,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] IUPAC 名：PubChem 补全 846 条（与分子式同覆盖率），系统名可直接检索
 - [x] 身份来源收紧：`enrich` 只接受 PubChem 精确同义词匹配（去掉模糊名与 xref 兜底），并加 `unmerge` 撤销错误合并；实测修掉 1 组误合并（`29354-98-1` / `36653-82-4`）
 - [x] 词表相似度：整类检索（`?category=`）+ `vocab-suggest` 提议缺口与近似重复（只提议，不自动合并）
-- [x] 中文名建议表：`zh-names` 生成 860 行待校稿，455 条有建议（148 通用名 / 307 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
+- [x] 中文名建议表：`zh-names` 生成 860 行待校稿，471 条有建议（162 通用名 / 309 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
 - [x] 中文名落地：`zh-names-import` 写入 `molecule_names`（不覆盖上游英文名，中文可检索，详情页并排显示）
 - [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
