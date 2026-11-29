@@ -801,13 +801,33 @@ class SheetSummary:
     high: int = 0
     medium: int = 0
     low: int = 0
+    collisions: int = 0
 
     def describe(self) -> str:
         blank = self.rows - self.suggested
         return (
             f"rows={self.rows} suggested={self.suggested} "
-            f"high={self.high} medium={self.medium} low={self.low} blank={blank}"
+            f"high={self.high} medium={self.medium} low={self.low} blank={blank} "
+            f"collisions={self.collisions}"
         )
+
+
+def find_name_collisions(
+    session: Session,
+) -> dict[str, list[tuple[str, str]]]:
+    """Chinese names that two different molecules would both carry.
+
+    One name for two structures is either a duplicate registration the merge step
+    has not seen (different InChIKey, so it never will) or a translation mistake.
+    Either way a human has to look, so this is reported rather than applied.
+    """
+    by_name: dict[str, list[tuple[str, str]]] = {}
+    for molecule in session.scalars(select(Molecule)):
+        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name)
+        if proposal is None:
+            continue
+        by_name.setdefault(proposal.zh, []).append((molecule.cas, molecule.formula or "?"))
+    return {name: entries for name, entries in by_name.items() if len(entries) > 1}
 
 
 def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
@@ -825,7 +845,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
     entries.sort(key=lambda item: (_CONFIDENCE_ORDER[item[0]], item[1].cas))
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    summary = SheetSummary(rows=len(entries))
+    summary = SheetSummary(rows=len(entries), collisions=len(find_name_collisions(session)))
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         # Quote every field: spreadsheet import dialogs guess the separator, and an
         # unquoted space inside a name ("phenyl cyanide") is enough to split a row.

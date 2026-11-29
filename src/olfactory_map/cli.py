@@ -40,7 +40,12 @@ from .services.vocabulary import (
     seed_vocabulary,
     suggest_gap_concepts,
 )
-from .services.zh_names import import_review_sheet, read_review_sheet, write_zh_name_sheet
+from .services.zh_names import (
+    find_name_collisions,
+    import_review_sheet,
+    read_review_sheet,
+    write_zh_name_sheet,
+)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -415,6 +420,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.command == "zh-names":
             sheet = write_zh_name_sheet(session, args.out)
             print(f"wrote {args.out}: {sheet.describe()}")
+            collisions = find_name_collisions(session)
+            for name, entries in sorted(collisions.items())[:10]:
+                joined = ", ".join(f"{cas} ({formula})" for cas, formula in entries)
+                print(f"  collision: {name} -> {joined}")
             print("proofread the suggested_zh column; nothing is applied automatically")
         elif args.command == "zh-names-import":
             reviewed = import_review_sheet(

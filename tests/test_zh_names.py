@@ -10,6 +10,7 @@ from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.zh_names import (
     ESTABLISHED_ORIGIN,
     RULE_ORIGIN,
+    find_name_collisions,
     import_review_sheet,
     propose_zh_name,
     read_review_sheet,
@@ -154,6 +155,51 @@ def test_a_more_specific_iupac_name_wins_over_a_vague_english_one() -> None:
     assert proposal is not None
     assert proposal.zh == "2,3-二乙基-5-甲基吡嗪"
     assert "定位号" in proposal.note
+
+
+def test_one_chinese_name_for_two_molecules_is_reported(session) -> None:
+    """A name shared by two structures is a duplicate or a translation mistake."""
+    session.add_all(
+        [
+            Molecule(cas="103-37-7", preferred_name="benzyl butanoate", formula="C11H14O2"),
+            Molecule(cas="120-51-4", preferred_name="benzyl butanoate", formula="C14H12O2"),
+        ]
+    )
+    session.flush()
+
+    collisions = find_name_collisions(session)
+
+    assert list(collisions) == ["丁酸苄酯"]
+    assert {cas for cas, _ in collisions["丁酸苄酯"]} == {"103-37-7", "120-51-4"}
+
+
+def test_two_different_esters_do_not_collide(session) -> None:
+    """Benzyl butanoate is 丁酸苄酯; benzyl benzoate is 苯甲酸苄酯 -- different molecules."""
+    session.add_all(
+        [
+            Molecule(cas="103-37-7", preferred_name="benzyl butanoate", formula="C11H14O2"),
+            Molecule(cas="120-51-4", preferred_name="benzyl benzoate", formula="C14H12O2"),
+        ]
+    )
+    session.flush()
+
+    assert find_name_collisions(session) == {}
+    assert propose_zh_name("benzyl butanoate").zh == "丁酸苄酯"
+    assert propose_zh_name("benzyl benzoate").zh == "苯甲酸苄酯"
+
+
+def test_the_sheet_reports_collisions(session, tmp_path) -> None:
+    session.add_all(
+        [
+            Molecule(cas="103-37-7", preferred_name="benzyl butanoate"),
+            Molecule(cas="120-51-4", preferred_name="benzyl butanoate"),
+        ]
+    )
+    session.flush()
+
+    summary = write_zh_name_sheet(session, tmp_path / "sheet.csv")
+
+    assert summary.collisions == 1
 
 
 def test_the_sheet_quotes_fields_that_contain_spaces_or_commas(session, tmp_path) -> None:

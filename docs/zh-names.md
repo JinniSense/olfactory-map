@@ -55,7 +55,16 @@
 - **位置异构体**：`2-hexenol` / `3-hexenol`、`2,5-dimethylpyrazine` / `2,6-dimethylpyrazine` 这类只差一个数字的，别串行；
 - **立体标记**：`(E)` → 反式、`(Z)` → 顺式、`(+)/(−)` 原样保留、`(R)/(S)` 原样保留；
 - **同音异义**：`humus`（腐殖土）与 `hummus`（鹰嘴豆泥）是 `vocab-suggest --duplicates` 报出来的真实案例，分子名里同样要防；
+- **酯的酸醇方向**：中文酯名是「某酸某酯」，酸在前、醇在后，跟英文顺序相反。`benzyl butanoate` → 丁酸苄酯（丁酸 + 苄醇），而 `benzyl benzoate` → 苯甲酸苄酯（苯甲酸 + 苄醇）——**两者是不同分子**（C11H14O2 / C14H12O2），不是同一物质的两种叫法。`苯甲酸`（benzoic acid）与 `苄基`（benzyl）都带「苯」，最容易混；
 - **俗名与系统名的取舍**：例如 `α-ionone` 通用名是 α-紫罗兰酮，系统名是 4-(2,6,6-三甲基-2-环己烯-1-基)-3-丁烯-2-酮。本表一律给通用名；如果你希望两者都存，告诉我，我加一列。
+
+`zh-names` 会额外检查**一个中文名是否落在两个分子上**并打印 `collisions=`：
+
+```text
+wrote docs\zh-names.csv: rows=860 suggested=455 high=148 medium=145 low=162 blank=405 collisions=0
+```
+
+碰撞不是错误结论而是待判：要么是两个 CAS 其实是同一物质（但 InChIKey 不同，`merge` 永远发现不了），要么是译名错了。目前为 0。
 
 ## 上一轮外部复核的核查结果
 
