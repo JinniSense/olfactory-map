@@ -197,6 +197,27 @@ ESTABLISHED: dict[str, str] = {
     "valencene": "巴伦西亚橘烯",
     "cubenol": "古巴醇",
     "patchoulol": "广藿香醇",
+    # Terpenes named on zh.wikipedia's chemical-formula index pages (C15H24,
+    # C15H26O, C10H16, C10H18O), where each name is tied to a CAS that matches the
+    # rows in this index. Names that page does not carry stay unlisted on purpose.
+    "cubebene": "荜澄茄油烯",
+    "copaene": "古巴烯",
+    "gurjunene": "古芸烯",
+    "selinene": "芹子烯",
+    "guaiene": "愈创木烯",
+    "cadinol": "杜松醇",
+    "zingiberene": "姜烯",
+    "bergamotene": "香柑油烯",
+    "curcumene": "姜黄烯",
+    "carene": "蒈烯",
+    "3-carene": "3-蒈烯",
+    "thujene": "崖柏烯",
+    "sabinene": "香桧烯",
+    "sabinene hydrate": "水合香桧烯",
+    "cyclocitral": "环柠檬醛",
+    "fenchyl alcohol": "葑醇",
+    "carveol": "香芹醇",
+    "terpineol": "松油醇",
     # sulfur, nitrogen, and the classic "off" notes
     "dimethyl sulfide": "二甲基硫醚",
     "dimethyl disulfide": "二甲基二硫醚",
@@ -246,6 +267,10 @@ _SELF_LOCATED = frozenset({"anisaldehyde", "anisyl alcohol", "anethole"})
 ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     # zh.wikipedia (茴香醛) and ChemicalBook both list these beside the trade name.
     "anisaldehyde": ("大茴香醛", "对甲氧基苯甲醛", "4-甲氧基苯甲醛"),
+    # The C15H24 index page carries two spellings for each of these.
+    "copaene": ("胡椒烯",),
+    "selinene": ("蛇床烯",),
+    "guaiene": ("愈创烯",),
 }
 
 _CHAINS = {
@@ -1036,11 +1061,10 @@ def _known_aliases(cas: str, preferred_name: str | None, proposal: ZhNameProposa
         return "、".join(settled) if proposal.zh == _CAS_NAMES.get(cas) else ""
     if not preferred_name:
         return ""
-    descriptors, base = split_stereo(preferred_name)
-    if [item for item in descriptors if item != "对-"]:
-        return ""
+    _descriptors, base = split_stereo(preferred_name)
     names = ESTABLISHED_ALIASES.get(base.lower(), ())
-    if not names or proposal.zh != ESTABLISHED.get(base.lower()):
+    established = ESTABLISHED.get(base.lower(), "\0")
+    if not names or not proposal.zh.endswith(established):
         return ""
     return "、".join(names)
 

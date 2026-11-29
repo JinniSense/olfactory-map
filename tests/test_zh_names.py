@@ -34,6 +34,33 @@ def test_a_meta_isomer_does_not_borrow_the_para_trade_name() -> None:
     assert proposal is None or proposal.zh != "茴香醛"
 
 
+def test_a_terpene_family_takes_its_greek_prefix() -> None:
+    """zh.wikipedia's C15H24 index ties each name to a CAS; the prefix rides along."""
+    assert propose_zh_name("α-copaene").zh == "α-古巴烯"
+    assert propose_zh_name("β-selinene").zh == "β-芹子烯"
+    assert propose_zh_name("δ-3-carene").zh == "δ-3-蒈烯"
+    assert propose_zh_name("(E)-α-bergamotene").zh == "反式-α-香柑油烯"
+
+
+def test_a_terpene_row_offers_the_second_spelling_as_alias(session, tmp_path) -> None:
+    session.add(
+        Molecule(
+            cas="3856-25-5",
+            preferred_name="α-copaene",
+            iupac_name="(1R,2S,6S,7S,8S)-1,3-dimethyl-8-propan-2-yltricyclo[4.4.0.02,7]dec-3-ene",
+            formula="C15H24",
+        )
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text(encoding="utf-8-sig")))))
+
+    assert row["suggested_zh"] == "α-古巴烯"
+    assert row["alias_zh"] == "胡椒烯"
+
+
 def test_an_epi_prefix_keeps_its_locant() -> None:
     """10-epi-γ-eudesmol is 10-表-γ-桉叶醇, not a lost "epi" or a bare γ-桉叶醇."""
     assert propose_zh_name("10-epi-γ-eudesmol").zh == "10-表-γ-桉叶醇"
