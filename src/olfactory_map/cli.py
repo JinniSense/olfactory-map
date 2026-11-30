@@ -507,8 +507,8 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(
                 f"{prefix}rows={reviewed.rows} imported={reviewed.imported} "
                 f"updated={reviewed.updated} unchanged={reviewed.unchanged} "
-                f"blank={reviewed.blank} unknown_cas={reviewed.unknown_cas} "
-                f"duplicates={reviewed.duplicates}"
+                f"blank={reviewed.blank} aliases={reviewed.aliases_added} "
+                f"unknown_cas={reviewed.unknown_cas} duplicates={reviewed.duplicates}"
             )
         elif args.command == "zh-names-merge":
             merged = merge_reviewed_sheet(args.file, args.baseline, args.reviewed)

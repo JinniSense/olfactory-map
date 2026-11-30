@@ -543,9 +543,9 @@ tests/            单元测试与 fixture 导出样例
 - [x] 中文名落地：`zh-names-import` 写入 `molecule_names`（不覆盖上游英文名，中文可检索，详情页并排显示）
 - [x] 一名多称：同一 CAS 可存多个中文名，同语言仅一个是 `preferred`（页面/API 用它，其余作别名照样能搜到）
 - [x] 结构式：按库内 SMILES 用 RDKit 本地绘制（846/860），详情页内嵌、API 出 SVG；不搬用 ChemicalBook／维基的图片，避免再发布他人作品
-- [ ] 中文别名：以 ChemicalBook 的「中文别名」为线索逐条双源核对后写入 `alias_zh`
+- [x] 中文别名：以 ChemicalBook／盖德／化源网的中文别名为线索逐条核对后写入 `alias_zh`（已入 35 条）
 - [ ] 实物照片：暂不做，详情页只给维基共享资源的外链（嵌入需随图附作者与许可）
-- [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入（已核 35 行，记在 `docs/zh-names-reviewed.csv`，重新生成不会丢）
+- [x] 中文名校对与导入：860 行全部过目，504 条中文名已写入 `molecule_names`（含 35 条别名），`未核` 归零；校对结果记在 `docs/zh-names-reviewed.csv`，重新生成不会丢
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线
