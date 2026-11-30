@@ -67,6 +67,18 @@ def _keep_returned_sheet(path: Path) -> Path | None:
     return backup
 
 
+def _write_target(path: Path, *, force: bool) -> Path:
+    """Never overwrite a sheet the reviewer may still be editing.
+
+    Regenerating straight into docs/zh-names.csv destroyed proofreading twice; the
+    rule now is that an existing sheet is only replaced on request, and otherwise
+    the fresh copy lands beside it with a name that says so.
+    """
+    if force or not path.exists():
+        return path
+    return path.with_name(f"{path.stem}.generated{path.suffix}")
+
+
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="olfactory-map",
@@ -159,6 +171,11 @@ def _build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("docs/zh-names-reviewed.csv"),
         help="cells a reviewer already settled; they win over the proposals (skipped if absent)",
+    )
+    zh_names.add_argument(
+        "--force",
+        action="store_true",
+        help="overwrite an existing sheet (default: write <name>.generated.csv instead)",
     )
 
     zh_import = sub.add_parser(
@@ -469,11 +486,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.duplicates:
                 print(_format_near_duplicates(find_near_duplicate_terms(session), limit=args.limit))
         elif args.command == "zh-names":
-            kept = _keep_returned_sheet(args.out)
-            sheet = write_zh_name_sheet(session, args.out, reviewed=args.reviewed)
+            target = _write_target(args.out, force=args.force)
+            if target != args.out:
+                print(f"{args.out} already exists; writing a fresh copy beside it instead")
+            kept = _keep_returned_sheet(target)
+            sheet = write_zh_name_sheet(session, target, reviewed=args.reviewed)
             if kept is not None:
                 print(f"kept the previous copy at {kept}")
-            print(f"wrote {args.out}: {sheet.describe()}")
+            print(f"wrote {target}: {sheet.describe()}")
             collisions = find_name_collisions(session)
             for name, entries in sorted(collisions.items())[:10]:
                 joined = ", ".join(f"{cas} ({formula})" for cas, formula in entries)

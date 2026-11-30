@@ -154,6 +154,8 @@ wrote docs\zh-names.csv: rows=860 suggested=504 high=188 medium=151 low=165 blan
 - `zh-names` 生成时会先读它，**你定的值优先**，空格子代表「这行还没核」、仍用程序建议；
 - 它是普通 CSV，在 git 里有历史，随时能看出哪天加了哪一条。
 
+**生成不会覆盖你手上的表**：`docs/zh-names.csv` 存在时，`zh-names` 只写一份 `docs/zh-names.generated.csv`，并打印提示；确实要覆盖得显式加 `--force`。覆盖前还会把旧表复制成 `docs/zh-names-returned.csv`。
+
 怎么用：
 
 1. 你继续在 `docs/zh-names.csv` 上改（这是你手上那张大表）；
