@@ -430,6 +430,45 @@ def test_a_rule_name_still_gets_its_trade_spelling_as_an_alias() -> None:
     assert _known_aliases("3681-71-8", "hexenyl acetate", proposal) == "乙酸叶醇酯、乙酸-3-己烯酯"
 
 
+def test_a_substituted_chain_keeps_every_locant() -> None:
+    """The fragment table used to drop them (甲基丁酮 for 3-methylbutan-2-one)."""
+    assert propose_zh_name("citronellal", "3,7-dimethyloct-6-enal").zh == "香茅醛"
+    assert propose_zh_name("x", "3,7-dimethyloctan-1-ol").zh == "3,7-二甲基-1-辛醇"
+    assert propose_zh_name("x", "4-methylpent-3-en-2-one").zh == "4-甲基-3-戊烯-2-酮"
+    assert propose_zh_name("x", "3-methylbutan-2-one").zh == "3-甲基-2-丁酮"
+    # A bare parent needs no separator; a locanted one does (3,7-二甲基-6-辛烯醛).
+    assert propose_zh_name("x", "2-methylundecanal").zh == "2-甲基十一醛"
+    assert propose_zh_name("x", "6,10,14-trimethylpentadecan-2-one").zh == "6,10,14-三甲基-2-十五酮"
+    assert propose_zh_name("x", "oct-1-ene").zh == "1-辛烯"
+    assert propose_zh_name("x", "decanedioic acid").zh == "癸二酸"
+    # Multi-character numerals need 碳, or 十一二烯 reads as "eleven diene".
+    assert propose_zh_name("x", "(5E)-6,10-dimethylundeca-5,9-dien-2-one").zh == (
+        "(5E)-6,10-二甲基-5,9-十一碳二烯-2-酮"
+    )
+    # A ring parent is still out of reach.
+    assert propose_zh_name("x", "1-methylcyclohexene") is None
+
+
+def test_an_ester_named_from_the_acid_side() -> None:
+    """IUPAC writes ethyl (E)-oct-2-enoate; Chinese again says the acid first."""
+    assert propose_zh_name("x", "ethyl (E)-oct-2-enoate").zh == "反式-2-辛烯酸乙酯"
+    assert propose_zh_name("x", "methyl (2E)-3,7-dimethylocta-2,6-dienoate").zh == (
+        "反式-3,7-二甲基-2,6-辛二烯酸甲酯"
+    )
+    # A stereocentre on the acid is refused rather than silently dropped.
+    assert propose_zh_name("x", "ethyl (2S)-2-methylbutanoate") is None
+
+
+def test_aromatic_and_terpene_radicals_keep_their_trade_names() -> None:
+    """苯乙 alone means the 2-isomer, so the 1-isomer has to keep its locant."""
+    assert propose_zh_name("x", "2-phenylethyl acetate").zh == "乙酸苯乙酯"
+    assert propose_zh_name("x", "1-phenylethyl acetate").zh == "乙酸-1-苯乙酯"
+    assert propose_zh_name("x", "benzyl propanoate").zh == "丙酸苄酯"
+    assert propose_zh_name("carvyl acetate").zh == "乙酸香芹酯"
+    assert propose_zh_name("isopulegyl acetate").zh == "乙酸异蒲勒酯"
+    assert propose_zh_name("x", "3-sulfanylhexyl acetate").zh == "乙酸-3-巯基己酯"
+
+
 def test_rings_are_read_from_known_pieces() -> None:
     proposal = propose_zh_name("2,5-dimethyl-3-ethylpyrazine")
 

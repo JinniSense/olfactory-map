@@ -42,6 +42,7 @@ ESTABLISHED: dict[str, str] = {
     "nerol": "橙花醇",
     "linalool": "芳樟醇",
     "citronellol": "香茅醇",
+    "citronellal": "香茅醛",
     "nerolidol": "橙花叔醇",
     "farnesol": "金合欢醇",
     "α-terpineol": "α-松油醇",
@@ -139,6 +140,11 @@ ESTABLISHED: dict[str, str] = {
     "raspberry ketone": "覆盆子酮",
     "diacetyl": "双乙酰",
     "2,3-butanedione": "双乙酰",
+    "mesityl oxide": "异丙叉丙酮",
+    "cyclohexanone": "环己酮",
+    "safranal": "藏红花醛",
+    "cuminaldehyde": "枯茗醛",
+    "vanillic acid": "香草酸",
     "furaneol": "呋喃酮",
     "maltol": "麦芽酚",
     "ethyl maltol": "乙基麦芽酚",
@@ -292,6 +298,13 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "geranyl isovalerate": ("异戊酸香叶酯",),
     "linalyl isovalerate": ("异戊酸芳樟酯",),
     "citronellyl isobutyrate": ("异丁酸香茅酯",),
+    # The systematic spelling of a retained trade name, kept so a search for either
+    # form finds the row.
+    "citronellal": ("3,7-二甲基-6-辛烯醛",),
+    "mesityl oxide": ("4-甲基-3-戊烯-2-酮", "甲基异丙烯基酮"),
+    "cuminaldehyde": ("对异丙基苯甲醛", "枯醛"),
+    "safranal": ("2,6,6-三甲基环己-1,3-二烯-1-甲醛",),
+    "vanillic acid": ("4-羟基-3-甲氧基苯甲酸",),
 }
 
 # Where each name was actually checked. Keys are the English name exactly as the row
@@ -345,6 +358,14 @@ PROVENANCE: dict[str, str] = {
     "cadinene": "维基",
     "fenchyl alcohol": "维基",
     "terpineol": "维基",
+    # zh.wikipedia has a page (or a redirect) for each of these trade names.
+    "citronellal": "维基",
+    "cyclohexanone": "维基",
+    "cuminaldehyde": "维基",
+    "safranal": "维基",
+    "mesityl oxide": "维基",
+    # 香草酸 follows 香草醛 by the same 醛/酸 pair, so it is composed, not quoted.
+    "vanillic acid": "构造",
 }
 DEFAULT_PROVENANCE = "未核"
 
@@ -554,6 +575,14 @@ _FRAGMENTS: tuple[tuple[str, str], ...] = tuple(
             # the trade-ester rule handles by dropping the trailing 基.
             "isobornyl": "异龙脑基",
             "bornyl": "龙脑基",
+            # Terpene alcohols whose Chinese names the fragrance trade fixed long ago.
+            "dihydrocarvyl": "二氢香芹基",
+            "carvyl": "香芹基",
+            "isopulegyl": "异蒲勒基",
+            "dihydroterpinyl": "二氢松油基",
+            "terpinyl": "松油基",
+            "menthyl": "薄荷基",
+            "phenethyl": "苯乙基",
             "methoxy": "甲氧基",
             "ethoxy": "乙氧基",
             "hydroxy": "羟基",
@@ -801,7 +830,120 @@ def _render_rule(name: str, stereo: str) -> str | None:
         alkyl = _translate_fragments(f"{trade.group('alkyl')}yl")
         if acid and alkyl:
             return f"{acid}{stereo}{alkyl.removesuffix('基')}酯"
+    chain = _render_chain_name(name)
+    if chain:
+        return f"{stereo}{chain}"
     return None
+
+
+# Substituted open chains: 3,7-dimethyloct-6-enal is 3,7-二甲基-6-辛烯醛. The
+# locants stay in front of the part they modify, which is how the flavour trade
+# writes these (2-己烯醛), and every piece has to be a word this table knows.
+_CHAIN_SUBSTITUENTS = {
+    "methylidene": "亚甲基",
+    "isopropyl": "异丙基",
+    "tert-butyl": "叔丁基",
+    "sec-butyl": "仲丁基",
+    "methyl": "甲基",
+    "ethyl": "乙基",
+    "propyl": "丙基",
+    "butyl": "丁基",
+    "pentyl": "戊基",
+    "hexyl": "己基",
+    "methoxy": "甲氧基",
+    "ethoxy": "乙氧基",
+    "hydroxy": "羟基",
+    "sulfanyl": "巯基",
+    "amino": "氨基",
+    "oxo": "氧代",
+    "ethenyl": "乙烯基",
+}
+_SUB_PREFIX = re.compile(
+    r"^(?P<locs>\d+(?:,\d+)*)-(?P<mult>di|tri|tetra)?(?P<sub>"
+    + "|".join(sorted(_CHAIN_SUBSTITUENTS, key=len, reverse=True))
+    + r")-?"
+)
+_SUB_MULTIPLIER = {None: 1, "di": 2, "tri": 3, "tetra": 4}
+_SUB_MULTIPLIER_ZH = {None: "", "di": "二", "tri": "三", "tetra": "四"}
+_CHAIN_PARENT = re.compile(
+    r"^(?P<root>[a-z]+?)(?:an|a)?"
+    r"(?:-(?P<dlocs>\d+(?:,\d+)*)-(?P<unsat>dien|en|yn))?"
+    r"(?:-(?P<floc>\d+))?-?"
+    r"(?P<suffix>edioic acid|dioic acid|oic acid|one|ol|al|e)$"
+)
+_UNSAT_ZH = {"dien": "二烯", "en": "烯", "yn": "炔"}
+_SUFFIX_ZH = {
+    "edioic acid": "二酸",
+    "dioic acid": "二酸",
+    "oic acid": "酸",
+    "one": "酮",
+    "ol": "醇",
+    "al": "醛",
+    "e": "",
+}
+
+
+def _render_chain_name(name: str) -> str | None:
+    """Read one substituted straight chain, or give up.
+
+    Only names that actually carry a substituent come through here; the
+    unsubstituted skeletons are already covered by ``_RULES``. Everything else --
+    rings, ethers, several functional groups -- is refused rather than guessed.
+    """
+    rest = name
+    pieces: list[str] = []
+    while True:
+        prefix = _SUB_PREFIX.match(rest)
+        if prefix is None:
+            break
+        locs = prefix.group("locs").split(",")
+        if len(locs) != _SUB_MULTIPLIER[prefix.group("mult")]:
+            return None
+        pieces.append(
+            f"{prefix.group('locs')}-"
+            f"{_SUB_MULTIPLIER_ZH[prefix.group('mult')]}{_CHAIN_SUBSTITUENTS[prefix.group('sub')]}"
+        )
+        rest = rest[prefix.end() :]
+    parent = _CHAIN_PARENT.match(rest)
+    if parent is None:
+        return None
+    root = _CHAINS.get(parent.group("root"))
+    if root is None:
+        return None
+    unsat = parent.group("unsat")
+    floc = parent.group("floc")
+    suffix = parent.group("suffix")
+    if not unsat and (suffix == "e" or len(parent.group("dlocs") or "")):
+        # A bare -e is an alkane, and a double-bond locant with no 烯 has nothing
+        # to hang on; neither is read here.
+        return None
+    if unsat:
+        # 十一碳二烯, not 十一二烯: a multi-character numeral needs 碳 to stay
+        # readable, the way 十一醛 becomes 十一碳烯醛 in the fuller names.
+        carbon = "碳" if len(root) > 1 else ""
+        pieces.append(f"{parent.group('dlocs')}-{root}{carbon}{_UNSAT_ZH[unsat]}")
+        if floc:
+            pieces.append(f"{floc}-{_SUFFIX_ZH[suffix]}")
+            return _join_chain(pieces)
+    elif floc and suffix in {"ol", "one"}:
+        # 1-辛醇 puts the -ol locant before the parent; the alkene spelling keeps
+        # it after (3-己烯-1-醇), which is what the sheet already uses.
+        pieces.append(f"{floc}-{root}")
+    elif floc:
+        return None
+    else:
+        pieces.append(root)
+    return _join_chain(pieces) + _SUFFIX_ZH[suffix]
+
+
+def _join_chain(pieces: list[str]) -> str:
+    """A bare parent takes the substituents directly (3,5,5-三甲基己醛);
+    a locanted one needs the separator (3,7-二甲基-6-辛烯醛)."""
+    if len(pieces) == 1:
+        return pieces[0]
+    head = "-".join(pieces[:-1])
+    tail = pieces[-1]
+    return f"{head}-{tail}" if tail[:1].isdigit() else f"{head}{tail}"
 
 
 _ESTER_NAME = re.compile(r"^(?:\[(?P<wrapped>.+?)\]|(?P<plain>[a-z0-9,-]+)) (?P<acid>[a-z0-9,-]+)$")
@@ -834,6 +976,12 @@ def _acid_chinese(word: str) -> str | None:
         base = _acid_chinese(substituted.group("acid"))
         if base:
             return f"{substituted.group('loc')}-{_SUBSTITUENTS[substituted.group('sub')]}{base}"
+    # 3,7-dimethylocta-2,6-dienoate is the dimethyl ester of 3,7-dimethylocta-2,6-
+    # dienoic acid, so the same composer reads it once the ending is spelled out.
+    if word.endswith("oate"):
+        composed = _render_chain_name(f"{word[:-4]}oic acid")
+        if composed:
+            return composed
     return None
 
 
@@ -850,6 +998,19 @@ _RETAINED_RADICALS = {
     "propan-2-yl": "异丙",
     "prop-2-enyl": "烯丙",
     "prop-2-en-1-yl": "烯丙",
+    # Aromatic radicals keep the locant the trade name leaves out: 苯乙 alone means
+    # the 2-isomer, so the 1-isomer has to say 1-苯乙.
+    "benzyl": "苄",
+    "2-phenylethyl": "苯乙",
+    "1-phenylethyl": "1-苯乙",
+    "3-phenylpropyl": "3-苯丙",
+    "(4-methoxyphenyl)methyl": "4-甲氧基苄",
+    "2-phenoxyethyl": "2-苯氧乙",
+    # 异戊酯 / 异丁酯 are the names the trade uses for the iso pair.
+    "3-methylbutyl": "异戊",
+    "2-methylpropyl": "异丁",
+    "2-methylbutyl": "2-甲基丁",
+    "3-methylbut-2-enyl": "异戊烯",
 }
 
 
@@ -863,6 +1024,15 @@ def _alcohol_chinese(word: str) -> str | None:
     branched = _ALKAN_LYL.match(word)
     if branched is not None and branched.group("root") in _CHAINS:
         return f"{branched.group('loc')}-{_CHAINS[branched.group('root')]}"
+    # One substituent on a plain chain: 3-sulfanylhexyl is 3-巯基己, so
+    # 3-mercaptohexyl acetate reads 乙酸-3-巯基己酯.
+    substituted = re.match(r"^(?P<loc>\d+)-(?P<rest>[a-z]+)yl$", word)
+    if substituted is not None:
+        rest = substituted.group("rest")
+        for sub, zh in _SUBSTITUENTS.items():
+            root = rest[len(sub) :]
+            if rest.startswith(sub) and root in _CHAINS:
+                return f"{substituted.group('loc')}-{zh}{_CHAINS[root]}"
     if word.endswith("yl") and word[:-2] in _CHAINS:
         return _CHAINS[word[:-2]]
     return None
@@ -879,7 +1049,7 @@ def _render_ester(name: str, stereo: str) -> str | None:
     """
     match = _ESTER_NAME.match(name)
     if match is None:
-        return None
+        return _render_alkyl_ester(name, stereo)
     acid = _acid_chinese(match.group("acid"))
     if not acid:
         return None
@@ -903,6 +1073,45 @@ def _render_ester(name: str, stereo: str) -> str | None:
     # 乙酸-3-辛酯: a locant needs a separator, a plain radical does not (乙酸己酯).
     separator = "-" if alcohol[:1].isdigit() else ""
     return f"{acid}{stereo}{stereo_zh}{separator}{alcohol}酯"
+
+
+# "methyl 3,7-dimethylocta-2,6-dienoate" names the ester from the acid side, the
+# same way an IUPAC name does. Only the six simple alkyl groups are read here, and
+# a stereocentre on the acid (2S) is refused rather than silently dropped.
+_ALKYL_ESTER = re.compile(
+    r"^(?P<alkyl>methyl|ethyl|propyl|isopropyl|butyl|pentyl|hexyl) (?P<acid>\S+)$"
+)
+_ALKYL_ESTER_ZH = {
+    "methyl": "甲",
+    "ethyl": "乙",
+    "propyl": "丙",
+    "isopropyl": "异丙",
+    "butyl": "丁",
+    "pentyl": "戊",
+    "hexyl": "己",
+}
+
+
+def _render_alkyl_ester(name: str, stereo: str) -> str | None:
+    match = _ALKYL_ESTER.match(name)
+    if match is None:
+        return None
+    acid_word = match.group("acid")
+    lead = ""
+    descriptor = re.match(
+        r"^\((?P<designators>[0-9ez,]+)\)-(?P<rest>.+)$", acid_word, re.IGNORECASE
+    )
+    if descriptor is not None:
+        tokens = descriptor.group("designators").upper().split(",")
+        if len(tokens) != 1 or tokens[0][-1] not in {"E", "Z"}:
+            return None
+        lead = "反式" if tokens[0][-1] == "E" else "顺式"
+        acid_word = descriptor.group("rest")
+    acid = _acid_chinese(acid_word)
+    if not acid:
+        return None
+    prefix = f"{lead}-" if lead else ""
+    return f"{prefix}{acid}{stereo}{_ALKYL_ESTER_ZH[match.group('alkyl')]}酯"
 
 
 def _tidy(text: str) -> str:
