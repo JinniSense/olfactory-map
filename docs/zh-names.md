@@ -114,6 +114,16 @@
 
 选定一族后就**全族一致**：`farnesol` 用金合欢醇，`farnesene` 就不能写「法尼烯」，否则同一词根在表里出现两种译法，检索与校对都会乱。
 
+**例外：审校者按 ChemicalBook 原文定名时，以审校结论为准**。有几行保留了 ChemicalBook 的写法，与本表通行的「某酸某酯」语序不同，这是审校时的决定，不是生成器跑偏：
+
+| CAS | 本表采用 | 同族通行写法 | 说明 |
+| --- | --- | --- | --- |
+| 10402-47-8 `geranyl valerate` | 香叶基戊酸酯 | 戊酸香叶酯 | ChemicalBook 直译 `geranyl valerate`；PubChem 标题同为 Geranyl valerate |
+| 10471-96-2 `linalyl valerate` | 1,5-二甲基-1-乙烯基己-4-烯基戊酸酯 | 戊酸芳樟酯 | 取自 ChemicalBook 的中文名，对应英文旧式命名 `1,5-dimethyl-1-vinylhex-4-enyl valerate`（PubChem CID 112045 的同义词）；本表的 `iupac_name` 是 `3,7-dimethylocta-1,6-dien-3-yl pentanoate`，两者是同一结构 |
+| 10321-71-8 `(Z)-4-methylpent-2-enoic acid` | 4-甲基-2-戊烯酸 | 顺式-4-甲基-2-戊烯酸 | ChemicalBook 的中文名不带构型；PubChem 的 IUPAC 明确为 `(Z)` |
+
+判据是「形态学上的同一分子」，所以这些行不影响 `InChIKey` 去重，也不影响检索——两种写法都只是同一分子的不同称法。若日后要统一语序，改 `zh-names-reviewed.csv` 里对应的格子即可，生成器不会自己改回去。
+
 **已经自带位置的名字，不要再加「对-」**。`茴香醛`、`大茴香醛`、`茴香脑` 本身就指对位结构（4-甲氧基苯甲醛），所以 `p-anisaldehyde` 就是「茴香醛」：写成「对-大茴香醛」「对-茴香醛」都是没有来源的生造词（早先版本正是这样产生的，已修正）。反过来，`m-anisaldehyde`（间位异构体）不能借用这个名字，规则会拒绝——宁可留空。
 
 **上游名是族名时，以 CAS 说的为准，并把族名留作别名**。`eudesmol` 涵盖 α/β/γ 及其表异构体，但 `123123-38-6` 经 PubChem 核实是 (−)-7-epi-α-eudesmol，所以本表写「7-表-α-桉叶醇」，`桉叶醇` 进 `alias_zh`，`note` 列记下上游名与 CAS 的落差。这类判定按 CAS 逐条列在代码里（`_CAS_NAMES`），不做通用猜测。
