@@ -234,9 +234,11 @@ ESTABLISHED: dict[str, str] = {
     "3-methylindole": "粪臭素",
     "geosmin": "土臭素",
     "2-methylisoborneol": "2-甲基异莰醇",
-    "cineole": "桉叶油素",
-    "1,8-cineole": "1,8-桉叶油素",
-    "eucalyptol": "桉叶油素",
+    # zh.wikipedia titles 1,8-cineole 桉叶油醇; the trade spelling 桉叶油素 and the
+    # page's own 1,8-桉树脑 ride along as aliases (see ESTABLISHED_ALIASES).
+    "cineole": "桉叶油醇",
+    "1,8-cineole": "桉叶油醇",
+    "eucalyptol": "桉叶油醇",
     "rose oxide": "玫瑰醚",
     "linalool oxide": "芳樟醇氧化物",
     # acids
@@ -278,6 +280,9 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "guaiene": ("愈创烯",),
     # 紫罗兰酮 is the formal spelling; these are the other two in circulation.
     "ionone": ("紫罗酮", "香堇酮"),
+    "cineole": ("桉叶油素", "1,8-桉树脑"),
+    "1,8-cineole": ("桉叶油素", "1,8-桉树脑"),
+    "eucalyptol": ("桉叶油素", "1,8-桉树脑"),
 }
 
 # Where each name was actually checked. Keys are the English name exactly as the row
@@ -1015,7 +1020,8 @@ def read_review_sheet_text(text: str) -> list[dict[str, str]]:
     ]
 
 
-_ALIAS_SPLIT = re.compile(r"[;；、,，/|]+")
+# A comma inside a number is part of the name (1,8-桉树脑), not a separator.
+_ALIAS_SPLIT = re.compile(r"[;；、，/|]+|(?<!\d),(?!\d)")
 
 
 def _split_aliases(value: str | None) -> list[str]:
@@ -1300,7 +1306,7 @@ def read_reviewed_cells(path: Path) -> dict[str, dict[str, str]]:
 def _merge_aliases(*groups: str) -> str:
     names: list[str] = []
     for group in groups:
-        names.extend(part.strip() for part in re.split(r"[;；、,，/|]+", group) if part.strip())
+        names.extend(part.strip() for part in _ALIAS_SPLIT.split(group) if part.strip())
     return "、".join(dict.fromkeys(names))
 
 

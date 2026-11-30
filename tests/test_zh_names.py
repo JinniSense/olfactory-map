@@ -10,6 +10,7 @@ from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.zh_names import (
     ESTABLISHED_ORIGIN,
     RULE_ORIGIN,
+    _split_aliases,
     find_name_collisions,
     import_review_sheet,
     merge_reviewed_sheet,
@@ -234,6 +235,12 @@ def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
     )
     # The plain trade name still applies where the structure is the 1-isomer.
     assert propose_zh_name("octyl acetate", "octyl acetate", cas="112-14-1").zh == "乙酸辛酯"
+
+
+def test_a_comma_inside_a_number_does_not_split_an_alias() -> None:
+    """1,8-桉树脑 is one name; the comma is a locant separator, not a delimiter."""
+    assert _split_aliases("桉叶油素、1,8-桉树脑") == ["桉叶油素", "1,8-桉树脑"]
+    assert _split_aliases("甲,乙；丙") == ["甲", "乙", "丙"]
 
 
 def test_a_hydrate_keeps_the_word_hydrate() -> None:
