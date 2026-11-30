@@ -243,6 +243,15 @@ def test_a_comma_inside_a_number_does_not_split_an_alias() -> None:
     assert _split_aliases("甲,乙；丙") == ["甲", "乙", "丙"]
 
 
+def test_an_ester_is_acid_then_alcohol_never_the_english_order() -> None:
+    """English says alcohol first; Chinese says acid first."""
+    assert propose_zh_name("isopropyl hexanoate").zh == "己酸异丙酯"
+    assert propose_zh_name("hexyl methylbutyrate", "hexyl 2-methylbutanoate").zh == "2-甲基丁酸己酯"
+    assert propose_zh_name("x", "octan-3-yl acetate").zh == "乙酸-3-辛酯"
+    # Double esters and ringed alcohols are out of reach and stay unnamed.
+    assert propose_zh_name("diethyl malonate", "diethyl propanedioate") is None
+
+
 def test_a_lactone_is_named_for_its_total_chain_not_its_substituent() -> None:
     """5-butyloxolan-2-one is the γ-lactone of the 8-carbon acid, so γ-辛内酯."""
     assert propose_zh_name("γ-octalactone", "5-butyloxolan-2-one").zh == "γ-辛内酯"

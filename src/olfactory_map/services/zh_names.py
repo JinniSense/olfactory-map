@@ -798,6 +798,77 @@ def _render_rule(name: str, stereo: str) -> str | None:
     return None
 
 
+_ESTER_NAME = re.compile(r"^(?P<alcohol>[a-z0-9,-]+) (?P<acid>[a-z0-9,-]+)$")
+_ALKAN_LYL = re.compile(r"^(?P<root>[a-z]+)an-(?P<loc>\d+)-yl$")
+_SUBSTITUTED_ACID = re.compile(
+    r"^(?P<loc>\d+)-(?P<sub>methyl|ethyl|propyl|hydroxy|methoxy|amino|sulfanyl|oxo)"
+    r"(?P<acid>[a-z]+oate)$"
+)
+_SUBSTITUENTS = {
+    "methyl": "甲基",
+    "ethyl": "乙基",
+    "propyl": "丙基",
+    "hydroxy": "羟基",
+    "methoxy": "甲氧基",
+    "amino": "氨基",
+    "sulfanyl": "巯基",
+    "oxo": "氧代",
+}
+
+
+def _acid_chinese(word: str) -> str | None:
+    known = _ESTER_ACIDS.get(word)
+    if known:
+        return known
+    chain = re.match(r"^(?P<root>[a-z]+)anoate$", word)
+    if chain is not None and chain.group("root") in _CHAINS:
+        return f"{_CHAINS[chain.group('root')]}酸"
+    substituted = _SUBSTITUTED_ACID.match(word)
+    if substituted is not None:
+        base = _acid_chinese(substituted.group("acid"))
+        if base:
+            return f"{substituted.group('loc')}-{_SUBSTITUENTS[substituted.group('sub')]}{base}"
+    return None
+
+
+def _alcohol_chinese(word: str) -> str | None:
+    """The alkyl part of an ester name, already reduced to what precedes 酯."""
+    retained = {
+        "isopropyl": "异丙",
+        "isobutyl": "异丁",
+        "sec-butyl": "仲丁",
+        "tert-butyl": "叔丁",
+        "propan-2-yl": "异丙",
+    }
+    if word in retained:
+        return retained[word]
+    branched = _ALKAN_LYL.match(word)
+    if branched is not None and branched.group("root") in _CHAINS:
+        return f"{branched.group('loc')}-{_CHAINS[branched.group('root')]}"
+    if word.endswith("yl") and word[:-2] in _CHAINS:
+        return _CHAINS[word[:-2]]
+    return None
+
+
+def _render_ester(name: str, stereo: str) -> str | None:
+    """<alcohol> <acid> in English is <acid><alcohol>酯 in Chinese.
+
+    Only the parts we can read with certainty are taken: a plain or simply
+    branched alkyl chain on one side, a straight or methyl/ethyl/hydroxy-substituted
+    acid on the other. Anything bracketed or ringed stays unnamed.
+    """
+    match = _ESTER_NAME.match(name)
+    if match is None:
+        return None
+    acid = _acid_chinese(match.group("acid"))
+    alcohol = _alcohol_chinese(match.group("alcohol"))
+    if not acid or not alcohol:
+        return None
+    # 乙酸-3-辛酯: a locant needs a separator, a plain radical does not (乙酸己酯).
+    separator = "-" if alcohol[:1].isdigit() else ""
+    return f"{acid}{stereo}{separator}{alcohol}酯"
+
+
 def _tidy(text: str) -> str:
     """Chinese molecule names carry no spaces; the English source often does."""
     return re.sub(r"\s+", "", text)
@@ -812,6 +883,10 @@ _UNSATURATED = re.compile(r"(?:ene|eno|enyl|enol|enal|yne|yno)")
 # name being silently trusted.
 _NAME_CONFLICTS: dict[str, str] = {
     "112-61-8": "英文名多写 eno（分子式 C19H38O2 是饱和的十八酸甲酯），按 IUPAC 取名",
+    "112-17-4": (
+        "上游英文名写的是 decyl alcohol（癸醇），但该 CAS 的 IUPAC 是 decyl acetate；"
+        "按结构取名，并把它当作上游命名错误"
+    ),
     "2051-50-5": (
         "上游英文名 octyl（默认 1-位）与本 CAS 的 octan-2-yl 不一致：PubChem 记为 "
         "1-methylheptyl acetate / sec-octyl acetate，按结构取名；1-辛酯是 112-14-1。"
@@ -915,6 +990,10 @@ def _propose_from(name: str | None, *, established_only: bool = False) -> ZhName
     ruled = _render_rule(base, prefix + greek_prefix)
     if ruled:
         return ZhNameProposal(_tidy(ruled), RULE_ORIGIN, "medium")
+
+    ester = _render_ester(base, prefix + greek_prefix)
+    if ester:
+        return ZhNameProposal(_tidy(ester), RULE_ORIGIN, "medium")
 
     pieces = _translate_fragments(base)
     if pieces:
