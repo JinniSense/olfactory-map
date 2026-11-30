@@ -34,3 +34,4 @@ data/export/
 
 # Copies kept automatically before a review sheet is regenerated
 docs/*-returned.csv
+docs/*.generated.csv
