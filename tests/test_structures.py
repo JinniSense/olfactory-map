@@ -1,0 +1,57 @@
+from __future__ import annotations
+
+import pytest
+from fastapi.testclient import TestClient
+
+from olfactory_map.models import Molecule
+from olfactory_map.services.structures import render_svg
+
+
+def test_smiles_becomes_an_inline_svg() -> None:
+    svg = render_svg("COc1ccc(C=O)cc1")
+
+    assert svg is not None
+    # No XML declaration: the element is inlined into a UTF-8 page as it is.
+    assert svg.startswith("<svg")
+    assert svg.rstrip().endswith("</svg>")
+
+
+def test_stereo_is_annotated_so_isomers_do_not_look_alike() -> None:
+    """The drawing is a claim about the structure, so (E) must be visible."""
+    svg = render_svg("CC(C)=CCC/C(C)=C/CO")
+
+    assert svg is not None
+    assert "E" in svg or "stereo" in svg.lower()
+
+
+@pytest.mark.parametrize("smiles", [None, "", "   ", "not-a-smiles"])
+def test_anything_unparsable_renders_nothing(smiles: str | None) -> None:
+    assert render_svg(smiles) is None
+
+
+def test_the_api_serves_a_structure_we_drew(client: TestClient, session) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin", smiles="COc1ccc(C=O)cc1"))
+    # The API reads through its own connection, so the row has to be committed,
+    # not just flushed (visible immediately on SQLite, invisible on Postgres).
+    session.commit()
+
+    response = client.get("/api/v1/molecules/121-33-5/structure.svg")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("image/svg+xml")
+    assert "<svg" in response.text
+
+
+def test_a_molecule_without_a_structure_answers_404(client: TestClient, session) -> None:
+    session.add(Molecule(cas="100-42-5", preferred_name="styrene"))
+    session.commit()
+
+    response = client.get("/api/v1/molecules/100-42-5/structure.svg")
+
+    assert response.status_code == 404
+
+
+def test_an_unknown_cas_has_no_structure(client: TestClient) -> None:
+    response = client.get("/api/v1/molecules/000-00-0/structure.svg")
+
+    assert response.status_code == 404

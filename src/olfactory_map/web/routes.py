@@ -32,6 +32,7 @@ from ..services.search import (
     search_molecules,
 )
 from ..services.stats import collect_stats
+from ..services.structures import render_svg
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 STATIC_DIR = Path(__file__).parent / "static"
@@ -219,6 +220,7 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                 "formula": molecule.formula,
                 "molecular_weight": molecule.molecular_weight,
                 "smiles": molecule.smiles,
+                "structure_svg": render_svg(molecule.smiles),
                 "inchi_key": molecule.inchi_key,
                 "cas_aliases": sorted(alias.cas for alias in molecule.cas_aliases),
                 "external_refs": [

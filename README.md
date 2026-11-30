@@ -238,6 +238,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | --- | --- |
 | `GET /molecules?q=&descriptor=&concept=&category=&lang=&source=` | `q` 为自由文本（CAS／名称／InChIKey／分子式／SMILES／描述词），按相关度排序；`concept` 按概念、`category` 按整类；其余为精确筛选。返回分页摘要 |
 | `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases`；有中文名时带 `zh_name` |
+| `GET /molecules/{cas}/structure.svg` | 由库里存的 SMILES 现场绘制的结构式（RDKit），非第三方图片；无结构时 404 |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |
@@ -540,6 +541,9 @@ tests/            单元测试与 fixture 导出样例
 - [x] 中文名建议表：`zh-names` 生成 860 行待校稿，471 条有建议（162 通用名 / 309 规则推导），见 [docs/zh-names.md](docs/zh-names.md)
 - [x] 中文名落地：`zh-names-import` 写入 `molecule_names`（不覆盖上游英文名，中文可检索，详情页并排显示）
 - [x] 一名多称：同一 CAS 可存多个中文名，同语言仅一个是 `preferred`（页面/API 用它，其余作别名照样能搜到）
+- [x] 结构式：按库内 SMILES 用 RDKit 本地绘制（846/860），详情页内嵌、API 出 SVG；不搬用 ChemicalBook／维基的图片，避免再发布他人作品
+- [ ] 中文别名：以 ChemicalBook 的「中文别名」为线索逐条双源核对后写入 `alias_zh`
+- [ ] 实物照片：暂不做，详情页只给维基共享资源的外链（嵌入需随图附作者与许可）
 - [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）

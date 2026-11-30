@@ -183,6 +183,10 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 .zh-name { color: var(--muted); font-size: 0.72em; font-weight: 400; margin-left: 8px; }
 .head-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .iupac { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+/* Structure drawings are generated locally with RDKit, never copied from a
+   third-party site, so there is no image licence to carry. */
+.structure { margin-top: 10px; }
+.structure svg { max-width: 320px; height: auto; background: #fff; border: 1px solid var(--line-soft); border-radius: 6px; }
 details { margin-top: 10px; }
 summary { cursor: pointer; color: var(--muted); font-size: 13px; }
 summary:hover { color: var(--ink); }

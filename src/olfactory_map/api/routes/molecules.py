@@ -4,11 +4,12 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Response
 
 from ...models import Molecule, MoleculeDescriptor
 from ...services.cas import extract_cas
 from ...services.search import MoleculeFilter, find_molecule_by_cas, search_molecules
+from ...services.structures import render_svg
 from ..deps import SessionDep
 from ..schemas import (
     MoleculeDescriptorOut,
@@ -193,3 +194,25 @@ def get_molecule(cas: str, session: SessionDep) -> MoleculeDetailOut:
     if molecule is None:
         raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
     return _detail(molecule)
+
+
+@router.get(
+    "/{cas}/structure.svg",
+    response_class=Response,
+    summary="Structure drawing for one CAS number",
+    responses={200: {"content": {"image/svg+xml": {}}}},
+)
+def get_molecule_structure(cas: str, session: SessionDep) -> Response:
+    """Drawn here from the stored SMILES, so no third party's image is served."""
+    normalized = extract_cas(cas) or cas.strip()
+    molecule = find_molecule_by_cas(session, normalized)
+    if molecule is None:
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+    svg = render_svg(molecule.smiles)
+    if svg is None:
+        raise HTTPException(status_code=404, detail=f"no parsable structure for '{cas}'")
+    return Response(
+        content=svg,
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )

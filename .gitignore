@@ -29,3 +29,5 @@ data/raw/
 data/cache/
 # Full-index exports are data, not source
 data/export/
+
+*-byHand.*
