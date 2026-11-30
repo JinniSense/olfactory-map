@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from collections.abc import Sequence
 from pathlib import Path
@@ -47,6 +48,23 @@ from .services.zh_names import (
     read_review_sheet,
     write_zh_name_sheet,
 )
+
+
+def _keep_returned_sheet(path: Path) -> Path | None:
+    """Copy a sheet aside before regenerating it.
+
+    The sheet on disk may hold proofreading the overlay has not captured yet; the
+    reviewer re-saves it from a spreadsheet and would otherwise never know it was
+    replaced. Cheap insurance, named so it is obvious where to look.
+    """
+    if not path.exists() or path.stat().st_size == 0:
+        return None
+    backup = path.with_name(f"{path.stem}-returned{path.suffix}")
+    try:
+        shutil.copyfile(path, backup)
+    except OSError:
+        return None
+    return backup
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -451,7 +469,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.duplicates:
                 print(_format_near_duplicates(find_near_duplicate_terms(session), limit=args.limit))
         elif args.command == "zh-names":
+            kept = _keep_returned_sheet(args.out)
             sheet = write_zh_name_sheet(session, args.out, reviewed=args.reviewed)
+            if kept is not None:
+                print(f"kept the previous copy at {kept}")
             print(f"wrote {args.out}: {sheet.describe()}")
             collisions = find_name_collisions(session)
             for name, entries in sorted(collisions.items())[:10]:
@@ -475,7 +496,10 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"overlay rows={merged.rows} cells_taken={merged.changed} "
                 f"cells_cleared={merged.cleared} unknown_cas={merged.unknown_cas}"
             )
+            kept = _keep_returned_sheet(args.out)
             sheet = write_zh_name_sheet(session, args.out, reviewed=args.reviewed)
+            if kept is not None:
+                print(f"kept the previous copy at {kept}")
             print(f"wrote {args.out}: {sheet.describe()}")
         elif args.command == "conflicts":
             report = audit(session, limit=args.limit)

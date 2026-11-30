@@ -83,7 +83,7 @@
 "18794-84-8","β-farnesene","(6E)-7,11-dimethyl-3-methylidenedodeca-1,6,10-triene","C15H24","β-金合欢烯","","人工拟定","high","GB 2760/构造",""
 "19700-21-1","geosmin","(4S,4aS,8aR)-4,8a-dimethyl-1,2,3,4,5,6,7,8-octahydronaphthalen-4a-ol","C12H22O","土臭素","","人工拟定","high","未核",""
 "20307-84-0","δ-elemene","4-ethenyl-4-methyl-1-propan-2-yl-3-prop-1-en-2-ylcyclohexene","C15H24","δ-榄香烯","","人工拟定","high","维基/构造",""
-"2051-50-5","octyl acetate","octan-2-yl acetate","C10H20O2","乙酸-2-辛酯","乙酸仲辛酯","人工拟定","high","未核","上游英文名 octyl（默认 1-位）与本 CAS 的 octan-2-yl 不一致：PubChem 记为 1-methylheptyl acetate / sec-octyl acetate，按结构取名；1-辛酯是 112-14-1。octyl acetate 本身无定位号，故不从通用名表取「乙酸辛酯」"
+"2051-50-5","octyl acetate","octan-2-yl acetate","C10H20O2","乙酸-2-辛酯","乙酸仲辛酯","人工拟定","high","ChemicalBook","上游英文名 octyl（默认 1-位）与本 CAS 的 octan-2-yl 不一致：PubChem 记为 1-methylheptyl acetate / sec-octyl acetate，按结构取名；1-辛酯是 112-14-1。octyl acetate 本身无定位号，故不从通用名表取「乙酸辛酯」"
 "21284-22-0","(-)-cubenol","(1S,4R,4aR,8aR)-4,7-dimethyl-1-propan-2-yl-2,3,4,5,6,8a-hexahydro-1H-naphthalen-4a-ol","C15H26O","(-)-古巴醇","","人工拟定","high","未核",""
 "2243-33-6","(+)-α-phellandrene","(5S)-2-methyl-5-propan-2-ylcyclohexa-1,3-diene","C10H16","(+)-α-水芹烯","","人工拟定","high","未核",""
 "2244-16-8","(+)-carvone","(5S)-2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-one","C10H14O","(+)-香芹酮","","人工拟定","high","未核",""
