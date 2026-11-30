@@ -286,6 +286,12 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "cineole": ("桉叶油素", "1,8-桉树脑"),
     "1,8-cineole": ("桉叶油素", "1,8-桉树脑"),
     "eucalyptol": ("桉叶油素", "1,8-桉树脑"),
+    # Trade spellings the fragrance trade uses beside the systematic ester name.
+    "hexenyl acetate": ("乙酸叶醇酯", "乙酸-3-己烯酯"),
+    "(z)-3-hexenyl-2-methylbutanoate": ("2-甲基丁酸叶醇酯",),
+    "geranyl isovalerate": ("异戊酸香叶酯",),
+    "linalyl isovalerate": ("异戊酸芳樟酯",),
+    "citronellyl isobutyrate": ("异丁酸香茅酯",),
 }
 
 # Where each name was actually checked. Keys are the English name exactly as the row
@@ -798,7 +804,7 @@ def _render_rule(name: str, stereo: str) -> str | None:
     return None
 
 
-_ESTER_NAME = re.compile(r"^(?P<alcohol>[a-z0-9,-]+) (?P<acid>[a-z0-9,-]+)$")
+_ESTER_NAME = re.compile(r"^(?:\[(?P<wrapped>.+?)\]|(?P<plain>[a-z0-9,-]+)) (?P<acid>[a-z0-9,-]+)$")
 _ALKAN_LYL = re.compile(r"^(?P<root>[a-z]+)an-(?P<loc>\d+)-yl$")
 _SUBSTITUTED_ACID = re.compile(
     r"^(?P<loc>\d+)-(?P<sub>methyl|ethyl|propyl|hydroxy|methoxy|amino|sulfanyl|oxo)"
@@ -831,17 +837,29 @@ def _acid_chinese(word: str) -> str | None:
     return None
 
 
+_RETAINED_RADICALS = {
+    "3,7-dimethylocta-2,6-dienyl": "香叶",
+    "3,7-dimethylocta-1,6-dien-3-yl": "芳樟",
+    "3,7-dimethyloct-6-enyl": "香茅",
+    "3,7,11-trimethyldodeca-1,6,10-trien-3-yl": "橙花叔",
+    "3-phenylprop-2-enyl": "肉桂",
+    "isopropyl": "异丙",
+    "isobutyl": "异丁",
+    "sec-butyl": "仲丁",
+    "tert-butyl": "叔丁",
+    "propan-2-yl": "异丙",
+    "prop-2-enyl": "烯丙",
+    "prop-2-en-1-yl": "烯丙",
+}
+
+
 def _alcohol_chinese(word: str) -> str | None:
     """The alkyl part of an ester name, already reduced to what precedes 酯."""
-    retained = {
-        "isopropyl": "异丙",
-        "isobutyl": "异丁",
-        "sec-butyl": "仲丁",
-        "tert-butyl": "叔丁",
-        "propan-2-yl": "异丙",
-    }
-    if word in retained:
-        return retained[word]
+    if word in _RETAINED_RADICALS:
+        return _RETAINED_RADICALS[word]
+    alkenyl = re.match(r"^(?P<root>[a-z]+)-(?P<loc>\d+)-enyl$", word)
+    if alkenyl is not None and alkenyl.group("root") in _CHAINS:
+        return f"{alkenyl.group('loc')}-{_CHAINS[alkenyl.group('root')]}烯"
     branched = _ALKAN_LYL.match(word)
     if branched is not None and branched.group("root") in _CHAINS:
         return f"{branched.group('loc')}-{_CHAINS[branched.group('root')]}"
@@ -853,20 +871,38 @@ def _alcohol_chinese(word: str) -> str | None:
 def _render_ester(name: str, stereo: str) -> str | None:
     """<alcohol> <acid> in English is <acid><alcohol>酯 in Chinese.
 
-    Only the parts we can read with certainty are taken: a plain or simply
-    branched alkyl chain on one side, a straight or methyl/ethyl/hydroxy-substituted
-    acid on the other. Anything bracketed or ringed stays unnamed.
+    Only the parts we can read with certainty are taken: a plain, simply branched or
+    retained radical on one side (香叶, 芳樟, 香茅, 橙花叔, 肉桂), a straight or
+    methyl/ethyl/hydroxy-substituted acid on the other. Bracketed radicals are read
+    after the brackets are stripped, and a single (E)/(Z) in front of a plain chain
+    becomes 反式/顺式 -- a retained name already implies its own stereo.
     """
     match = _ESTER_NAME.match(name)
     if match is None:
         return None
     acid = _acid_chinese(match.group("acid"))
-    alcohol = _alcohol_chinese(match.group("alcohol"))
-    if not acid or not alcohol:
+    if not acid:
         return None
+    alcohol_word = match.group("wrapped") or match.group("plain")
+    descriptor = re.match(
+        r"^\((?P<designators>[0-9ez,]+)\)-(?P<rest>.+)$", alcohol_word, re.IGNORECASE
+    )
+    stereo_zh = ""
+    rest = alcohol_word
+    if descriptor is not None:
+        rest = descriptor.group("rest")
+        tokens = descriptor.group("designators").upper().split(",")
+        if len(tokens) == 1 and tokens[0][-1] in {"E", "Z"}:
+            stereo_zh = "反式" if tokens[0][-1] == "E" else "顺式"
+    alcohol = _alcohol_chinese(rest)
+    if not alcohol:
+        return None
+    if rest in _RETAINED_RADICALS:
+        # 香叶 already means the (2E) radical; adding 反式 would be redundant.
+        stereo_zh = ""
     # 乙酸-3-辛酯: a locant needs a separator, a plain radical does not (乙酸己酯).
     separator = "-" if alcohol[:1].isdigit() else ""
-    return f"{acid}{stereo}{separator}{alcohol}酯"
+    return f"{acid}{stereo}{stereo_zh}{separator}{alcohol}酯"
 
 
 def _tidy(text: str) -> str:
@@ -931,6 +967,9 @@ _CAS_ALIASES: dict[str, tuple[str, ...]] = {
     # PubChem lists sec-octyl acetate for this CAS beside 1-methylheptyl acetate;
     # 仲- is the Chinese for sec-, so the trade spelling is worth keeping.
     "2051-50-5": ("乙酸仲辛酯",),
+    # The upstream English name of this row is the CAS itself, so the trade
+    # spelling of leaf formate has nowhere else to attach.
+    "33467-73-1": ("甲酸叶醇酯",),
 }
 
 
@@ -1359,6 +1398,9 @@ def _known_aliases(cas: str, preferred_name: str | None, proposal: ZhNameProposa
         if ruling is None or proposal.zh == ruling:
             names.extend(settled)
     if preferred_name:
+        # A rule-derived name has no ESTABLISHED entry to hang an alias on, so the
+        # row's own English spelling is checked as well (乙酸叶醇酯 for hexenyl acetate).
+        names.extend(ESTABLISHED_ALIASES.get(preferred_name.strip().lower(), ()))
         _descriptors, base = split_stereo(preferred_name)
         established = ESTABLISHED.get(base.lower(), "\0")
         if proposal.zh.endswith(established):

@@ -10,6 +10,7 @@ from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.zh_names import (
     ESTABLISHED_ORIGIN,
     RULE_ORIGIN,
+    _known_aliases,
     _split_aliases,
     find_name_collisions,
     import_review_sheet,
@@ -391,6 +392,42 @@ def test_ester_stereo_sits_on_the_alcohol_part() -> None:
 def test_trade_esters_lose_the_alkyl_suffix() -> None:
     assert propose_zh_name("butyl acetate").zh == "乙酸丁酯"
     assert propose_zh_name("butyl benzoate").zh == "苯甲酸丁酯"
+
+
+def test_a_retained_radical_is_not_spelled_out() -> None:
+    """香叶/芳樟/香茅/橙花叔/肉桂 carry their own geometry, so no 反式 is stacked on."""
+    assert propose_zh_name("x", "[(2E)-3,7-dimethylocta-2,6-dienyl] formate").zh == "甲酸香叶酯"
+    assert propose_zh_name("linalyl valerate", "3,7-dimethylocta-1,6-dien-3-yl pentanoate").zh == (
+        "戊酸芳樟酯"
+    )
+    assert propose_zh_name("citronellyl butyrate", "3,7-dimethyloct-6-enyl butanoate").zh == (
+        "丁酸香茅酯"
+    )
+    assert propose_zh_name("x", "[(6E)-3,7,11-trimethyldodeca-1,6,10-trien-3-yl] acetate").zh == (
+        "乙酸橙花叔酯"
+    )
+    assert propose_zh_name("x", "[(E)-3-phenylprop-2-enyl] formate").zh == "甲酸肉桂酯"
+    assert propose_zh_name("x", "prop-2-enyl heptanoate").zh == "庚酸烯丙酯"
+
+
+def test_bracketed_esters_keep_the_stereo_on_the_alcohol() -> None:
+    """The IUPAC spelling brackets the radical, and the (E)/(Z) sits inside it."""
+    assert propose_zh_name("x", "[(Z)-hex-3-enyl] acetate").zh == "乙酸顺式-3-己烯酯"
+    assert propose_zh_name("x", "[(E)-hex-2-enyl] formate").zh == "甲酸反式-2-己烯酯"
+    assert propose_zh_name("x", "[(Z)-hex-3-enyl] 2-methylbutanoate").zh == (
+        "2-甲基丁酸顺式-3-己烯酯"
+    )
+    # A ringed radical still cannot be read, bracketed or not.
+    assert propose_zh_name("x", "[(1S,3R,5S)-3-bicyclo[3.1.1]heptanyl] acetate") is None
+
+
+def test_a_rule_name_still_gets_its_trade_spelling_as_an_alias() -> None:
+    """乙酸叶醇酯 belongs to hexenyl acetate even though no catalogue named the row."""
+    proposal = propose_zh_name("hexenyl acetate", "[(Z)-hex-3-enyl] acetate")
+
+    assert proposal is not None
+    assert proposal.zh == "乙酸顺式-3-己烯酯"
+    assert _known_aliases("3681-71-8", "hexenyl acetate", proposal) == "乙酸叶醇酯、乙酸-3-己烯酯"
 
 
 def test_rings_are_read_from_known_pieces() -> None:
