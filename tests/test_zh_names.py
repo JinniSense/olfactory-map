@@ -89,6 +89,61 @@ def test_a_source_that_names_only_the_parent_marks_the_prefix_as_ours(session, t
     assert row["provenance"] == "维基/构造"
 
 
+def test_a_regeneration_keeps_what_the_reviewer_settled(session, tmp_path) -> None:
+    """Proofreading work must survive `zh-names` being run again."""
+    session.add(
+        Molecule(
+            cas="112-61-8",
+            preferred_name="methyl octadecanoate",
+            iupac_name="methyl octadecanoate",
+            formula="C19H38O2",
+        )
+    )
+    session.flush()
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","suggested_zh","alias_zh","provenance"\n"112-61-8","","硬脂酸甲酯","ChemicalBook"\n',
+        encoding="utf-8-sig",
+    )
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet, reviewed=reviewed)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    # Blank cells in the overlay mean "not reviewed", so the proposal stands.
+    assert row["suggested_zh"] == "十八酸甲酯"
+    assert row["alias_zh"] == "硬脂酸甲酯"
+    assert row["provenance"] == "ChemicalBook"
+
+
+def test_a_reviewed_name_beats_the_proposal(session, tmp_path) -> None:
+    session.add(Molecule(cas="100-52-7", preferred_name="benzaldehyde", formula="C7H6O"))
+    session.flush()
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","suggested_zh","alias_zh","provenance"\n"100-52-7","安息香醛","","维基"\n',
+        encoding="utf-8-sig",
+    )
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet, reviewed=reviewed)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert row["suggested_zh"] == "安息香醛"
+    assert row["provenance"] == "维基"
+
+
+def test_a_missing_overlay_file_is_simply_ignored(session, tmp_path) -> None:
+    session.add(Molecule(cas="100-52-7", preferred_name="benzaldehyde", formula="C7H6O"))
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet, reviewed=tmp_path / "absent.csv")
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert row["suggested_zh"] == "苯甲醛"
+
+
 def test_bornyl_esters_read_as_acid_plus_borneol() -> None:
     """丁酸龙脑酯, not 丁酸龙脑基酯: the trade-ester rule drops the 基.
 

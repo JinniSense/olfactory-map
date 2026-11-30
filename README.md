@@ -191,7 +191,7 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
 | `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
 | `vocab-suggest [--threshold S] [--top N] [--duplicates]` | 为未归类描述词提议概念；`--duplicates` 列出不同概念里的近似重复词 |
-| `zh-names [--out PATH]` | 生成待校对的中文名建议表（CSV，默认 `docs/zh-names.csv`），不改数据库 |
+| `zh-names [--out PATH] [--reviewed PATH]` | 生成待校对的中文名建议表（CSV，默认 `docs/zh-names.csv`），不改数据库；`--reviewed` 带上已核定的格子（默认 `docs/zh-names-reviewed.csv`），重新生成不会冲掉校对结果 |
 | `zh-names-import <file> [--dry-run]` | 把校对后的表写进 `molecule_names`（只取有内容的中文名，可重复执行） |
 | `merge [--dry-run] [--keep CAS --drop CAS ...]` | 把 InChIKey 相同的重复 CAS 合并为一个分子（其余 CAS 记为别名） |
 | `unmerge <alias-CAS> [--keep-structure]` | 撤销一次合并：让别名 CAS 重新成为独立分子（结构默认不继承） |
@@ -544,7 +544,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 结构式：按库内 SMILES 用 RDKit 本地绘制（846/860），详情页内嵌、API 出 SVG；不搬用 ChemicalBook／维基的图片，避免再发布他人作品
 - [ ] 中文别名：以 ChemicalBook 的「中文别名」为线索逐条双源核对后写入 `alias_zh`
 - [ ] 实物照片：暂不做，详情页只给维基共享资源的外链（嵌入需随图附作者与许可）
-- [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入
+- [ ] 中文名校对：等你核完 `docs/zh-names.csv` 后导入（已核 35 行，记在 `docs/zh-names-reviewed.csv`，重新生成不会丢）
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

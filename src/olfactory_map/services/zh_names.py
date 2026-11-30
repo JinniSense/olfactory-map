@@ -1169,13 +1169,51 @@ def _known_aliases(cas: str, preferred_name: str | None, proposal: ZhNameProposa
     return "、".join(dict.fromkeys(names))
 
 
-def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
+def read_reviewed_cells(path: Path) -> dict[str, dict[str, str]]:
+    """Cells a reviewer already settled, keyed by CAS, blanks dropped.
+
+    Regenerating the sheet used to overwrite proofreading work, so the reviewer's
+    answers live here instead: a small file that survives regeneration and stays
+    readable in git history.
+    """
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        cells: dict[str, dict[str, str]] = {}
+        for row in csv.DictReader(handle):
+            cas = (row.get("cas") or "").strip()
+            if not cas:
+                continue
+            decided = {
+                field: value.strip()
+                for field in ("suggested_zh", "alias_zh", "provenance")
+                if (value := (row.get(field) or "").strip())
+            }
+            if decided:
+                cells[cas] = decided
+        return cells
+
+
+def _merge_aliases(*groups: str) -> str:
+    names: list[str] = []
+    for group in groups:
+        names.extend(part.strip() for part in re.split(r"[;；、,，/|]+", group) if part.strip())
+    return "、".join(dict.fromkeys(names))
+
+
+def write_zh_name_sheet(
+    session: Session, path: Path, *, reviewed: Path | None = None
+) -> SheetSummary:
     """Write one row per molecule for proofreading.
 
     Sorted best proposal first, so the reviewer sees what is already solid before
     the machine-derived tail. The returned counts are the only place these numbers
     come from: they were hand-copied into the docs once and were wrong.
+
+    ``reviewed`` carries cells a reviewer already settled; they win over anything
+    this function would propose, so a regeneration never throws proofreading away.
     """
+    decided = read_reviewed_cells(reviewed) if reviewed else {}
     entries: list[tuple[str, Molecule, ZhNameProposal | None]] = []
     for molecule in session.scalars(select(Molecule)):
         proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name, cas=molecule.cas)
@@ -1218,11 +1256,16 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
                     molecule.preferred_name or "",
                     molecule.iupac_name or "",
                     molecule.formula or "",
-                    proposal.zh if proposal else "",
-                    _known_aliases(molecule.cas, molecule.preferred_name, proposal),
+                    decided.get(molecule.cas, {}).get("suggested_zh")
+                    or (proposal.zh if proposal else ""),
+                    _merge_aliases(
+                        _known_aliases(molecule.cas, molecule.preferred_name, proposal),
+                        decided.get(molecule.cas, {}).get("alias_zh", ""),
+                    ),
                     _METHODS.get(proposal.origin, "") if proposal else "",
                     confidence,
-                    _provenance(molecule.cas, molecule.preferred_name, proposal),
+                    decided.get(molecule.cas, {}).get("provenance")
+                    or _provenance(molecule.cas, molecule.preferred_name, proposal),
                     _row_note(molecule, proposal),
                 ]
             )

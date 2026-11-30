@@ -135,6 +135,12 @@ def _build_parser() -> argparse.ArgumentParser:
         default=Path("docs/zh-names.csv"),
         help="output CSV (open it in a spreadsheet and proofread the suggested_zh column)",
     )
+    zh_names.add_argument(
+        "--reviewed",
+        type=Path,
+        default=Path("docs/zh-names-reviewed.csv"),
+        help="cells a reviewer already settled; they win over the proposals (skipped if absent)",
+    )
 
     zh_import = sub.add_parser(
         "zh-names-import", help="load a proofread Chinese-name sheet into molecule_names"
@@ -418,7 +424,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             if args.duplicates:
                 print(_format_near_duplicates(find_near_duplicate_terms(session), limit=args.limit))
         elif args.command == "zh-names":
-            sheet = write_zh_name_sheet(session, args.out)
+            sheet = write_zh_name_sheet(session, args.out, reviewed=args.reviewed)
             print(f"wrote {args.out}: {sheet.describe()}")
             collisions = find_name_collisions(session)
             for name, entries in sorted(collisions.items())[:10]:
