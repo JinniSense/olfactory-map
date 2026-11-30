@@ -241,6 +241,9 @@ ESTABLISHED: dict[str, str] = {
     "eucalyptol": "桉叶油醇",
     "rose oxide": "玫瑰醚",
     "linalool oxide": "芳樟醇氧化物",
+    # zh.wikipedia has both of these as articles (莳萝醚, 葡萄酒内酯).
+    "dill ether": "莳萝醚",
+    "wine lactone": "葡萄酒内酯",
     # acids
     "acetic acid": "乙酸",
     "butanoic acid": "丁酸",
@@ -324,6 +327,8 @@ PROVENANCE: dict[str, str] = {
     "α-terpinene": "维基",
     "γ-terpinene": "维基",
     "α-terpineol": "维基",
+    "dill ether": "维基",
+    "wine lactone": "维基",
     # parents only: these pages name 香芹醇, 水合香桧烯 and the like without the
     # stereo the row's own English name carries
     "carveol": "维基",
@@ -441,6 +446,51 @@ _ESTER_ACIDS = {
     "pentanoate": "戊酸",
 }
 _TRADE_ESTER = re.compile(r"^(?P<alkyl>[a-z][a-z-]*)yl (?P<acid>[a-z]+)$")
+
+# γ-/δ-lactones: 5-butyloxolan-2-one is the γ-lactone of the 8-carbon acid, i.e.
+# γ-辛内酯. The ring contributes four carbons for γ (five for δ), the side chain
+# the rest -- so the Chinese name needs the total, not the substituent.
+_LACTONE = re.compile(r"^(?P<loc>[56])-(?P<alkyl>[a-z]+)ox(?:olan|an)-2-one$")
+_ALKYL_CARBONS = {
+    "methyl": 1,
+    "ethyl": 2,
+    "propyl": 3,
+    "butyl": 4,
+    "pentyl": 5,
+    "hexyl": 6,
+    "heptyl": 7,
+    "octyl": 8,
+    "nonyl": 9,
+    "decyl": 10,
+}
+_LACTONE_NUMERALS = {
+    5: "戊",
+    6: "己",
+    7: "庚",
+    8: "辛",
+    9: "壬",
+    10: "癸",
+    11: "十一",
+    12: "十二",
+    13: "十三",
+    14: "十四",
+}
+
+
+def _render_lactone(name: str, stereo: str) -> str | None:
+    match = _LACTONE.match(name)
+    if match is None:
+        return None
+    carbons = _ALKYL_CARBONS.get(match.group("alkyl"))
+    if carbons is None:
+        return None
+    ring = 4 if match.group("loc") == "5" else 5
+    numeral = _LACTONE_NUMERALS.get(carbons + ring)
+    if numeral is None:
+        return None
+    prefix = "γ" if ring == 4 else "δ"
+    return f"{stereo}{prefix}-{numeral}内酯"
+
 
 _LEADING = re.compile(
     r"^\s*(?:\((?P<sign>[+\-±])\)-|\((?P<desig>[^()]+)\)-|(?P<cis>cis|trans)-"
@@ -858,6 +908,10 @@ def _propose_from(name: str | None, *, established_only: bool = False) -> ZhName
         return None
 
     greek_prefix = _stereo_prefix(greek)
+    lactone = _render_lactone(base, prefix + greek_prefix)
+    if lactone:
+        return ZhNameProposal(_tidy(lactone), RULE_ORIGIN, "medium")
+
     ruled = _render_rule(base, prefix + greek_prefix)
     if ruled:
         return ZhNameProposal(_tidy(ruled), RULE_ORIGIN, "medium")

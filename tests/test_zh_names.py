@@ -243,6 +243,15 @@ def test_a_comma_inside_a_number_does_not_split_an_alias() -> None:
     assert _split_aliases("甲,乙；丙") == ["甲", "乙", "丙"]
 
 
+def test_a_lactone_is_named_for_its_total_chain_not_its_substituent() -> None:
+    """5-butyloxolan-2-one is the γ-lactone of the 8-carbon acid, so γ-辛内酯."""
+    assert propose_zh_name("γ-octalactone", "5-butyloxolan-2-one").zh == "γ-辛内酯"
+    assert propose_zh_name("δ-undecalactone", "6-hexyloxan-2-one").zh == "δ-十一内酯"
+    assert propose_zh_name("4-hexanolide", "5-ethyloxolan-2-one").zh == "γ-己内酯"
+    # A substituent on the ring makes it no longer a plain γ/δ-内酯.
+    assert propose_zh_name("x", "4-methyl-5-pentyloxolan-2-one") is None
+
+
 def test_a_hydrate_keeps_the_word_hydrate() -> None:
     """sabinene hydrate is C10H18O -- water bound in the molecule, not a process."""
     assert propose_zh_name("trans-sabinene hydrate").zh == "反式-水合香桧烯"
