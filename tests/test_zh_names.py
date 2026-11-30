@@ -69,6 +69,26 @@ def test_the_sheet_says_where_each_name_came_from(session, tmp_path) -> None:
     assert rows["121-33-5"]["provenance"] == "未核"
 
 
+def test_a_source_that_names_only_the_parent_marks_the_prefix_as_ours(session, tmp_path) -> None:
+    """Wikipedia has 香芹醇 (CAS 99-48-9); 顺式-香芹醇 for 1197-06-4 is our step."""
+    session.add(
+        Molecule(
+            cas="1197-06-4",
+            preferred_name="(Z)-carveol",
+            iupac_name="(1R,5R)-2-methyl-5-prop-1-en-2-ylcyclohex-2-en-1-ol",
+            formula="C10H16O",
+        )
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert row["suggested_zh"] == "顺式-香芹醇"
+    assert row["provenance"] == "维基/构造"
+
+
 def test_bornyl_esters_read_as_acid_plus_borneol() -> None:
     """丁酸龙脑酯, not 丁酸龙脑基酯: the trade-ester rule drops the 基.
 

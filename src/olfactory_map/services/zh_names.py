@@ -279,38 +279,35 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "ionone": ("紫罗酮", "香堇酮"),
 }
 
-# Where each name was actually checked, one entry per established name. A reviewer
-# asked to see provenance on the sheet instead of trusting the method column alone,
-# because "人工拟定" covered both names found in a source and names I typed from
-# general knowledge. Rule-derived rows say 构造 by definition; established names
-# missing here say 未核 -- written from knowledge, not yet checked against a source.
+# Where each name was actually checked. Keys are the English name exactly as the row
+# carries it, because a source that documents 香芹醇 does not document 顺式-香芹醇:
+# when only the parent is on the page, the stereo prefix in front of it is our own
+# step, and the row reads "维基/构造". Rule-derived rows say 构造 by definition;
+# established names missing here say 未核 -- written from knowledge, not yet checked.
 PROVENANCE: dict[str, str] = {
-    # verified during this project's checks, with the source that was open
+    # whole names, checked against the source named
     "farnesol": "GB 2760",
     "farnesene": "GB 2760",
     "farnesyl acetate": "GB 2760",
-    "anisaldehyde": "维基/ChemicalBook",
-    "eudesmol": "维基",
+    "p-anisaldehyde": "维基/ChemicalBook",
+    "α-ionone": "维基/ChemicalBook",
     "ionone": "维基/ChemicalBook",
-    "cubebene": "维基",
-    "copaene": "维基",
-    "gurjunene": "维基",
-    "selinene": "维基",
-    "guaiene": "维基",
-    "cadinol": "维基",
-    "cadinene": "维基",
-    "zingiberene": "维基",
-    "bergamotene": "维基",
-    "curcumene": "维基",
-    "carene": "维基",
-    "3-carene": "维基",
-    "thujene": "维基",
-    "sabinene": "维基",
-    "sabinene hydrate": "维基",
-    "cyclocitral": "维基",
-    "fenchyl alcohol": "维基",
-    "carveol": "维基",
-    "terpineol": "维基",
+    "eudesmol": "维基",
+    "α-cubebene": "维基",
+    "β-cubebene": "维基",
+    "α-copaene": "维基",
+    "β-selinene": "维基",
+    "γ-selinene": "维基",
+    "α-guaiene": "维基",
+    "β-guaiene": "维基",
+    "α-cadinol": "维基",
+    "α-zingiberene": "维基",
+    "(E)-α-bergamotene": "维基",
+    "α-curcumene": "维基",
+    "β-carene": "维基",
+    "α-thujene": "维基",
+    "β-cyclocitral": "维基",
+    "β-terpineol": "维基",
     "humulene": "维基",
     "caryophyllene": "维基",
     "elemene": "维基",
@@ -321,8 +318,23 @@ PROVENANCE: dict[str, str] = {
     "α-terpinene": "维基",
     "γ-terpinene": "维基",
     "α-terpineol": "维基",
+    # parents only: these pages name 香芹醇, 水合香桧烯 and the like without the
+    # stereo the row's own English name carries
+    "carveol": "维基",
+    "sabinene hydrate": "维基",
+    "carene": "维基",
+    "3-carene": "维基",
+    "gurjunene": "维基",
+    "cadinene": "维基",
+    "fenchyl alcohol": "维基",
+    "terpineol": "维基",
 }
 DEFAULT_PROVENANCE = "未核"
+
+# Where the CAS, not the upstream name, settled what the record is (see _CAS_NAMES).
+_CAS_PROVENANCE: dict[str, str] = {
+    "123123-38-6": "PubChem",
+}
 
 _CHAINS = {
     "meth": "甲",
@@ -1054,16 +1066,29 @@ def import_review_sheet(
     return stats
 
 
-def _provenance(preferred_name: str | None, proposal: ZhNameProposal | None) -> str:
-    """Where the suggested name came from: a source, or the rule that built it."""
+def _provenance(cas: str, preferred_name: str | None, proposal: ZhNameProposal | None) -> str:
+    """Where the suggested name came from: a source, the rule, or both."""
     if proposal is None:
         return ""
     if proposal.origin == RULE_ORIGIN:
         return "构造"
+    settled = _CAS_PROVENANCE.get(cas)
+    if settled:
+        return settled
     if not preferred_name:
         return DEFAULT_PROVENANCE
+    source = PROVENANCE.get(preferred_name.strip())
+    if source:
+        return source
     _descriptors, base = split_stereo(preferred_name)
-    return PROVENANCE.get(base.lower(), DEFAULT_PROVENANCE)
+    parent = PROVENANCE.get(base.lower())
+    if not parent:
+        return DEFAULT_PROVENANCE
+    trade_name = ESTABLISHED.get(base.lower())
+    if trade_name and len(proposal.zh) > len(trade_name) and proposal.zh.endswith(trade_name):
+        # The parent is on the source page; 顺式- in front of it is our own step.
+        return f"{parent}/构造"
+    return parent
 
 
 def _row_note(molecule: Molecule, proposal: ZhNameProposal | None) -> str:
@@ -1197,7 +1222,7 @@ def write_zh_name_sheet(session: Session, path: Path) -> SheetSummary:
                     _known_aliases(molecule.cas, molecule.preferred_name, proposal),
                     _METHODS.get(proposal.origin, "") if proposal else "",
                     confidence,
-                    _provenance(molecule.preferred_name, proposal),
+                    _provenance(molecule.cas, molecule.preferred_name, proposal),
                     _row_note(molecule, proposal),
                 ]
             )
