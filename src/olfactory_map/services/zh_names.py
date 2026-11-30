@@ -778,6 +778,10 @@ _NAME_CONFLICTS: dict[str, str] = {
         "ChemicalBook 给该 CAS 的中文名是「(±)-α-二甲醇」，是机器直译出来的错误名；"
         "葑醇的正名（CAS 1632-73-1）对应 fenchol，此处按英文名取 α-葑醇"
     ),
+    "21284-22-0": (
+        "cubenol 没有可核的中文正名，源上的「荜澄茄油烯醇」查不到依据；此处按 PubChem 的 "
+        "IUPAC 名逐级生成（六氢-1H-萘-4a-醇），俗名留作别名"
+    ),
 }
 
 # Where the CAS itself settles what the record is, because the upstream name is a
