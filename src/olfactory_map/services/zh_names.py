@@ -769,6 +769,10 @@ _NAME_CONFLICTS: dict[str, str] = {
         "英文名 eudesmol 是全族通名（α/β/γ 各有 CAS），该 CAS 实为 7-表-α-桉叶醇，"
         "即 (−)-7-epi-α-eudesmol（PubChem CID 12304196）"
     ),
+    "14575-74-7": (
+        "ChemicalBook 给该 CAS 的中文名是「(±)-α-二甲醇」，是机器直译出来的错误名；"
+        "葑醇的正名（CAS 1632-73-1）对应 fenchol，此处按英文名取 α-葑醇"
+    ),
 }
 
 # Where the CAS itself settles what the record is, because the upstream name is a

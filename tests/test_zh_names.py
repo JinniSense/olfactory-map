@@ -236,6 +236,12 @@ def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
     assert propose_zh_name("octyl acetate", "octyl acetate", cas="112-14-1").zh == "乙酸辛酯"
 
 
+def test_a_hydrate_keeps_the_word_hydrate() -> None:
+    """sabinene hydrate is C10H18O -- water bound in the molecule, not a process."""
+    assert propose_zh_name("trans-sabinene hydrate").zh == "反式-水合香桧烯"
+    assert propose_zh_name("α-fenchyl alcohol").zh == "α-葑醇"
+
+
 def test_bornyl_esters_read_as_acid_plus_borneol() -> None:
     """丁酸龙脑酯, not 丁酸龙脑基酯: the trade-ester rule drops the 基.
 
