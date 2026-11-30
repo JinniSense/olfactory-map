@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from olfactory_map.db import session_scope
 from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.pipeline import Ingestor
+from olfactory_map.services.search import find_molecule_by_cas
 
 _HITS = re.compile(r"命中 <strong>(\d+)</strong>")
 
@@ -71,6 +72,19 @@ def test_molecule_page_shows_every_axis(seeded_client: TestClient) -> None:
     assert "OR1G1" in body
     assert "MOS-8" in body
     assert "InChIKey" not in body or "MWOOGOJBHIARFG" in body
+
+
+def test_molecule_page_shows_the_structure_it_drew(seeded_client: TestClient) -> None:
+    """The drawing is generated from the stored SMILES, so it appears on the page."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        molecule = find_molecule_by_cas(session, "121-33-5")
+        assert molecule is not None
+        molecule.smiles = "COc1ccc(C=O)cc1"
+
+    body = seeded_client.get("/molecules/121-33-5").text
+
+    assert 'class="structure"' in body
+    assert "<svg" in body
 
 
 def test_molecule_page_accepts_a_merged_alias(seeded_client: TestClient) -> None:
