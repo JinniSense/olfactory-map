@@ -84,6 +84,8 @@
 
 **上游名是族名时，以 CAS 说的为准，并把族名留作别名**。`eudesmol` 涵盖 α/β/γ 及其表异构体，但 `123123-38-6` 经 PubChem 核实是 (−)-7-epi-α-eudesmol，所以本表写「7-表-α-桉叶醇」，`桉叶醇` 进 `alias_zh`，`note` 列记下上游名与 CAS 的落差。这类判定按 CAS 逐条列在代码里（`_CAS_NAMES`），不做通用猜测。
 
+**上游名缺定位号、CAS 却有定位号时，以 CAS／结构为准**。`2051-50-5` 的上游名叫 `octyl acetate`（不带定位号，习惯上指 1-位），但该 CAS 的结构是 `octan-2-yl acetate`（PubChem 标题 `1-Methylheptyl acetate`，同义词含 `sec-octyl acetate`），1-位的那个是 `112-14-1`。所以这一行写「乙酸-2-辛酯」，`乙酸仲辛酯` 进 `alias_zh`；若将来真的收录 `112-14-1`，它仍会得「乙酸辛酯」，两者不会互相冒充。
+
 **「epi」写作「表」，定位号留在前面**：`10-epi-γ-eudesmol` → 10-表-γ-桉叶醇，`7-epi-α-eudesmol` → 7-表-α-桉叶醇。光写「γ-桉叶醇」会丢掉那个被翻转的手性中心。
 
 异名存在同一张表的其他行里（`is_preferred = false`），所以「法尼醇」也能被检索到：
@@ -155,16 +157,24 @@ wrote docs\zh-names.csv: rows=860 suggested=504 high=188 medium=151 low=165 blan
 怎么用：
 
 1. 你继续在 `docs/zh-names.csv` 上改（这是你手上那张大表）；
-2. 改完发回给我，我把它和生成结果逐格对比，**只把你真正动过的格子**搬进 `zh-names-reviewed.csv`，然后重新生成；
-3. 生成的表里会同时带着你的结果和我的新建议——两边都不丢。
-
-命令行也可以自己做这一步：
+2. 改完发回给我，一条命令就能把它折进来：
 
 ```powershell
-.\.venv\Scripts\python.exe -m olfactory_map.cli zh-names --reviewed docs/zh-names-reviewed.csv
+.\.venv\Scripts\python.exe -m olfactory_map.cli zh-names-merge 你返回的表.csv
 ```
 
-`--reviewed` 不给就是纯生成；文件不存在也不会报错（当作还没人核过）。
+它会拿**你返回的表**和**你开始时那张表**（默认就是仓库里的 `docs/zh-names.csv`）逐格比较，只把你动过的格子写进 `zh-names-reviewed.csv`，然后立刻重新生成 `docs/zh-names.csv`。输出形如：
+
+```text
+overlay rows=36 cells_taken=3 cells_cleared=1 unknown_cas=0
+wrote docs\zh-names.csv: rows=860 suggested=504 …
+```
+
+- `cells_taken` = 这次新采纳的格子数（改动 + 新增）；
+- `cells_cleared` = 你把某个格子清空了，那一条会退回程序建议——清空不等于「没有中文名」，所以会单独报出来；
+- `unknown_cas` = 表里有、但基线里没有的 CAS，不会被静默吞掉。
+
+只生成不合并：`zh-names --reviewed docs/zh-names-reviewed.csv`；`--reviewed` 不给就是纯生成，文件不存在也不报错。
 
 ## 校对通过后怎么落地
 

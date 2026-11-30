@@ -16,6 +16,7 @@ from __future__ import annotations
 import csv
 import io
 import re
+import subprocess
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -330,6 +331,9 @@ PROVENANCE: dict[str, str] = {
     "terpineol": "维基",
 }
 DEFAULT_PROVENANCE = "未核"
+
+# The cells a reviewer decides; everything else on the sheet is ours to compute.
+_REVIEWED_FIELDS = ("suggested_zh", "alias_zh", "provenance")
 
 # Where the CAS, not the upstream name, settled what the record is (see _CAS_NAMES).
 _CAS_PROVENANCE: dict[str, str] = {
@@ -753,7 +757,11 @@ _UNSATURATED = re.compile(r"(?:ene|eno|enyl|enol|enal|yne|yno)")
 # name being silently trusted.
 _NAME_CONFLICTS: dict[str, str] = {
     "112-61-8": "英文名多写 eno（分子式 C19H38O2 是饱和的十八酸甲酯），按 IUPAC 取名",
-    "2051-50-5": "英文名 octyl（默认 1-位）与 IUPAC 的 octan-2-yl 不一致，需回上游核实",
+    "2051-50-5": (
+        "上游英文名 octyl（默认 1-位）与本 CAS 的 octan-2-yl 不一致：PubChem 记为 "
+        "1-methylheptyl acetate / sec-octyl acetate，按结构取名；1-辛酯是 112-14-1。"
+        "octyl acetate 本身无定位号，故不从通用名表取「乙酸辛酯」"
+    ),
     "29837-12-5": (
         "PubChem 把该 CAS 指向 C8H4 的多环化合物，与 cadinadiene（C15 倍半萜）不符，需人工判定"
     ),
@@ -768,6 +776,9 @@ _NAME_CONFLICTS: dict[str, str] = {
 # visible instead of being quietly repaired.
 _CAS_NAMES: dict[str, str] = {
     "123123-38-6": "7-表-α-桉叶醇",
+    # "octyl acetate" carries no locant, but this CAS is the 2-isomer; the plain
+    # trade name would name the wrong compound.
+    "2051-50-5": "乙酸-2-辛酯",
 }
 
 # Names the sources give that same molecule; written to the sheet's `alias_zh`.
@@ -779,6 +790,9 @@ _CAS_ALIASES: dict[str, tuple[str, ...]] = {
     # 冰片基丁酸酯. The row's own name comes from the rule (丁酸 + 龙脑 + 酯),
     # not from a catalogue, so the alternative spellings live here by CAS.
     "13109-70-1": ("冰片基丁酸酯", "丁酸冰片酯"),
+    # PubChem lists sec-octyl acetate for this CAS beside 1-methylheptyl acetate;
+    # 仲- is the Chinese for sec-, so the trade spelling is worth keeping.
+    "2051-50-5": ("乙酸仲辛酯",),
 }
 
 
@@ -942,6 +956,38 @@ class ReviewImportStats:
     aliases_added: int = 0
 
 
+@dataclass(slots=True)
+class ReviewMergeStats:
+    """What a returned sheet added to the durable overlay."""
+
+    rows: int = 0
+    changed: int = 0
+    cleared: int = 0
+    unknown_cas: int = 0
+
+
+def read_sheet_reference(source: str) -> list[dict[str, str]]:
+    """Read a sheet from a path, or from a git revision like ``HEAD:docs/x.csv``.
+
+    The reviewer keeps the sheet open in a spreadsheet and saves over it, so the file
+    on disk is already their edited copy by the time we look. Comparing against the
+    committed revision is what makes "what did they change?" answerable.
+    """
+    path = Path(source)
+    if path.exists():
+        return read_review_sheet(path)
+    if ":" in source:
+        revision, _, name = source.partition(":")
+        result = subprocess.run(
+            ["git", "show", f"{revision}:{name}"],
+            capture_output=True,
+            check=False,
+        )
+        if result.returncode == 0:
+            return read_review_sheet_text(result.stdout.decode("utf-8-sig"))
+    raise FileNotFoundError(f"no such sheet: {source}")
+
+
 def read_review_sheet(path: Path) -> list[dict[str, str]]:
     """Read a reviewed sheet, whichever encoding the spreadsheet wrote."""
     last_error: UnicodeDecodeError | None = None
@@ -951,14 +997,18 @@ def read_review_sheet(path: Path) -> list[dict[str, str]]:
         except UnicodeDecodeError as exc:
             last_error = exc
             continue
-        rows = list(csv.DictReader(io.StringIO(text)))
-        return [
-            {(key or "").strip(): (value or "").strip() for key, value in row.items()}
-            for row in rows
-        ]
+        return read_review_sheet_text(text)
     raise ValueError(
         f"{path} is not readable as any of {', '.join(_SHEET_ENCODINGS)}"
     ) from last_error
+
+
+def read_review_sheet_text(text: str) -> list[dict[str, str]]:
+    """Parse sheet text into stripped rows, dropping the BOM and stray spaces."""
+    rows = list(csv.DictReader(io.StringIO(text.lstrip("\ufeff"))))
+    return [
+        {(key or "").strip(): (value or "").strip() for key, value in row.items()} for row in rows
+    ]
 
 
 _ALIAS_SPLIT = re.compile(r"[;；、,，/|]+")
@@ -1167,6 +1217,55 @@ def _known_aliases(cas: str, preferred_name: str | None, proposal: ZhNameProposa
         if proposal.zh.endswith(established):
             names.extend(ESTABLISHED_ALIASES.get(base.lower(), ()))
     return "、".join(dict.fromkeys(names))
+
+
+def merge_reviewed_sheet(hand: Path, baseline: str | Path, reviewed: Path) -> ReviewMergeStats:
+    """Fold the cells a reviewer changed into the durable overlay.
+
+    ``baseline`` is the sheet they were given; anything in ``hand`` that differs from
+    it is their decision, and only those cells move. That is what keeps my later
+    changes to the proposals from being mistaken for their edits -- or overwritten
+    by them.
+    """
+    stats = ReviewMergeStats()
+    baseline_by_cas = {
+        row["cas"]: row for row in read_sheet_reference(str(baseline)) if row.get("cas")
+    }
+    existing = read_reviewed_cells(reviewed)
+    for row in read_review_sheet(hand):
+        cas = row.get("cas", "")
+        if not cas:
+            continue
+        was = baseline_by_cas.get(cas)
+        if was is None:
+            stats.unknown_cas += 1
+            continue
+        for field in _REVIEWED_FIELDS:
+            now = row.get(field, "")
+            before = was.get(field, "")
+            if now == before:
+                continue
+            cells = existing.setdefault(cas, {})
+            if now:
+                cells[field] = now
+                stats.changed += 1
+            elif cells.pop(field, None) is not None:
+                # A cleared cell goes back to the proposal, and the reviewer is told
+                # so: silently dropping a correction would be worse than asking.
+                stats.cleared += 1
+        if not existing.get(cas):
+            existing.pop(cas, None)
+
+    stats.rows = len(existing)
+    reviewed.parent.mkdir(parents=True, exist_ok=True)
+    with reviewed.open("w", encoding="utf-8-sig", newline="") as handle:
+        writer = csv.DictWriter(
+            handle, fieldnames=["cas", *_REVIEWED_FIELDS], quoting=csv.QUOTE_ALL
+        )
+        writer.writeheader()
+        for cas in sorted(existing):
+            writer.writerow({"cas": cas, **existing[cas]})
+    return stats
 
 
 def read_reviewed_cells(path: Path) -> dict[str, dict[str, str]]:

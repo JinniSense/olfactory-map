@@ -193,6 +193,7 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | `vocab-suggest [--threshold S] [--top N] [--duplicates]` | 为未归类描述词提议概念；`--duplicates` 列出不同概念里的近似重复词 |
 | `zh-names [--out PATH] [--reviewed PATH]` | 生成待校对的中文名建议表（CSV，默认 `docs/zh-names.csv`），不改数据库；`--reviewed` 带上已核定的格子（默认 `docs/zh-names-reviewed.csv`），重新生成不会冲掉校对结果 |
 | `zh-names-import <file> [--dry-run]` | 把校对后的表写进 `molecule_names`（只取有内容的中文名，可重复执行） |
+| `zh-names-merge <file>` | 把返回表里**改动过的格子**折进 `docs/zh-names-reviewed.csv`，并重新生成 `docs/zh-names.csv` |
 | `merge [--dry-run] [--keep CAS --drop CAS ...]` | 把 InChIKey 相同的重复 CAS 合并为一个分子（其余 CAS 记为别名） |
 | `unmerge <alias-CAS> [--keep-structure]` | 撤销一次合并：让别名 CAS 重新成为独立分子（结构默认不继承） |
 

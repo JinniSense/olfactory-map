@@ -43,6 +43,7 @@ from .services.vocabulary import (
 from .services.zh_names import (
     find_name_collisions,
     import_review_sheet,
+    merge_reviewed_sheet,
     read_review_sheet,
     write_zh_name_sheet,
 )
@@ -148,6 +149,32 @@ def _build_parser() -> argparse.ArgumentParser:
     zh_import.add_argument("file", type=Path, help="the sheet you returned, edited")
     zh_import.add_argument(
         "--dry-run", action="store_true", help="report what would change without writing"
+    )
+
+    zh_merge = sub.add_parser(
+        "zh-names-merge",
+        help="fold the cells a reviewer changed into zh-names-reviewed.csv, then regenerate",
+    )
+    zh_merge.add_argument("file", type=Path, help="the sheet the reviewer returned")
+    zh_merge.add_argument(
+        "--baseline",
+        default="HEAD:docs/zh-names.csv",
+        help=(
+            "the sheet they started from; a path, or a git revision like "
+            "HEAD:docs/zh-names.csv (the file on disk is already their edited copy)"
+        ),
+    )
+    zh_merge.add_argument(
+        "--reviewed",
+        type=Path,
+        default=Path("docs/zh-names-reviewed.csv"),
+        help="overlay to update",
+    )
+    zh_merge.add_argument(
+        "--out",
+        type=Path,
+        default=Path("docs/zh-names.csv"),
+        help="sheet to regenerate once the overlay is updated",
     )
 
     export_cmd = sub.add_parser("export", help="write the whole index to a JSON dump")
@@ -442,6 +469,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"blank={reviewed.blank} unknown_cas={reviewed.unknown_cas} "
                 f"duplicates={reviewed.duplicates}"
             )
+        elif args.command == "zh-names-merge":
+            merged = merge_reviewed_sheet(args.file, args.baseline, args.reviewed)
+            print(
+                f"overlay rows={merged.rows} cells_taken={merged.changed} "
+                f"cells_cleared={merged.cleared} unknown_cas={merged.unknown_cas}"
+            )
+            sheet = write_zh_name_sheet(session, args.out, reviewed=args.reviewed)
+            print(f"wrote {args.out}: {sheet.describe()}")
         elif args.command == "conflicts":
             report = audit(session, limit=args.limit)
             conflicts = report.name_conflicts

@@ -12,8 +12,10 @@ from olfactory_map.services.zh_names import (
     RULE_ORIGIN,
     find_name_collisions,
     import_review_sheet,
+    merge_reviewed_sheet,
     propose_zh_name,
     read_review_sheet,
+    read_reviewed_cells,
     split_stereo,
     write_zh_name_sheet,
 )
@@ -89,6 +91,87 @@ def test_a_source_that_names_only_the_parent_marks_the_prefix_as_ours(session, t
     assert row["provenance"] == "维基/构造"
 
 
+def test_only_the_cells_the_reviewer_touched_are_taken(tmp_path) -> None:
+    """The baseline is their starting sheet, so my later changes are not 'edits'."""
+    baseline = tmp_path / "baseline.csv"
+    baseline.write_text(
+        '"cas","suggested_zh","alias_zh","provenance"\n'
+        '"111-11-1","甲名","","未核"\n'
+        '"222-22-2","乙名","","未核"\n',
+        encoding="utf-8-sig",
+    )
+    hand = tmp_path / "hand.csv"
+    hand.write_text(
+        '"cas","suggested_zh","alias_zh","provenance"\n'
+        # untouched row: same as the baseline
+        '"111-11-1","甲名","","未核"\n'
+        # reviewer corrected the name, added an alias and marked the source
+        '"222-22-2","乙名改","别名甲、别名乙","维基"\n',
+        encoding="utf-8-sig",
+    )
+    reviewed = tmp_path / "reviewed.csv"
+
+    stats = merge_reviewed_sheet(hand, baseline, reviewed)
+
+    assert (stats.rows, stats.changed) == (1, 3)
+    cells = read_reviewed_cells(reviewed)
+    assert "111-11-1" not in cells
+    assert cells["222-22-2"] == {
+        "suggested_zh": "乙名改",
+        "alias_zh": "别名甲、别名乙",
+        "provenance": "维基",
+    }
+
+
+def test_a_cleared_cell_goes_back_to_the_proposal(tmp_path) -> None:
+    baseline = tmp_path / "baseline.csv"
+    baseline.write_text(
+        '"cas","suggested_zh","provenance"\n"222-22-2","乙名改","维基"\n',
+        encoding="utf-8-sig",
+    )
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","suggested_zh","alias_zh","provenance"\n"222-22-2","乙名改","","维基"\n',
+        encoding="utf-8-sig",
+    )
+    hand = tmp_path / "hand.csv"
+    hand.write_text(
+        '"cas","suggested_zh","provenance"\n"222-22-2","","维基"\n',
+        encoding="utf-8-sig",
+    )
+
+    stats = merge_reviewed_sheet(hand, baseline, reviewed)
+
+    assert stats.cleared == 1
+    assert read_reviewed_cells(reviewed) == {"222-22-2": {"provenance": "维基"}}
+
+
+def test_a_row_outside_the_baseline_is_counted_not_merged(tmp_path) -> None:
+    baseline = tmp_path / "baseline.csv"
+    baseline.write_text('"cas","suggested_zh"\n"111-11-1","甲名"\n', encoding="utf-8-sig")
+    hand = tmp_path / "hand.csv"
+    hand.write_text('"cas","suggested_zh"\n"999-99-9","外来名"\n', encoding="utf-8-sig")
+
+    stats = merge_reviewed_sheet(hand, baseline, tmp_path / "reviewed.csv")
+
+    assert stats.unknown_cas == 1
+    assert stats.rows == 0
+
+
+def test_the_baseline_can_come_from_git(tmp_path) -> None:
+    """The file on disk is the reviewer's copy, so compare against the commit."""
+    hand = tmp_path / "hand.csv"
+    hand.write_text(
+        '"cas","suggested_zh"\n"111-11-1","乙名改"\n',
+        encoding="utf-8-sig",
+    )
+
+    stats = merge_reviewed_sheet(hand, "HEAD:docs/zh-names.csv", tmp_path / "reviewed.csv")
+
+    # 111-11-1 is not a row of the committed index, so nothing is invented for it.
+    assert stats.changed == 0
+
+
 def test_a_regeneration_keeps_what_the_reviewer_settled(session, tmp_path) -> None:
     """Proofreading work must survive `zh-names` being run again."""
     session.add(
@@ -142,6 +225,15 @@ def test_a_missing_overlay_file_is_simply_ignored(session, tmp_path) -> None:
     row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
 
     assert row["suggested_zh"] == "苯甲醛"
+
+
+def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
+    """Flavornet's "octyl acetate" row is the 2-isomer (2051-50-5), not the 1-isomer."""
+    assert propose_zh_name("octyl acetate", "octan-2-yl acetate", cas="2051-50-5").zh == (
+        "乙酸-2-辛酯"
+    )
+    # The plain trade name still applies where the structure is the 1-isomer.
+    assert propose_zh_name("octyl acetate", "octyl acetate", cas="112-14-1").zh == "乙酸辛酯"
 
 
 def test_bornyl_esters_read_as_acid_plus_borneol() -> None:
