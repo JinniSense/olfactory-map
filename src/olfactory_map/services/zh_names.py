@@ -1148,6 +1148,10 @@ _NAME_CONFLICTS: dict[str, str] = {
         "ChemicalBook 给该 CAS 的中文名是「(±)-α-二甲醇」，是机器直译出来的错误名；"
         "葑醇的正名（CAS 1632-73-1）对应 fenchol，此处按英文名取 α-葑醇"
     ),
+    "1629-60-3": (
+        "ChemicalBook、ChemBK、化源网、盖德化工网都把这个 CAS 叫「1-己酮」，"
+        "按系统命名是 1-己烯-3-酮；「1-己酮」留作异名以便按来源检索"
+    ),
     "21284-22-0": (
         "cubenol 没有可核的中文正名，源上的「荜澄茄油烯醇」查不到依据；此处按 PubChem 的 "
         "IUPAC 名逐级生成（六氢-1H-萘-4a-醇），俗名留作别名"
@@ -1348,6 +1352,7 @@ class ReviewImportStats:
     unknown_cas: int = 0
     duplicates: int = 0
     aliases_added: int = 0
+    aliases_removed: int = 0
 
 
 @dataclass(slots=True)
@@ -1408,9 +1413,13 @@ def read_review_sheet_text(text: str) -> list[dict[str, str]]:
 # A comma inside a number is part of the name (1,8-桉树脑), not a separator.
 _ALIAS_SPLIT = re.compile(r"[;；、，/|]+|(?<!\d),(?!\d)")
 
+# What a reviewer writes in `alias_zh` to say "this molecule has no other name".
+# Without it a cleared cell reads as "still undecided" and the proposal comes back.
+_NO_ALIAS_CELL = frozenset({"-", "—", "无", "none", "n/a"})
+
 
 def _split_aliases(value: str | None) -> list[str]:
-    if not value:
+    if not value or value.strip().lower() in _NO_ALIAS_CELL:
         return []
     return [part.strip() for part in _ALIAS_SPLIT.split(value) if part.strip()]
 
@@ -1434,6 +1443,7 @@ def import_review_sheet(
         for name in session.scalars(select(MoleculeName).where(MoleculeName.lang == "zh"))
     }
     preferred = {name.molecule_id: name for name in existing.values() if name.is_preferred}
+    aliases: dict[int, set[str]] = {}
     seen: set[str] = set()
 
     for row in rows:
@@ -1505,6 +1515,24 @@ def import_review_sheet(
                 )
                 session.add(record)
                 existing[(molecule_id, alias)] = record
+        aliases[molecule_id] = set(_split_aliases(row.get("alias_zh")))
+
+    # A cleared alias cell means "this name was wrong" (甲酸芳樟醇 for 甲酸芳樟酯),
+    # so the row has to lose it; an import that only ever adds keeps the mistake.
+    for molecule_id, wanted in aliases.items():
+        for key, record in list(existing.items()):
+            if (
+                key[0] == molecule_id
+                and not record.is_preferred
+                and record.source == REVIEW_SOURCE
+                and key[1] not in wanted
+            ):
+                deleted = session.get(MoleculeName, record.id)
+                if deleted is not None:
+                    stats.aliases_removed += 1
+                    if not dry_run:
+                        session.delete(deleted)
+                    existing.pop(key, None)
 
     if not dry_run:
         session.flush()
@@ -1614,7 +1642,8 @@ def _known_aliases(cas: str, preferred_name: str | None, proposal: ZhNameProposa
         established = ESTABLISHED.get(base.lower(), "\0")
         if proposal.zh.endswith(established):
             names.extend(ESTABLISHED_ALIASES.get(base.lower(), ()))
-    return "、".join(dict.fromkeys(names))
+    unique = [name for name in dict.fromkeys(names) if name != proposal.zh]
+    return "、".join(unique)
 
 
 def merge_reviewed_sheet(hand: Path, baseline: str | Path, reviewed: Path) -> ReviewMergeStats:
@@ -1698,6 +1727,13 @@ def _merge_aliases(*groups: str) -> str:
     return "、".join(dict.fromkeys(names))
 
 
+def _alias_cell(computed: str, decided: str) -> str:
+    """The sheet's alias cell. A reviewer's "-" means "none", not "ask again"."""
+    if decided.strip().lower() in _NO_ALIAS_CELL:
+        return ""
+    return _merge_aliases(computed, decided)
+
+
 def write_zh_name_sheet(
     session: Session, path: Path, *, reviewed: Path | None = None
 ) -> SheetSummary:
@@ -1739,7 +1775,13 @@ def write_zh_name_sheet(
             ]
         )
         for confidence, molecule, proposal in entries:
-            if proposal is not None:
+            reviewed_name = decided.get(molecule.cas, {}).get("suggested_zh")
+            if reviewed_name:
+                # A name the reviewer typed is theirs, not the rule's: it is 人工拟定
+                # even when it happens to sit in the same slot the rule filled.
+                summary.suggested += 1
+                summary.high += 1
+            elif proposal is not None:
                 summary.suggested += 1
                 if confidence == "high":
                     summary.high += 1
@@ -1753,14 +1795,15 @@ def write_zh_name_sheet(
                     molecule.preferred_name or "",
                     molecule.iupac_name or "",
                     molecule.formula or "",
-                    decided.get(molecule.cas, {}).get("suggested_zh")
-                    or (proposal.zh if proposal else ""),
-                    _merge_aliases(
+                    reviewed_name or (proposal.zh if proposal else ""),
+                    _alias_cell(
                         _known_aliases(molecule.cas, molecule.preferred_name, proposal),
                         decided.get(molecule.cas, {}).get("alias_zh", ""),
                     ),
-                    _METHODS.get(proposal.origin, "") if proposal else "",
-                    confidence,
+                    "人工拟定"
+                    if reviewed_name
+                    else (_METHODS.get(proposal.origin, "") if proposal else ""),
+                    "high" if reviewed_name else confidence,
                     decided.get(molecule.cas, {}).get("provenance")
                     or _provenance(molecule.cas, molecule.preferred_name, proposal),
                     _row_note(molecule, proposal),

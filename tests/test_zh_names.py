@@ -10,6 +10,8 @@ from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.zh_names import (
     ESTABLISHED_ORIGIN,
     RULE_ORIGIN,
+    ZhNameProposal,
+    _alias_cell,
     _known_aliases,
     _split_aliases,
     find_name_collisions,
@@ -242,6 +244,9 @@ def test_a_comma_inside_a_number_does_not_split_an_alias() -> None:
     """1,8-桉树脑 is one name; the comma is a locant separator, not a delimiter."""
     assert _split_aliases("桉叶油素、1,8-桉树脑") == ["桉叶油素", "1,8-桉树脑"]
     assert _split_aliases("甲,乙；丙") == ["甲", "乙", "丙"]
+    # What a reviewer writes to say the row has no other name.
+    assert _split_aliases("-") == []
+    assert _split_aliases("无") == []
 
 
 def test_an_ester_is_acid_then_alcohol_never_the_english_order() -> None:
@@ -419,6 +424,20 @@ def test_bracketed_esters_keep_the_stereo_on_the_alcohol() -> None:
     )
     # A ringed radical still cannot be read, bracketed or not.
     assert propose_zh_name("x", "[(1S,3R,5S)-3-bicyclo[3.1.1]heptanyl] acetate") is None
+
+
+def test_a_dash_in_the_alias_cell_means_none_not_undecided() -> None:
+    """A cleared alias cell would otherwise read as "ask again" and come back."""
+    assert _alias_cell("冰片基丁酸酯、丁酸冰片酯", "-") == ""
+    assert _alias_cell("冰片基丁酸酯、丁酸冰片酯", "") == "冰片基丁酸酯、丁酸冰片酯"
+
+
+def test_a_name_is_never_listed_as_its_own_alias() -> None:
+    proposal = ZhNameProposal("冰片基丁酸酯", ESTABLISHED_ORIGIN, "high")
+
+    aliases = _known_aliases("13109-70-1", "bornyl butyrate", proposal)
+
+    assert aliases == "丁酸冰片酯"
 
 
 def test_a_rule_name_still_gets_its_trade_spelling_as_an_alias() -> None:
@@ -849,7 +868,7 @@ def test_importing_twice_does_not_duplicate_aliases(session, tmp_path) -> None:
     assert len(session.scalars(select(MoleculeName)).all()) == 2
 
 
-def test_changing_the_preferred_name_keeps_the_aliases(session, tmp_path) -> None:
+def test_changing_the_preferred_name_keeps_the_aliases_the_sheet_lists(session, tmp_path) -> None:
     session.add(Molecule(cas="106-28-5", preferred_name="(E)-farnesol"))
     session.flush()
     first = _reviewed_sheet(
@@ -865,7 +884,7 @@ def test_changing_the_preferred_name_keeps_the_aliases(session, tmp_path) -> Non
 
     corrected = tmp_path / "corrected.csv"
     corrected.write_text(
-        '"cas","en_name","suggested_zh","alias_zh","note"\n"106-28-5","x","法呢醇","",""\n',
+        '"cas","en_name","suggested_zh","alias_zh","note"\n"106-28-5","x","法呢醇","法尼醇",""\n',
         encoding="utf-8-sig",
     )
     stats = import_review_sheet(session, read_review_sheet(corrected))
@@ -874,6 +893,30 @@ def test_changing_the_preferred_name_keeps_the_aliases(session, tmp_path) -> Non
     rows = session.scalars(select(MoleculeName)).all()
     assert [row.text for row in rows if row.is_preferred] == ["法呢醇"]
     assert "法尼醇" in {row.text for row in rows if not row.is_preferred}
+
+
+def test_clearing_an_alias_takes_it_out_of_the_database(session, tmp_path) -> None:
+    """甲酸芳樟醇 was wrong; a cell cleared to empty must delete the row, not keep it."""
+    session.add(Molecule(cas="115-99-1", preferred_name="linalyl formate"))
+    session.flush()
+    first = tmp_path / "first.csv"
+    first.write_text(
+        '"cas","en_name","suggested_zh","alias_zh","note"\n'
+        '"115-99-1","linalyl formate","甲酸芳樟酯","甲酸芳樟醇",""\n',
+        encoding="utf-8-sig",
+    )
+    import_review_sheet(session, read_review_sheet(first))
+
+    cleared = tmp_path / "cleared.csv"
+    cleared.write_text(
+        '"cas","en_name","suggested_zh","alias_zh","note"\n'
+        '"115-99-1","linalyl formate","甲酸芳樟酯","",""\n',
+        encoding="utf-8-sig",
+    )
+    stats = import_review_sheet(session, read_review_sheet(cleared))
+
+    assert stats.aliases_removed == 1
+    assert [row.text for row in session.scalars(select(MoleculeName)).all()] == ["甲酸芳樟酯"]
 
 
 def test_promoting_an_existing_alias_does_not_duplicate_the_text(session, tmp_path) -> None:

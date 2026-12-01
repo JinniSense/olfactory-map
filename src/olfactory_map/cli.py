@@ -508,6 +508,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"{prefix}rows={reviewed.rows} imported={reviewed.imported} "
                 f"updated={reviewed.updated} unchanged={reviewed.unchanged} "
                 f"blank={reviewed.blank} aliases={reviewed.aliases_added} "
+                f"aliases_removed={reviewed.aliases_removed} "
                 f"unknown_cas={reviewed.unknown_cas} duplicates={reviewed.duplicates}"
             )
         elif args.command == "zh-names-merge":
