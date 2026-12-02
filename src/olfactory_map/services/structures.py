@@ -142,18 +142,7 @@ def _orient(coords: list[Vec3], yaw: float) -> list[Vec3]:
         axis_x[0] * axis_y[1] - axis_x[1] * axis_y[0],
     )
 
-    rotated: list[Vec3] = []
-    for point in centred:
-        x = _dot(point, axis_x)
-        y = _dot(point, axis_y)
-        z = _dot(point, axis_z)
-        # Two small turns: one about the vertical axis so a flat ring is seen at an
-        # angle, one about the long axis so its two faces are not seen edge-on.
-        x, z = x * math.cos(yaw) + z * math.sin(yaw), z * math.cos(yaw) - x * math.sin(yaw)
-        tilted_y = y * math.cos(_TILT) - z * math.sin(_TILT)
-        tilted_z = y * math.sin(_TILT) + z * math.cos(_TILT)
-        rotated.append((x, tilted_y, tilted_z))
-    return rotated
+    return [(_dot(point, axis_x), _dot(point, axis_y), _dot(point, axis_z)) for point in centred]
 
 
 def _layout(molecule: Any) -> dict[int, tuple[float, float]]:
@@ -205,35 +194,48 @@ def _fit_to_layout(
     return theta, error / spread
 
 
-def _aligned_view(coords: list[Vec3], target: list[tuple[float, float]]) -> list[Vec3]:
-    """Turn the conformer so its projection sits the way the 2D drawing does.
+def _view_angles(coords: list[Vec3], target: list[tuple[float, float]]) -> tuple[float, float]:
+    """Yaw around the long axis, then a turn in the picture plane, to match the 2D.
 
-    Two things have to hold at once. A ring seen edge-on is a line, so views that
-    lose most of their spread are dropped first; among the rest, the one whose flat
-    projection best matches the 2D layout wins. Then the picture is rotated in its
-    own plane onto that layout, which is what makes the two drawings agree on where
-    each substituent points. A still picture cannot be turned by hand, so both
-    choices have to be made for the reader.
+    A ring seen edge-on is a line, so views that lose most of their spread are
+    dropped first; among the rest, the one whose flat projection best matches the
+    2D layout wins. Then the picture is rotated in its own plane onto that layout,
+    which is what makes the two drawings agree on where each substituent points.
+    Both choices are returned so the same turn can be applied to hydrogens too.
     """
     candidates = []
     for step in range(12):
-        turned = _orient(coords, step * math.pi / 12)
+        yaw = step * math.pi / 12
+        turned = _orient(coords, yaw)
         flat = [(point[0], point[1]) for point in turned]
         theta, error = _fit_to_layout(flat, target)
-        candidates.append((_spread(flat), error, turned, theta))
+        candidates.append((_spread(flat), error, yaw, theta))
 
     widest = max(spread for spread, *_rest in candidates)
     seen = [item for item in candidates if item[0] >= widest * 0.75] or candidates
-    _spread_best, _error, turned, theta = min(seen, key=lambda item: item[1])
+    _spread_best, _error, yaw, theta = min(seen, key=lambda item: item[1])
+    return yaw, theta
+
+
+def _turn(point: Vec3, yaw: float, theta: float) -> Vec3:
+    """Apply the chosen view to one atom: yaw in 3D, then the in-plane rotation."""
+    cos_y, sin_y = math.cos(yaw), math.sin(yaw)
+    x, z = point[0] * cos_y + point[2] * sin_y, point[2] * cos_y - point[0] * sin_y
+    y = point[1]
+    tilted_y = y * math.cos(_TILT) - z * math.sin(_TILT)
+    tilted_z = y * math.sin(_TILT) + z * math.cos(_TILT)
     cos_t, sin_t = math.cos(theta), math.sin(theta)
-    return [
-        (
-            point[0] * cos_t - point[1] * sin_t,
-            point[0] * sin_t + point[1] * cos_t,
-            point[2],
-        )
-        for point in turned
-    ]
+    return (
+        x * cos_t - tilted_y * sin_t,
+        x * sin_t + tilted_y * cos_t,
+        tilted_z,
+    )
+
+
+def _aligned_view(coords: list[Vec3], target: list[tuple[float, float]]) -> list[Vec3]:
+    """The conformer turned so its projection sits the way the 2D drawing does."""
+    yaw, theta = _view_angles(coords, target)
+    return [_turn(point, yaw, theta) for point in coords]
 
 
 def _spread(points: list[tuple[float, float]]) -> float:
@@ -267,6 +269,20 @@ def conformer_mol_block(smiles: str | None) -> str | None:
         return None
     with contextlib.suppress(ValueError, RuntimeError):  # MMFF lacks some elements
         _all_chem.MMFFOptimizeMolecule(molecule, maxIters=400)
+
+    # Turn the whole molecule -- hydrogens included -- the way the static drawing is
+    # turned, so the viewer opens on the same view as the picture beside it.
+    plain = _chem.MolFromSmiles(smiles)
+    if plain is not None:
+        flat = _layout(plain)
+        heavy = [atom for atom in molecule.GetAtoms() if atom.GetAtomicNum() > 1]
+        conformer = molecule.GetConformer()
+        heavy_coords = [tuple(conformer.GetAtomPosition(atom.GetIdx()))[:3] for atom in heavy]
+        yaw, theta = _view_angles(heavy_coords, [flat[atom.GetIdx()] for atom in heavy])
+        for atom in molecule.GetAtoms():
+            point = conformer.GetAtomPosition(atom.GetIdx())
+            x, y, z = _turn((point.x, point.y, point.z), yaw, theta)
+            conformer.SetAtomPosition(atom.GetIdx(), (x, y, z))
     return str(_chem.MolToMolBlock(molecule))
 
 
