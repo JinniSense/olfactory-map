@@ -222,6 +222,7 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                 "smiles": molecule.smiles,
                 "structure_svg": render_svg(molecule.smiles),
                 "structure_3d_svg": render_3d_svg(molecule.smiles),
+                "conformer_url": f"/api/v1/molecules/{molecule.cas}/structure.sdf",
                 "inchi_key": molecule.inchi_key,
                 "cas_aliases": sorted(alias.cas for alias in molecule.cas_aliases),
                 "external_refs": [

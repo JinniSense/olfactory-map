@@ -189,6 +189,8 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 .structure svg { max-width: 320px; height: auto; background: #fff; border: 1px solid var(--line-soft); border-radius: 6px; }
 .structure-3d { margin: 8px 0 0; }
 .structure-3d svg { max-width: 360px; height: auto; border: 1px solid var(--line-soft); border-radius: 10px; }
+.viewer-3d { display: none; width: 360px; height: 280px; border: 1px solid var(--line-soft); border-radius: 10px; position: relative; }
+
 .structure-3d figcaption { margin-top: 4px; color: var(--muted); font-size: 12px; }
 details { margin-top: 10px; }
 summary { cursor: pointer; color: var(--muted); font-size: 13px; }

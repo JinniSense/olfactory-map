@@ -241,6 +241,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases`；有中文名时带 `zh_name` |
 | `GET /molecules/{cas}/structure.svg` | 由库里存的 SMILES 现场绘制的结构式（RDKit），非第三方图片；无结构时 404 |
 | `GET /molecules/{cas}/structure-3d.svg` | 同一个 SMILES 的低能构象（ETKDG + MMFF）投影成的球棍图，固定视角、可缓存；无构象时 404 |
+| `GET /molecules/{cas}/structure.sdf` | 同一个构象的 mol 文件（含氢），给页面上的 3Dmol.js 做可旋转查看 |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |

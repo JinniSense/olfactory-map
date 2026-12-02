@@ -15,8 +15,11 @@
   {% if molecule.structure_svg %}<div class="structure">{{ molecule.structure_svg|safe }}</div>{% endif %}
   {% if molecule.structure_3d_svg %}
   <figure class="structure-3d">
-    {{ molecule.structure_3d_svg|safe }}
-    <figcaption>3D：按 SMILES 生成的最低能量构象，固定视角（不是晶体结构）</figcaption>
+    <div class="viewer-3d" id="viewer-3d"
+         data-conformer="{{ molecule.conformer_url }}"
+         data-fallback="#structure-3d-fallback"></div>
+    <div id="structure-3d-fallback">{{ molecule.structure_3d_svg|safe }}</div>
+    <figcaption>3D：拖动旋转、滚轮缩放（按 SMILES 生成的最低能量构象，不是晶体结构）</figcaption>
   </figure>
   {% endif %}
   {% if molecule.inchi_key %}<p class="mono small">InChIKey {{ molecule.inchi_key }}</p>{% endif %}
@@ -117,4 +120,42 @@
   <p class="empty">暂无传感器数据（等待实验记录）。</p>
   {% endif %}
 </section>
+{% endblock %}
+
+{% block scripts %}
+{% if molecule.structure_3d_svg %}
+<script src="{{ url_for('static', path='vendor/3Dmol-min.js') }}?v={{ asset_version }}"></script>
+<script>
+  (function () {
+    var host = document.getElementById("viewer-3d");
+    var fallback = document.getElementById("structure-3d-fallback");
+    if (!host || !fallback || typeof $3Dmol === "undefined") return;
+
+    // The static SVG stays visible unless an interactive viewer really starts, so
+    // the page still shows a structure when the script is blocked or fails.
+    fetch(host.dataset.conformer)
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.text();
+      })
+      .then(function (block) {
+        host.style.display = "block";
+        var viewer = $3Dmol.createViewer(host, {
+          backgroundColor: "#fbfaf7",
+          backgroundAlpha: 1
+        });
+        viewer.addModel(block, "sdf");
+        viewer.setStyle({}, {
+          stick: { radius: 0.14, colorscheme: "Jmol" },
+          sphere: { scale: 0.26, colorscheme: "Jmol" }
+        });
+        viewer.zoomTo();
+        viewer.render();
+        fallback.hidden = true;
+        window.addEventListener("resize", function () { viewer.resize(); });
+      })
+      .catch(function () { /* keep the static drawing */ });
+  })();
+</script>
+{% endif %}
 {% endblock %}

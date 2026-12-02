@@ -9,6 +9,7 @@ from olfactory_map.services.structures import (
     _all_chem,
     _chem,
     _layout,
+    conformer_mol_block,
     render_3d_svg,
     render_svg,
 )
@@ -92,6 +93,39 @@ def test_the_api_serves_a_3d_structure(client: TestClient, session) -> None:
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("image/svg+xml")
     assert "radialGradient" in response.text
+
+
+def test_the_conformer_endpoint_returns_a_mol_block_with_hydrogens() -> None:
+    block = conformer_mol_block("COc1ccc(C=O)cc1")
+
+    assert block is not None
+    lines = block.splitlines()
+    assert "3D" in lines[1]  # the header line RDKit writes for a conformer
+    atoms = int(lines[3].split()[0])
+    assert atoms == 18  # anisaldehyde C8H8O2 with explicit hydrogens
+
+
+def test_the_api_serves_the_conformer(client: TestClient, session) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin", smiles="COc1ccc(C=O)cc1"))
+    session.commit()
+
+    response = client.get("/api/v1/molecules/121-33-5/structure.sdf")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("chemical/x-mdl-molfile")
+    assert "V2000" in response.text
+
+
+def test_the_detail_page_offers_the_interactive_viewer(client: TestClient, session) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin", smiles="COc1ccc(C=O)cc1"))
+    session.commit()
+
+    page = client.get("/molecules/121-33-5").text
+
+    assert 'id="viewer-3d"' in page
+    # The static drawing stays as the fallback when the viewer cannot start.
+    assert 'id="structure-3d-fallback"' in page
+    assert "3Dmol-min.js" in page
 
 
 def test_the_api_serves_a_structure_we_drew(client: TestClient, session) -> None:

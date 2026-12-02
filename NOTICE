@@ -39,6 +39,14 @@ use permit your intended use. Redistributing a derived dataset built from a
 third-party database may require permission from that provider.
 
 --------------------------------------------------------------------------------
+BUNDLED THIRD-PARTY CODE
+
+  * src/olfactory_map/web/static/vendor/3Dmol-min.js  (3Dmol.js 2.4.2)
+    Copyright (c) 2014, University of Pittsburgh and contributors.
+    BSD-3-Clause. Full text: src/olfactory_map/web/static/vendor/3Dmol-LICENSE.txt
+    Bundled so the molecule page can rotate a structure without reaching a CDN.
+
+--------------------------------------------------------------------------------
 PROJECT-AUTHORED DATA
 
   * src/olfactory_map/data/vocab_zh_en.json  bilingual descriptor vocabulary,

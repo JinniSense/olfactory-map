@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from ...models import Molecule, MoleculeDescriptor
 from ...services.cas import extract_cas
 from ...services.search import MoleculeFilter, find_molecule_by_cas, search_molecules
-from ...services.structures import render_3d_svg, render_svg
+from ...services.structures import conformer_mol_block, render_3d_svg, render_svg
 from ..deps import SessionDep
 from ..schemas import (
     MoleculeDescriptorOut,
@@ -194,6 +194,28 @@ def get_molecule(cas: str, session: SessionDep) -> MoleculeDetailOut:
     if molecule is None:
         raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
     return _detail(molecule)
+
+
+@router.get(
+    "/{cas}/structure.sdf",
+    response_class=Response,
+    summary="3D conformer as a mol block, for an interactive viewer",
+    responses={200: {"content": {"chemical/x-mdl-molfile": {}}}},
+)
+def get_molecule_conformer(cas: str, session: SessionDep) -> Response:
+    """Same conformer the static 3D drawing uses, with coordinates a viewer can turn."""
+    normalized = extract_cas(cas) or cas.strip()
+    molecule = find_molecule_by_cas(session, normalized)
+    if molecule is None:
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+    block = conformer_mol_block(molecule.smiles)
+    if block is None:
+        raise HTTPException(status_code=404, detail=f"no 3D conformer for '{cas}'")
+    return Response(
+        content=block,
+        media_type="chemical/x-mdl-molfile",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @router.get(

@@ -248,6 +248,29 @@ def _spread(points: list[tuple[float, float]]) -> float:
 
 
 @lru_cache(maxsize=512)
+def conformer_mol_block(smiles: str | None) -> str | None:
+    """The 3D conformer as a V2000 mol block, for a viewer that can turn it.
+
+    Same embedding as ``render_3d_svg`` (same seed, so the picture and the block
+    agree), but the hydrogens stay in: a viewer that can be rotated by hand has
+    room for them, and they show where the shape actually comes from.
+    """
+    if not smiles or not smiles.strip():
+        return None
+    molecule = _chem.MolFromSmiles(smiles)
+    if molecule is None:
+        return None
+    molecule = _chem.AddHs(molecule)
+    params = _all_chem.ETKDGv3()
+    params.randomSeed = 0x5EED
+    if _all_chem.EmbedMolecule(molecule, params) != 0:
+        return None
+    with contextlib.suppress(ValueError, RuntimeError):  # MMFF lacks some elements
+        _all_chem.MMFFOptimizeMolecule(molecule, maxIters=400)
+    return str(_chem.MolToMolBlock(molecule))
+
+
+@lru_cache(maxsize=512)
 def render_3d_svg(smiles: str | None) -> str | None:
     """Return a ball-and-stick SVG of the lowest-energy conformer, or ``None``.
 
