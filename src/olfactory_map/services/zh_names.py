@@ -370,7 +370,8 @@ PROVENANCE: dict[str, str] = {
 DEFAULT_PROVENANCE = "未核"
 
 # The cells a reviewer decides; everything else on the sheet is ours to compute.
-_REVIEWED_FIELDS = ("suggested_zh", "alias_zh", "provenance", "note")
+_REVIEWED_FIELDS = ("suggested_zh", "alias_zh", "provenance", "note", "confidence")
+_TIERS = ("high", "medium", "low")
 
 # Where the CAS, not the upstream name, settled what the record is (see _CAS_NAMES).
 _CAS_PROVENANCE: dict[str, str] = {
@@ -1779,16 +1780,18 @@ def write_zh_name_sheet(
             # A human looked at this row and said so (a name, an alias, a source, a
             # note). That beats "a rule composed it", even when the wording is ours.
             was_reviewed = bool(settled)
-            if was_reviewed:
+            # The reviewer may still rate the row down (a name kept for a reason, a
+            # stereo prefix the source never spelled out); their tier wins.
+            tier = settled.get("confidence", "").strip().lower()
+            if tier not in _TIERS:
+                tier = "high" if was_reviewed else confidence
+            if settled.get("suggested_zh") or proposal is not None:
                 summary.suggested += 1
-                summary.high += 1
-            elif proposal is not None:
-                summary.suggested += 1
-                if confidence == "high":
+                if tier == "high":
                     summary.high += 1
-                elif confidence == "medium":
+                elif tier == "medium":
                     summary.medium += 1
-                elif confidence == "low":
+                elif tier == "low":
                     summary.low += 1
             writer.writerow(
                 [
@@ -1804,7 +1807,7 @@ def write_zh_name_sheet(
                     "人工拟定"
                     if was_reviewed
                     else (_METHODS.get(proposal.origin, "") if proposal else ""),
-                    "high" if was_reviewed else confidence,
+                    tier,
                     settled.get("provenance")
                     or _provenance(molecule.cas, molecule.preferred_name, proposal),
                     settled.get("note") or _row_note(molecule, proposal),

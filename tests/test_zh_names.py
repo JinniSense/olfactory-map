@@ -220,6 +220,30 @@ def test_a_reviewed_name_beats_the_proposal(session, tmp_path) -> None:
     assert row["provenance"] == "维基"
 
 
+def test_a_reviewed_row_is_high_unless_the_reviewer_rates_it_down(session, tmp_path) -> None:
+    """A checked row is 人工拟定; a name kept despite a known gap can still be medium."""
+    session.add(Molecule(cas="2463-53-8", preferred_name="(E)-2-nonenal", formula="C9H16O"))
+    session.add(Molecule(cas="100-52-7", preferred_name="benzaldehyde", formula="C7H6O"))
+    session.flush()
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","suggested_zh","alias_zh","provenance","note","confidence"\n'
+        '"2463-53-8","2-壬烯醛","","ChemicalBook/化源网","","medium"\n'
+        '"100-52-7","安息香醛","","维基","",""\n',
+        encoding="utf-8-sig",
+    )
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet, reviewed=reviewed)
+    rows = {row["cas"]: row for row in csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))}
+
+    assert (rows["2463-53-8"]["method"], rows["2463-53-8"]["confidence"]) == (
+        "人工拟定",
+        "medium",
+    )
+    assert (rows["100-52-7"]["method"], rows["100-52-7"]["confidence"]) == ("人工拟定", "high")
+
+
 def test_a_missing_overlay_file_is_simply_ignored(session, tmp_path) -> None:
     session.add(Molecule(cas="100-52-7", preferred_name="benzaldehyde", formula="C7H6O"))
     session.flush()
