@@ -370,7 +370,7 @@ PROVENANCE: dict[str, str] = {
 DEFAULT_PROVENANCE = "未核"
 
 # The cells a reviewer decides; everything else on the sheet is ours to compute.
-_REVIEWED_FIELDS = ("suggested_zh", "alias_zh", "provenance")
+_REVIEWED_FIELDS = ("suggested_zh", "alias_zh", "provenance", "note")
 
 # Where the CAS, not the upstream name, settled what the record is (see _CAS_NAMES).
 _CAS_PROVENANCE: dict[str, str] = {
@@ -1712,7 +1712,7 @@ def read_reviewed_cells(path: Path) -> dict[str, dict[str, str]]:
                 continue
             decided = {
                 field: value.strip()
-                for field in ("suggested_zh", "alias_zh", "provenance")
+                for field in _REVIEWED_FIELDS
                 if (value := (row.get(field) or "").strip())
             }
             if decided:
@@ -1775,10 +1775,11 @@ def write_zh_name_sheet(
             ]
         )
         for confidence, molecule, proposal in entries:
-            reviewed_name = decided.get(molecule.cas, {}).get("suggested_zh")
-            if reviewed_name:
-                # A name the reviewer typed is theirs, not the rule's: it is 人工拟定
-                # even when it happens to sit in the same slot the rule filled.
+            settled = decided.get(molecule.cas, {})
+            # A human looked at this row and said so (a name, an alias, a source, a
+            # note). That beats "a rule composed it", even when the wording is ours.
+            was_reviewed = bool(settled)
+            if was_reviewed:
                 summary.suggested += 1
                 summary.high += 1
             elif proposal is not None:
@@ -1795,18 +1796,18 @@ def write_zh_name_sheet(
                     molecule.preferred_name or "",
                     molecule.iupac_name or "",
                     molecule.formula or "",
-                    reviewed_name or (proposal.zh if proposal else ""),
+                    settled.get("suggested_zh") or (proposal.zh if proposal else ""),
                     _alias_cell(
                         _known_aliases(molecule.cas, molecule.preferred_name, proposal),
-                        decided.get(molecule.cas, {}).get("alias_zh", ""),
+                        settled.get("alias_zh", ""),
                     ),
                     "人工拟定"
-                    if reviewed_name
+                    if was_reviewed
                     else (_METHODS.get(proposal.origin, "") if proposal else ""),
-                    "high" if reviewed_name else confidence,
-                    decided.get(molecule.cas, {}).get("provenance")
+                    "high" if was_reviewed else confidence,
+                    settled.get("provenance")
                     or _provenance(molecule.cas, molecule.preferred_name, proposal),
-                    _row_note(molecule, proposal),
+                    settled.get("note") or _row_note(molecule, proposal),
                 ]
             )
     return summary

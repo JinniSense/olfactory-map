@@ -39,14 +39,16 @@
 
 | 档位 | 数量 | 判据 |
 | --- | --- | --- |
-| `high`（人工拟定） | 221 | 命中香料香精与化工资料的中文正名（香兰素、柠檬烯、β-紫罗酮），或**审校者自己填的名字**——填了就是人工拟定，不再算规则推导 |
-| `medium`（规则推导，单一官能团） | 249 | 同系醇／醛／酮／酸／酯、带取代基的开链名，如 `(E)-2-decenal` → 反式-2-癸烯醛、`4-methylpent-3-en-2-one` → 4-甲基-3-戊烯-2-酮 |
+| `high`（人工拟定） | 349 | 已核过：命中行业中文正名（香兰素、柠檬烯、β-紫罗酮），或**审校者在表里动过这一行**（填名字、补别名、标出处、写批注）——人看过的行不再算规则推导 |
+| `medium`（规则推导，单一官能团） | 121 | 同系醇／醛／酮／酸／酯、带取代基的开链名，如 `(E)-2-decenal` → 反式-2-癸烯醛、`4-methylpent-3-en-2-one` → 4-甲基-3-戊烯-2-酮 |
 | `low`（规则推导，片段拼接） | 148 | 涉及杂环、多官能团、立体化学或只认得部分片段，如 `2,5-dimethylpyrazine` → 2,5-二甲基吡嗪 |
 | 无建议 | 242 | 结构超出规则覆盖范围，**宁可留空也不猜** |
 
 合计 618/860 有建议。分档按**名字本身有多可靠**排，不按数据质量排；数据问题（英文名缺失、被截断、与结构矛盾）写在 `note` 列，不降档。
 
-> 数字由 `zh-names` 自身打印，不手抄：`high=221 medium=249 low=148 blank=242 collisions=0`。
+**审校过的行一律算 `high`**：只要你在这一行动过任何一格（改名字、补别名、标出处、写批注），这一行就是「人看过的」，不再挂着「规则推导」的标签。所以 `high` 从 221 涨到 349 不是名字变好了，而是**你的核实被记进了档位**。规则推导的行数（`medium` 121 + `low` 148）才是机器还没被人看过的那部分。
+
+> 数字由 `zh-names` 自身打印，不手抄：`high=349 medium=121 low=148 blank=242 collisions=0`。
 
 ## 三条生成规则
 
@@ -175,7 +177,7 @@ molecule_names
 `zh-names` 会额外检查**一个中文名是否落在两个分子上**并打印 `collisions=`：
 
 ```text
-wrote docs\zh-names.csv: rows=860 suggested=618 high=221 medium=249 low=148 blank=242 collisions=0
+wrote docs\zh-names.csv: rows=860 suggested=618 high=349 medium=121 low=148 blank=242 collisions=0
 ```
 
 碰撞不是错误结论而是待判：要么是两个 CAS 其实是同一物质（但 InChIKey 不同，`merge` 永远发现不了），要么是译名错了。目前为 0。
@@ -203,7 +205,7 @@ wrote docs\zh-names.csv: rows=860 suggested=618 high=221 medium=249 low=148 blan
 
 `zh-names` 每次运行都会重写 `docs/zh-names.csv`，所以**你改过的东西不能放在那张表里**——否则下次生成就覆盖了。规则是：
 
-- 你核过的格子（`suggested_zh`、`alias_zh`、`provenance`）记进 [zh-names-reviewed.csv](./zh-names-reviewed.csv)，只存这几个字段，一行一个 CAS；
+- 你核过的格子（`suggested_zh`、`alias_zh`、`provenance`、`note`）记进 [zh-names-reviewed.csv](./zh-names-reviewed.csv)，只存这几个字段，一行一个 CAS；**`note` 现在也能核**，你写的批注（如「搜不到这个中文名」）不会再被生成器覆盖掉；
 - `zh-names` 生成时会先读它，**你定的值优先**，空格子代表「这行还没核」、仍用程序建议；
 - **要在 `alias_zh` 里表示「这个名字是错的、这行不该有异名」，写一个 `-`**（或 `无`）。空格是「还没核」，程序会把你先前删掉的异名再提回来；`-` 才是「确定不要」。已清空的异名在 `zh-names-import` 时会从库里删除（`aliases_removed=`），不会只加不删；
 - 它是普通 CSV，在 git 里有历史，随时能看出哪天加了哪一条。
