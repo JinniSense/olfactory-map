@@ -4,7 +4,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from olfactory_map.models import Molecule
-from olfactory_map.services.structures import render_3d_svg, render_svg
+from olfactory_map.services.structures import (
+    _aligned_view,
+    _all_chem,
+    _chem,
+    _layout,
+    render_3d_svg,
+    render_svg,
+)
 
 
 def test_smiles_becomes_an_inline_svg() -> None:
@@ -43,6 +50,32 @@ def test_a_3d_drawing_is_a_projected_ball_and_stick_model() -> None:
 def test_the_same_smiles_always_gives_the_same_3d_picture() -> None:
     """Embedding uses a fixed seed and a fixed view, or the page would flicker."""
     assert render_3d_svg("CC1=CCC(CC1)C(=C)C") == render_3d_svg("CC1=CCC(CC1)C(=C)C")
+
+
+def test_the_3d_view_follows_the_2d_drawing() -> None:
+    """Vanillin's 2D puts the aldehyde left; the 3D projection must agree.
+
+    The view is fitted onto the depiction RDKit draws, so a reader comparing the
+    two pictures does not have to mentally rotate one of them.
+    """
+    plain = _chem.MolFromSmiles("COC1=C(C=CC(=C1)C=O)O")
+    flat = _layout(plain)
+    working = _chem.AddHs(plain)
+    params = _all_chem.ETKDGv3()
+    params.randomSeed = 0x5EED
+    assert _all_chem.EmbedMolecule(working, params) == 0
+    conformer = working.GetConformer()
+    heavy = [atom for atom in working.GetAtoms() if atom.GetAtomicNum() > 1]
+    coords = [tuple(conformer.GetAtomPosition(atom.GetIdx()))[:3] for atom in heavy]
+    target = [flat[atom.GetIdx()] for atom in heavy]
+
+    aligned = _aligned_view(coords, target)
+
+    # The aldehyde oxygen is the leftmost atom in the 2D drawing; the projection
+    # has to put it there too, or the two pictures disagree about the molecule.
+    assert min(range(len(target)), key=lambda slot: target[slot][0]) == min(
+        range(len(aligned)), key=lambda slot: aligned[slot][0]
+    )
 
 
 @pytest.mark.parametrize("smiles", [None, "", "   ", "not-a-smiles"])

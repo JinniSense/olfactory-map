@@ -24,6 +24,7 @@ _rdkit: Any = import_module("rdkit")
 _chem: Any = import_module("rdkit.Chem")
 _draw: Any = import_module("rdkit.Chem.Draw.rdMolDraw2D")
 _all_chem: Any = import_module("rdkit.Chem.AllChem")
+_depictor: Any = import_module("rdkit.Chem.rdDepictor")
 
 # RDKit writes parse failures to stderr; a bad SMILES is an expected input here,
 # not something to spam the logs with.
@@ -155,30 +156,95 @@ def _orient(coords: list[Vec3], yaw: float) -> list[Vec3]:
     return rotated
 
 
-def _best_view(coords: list[Vec3]) -> list[Vec3]:
-    """Pick the rotation that leaves the fewest atoms hidden behind another.
-
-    A still picture cannot be turned, so the angle is chosen instead: twelve yaws
-    around the long axis, the one whose closest two projected atoms are furthest
-    apart wins. For a dozen atoms this costs nothing, and it is still deterministic.
-    """
-    best = _orient(coords, 0.0)
-    best_gap = -1.0
-    for step in range(12):
-        candidate = _orient(coords, step * math.pi / 12)
-        closest = min(
-            (
-                (candidate[left][0] - candidate[right][0]) ** 2
-                + (candidate[left][1] - candidate[right][1]) ** 2
-            )
-            ** 0.5
-            for left in range(len(candidate))
-            for right in range(left + 1, len(candidate))
+def _layout(molecule: Any) -> dict[int, tuple[float, float]]:
+    """The 2D depiction RDKit draws, as coordinates we can aim the 3D view at."""
+    flat = _chem.Mol(molecule)
+    _depictor.Compute2DCoords(flat)
+    conformer = flat.GetConformer()
+    return {
+        atom.GetIdx(): (
+            conformer.GetAtomPosition(atom.GetIdx()).x,
+            conformer.GetAtomPosition(atom.GetIdx()).y,
         )
-        if closest > best_gap:
-            best_gap = closest
-            best = candidate
-    return best
+        for atom in flat.GetAtoms()
+    }
+
+
+def _fit_to_layout(
+    points: list[tuple[float, float]], target: list[tuple[float, float]]
+) -> tuple[float, float]:
+    """Rotation (and residual) that turns ``points`` onto ``target``.
+
+    The classic 2D Procrustes fit, written out rather than pulling in numpy: the
+    best angle maximises cos(theta) * dot + sin(theta) * cross, which is exactly
+    atan2(cross, dot). The residual, scaled by the target's own spread, says how
+    well the projection can ever match a flat drawing.
+    """
+    count = len(points)
+    ax = sum(point[0] for point in points) / count
+    ay = sum(point[1] for point in points) / count
+    bx = sum(point[0] for point in target) / count
+    by = sum(point[1] for point in target) / count
+    a = [(point[0] - ax, point[1] - ay) for point in points]
+    b = [(point[0] - bx, point[1] - by) for point in target]
+
+    dot = sum(left[0] * right[0] + left[1] * right[1] for left, right in zip(a, b, strict=True))
+    cross = sum(left[0] * right[1] - left[1] * right[0] for left, right in zip(a, b, strict=True))
+    theta = math.atan2(cross, dot)
+    cos_t, sin_t = math.cos(theta), math.sin(theta)
+    turned = [(x * cos_t - y * sin_t, x * sin_t + y * cos_t) for x, y in a]
+
+    scale = sum(t[0] * u[0] + t[1] * u[1] for t, u in zip(turned, b, strict=True)) / (
+        sum(t[0] * t[0] + t[1] * t[1] for t in turned) or 1.0
+    )
+    error = sum(
+        (t[0] * scale - u[0]) ** 2 + (t[1] * scale - u[1]) ** 2
+        for t, u in zip(turned, b, strict=True)
+    )
+    spread = sum(u[0] * u[0] + u[1] * u[1] for u in b) or 1.0
+    return theta, error / spread
+
+
+def _aligned_view(coords: list[Vec3], target: list[tuple[float, float]]) -> list[Vec3]:
+    """Turn the conformer so its projection sits the way the 2D drawing does.
+
+    Two things have to hold at once. A ring seen edge-on is a line, so views that
+    lose most of their spread are dropped first; among the rest, the one whose flat
+    projection best matches the 2D layout wins. Then the picture is rotated in its
+    own plane onto that layout, which is what makes the two drawings agree on where
+    each substituent points. A still picture cannot be turned by hand, so both
+    choices have to be made for the reader.
+    """
+    candidates = []
+    for step in range(12):
+        turned = _orient(coords, step * math.pi / 12)
+        flat = [(point[0], point[1]) for point in turned]
+        theta, error = _fit_to_layout(flat, target)
+        candidates.append((_spread(flat), error, turned, theta))
+
+    widest = max(spread for spread, *_rest in candidates)
+    seen = [item for item in candidates if item[0] >= widest * 0.75] or candidates
+    _spread_best, _error, turned, theta = min(seen, key=lambda item: item[1])
+    cos_t, sin_t = math.cos(theta), math.sin(theta)
+    return [
+        (
+            point[0] * cos_t - point[1] * sin_t,
+            point[0] * sin_t + point[1] * cos_t,
+            point[2],
+        )
+        for point in turned
+    ]
+
+
+def _spread(points: list[tuple[float, float]]) -> float:
+    """Area the projected molecule covers: the product of its two main spreads."""
+    count = len(points)
+    cx = sum(point[0] for point in points) / count
+    cy = sum(point[1] for point in points) / count
+    xx = sum((point[0] - cx) ** 2 for point in points) / count
+    yy = sum((point[1] - cy) ** 2 for point in points) / count
+    xy = sum((point[0] - cx) * (point[1] - cy) for point in points) / count
+    return max(xx * yy - xy * xy, 0.0)
 
 
 @lru_cache(maxsize=512)
@@ -191,10 +257,13 @@ def render_3d_svg(smiles: str | None) -> str | None:
     """
     if not smiles or not smiles.strip():
         return None
-    molecule = _chem.MolFromSmiles(smiles)
-    if molecule is None:
+    plain = _chem.MolFromSmiles(smiles)
+    if plain is None:
         return None
-    molecule = _chem.AddHs(molecule)
+    # The layout has to come from the same molecule the 2D drawer sees (no explicit
+    # hydrogens), or the two pictures are aimed at different orientations.
+    flat = _layout(plain)
+    molecule = _chem.AddHs(plain)
     params = _all_chem.ETKDGv3()
     params.randomSeed = 0x5EED
     if _all_chem.EmbedMolecule(molecule, params) != 0:
@@ -208,7 +277,8 @@ def render_3d_svg(smiles: str | None) -> str | None:
         return None
     position = {atom.GetIdx(): slot for slot, atom in enumerate(atoms)}
     coords = [tuple(conformer.GetAtomPosition(atom.GetIdx()))[:3] for atom in atoms]
-    rotated = _best_view(coords)
+    target = [flat[atom.GetIdx()] for atom in atoms]
+    rotated = _aligned_view(coords, target)
 
     depth = [point[2] for point in rotated]
     near, far = max(depth), min(depth)
