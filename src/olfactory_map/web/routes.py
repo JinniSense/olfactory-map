@@ -36,22 +36,28 @@ from ..services.structures import render_3d_svg, render_svg
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 STATIC_DIR = Path(__file__).parent / "static"
+SERVICES_DIR = Path(__file__).parent.parent / "services"
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 
 def _asset_version() -> str:
-    """Cache-buster derived from the stylesheet's mtime.
+    """Cache-buster from the mtimes of what the pages serve.
 
-    Without it a browser keeps the previous stylesheet after a release, which makes
-    CSS fixes look broken until a hard refresh.
+    Without it a browser keeps the previous stylesheet -- and the previous conformer
+    -- after a release, which makes fixes look broken until a hard refresh. The
+    structure renderer is included because the mol block it serves changes with it.
     """
-    try:
-        return str(int((STATIC_DIR / "style.css").stat().st_mtime))
-    except OSError:  # pragma: no cover - stylesheet always ships
-        return "0"
+    stamps = []
+    for path in (STATIC_DIR / "style.css", SERVICES_DIR / "structures.py"):
+        try:
+            stamps.append(int(path.stat().st_mtime))
+        except OSError:  # pragma: no cover - both files always ship
+            continue
+    return str(max(stamps) if stamps else 0)
 
 
-templates.env.globals["asset_version"] = _asset_version()
+ASSET_VERSION = _asset_version()
+templates.env.globals["asset_version"] = ASSET_VERSION
 
 router = APIRouter(include_in_schema=False, tags=["ui"])
 
@@ -222,7 +228,9 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                 "smiles": molecule.smiles,
                 "structure_svg": render_svg(molecule.smiles),
                 "structure_3d_svg": render_3d_svg(molecule.smiles),
-                "conformer_url": f"/api/v1/molecules/{molecule.cas}/structure.sdf",
+                "conformer_url": (
+                    f"/api/v1/molecules/{molecule.cas}/structure.sdf?v={ASSET_VERSION}"
+                ),
                 "inchi_key": molecule.inchi_key,
                 "cas_aliases": sorted(alias.cas for alias in molecule.cas_aliases),
                 "external_refs": [

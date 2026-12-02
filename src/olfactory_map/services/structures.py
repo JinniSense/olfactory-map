@@ -97,54 +97,6 @@ def _unit(vector: Vec3) -> Vec3:
     return (vector[0] / length, vector[1] / length, vector[2] / length)
 
 
-def _orient(coords: list[Vec3], yaw: float) -> list[Vec3]:
-    """Line the longest axis up with x and the widest perpendicular with y.
-
-    A full PCA would pull in numpy; for a few dozen atoms the farthest pair is the
-    long axis and the atom farthest from that line gives the second one, which is
-    enough to fill the frame.
-    """
-    count = len(coords)
-    centre: Vec3 = (
-        sum(point[0] for point in coords) / count,
-        sum(point[1] for point in coords) / count,
-        sum(point[2] for point in coords) / count,
-    )
-    centred = [_sub(point, centre) for point in coords]
-
-    longest: Vec3 = (1.0, 0.0, 0.0)
-    best = -1.0
-    for left in range(count):
-        for right in range(left + 1, count):
-            span = _dot(_sub(centred[right], centred[left]), _sub(centred[right], centred[left]))
-            if span > best:
-                best = span
-                longest = _sub(centred[right], centred[left])
-    axis_x = _unit(longest)
-
-    axis_y: Vec3 = (0.0, 0.0, 1.0)
-    widest = 0.0
-    for point in centred:
-        along = _dot(point, axis_x)
-        projection: Vec3 = (axis_x[0] * along, axis_x[1] * along, axis_x[2] * along)
-        off_axis = _sub(point, projection)
-        span = _dot(off_axis, off_axis)
-        if span > widest:
-            widest = span
-            axis_y = off_axis
-    if widest < 1e-12:
-        # A linear molecule has no second axis; any perpendicular will do.
-        axis_y = (1.0, 0.0, 0.0) if abs(axis_x[0]) < 0.9 else (0.0, 0.0, 1.0)
-    axis_y = _unit(axis_y)
-    axis_z: Vec3 = (
-        axis_x[1] * axis_y[2] - axis_x[2] * axis_y[1],
-        axis_x[2] * axis_y[0] - axis_x[0] * axis_y[2],
-        axis_x[0] * axis_y[1] - axis_x[1] * axis_y[0],
-    )
-
-    return [(_dot(point, axis_x), _dot(point, axis_y), _dot(point, axis_z)) for point in centred]
-
-
 def _layout(molecule: Any) -> dict[int, tuple[float, float]]:
     """The 2D depiction RDKit draws, as coordinates we can aim the 3D view at."""
     flat = _chem.Mol(molecule)
@@ -194,20 +146,74 @@ def _fit_to_layout(
     return theta, error / spread
 
 
-def _view_angles(coords: list[Vec3], target: list[tuple[float, float]]) -> tuple[float, float]:
+def _basis(coords: list[Vec3]) -> tuple[Vec3, Vec3, Vec3, Vec3]:
+    """Centre and three axes: longest spread first, widest perpendicular second.
+
+    A full PCA would pull in numpy; for a few dozen atoms the farthest pair is the
+    long axis and the atom farthest from that line gives the second one, which is
+    enough to fill the frame.
+    """
+    count = len(coords)
+    centre: Vec3 = (
+        sum(point[0] for point in coords) / count,
+        sum(point[1] for point in coords) / count,
+        sum(point[2] for point in coords) / count,
+    )
+    centred = [_sub(point, centre) for point in coords]
+
+    longest: Vec3 = (1.0, 0.0, 0.0)
+    best = -1.0
+    for left in range(count):
+        for right in range(left + 1, count):
+            gap = _sub(centred[right], centred[left])
+            span = _dot(gap, gap)
+            if span > best:
+                best = span
+                longest = gap
+    axis_x = _unit(longest)
+
+    axis_y: Vec3 = (0.0, 0.0, 1.0)
+    widest = 0.0
+    for point in centred:
+        along = _dot(point, axis_x)
+        projection: Vec3 = (axis_x[0] * along, axis_x[1] * along, axis_x[2] * along)
+        off_axis = _sub(point, projection)
+        span = _dot(off_axis, off_axis)
+        if span > widest:
+            widest = span
+            axis_y = off_axis
+    if widest < 1e-12:
+        # A linear molecule has no second axis; any perpendicular will do.
+        axis_y = (1.0, 0.0, 0.0) if abs(axis_x[0]) < 0.9 else (0.0, 0.0, 1.0)
+    axis_y = _unit(axis_y)
+    axis_z: Vec3 = (
+        axis_x[1] * axis_y[2] - axis_x[2] * axis_y[1],
+        axis_x[2] * axis_y[0] - axis_x[0] * axis_y[2],
+        axis_x[0] * axis_y[1] - axis_x[1] * axis_y[0],
+    )
+    return centre, axis_x, axis_y, axis_z
+
+
+def _to_basis(point: Vec3, basis: tuple[Vec3, Vec3, Vec3, Vec3]) -> Vec3:
+    """Express one atom in the molecule's own frame."""
+    centre, axis_x, axis_y, axis_z = basis
+    shifted = _sub(point, centre)
+    return (_dot(shifted, axis_x), _dot(shifted, axis_y), _dot(shifted, axis_z))
+
+
+def _view_angles(aligned: list[Vec3], target: list[tuple[float, float]]) -> tuple[float, float]:
     """Yaw around the long axis, then a turn in the picture plane, to match the 2D.
 
     A ring seen edge-on is a line, so views that lose most of their spread are
     dropped first; among the rest, the one whose flat projection best matches the
     2D layout wins. Then the picture is rotated in its own plane onto that layout,
     which is what makes the two drawings agree on where each substituent points.
-    Both choices are returned so the same turn can be applied to hydrogens too.
+    Both angles are returned so the same turn can be applied to hydrogens too.
     """
     candidates = []
     for step in range(12):
         yaw = step * math.pi / 12
-        turned = _orient(coords, yaw)
-        flat = [(point[0], point[1]) for point in turned]
+        flat = [(point[0], point[1]) for point in (_turn(point, yaw, 0.0) for point in aligned)]
         theta, error = _fit_to_layout(flat, target)
         candidates.append((_spread(flat), error, yaw, theta))
 
@@ -234,8 +240,10 @@ def _turn(point: Vec3, yaw: float, theta: float) -> Vec3:
 
 def _aligned_view(coords: list[Vec3], target: list[tuple[float, float]]) -> list[Vec3]:
     """The conformer turned so its projection sits the way the 2D drawing does."""
-    yaw, theta = _view_angles(coords, target)
-    return [_turn(point, yaw, theta) for point in coords]
+    basis = _basis(coords)
+    aligned = [_to_basis(point, basis) for point in coords]
+    yaw, theta = _view_angles(aligned, target)
+    return [_turn(point, yaw, theta) for point in aligned]
 
 
 def _spread(points: list[tuple[float, float]]) -> float:
@@ -278,10 +286,12 @@ def conformer_mol_block(smiles: str | None) -> str | None:
         heavy = [atom for atom in molecule.GetAtoms() if atom.GetAtomicNum() > 1]
         conformer = molecule.GetConformer()
         heavy_coords = [tuple(conformer.GetAtomPosition(atom.GetIdx()))[:3] for atom in heavy]
-        yaw, theta = _view_angles(heavy_coords, [flat[atom.GetIdx()] for atom in heavy])
+        basis = _basis(heavy_coords)
+        aligned = [_to_basis(point, basis) for point in heavy_coords]
+        yaw, theta = _view_angles(aligned, [flat[atom.GetIdx()] for atom in heavy])
         for atom in molecule.GetAtoms():
             point = conformer.GetAtomPosition(atom.GetIdx())
-            x, y, z = _turn((point.x, point.y, point.z), yaw, theta)
+            x, y, z = _turn(_to_basis((point.x, point.y, point.z), basis), yaw, theta)
             conformer.SetAtomPosition(atom.GetIdx(), (x, y, z))
     return str(_chem.MolToMolBlock(molecule))
 
