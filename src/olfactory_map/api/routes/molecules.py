@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from ...models import Molecule, MoleculeDescriptor
 from ...services.cas import extract_cas
 from ...services.search import MoleculeFilter, find_molecule_by_cas, search_molecules
-from ...services.structures import render_svg
+from ...services.structures import render_3d_svg, render_svg
 from ..deps import SessionDep
 from ..schemas import (
     MoleculeDescriptorOut,
@@ -194,6 +194,28 @@ def get_molecule(cas: str, session: SessionDep) -> MoleculeDetailOut:
     if molecule is None:
         raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
     return _detail(molecule)
+
+
+@router.get(
+    "/{cas}/structure-3d.svg",
+    response_class=Response,
+    summary="3D ball-and-stick drawing for one CAS number",
+    responses={200: {"content": {"image/svg+xml": {}}}},
+)
+def get_molecule_structure_3d(cas: str, session: SessionDep) -> Response:
+    """Conformer generated here from the stored SMILES, then projected to SVG."""
+    normalized = extract_cas(cas) or cas.strip()
+    molecule = find_molecule_by_cas(session, normalized)
+    if molecule is None:
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+    svg = render_3d_svg(molecule.smiles)
+    if svg is None:
+        raise HTTPException(status_code=404, detail=f"no 3D conformer for '{cas}'")
+    return Response(
+        content=svg,
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @router.get(

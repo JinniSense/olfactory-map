@@ -4,7 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from olfactory_map.models import Molecule
-from olfactory_map.services.structures import render_svg
+from olfactory_map.services.structures import render_3d_svg, render_svg
 
 
 def test_smiles_becomes_an_inline_svg() -> None:
@@ -27,6 +27,38 @@ def test_stereo_is_annotated_so_isomers_do_not_look_alike() -> None:
 @pytest.mark.parametrize("smiles", [None, "", "   ", "not-a-smiles"])
 def test_anything_unparsable_renders_nothing(smiles: str | None) -> None:
     assert render_svg(smiles) is None
+
+
+def test_a_3d_drawing_is_a_projected_ball_and_stick_model() -> None:
+    svg = render_3d_svg("COc1ccc(C=O)cc1")
+
+    assert svg is not None
+    assert svg.startswith("<svg")
+    # One ball per heavy atom, one gradient per element present, sticks between them.
+    assert svg.count("<circle") == 10  # anisaldehyde: 8 C + 2 O
+    assert "atom-o" in svg and "atom-c" in svg
+    assert svg.count("<line") == 22
+
+
+def test_the_same_smiles_always_gives_the_same_3d_picture() -> None:
+    """Embedding uses a fixed seed and a fixed view, or the page would flicker."""
+    assert render_3d_svg("CC1=CCC(CC1)C(=C)C") == render_3d_svg("CC1=CCC(CC1)C(=C)C")
+
+
+@pytest.mark.parametrize("smiles", [None, "", "   ", "not-a-smiles"])
+def test_no_3d_conformer_for_something_unparsable(smiles: str | None) -> None:
+    assert render_3d_svg(smiles) is None
+
+
+def test_the_api_serves_a_3d_structure(client: TestClient, session) -> None:
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin", smiles="COc1ccc(C=O)cc1"))
+    session.commit()
+
+    response = client.get("/api/v1/molecules/121-33-5/structure-3d.svg")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("image/svg+xml")
+    assert "radialGradient" in response.text
 
 
 def test_the_api_serves_a_structure_we_drew(client: TestClient, session) -> None:

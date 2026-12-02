@@ -13,6 +13,12 @@
   </div>
   {% if molecule.iupac_name %}<p class="iupac">{{ molecule.iupac_name }}</p>{% endif %}
   {% if molecule.structure_svg %}<div class="structure">{{ molecule.structure_svg|safe }}</div>{% endif %}
+  {% if molecule.structure_3d_svg %}
+  <figure class="structure-3d">
+    {{ molecule.structure_3d_svg|safe }}
+    <figcaption>3D：按 SMILES 生成的最低能量构象，固定视角（不是晶体结构）</figcaption>
+  </figure>
+  {% endif %}
   {% if molecule.inchi_key %}<p class="mono small">InChIKey {{ molecule.inchi_key }}</p>{% endif %}
   {% if molecule.smiles %}
   <details>
