@@ -1728,11 +1728,21 @@ def _merge_aliases(*groups: str) -> str:
     return "、".join(dict.fromkeys(names))
 
 
-def _alias_cell(computed: str, decided: str) -> str:
-    """The sheet's alias cell. A reviewer's "-" means "none", not "ask again"."""
+def _alias_cell(computed: str, decided: str, name: str = "") -> str:
+    """The sheet's alias cell. A reviewer's "-" means "none", not "ask again".
+
+    A name is never listed as its own alias: the reviewer may fill an alias that a
+    later correction also promoted to the preferred name.
+    """
     if decided.strip().lower() in _NO_ALIAS_CELL:
         return ""
-    return _merge_aliases(computed, decided)
+    merged = _merge_aliases(computed, decided)
+    if not name:
+        return merged
+    kept = [
+        alias for alias in _ALIAS_SPLIT.split(merged) if alias.strip() and alias.strip() != name
+    ]
+    return "、".join(dict.fromkeys(part.strip() for part in kept))
 
 
 def write_zh_name_sheet(
@@ -1793,16 +1803,18 @@ def write_zh_name_sheet(
                     summary.medium += 1
                 elif tier == "low":
                     summary.low += 1
+            final_name = settled.get("suggested_zh") or (proposal.zh if proposal else "")
             writer.writerow(
                 [
                     molecule.cas,
                     molecule.preferred_name or "",
                     molecule.iupac_name or "",
                     molecule.formula or "",
-                    settled.get("suggested_zh") or (proposal.zh if proposal else ""),
+                    final_name,
                     _alias_cell(
                         _known_aliases(molecule.cas, molecule.preferred_name, proposal),
                         settled.get("alias_zh", ""),
+                        final_name,
                     ),
                     "人工拟定"
                     if was_reviewed

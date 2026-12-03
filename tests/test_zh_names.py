@@ -456,6 +456,11 @@ def test_a_dash_in_the_alias_cell_means_none_not_undecided() -> None:
     assert _alias_cell("冰片基丁酸酯、丁酸冰片酯", "") == "冰片基丁酸酯、丁酸冰片酯"
 
 
+def test_an_alias_is_dropped_once_it_becomes_the_name() -> None:
+    """2-癸烯醛 was an alias; after a rename it must not appear twice on the row."""
+    assert _alias_cell("反式-2-癸烯醛、2-癸烯醛", "", "反式-2-癸烯醛") == "2-癸烯醛"
+
+
 def test_a_name_is_never_listed_as_its_own_alias() -> None:
     proposal = ZhNameProposal("冰片基丁酸酯", ESTABLISHED_ORIGIN, "high")
 
