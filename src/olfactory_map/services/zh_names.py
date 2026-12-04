@@ -811,8 +811,33 @@ def _translate_fragments(name: str) -> str | None:
     return text
 
 
+def _render_epoxy_enal(name: str) -> str | None:
+    """``epoxy-2-nonenal`` is (E)-4,5-epoxy-(E)-2-nonenal, not just 环氧-2-壬烯醛.
+
+    The epoxide always sits two and three positions past the double bond, so the
+    locants are computable: non-2-enal is C1(CHO)=C2-C3=C4-C5, and the ring closes
+    across C4-C5. Dropping them, which the fragment table did, named a family
+    without saying where the oxygen was.
+    """
+    match = _EPOXY_ENAL.match(name)
+    if match is None:
+        return None
+    root = _CHAINS.get(match.group("root"))
+    if root is None:
+        return None
+    locant = int(match.group("loc"))
+    return f"{locant + 2},{locant + 3}-环氧-{locant}-{root}烯醛"
+
+
+_EPOXY_ENAL = re.compile(rf"^epoxy-(?P<loc>\d+)-(?P<root>{_ROOT_ALTS})enal$")
+
+
 def _render_rule(name: str, stereo: str) -> str | None:
     """Read a regular chain name; ``{stereo}`` in a template places the prefix."""
+    epoxy = _render_epoxy_enal(name)
+    if epoxy:
+        return f"{stereo}{epoxy}"
+
     for pattern, template in _RULES:
         match = pattern.match(name)
         if match is None:

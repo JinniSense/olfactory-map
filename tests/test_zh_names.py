@@ -13,6 +13,7 @@ from olfactory_map.services.zh_names import (
     ZhNameProposal,
     _alias_cell,
     _known_aliases,
+    _render_epoxy_enal,
     _split_aliases,
     find_name_collisions,
     import_review_sheet,
@@ -515,6 +516,18 @@ def test_aromatic_and_terpene_radicals_keep_their_trade_names() -> None:
     assert propose_zh_name("carvyl acetate").zh == "乙酸香芹酯"
     assert propose_zh_name("isopulegyl acetate").zh == "乙酸异蒲勒酯"
     assert propose_zh_name("x", "3-sulfanylhexyl acetate").zh == "乙酸-3-巯基己酯"
+
+
+def test_an_epoxy_enal_keeps_the_ring_locants() -> None:
+    """epoxy-2-nonenal is the 4,5-epoxide; 环氧-2-壬烯醛 does not say where it sits."""
+    assert _render_epoxy_enal("epoxy-2-nonenal") == "4,5-环氧-2-壬烯醛"
+    assert _render_epoxy_enal("epoxy-2-undecenal") == "4,5-环氧-2-十一烯醛"
+    # The ring is two and three positions past the double bond, whatever it is.
+    assert _render_epoxy_enal("epoxy-3-nonenal") == "5,6-环氧-3-壬烯醛"
+    assert _render_epoxy_enal("epoxy-2-nonanol") is None
+    assert propose_zh_name("epoxy-2-nonenal", "(E)-3-(3-butyloxiran-2-yl)prop-2-enal").zh == (
+        "4,5-环氧-2-壬烯醛"
+    )
 
 
 def test_rings_are_read_from_known_pieces() -> None:
