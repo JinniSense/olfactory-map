@@ -17,6 +17,16 @@ def test_health(client: TestClient) -> None:
     assert response.json()["status"] == "ok"
 
 
+def test_the_app_keeps_fastapi_telemetry_off(client: TestClient) -> None:
+    """0.165's middleware calls opentelemetry's get_logger, which 1.46 made keyword-only.
+
+    The app exports no telemetry, so the middleware is switched off at construction;
+    without that every request raises TypeError on opentelemetry-api >= 1.46.
+    """
+    native = client.app._native_telemetry  # type: ignore[attr-defined]
+    assert native.enabled() is False
+
+
 def test_search_by_name_and_cas(seeded_client: TestClient) -> None:
     by_name = seeded_client.get("/api/v1/molecules", params={"q": "vanil"})
     assert by_name.status_code == 200

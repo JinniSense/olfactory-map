@@ -43,6 +43,12 @@ def create_app(settings: Settings | None = None, engine: Engine | None = None) -
         title="嗅图 · Olfactory Map",
         version=__version__,
         description=DESCRIPTION,
+        # FastAPI 0.165 turns its OpenTelemetry middleware on whenever it believes a
+        # provider is configured, and 0.165.1 calls opentelemetry's get_logger with
+        # arguments 1.46 made keyword-only -- so every request raised TypeError.
+        # This app exports no telemetry, so switch the middleware off rather than
+        # pinning a transitive dependency we do not use.
+        telemetry={"tracing": False, "metrics": False, "logs": False},
     )
     app.state.settings = settings
     app.state.engine = engine
