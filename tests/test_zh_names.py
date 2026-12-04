@@ -318,6 +318,24 @@ def test_our_own_derivation_keeps_the_iupac_only_note(session, tmp_path) -> None
     assert "仅有 IUPAC 名可用" in row["note"]
 
 
+def test_a_capital_greek_letter_in_a_name_is_lowered(session, tmp_path) -> None:
+    """Sources print Α/Β/Γ; a capital Greek letter is never part of the name."""
+    session.add(Molecule(cas="6125-24-2", preferred_name="2-nitroethylbenzene", formula="C8H9NO2"))
+    session.flush()
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","suggested_zh","alias_zh"\n"6125-24-2","Β-硝基苯乙烷","Α-硝基苯乙烷"\n',
+        encoding="utf-8-sig",
+    )
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet, reviewed=reviewed)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert row["suggested_zh"] == "β-硝基苯乙烷"
+    assert row["alias_zh"] == "α-硝基苯乙烷"
+
+
 def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
     """Flavornet's "octyl acetate" row is the 2-isomer (2051-50-5), not the 1-isomer."""
     assert propose_zh_name("octyl acetate", "octan-2-yl acetate", cas="2051-50-5").zh == (
@@ -334,6 +352,12 @@ def test_a_comma_inside_a_number_does_not_split_an_alias() -> None:
     # What a reviewer writes to say the row has no other name.
     assert _split_aliases("-") == []
     assert _split_aliases("无") == []
+
+
+def test_a_greek_locant_list_is_one_alias() -> None:
+    """α,α-二甲基 and α,4-二甲基 are single locant lists, not two aliases."""
+    assert _split_aliases("4-乙基-α,α-二甲基苯丙醛") == ["4-乙基-α,α-二甲基苯丙醛"]
+    assert _split_aliases("α,4-二甲基苯丙醛、海风醛") == ["α,4-二甲基苯丙醛", "海风醛"]
 
 
 def test_an_ester_is_acid_then_alcohol_never_the_english_order() -> None:

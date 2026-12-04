@@ -1448,8 +1448,9 @@ def read_review_sheet_text(text: str) -> list[dict[str, str]]:
     ]
 
 
-# A comma inside a number is part of the name (1,8-桉树脑), not a separator.
-_ALIAS_SPLIT = re.compile(r"[;；、，/|]+|(?<!\d),(?!\d)")
+# A comma inside a locant list is part of the name (1,8-桉树脑, α,α-二甲基, α,4-二甲基),
+# not a separator between aliases.
+_ALIAS_SPLIT = re.compile(r"[;；、，/|]+|(?<![0-9α-ωΑ-Ω]),(?![0-9α-ωΑ-Ω])")
 
 # What a reviewer writes in `alias_zh` to say "this molecule has no other name".
 # Without it a cleared cell reads as "still undecided" and the proposal comes back.
@@ -1668,6 +1669,14 @@ _ALIAS_ROLE = "别名"
 _IUPAC_ONLY_NOTE = "仅有 IUPAC 名可用"
 _OWN_DERIVATION = "构造"
 
+# Sources print α/β/γ in capitals often enough that it lands in the reviewer's paste.
+# A capital Greek letter never belongs in a Chinese chemical name.
+_GREEK_CAPITALS = str.maketrans("ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ", "αβγδεζηθικλμνξοπρστυφχψω")
+
+
+def _normalize_greek(text: str) -> str:
+    return text.translate(_GREEK_CAPITALS)
+
 
 def find_shared_names(
     session: Session, decided: dict[str, dict[str, str]] | None = None
@@ -1860,11 +1869,19 @@ class _NameRow:
     reviewed: bool
 
 
+def _alias_list(alias_cell: str, name: str) -> tuple[str, ...]:
+    """The row's aliases: Greek capitals lowered, and never the row's own name."""
+    unique = dict.fromkeys(
+        _normalize_greek(part.strip()) for part in _ALIAS_SPLIT.split(alias_cell) if part.strip()
+    )
+    return tuple(alias for alias in unique if alias != name)
+
+
 def _resolve_name_row(
     molecule: Molecule, proposal: ZhNameProposal | None, settled: dict[str, str]
 ) -> _NameRow:
     """The sheet's cells for one row: the reviewer's decisions win over proposals."""
-    final_name = settled.get("suggested_zh") or (proposal.zh if proposal else "")
+    final_name = _normalize_greek(settled.get("suggested_zh") or (proposal.zh if proposal else ""))
     # A human looked at this row and said so (a name, an alias, a source, a note).
     # That beats "a rule composed it", even when the wording is ours. They may still
     # rate the row down (a name kept for a reason, a stereo prefix the source never
@@ -1881,7 +1898,7 @@ def _resolve_name_row(
         cas=molecule.cas,
         formula=molecule.formula or "?",
         name=final_name,
-        aliases=tuple(part.strip() for part in _ALIAS_SPLIT.split(alias_cell) if part.strip()),
+        aliases=_alias_list(alias_cell, final_name),
         method="人工拟定" if settled else (_METHODS.get(proposal.origin, "") if proposal else ""),
         tier=tier,
         provenance=settled.get("provenance")
