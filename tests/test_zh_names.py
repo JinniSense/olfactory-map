@@ -16,6 +16,7 @@ from olfactory_map.services.zh_names import (
     _render_epoxy_enal,
     _split_aliases,
     find_name_collisions,
+    find_shared_names,
     import_review_sheet,
     merge_reviewed_sheet,
     propose_zh_name,
@@ -254,6 +255,30 @@ def test_a_missing_overlay_file_is_simply_ignored(session, tmp_path) -> None:
     row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
 
     assert row["suggested_zh"] == "苯甲醛"
+
+
+def test_a_source_backed_name_retires_the_iupac_only_note(session, tmp_path) -> None:
+    """The reviewer found a Chinese name, so "only the IUPAC name was available" is stale."""
+    session.add(
+        Molecule(
+            cas="27538-10-9",
+            preferred_name="homofuraneol",
+            iupac_name="2-ethyl-4-hydroxy-5-methylfuran-3-one",
+            formula="C7H10O3",
+        )
+    )
+    session.flush()
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","suggested_zh","provenance"\n"27538-10-9","2-乙基-4-羟基-5-甲基-3(2H)-呋喃酮","化源网"\n',
+        encoding="utf-8-sig",
+    )
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet, reviewed=reviewed)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert "仅有 IUPAC 名可用" not in row["note"]
 
 
 def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
@@ -704,6 +729,76 @@ def test_the_sheet_reports_collisions(session, tmp_path) -> None:
     assert summary.collisions == 1
 
 
+def test_a_name_a_second_row_only_carries_as_alias_is_reported_apart(session, tmp_path) -> None:
+    """A shared alias is a different finding from a shared preferred name."""
+    session.add_all(
+        [
+            Molecule(cas="103-37-7", preferred_name="benzyl butanoate", formula="C11H14O2"),
+            Molecule(cas="120-51-4", preferred_name="benzyl benzoate", formula="C14H12O2"),
+        ]
+    )
+    session.flush()
+    decided = {"120-51-4": {"alias_zh": "丁酸苄酯"}}
+
+    shared = find_shared_names(session, decided)
+
+    assert [(cas, role) for cas, _formula, role in shared["丁酸苄酯"]] == [
+        ("103-37-7", "正名"),
+        ("120-51-4", "别名"),
+    ]
+    assert find_name_collisions(session, decided) == {}
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","alias_zh"\n"120-51-4","丁酸苄酯"\n',
+        encoding="utf-8-sig",
+    )
+    summary = write_zh_name_sheet(session, tmp_path / "sheet.csv", reviewed=reviewed)
+
+    assert (summary.collisions, summary.shared_aliases) == (0, 1)
+
+
+def test_a_reviewer_decided_name_is_checked_for_collisions(session) -> None:
+    """The reviewer's name is the one that reaches the database, so it is the one checked."""
+    session.add_all(
+        [
+            Molecule(cas="103-37-7", preferred_name="benzyl butanoate"),
+            Molecule(cas="120-51-4", preferred_name="benzyl benzoate"),
+        ]
+    )
+    session.flush()
+
+    collisions = find_name_collisions(session, {"120-51-4": {"suggested_zh": "丁酸苄酯"}})
+
+    assert list(collisions) == ["丁酸苄酯"]
+
+
+def test_the_two_furanone_isomers_share_the_soy_sauce_trade_name(session, tmp_path) -> None:
+    """27538-09-6 and 27538-10-9 are the positional isomers behind FEMA NO. 3623."""
+    session.add_all(
+        [
+            Molecule(
+                cas="27538-09-6",
+                preferred_name="methyl furaneol",
+                iupac_name="5-ethyl-4-hydroxy-2-methylfuran-3-one",
+                formula="C7H10O3",
+            ),
+            Molecule(
+                cas="27538-10-9",
+                preferred_name="homofuraneol",
+                iupac_name="2-ethyl-4-hydroxy-5-methylfuran-3-one",
+                formula="C7H10O3",
+            ),
+        ]
+    )
+    session.flush()
+
+    shared = find_shared_names(session)
+
+    assert {cas for cas, _formula, _role in shared["酱油酮"]} == {"27538-09-6", "27538-10-9"}
+    assert find_name_collisions(session) == {}
+    assert write_zh_name_sheet(session, tmp_path / "sheet.csv").shared_aliases == 1
+
+
 def test_the_sheet_quotes_fields_that_contain_spaces_or_commas(session, tmp_path) -> None:
     """A spreadsheet that splits on spaces must not split 'phenyl cyanide'."""
     session.add(
@@ -908,6 +1003,29 @@ def test_importing_twice_does_not_duplicate_aliases(session, tmp_path) -> None:
 
     assert (again.imported, again.aliases_added) == (0, 0)
     assert len(session.scalars(select(MoleculeName)).all()) == 2
+
+
+def test_a_changed_note_is_imported_even_when_the_name_stayed(session, tmp_path) -> None:
+    """The note explains the name; improving it without renaming must still land."""
+    session.add(Molecule(cas="106-28-5", preferred_name="(E)-farnesol"))
+    session.flush()
+    first = _reviewed_sheet(
+        tmp_path,
+        [{"cas": "106-28-5", "suggested_zh": "金合欢醇", "note": "维基这么叫"}],
+        encoding="utf-8-sig",
+    )
+    import_review_sheet(session, read_review_sheet(first))
+    second = _reviewed_sheet(
+        tmp_path,
+        [{"cas": "106-28-5", "suggested_zh": "金合欢醇", "note": "维基与 ChemicalBook 都这么叫"}],
+        encoding="utf-8-sig",
+    )
+
+    import_review_sheet(session, read_review_sheet(second))
+
+    stored = session.scalar(select(MoleculeName).where(MoleculeName.is_preferred.is_(True)))
+    assert stored is not None
+    assert stored.note == "维基与 ChemicalBook 都这么叫"
 
 
 def test_changing_the_preferred_name_keeps_the_aliases_the_sheet_lists(session, tmp_path) -> None:

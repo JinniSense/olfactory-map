@@ -7,6 +7,7 @@ from fastapi.testclient import TestClient
 from olfactory_map.db import session_scope
 from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.pipeline import Ingestor
+from olfactory_map.models import MoleculeName
 from olfactory_map.services.search import find_molecule_by_cas
 
 _HITS = re.compile(r"命中 <strong>(\d+)</strong>")
@@ -90,6 +91,59 @@ def test_molecule_page_shows_the_structure_it_drew(seeded_client: TestClient) ->
 def test_molecule_page_accepts_a_merged_alias(seeded_client: TestClient) -> None:
     # 1754-62-7 is not in the fixture, so the page must 404 rather than guess.
     assert seeded_client.get("/molecules/1754-62-7").status_code == 404
+
+
+def test_molecule_page_explains_a_name_two_molecules_share(seeded_client: TestClient) -> None:
+    """The reviewed alias and its note are the answer to "why is this name here"."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        molecule = find_molecule_by_cas(session, "121-33-5")
+        assert molecule is not None
+        session.add_all(
+            [
+                MoleculeName(
+                    molecule_id=molecule.id,
+                    lang="zh",
+                    text="香兰素",
+                    source="review",
+                    is_preferred=True,
+                    note="与 121-33-6 是位置异构体，行业共用同一商品名",
+                ),
+                MoleculeName(
+                    molecule_id=molecule.id,
+                    lang="zh",
+                    text="香草醛",
+                    source="review",
+                    is_preferred=False,
+                ),
+            ]
+        )
+
+    body = seeded_client.get("/molecules/121-33-5").text
+
+    assert "香兰素" in body
+    assert "别名" in body and "香草醛" in body
+    assert "位置异构体" in body
+
+
+def test_search_cards_show_the_chinese_name(seeded_client: TestClient) -> None:
+    """Two isomers can share an alias, so the card must name the one it lists."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        molecule = find_molecule_by_cas(session, "121-33-5")
+        assert molecule is not None
+        session.add(
+            MoleculeName(
+                molecule_id=molecule.id,
+                lang="zh",
+                text="香兰素",
+                source="review",
+                is_preferred=True,
+            )
+        )
+
+    body = seeded_client.get("/", params={"q": "vanillin"}).text
+
+    assert 'class="zh-name"' in body
+    assert "香兰素" in body
 
 
 def test_unknown_molecule_is_a_404(seeded_client: TestClient) -> None:

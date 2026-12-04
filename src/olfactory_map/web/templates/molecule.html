@@ -12,6 +12,10 @@
     {% if molecule.molecular_weight %}<span class="formula">{{ '%.2f'|format(molecule.molecular_weight) }} g/mol</span>{% endif %}
   </div>
   {% if molecule.iupac_name %}<p class="iupac">{{ molecule.iupac_name }}</p>{% endif %}
+  {% if molecule.zh_aliases %}
+  <p class="zh-aliases">别名：{% for alias in molecule.zh_aliases %}<span class="chip alias">{{ alias }}</span>{% endfor %}</p>
+  {% endif %}
+  {% if molecule.zh_note %}<p class="zh-note">{{ molecule.zh_note }}</p>{% endif %}
   {% if molecule.structure_svg %}<div class="structure">{{ molecule.structure_svg|safe }}</div>{% endif %}
   {% if molecule.structure_3d_svg %}
   <figure class="structure-3d">

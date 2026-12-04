@@ -44,6 +44,7 @@
   <li class="card">
     <div class="card-head">
       <a class="name" href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.preferred_name }}</a>
+      {% if molecule.zh_name %}<span class="zh-name">{{ molecule.zh_name }}</span>{% endif %}
       <code class="cas">{{ molecule.cas }}</code>
       {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
     </div>

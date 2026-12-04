@@ -80,6 +80,12 @@ def _card(molecule: Molecule) -> dict[str, Any]:
     return {
         "cas": molecule.cas,
         "preferred_name": molecule.preferred_name,
+        # A search for an alias (酱油酮) hits two isomers, so the card has to say which
+        # one it is -- the English name alone does not settle it.
+        "zh_name": next(
+            (name.text for name in molecule.names if name.lang == "zh" and name.is_preferred),
+            None,
+        ),
         "formula": molecule.formula,
         "descriptors_zh": list(dict.fromkeys(zh))[:6],
         "descriptors_en": list(dict.fromkeys(en))[:6],
@@ -219,6 +225,22 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                         name.text
                         for name in molecule.names
                         if name.lang == "zh" and name.is_preferred
+                    ),
+                    None,
+                ),
+                # The reviewed aliases and the note explaining them are the answer to
+                # "why is this name here"; without them the page shows a name nobody
+                # can check (酱油酮 on two furanone isomers).
+                "zh_aliases": sorted(
+                    name.text
+                    for name in molecule.names
+                    if name.lang == "zh" and not name.is_preferred
+                ),
+                "zh_note": next(
+                    (
+                        name.note
+                        for name in molecule.names
+                        if name.lang == "zh" and name.is_preferred and name.note
                     ),
                     None,
                 ),

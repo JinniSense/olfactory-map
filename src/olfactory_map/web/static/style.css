@@ -183,6 +183,9 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 .zh-name { color: var(--muted); font-size: 0.72em; font-weight: 400; margin-left: 8px; }
 .head-meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .iupac { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+.zh-aliases { margin: 6px 0 0; color: var(--muted); font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.chip.alias { background: var(--zh-bg); color: var(--zh-ink); border-radius: 3px; padding: 1px 8px; font-size: 12.5px; }
+.zh-note { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; max-width: 62ch; }
 /* Structure drawings are generated locally with RDKit, never copied from a
    third-party site, so there is no image licence to carry. */
 .structure { margin-top: 10px; }

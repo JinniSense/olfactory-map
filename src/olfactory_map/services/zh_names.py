@@ -1182,6 +1182,15 @@ _NAME_CONFLICTS: dict[str, str] = {
         "cubenol 没有可核的中文正名，源上的「荜澄茄油烯醇」查不到依据；此处按 PubChem 的 "
         "IUPAC 名逐级生成（六氢-1H-萘-4a-醇），俗名留作别名"
     ),
+    "27538-09-6": (
+        "与 27538-10-9 是位置异构体（同为 C7H10O3），行业共用 FEMA NO. 3623 与「酱油酮」"
+        "一名。本行是 5-乙基-2-甲基体（PubChem 别名 shoyu furanone），另一行才是 "
+        "homofuraneol / HEMF，两者按结构分别取名"
+    ),
+    "27538-10-9": (
+        "酱油的关键香气成分 HEMF（4-羟基-2-乙基-5-甲基-3(2H)-呋喃酮）。与 27538-09-6 是"
+        "位置异构体，行业共用 FEMA NO. 3623 与「酱油酮」一名，故两行都收该别名"
+    ),
 }
 
 # Where the CAS itself settles what the record is, because the upstream name is a
@@ -1209,6 +1218,11 @@ _CAS_ALIASES: dict[str, tuple[str, ...]] = {
     # The upstream English name of this row is the CAS itself, so the trade
     # spelling of leaf formate has nowhere else to attach.
     "33467-73-1": ("甲酸叶醇酯",),
+    # The two furanones are the positional isomers that FEMA NO. 3623 covers, and
+    # the trade name 酱油酮 is used for both; PubChem files shoyu furanone under the
+    # 5-ethyl one and HEMF under the 2-ethyl one.
+    "27538-09-6": ("酱油酮",),
+    "27538-10-9": ("酱油酮", "HEMF"),
 }
 
 
@@ -1350,9 +1364,7 @@ def propose_zh_name(
     if from_iupac is not None:
         # The English name was missing or unusable, so the systematic name carried
         # the translation. The note says so; the tier still reflects the name.
-        return ZhNameProposal(
-            from_iupac.zh, from_iupac.origin, _tier(from_iupac), "仅有 IUPAC 名可用"
-        )
+        return ZhNameProposal(from_iupac.zh, from_iupac.origin, _tier(from_iupac), _IUPAC_ONLY_NOTE)
     return None
 
 
@@ -1525,6 +1537,10 @@ def import_review_sheet(
                     preferred[molecule_id] = sibling
         else:
             stats.unchanged += 1
+            # The name stayed, but the note explaining it may have been improved;
+            # the sheet is where that note lives, so the stored copy follows it.
+            if not dry_run and current.note != note:
+                current.note = note
 
         for alias in _split_aliases(row.get("alias_zh")):
             if alias == name or (molecule_id, alias) in existing:
@@ -1590,8 +1606,14 @@ def _provenance(cas: str, preferred_name: str | None, proposal: ZhNameProposal |
     return parent
 
 
-def _row_note(molecule: Molecule, proposal: ZhNameProposal | None) -> str:
-    """Why this row needs a second look, beyond the naming itself."""
+def _row_note(
+    molecule: Molecule, proposal: ZhNameProposal | None, *, named_by_source: bool = False
+) -> str:
+    """Why this row needs a second look, beyond the naming itself.
+
+    ``named_by_source`` means the reviewer gave both a name and the source they took
+    it from, which retires the note saying only the IUPAC name was available.
+    """
     notes: list[str] = []
     known = _NAME_CONFLICTS.get(molecule.cas)
     if known:
@@ -1603,7 +1625,9 @@ def _row_note(molecule: Molecule, proposal: ZhNameProposal | None) -> str:
     if not molecule.formula and not molecule.iupac_name:
         notes.append("PubChem 无记录（可能是混合物或未登记物质）")
     if proposal is not None and proposal.note:
-        notes.append(proposal.note)
+        stale = named_by_source and proposal.note == _IUPAC_ONLY_NOTE
+        if not stale:
+            notes.append(proposal.note)
     return "；".join(dict.fromkeys(notes))
 
 
@@ -1617,32 +1641,71 @@ class SheetSummary:
     medium: int = 0
     low: int = 0
     collisions: int = 0
+    shared_aliases: int = 0
 
     def describe(self) -> str:
         blank = self.rows - self.suggested
         return (
             f"rows={self.rows} suggested={self.suggested} "
             f"high={self.high} medium={self.medium} low={self.low} blank={blank} "
-            f"collisions={self.collisions}"
+            f"collisions={self.collisions} shared_aliases={self.shared_aliases}"
         )
 
 
+_NAME_ROLE = "正名"
+_ALIAS_ROLE = "别名"
+_IUPAC_ONLY_NOTE = "仅有 IUPAC 名可用"
+
+
+def find_shared_names(
+    session: Session, decided: dict[str, dict[str, str]] | None = None
+) -> dict[str, list[tuple[str, str, str]]]:
+    """Every Chinese name the sheet would attach to more than one molecule.
+
+    Each entry is ``(cas, formula, role)``, where the role says whether the name is
+    that row's own name (正名) or one it merely also carries (别名). Checking the
+    names the sheet carries -- aliases included -- is the point: a shared alias is
+    how 酱油酮 ended up on two rows without anyone noticing.
+    """
+    return _shared_names(_resolved_rows(session, decided or {}))
+
+
 def find_name_collisions(
-    session: Session,
+    session: Session, decided: dict[str, dict[str, str]] | None = None
 ) -> dict[str, list[tuple[str, str]]]:
-    """Chinese names that two different molecules would both carry.
+    """Chinese names that two different molecules both claim as their own.
 
     One name for two structures is either a duplicate registration the merge step
     has not seen (different InChIKey, so it never will) or a translation mistake.
     Either way a human has to look, so this is reported rather than applied.
     """
-    by_name: dict[str, list[tuple[str, str]]] = {}
-    for molecule in session.scalars(select(Molecule)):
-        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name, cas=molecule.cas)
-        if proposal is None:
-            continue
-        by_name.setdefault(proposal.zh, []).append((molecule.cas, molecule.formula or "?"))
-    return {name: entries for name, entries in by_name.items() if len(entries) > 1}
+    shared = find_shared_names(session, decided)
+    return {
+        name: [(cas, formula) for cas, formula, role in entries if role == _NAME_ROLE]
+        for name, entries in shared.items()
+        if _own_name_count(entries) > 1
+    }
+
+
+def _own_name_count(entries: list[tuple[str, str, str]]) -> int:
+    return sum(1 for entry in entries if entry[2] == _NAME_ROLE)
+
+
+def _shared_names(
+    rows: list[tuple[Molecule, ZhNameProposal | None, _NameRow]],
+) -> dict[str, list[tuple[str, str, str]]]:
+    """Names carried by more than one molecule, in the order the sheet lists them."""
+    carried: dict[str, list[tuple[str, str, str]]] = {}
+    for _molecule, _proposal, row in rows:
+        if row.name:
+            carried.setdefault(row.name, []).append((row.cas, row.formula, _NAME_ROLE))
+        for alias in row.aliases:
+            carried.setdefault(alias, []).append((row.cas, row.formula, _ALIAS_ROLE))
+    return {
+        name: entries
+        for name, entries in carried.items()
+        if len({cas for cas, _formula, _role in entries}) > 1
+    }
 
 
 def _known_aliases(cas: str, preferred_name: str | None, proposal: ZhNameProposal | None) -> str:
@@ -1770,6 +1833,68 @@ def _alias_cell(computed: str, decided: str, name: str = "") -> str:
     return "、".join(dict.fromkeys(part.strip() for part in kept))
 
 
+@dataclass(slots=True)
+class _NameRow:
+    """One line of the review sheet, resolved once so every reader agrees on it."""
+
+    cas: str
+    formula: str
+    name: str
+    aliases: tuple[str, ...]
+    method: str
+    tier: str
+    provenance: str
+    note: str
+    reviewed: bool
+
+
+def _resolve_name_row(
+    molecule: Molecule, proposal: ZhNameProposal | None, settled: dict[str, str]
+) -> _NameRow:
+    """The sheet's cells for one row: the reviewer's decisions win over proposals."""
+    final_name = settled.get("suggested_zh") or (proposal.zh if proposal else "")
+    # A human looked at this row and said so (a name, an alias, a source, a note).
+    # That beats "a rule composed it", even when the wording is ours. They may still
+    # rate the row down (a name kept for a reason, a stereo prefix the source never
+    # spelled out); their tier wins.
+    tier = settled.get("confidence", "").strip().lower()
+    if tier not in _TIERS:
+        tier = "high" if settled else (proposal.confidence if proposal else "")
+    alias_cell = _alias_cell(
+        _known_aliases(molecule.cas, molecule.preferred_name, proposal),
+        settled.get("alias_zh", ""),
+        final_name,
+    )
+    return _NameRow(
+        cas=molecule.cas,
+        formula=molecule.formula or "?",
+        name=final_name,
+        aliases=tuple(part.strip() for part in _ALIAS_SPLIT.split(alias_cell) if part.strip()),
+        method="人工拟定" if settled else (_METHODS.get(proposal.origin, "") if proposal else ""),
+        tier=tier,
+        provenance=settled.get("provenance")
+        or _provenance(molecule.cas, molecule.preferred_name, proposal),
+        note=settled.get("note")
+        or _row_note(
+            molecule,
+            proposal,
+            named_by_source=bool(settled.get("suggested_zh") and settled.get("provenance")),
+        ),
+        reviewed=bool(settled),
+    )
+
+
+def _resolved_rows(
+    session: Session, decided: dict[str, dict[str, str]]
+) -> list[tuple[Molecule, ZhNameProposal | None, _NameRow]]:
+    rows: list[tuple[Molecule, ZhNameProposal | None, _NameRow]] = []
+    for molecule in session.scalars(select(Molecule)):
+        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name, cas=molecule.cas)
+        settled = decided.get(molecule.cas, {})
+        rows.append((molecule, proposal, _resolve_name_row(molecule, proposal, settled)))
+    return rows
+
+
 def write_zh_name_sheet(
     session: Session, path: Path, *, reviewed: Path | None = None
 ) -> SheetSummary:
@@ -1783,15 +1908,22 @@ def write_zh_name_sheet(
     this function would propose, so a regeneration never throws proofreading away.
     """
     decided = read_reviewed_cells(reviewed) if reviewed else {}
-    entries: list[tuple[str, Molecule, ZhNameProposal | None]] = []
-    for molecule in session.scalars(select(Molecule)):
-        proposal = propose_zh_name(molecule.preferred_name, molecule.iupac_name, cas=molecule.cas)
-        confidence = proposal.confidence if proposal else ""
-        entries.append((confidence, molecule, proposal))
-    entries.sort(key=lambda item: (_CONFIDENCE_ORDER[item[0]], item[1].cas))
+    rows = _resolved_rows(session, decided)
+    rows.sort(
+        key=lambda item: (
+            _CONFIDENCE_ORDER[item[1].confidence if item[1] else ""],
+            item[0].cas,
+        )
+    )
+    shared = _shared_names(rows)
+    collisions = sum(1 for entries in shared.values() if _own_name_count(entries) > 1)
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    summary = SheetSummary(rows=len(entries), collisions=len(find_name_collisions(session)))
+    summary = SheetSummary(
+        rows=len(rows),
+        collisions=collisions,
+        shared_aliases=len(shared) - collisions,
+    )
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
         # Quote every field: spreadsheet import dialogs guess the separator, and an
         # unquoted space inside a name ("phenyl cyanide") is enough to split a row.
@@ -1810,44 +1942,27 @@ def write_zh_name_sheet(
                 "note",
             ]
         )
-        for confidence, molecule, proposal in entries:
-            settled = decided.get(molecule.cas, {})
-            # A human looked at this row and said so (a name, an alias, a source, a
-            # note). That beats "a rule composed it", even when the wording is ours.
-            was_reviewed = bool(settled)
-            # The reviewer may still rate the row down (a name kept for a reason, a
-            # stereo prefix the source never spelled out); their tier wins.
-            tier = settled.get("confidence", "").strip().lower()
-            if tier not in _TIERS:
-                tier = "high" if was_reviewed else confidence
-            if settled.get("suggested_zh") or proposal is not None:
+        for molecule, _proposal, row in rows:
+            if row.name:
                 summary.suggested += 1
-                if tier == "high":
+                if row.tier == "high":
                     summary.high += 1
-                elif tier == "medium":
+                elif row.tier == "medium":
                     summary.medium += 1
-                elif tier == "low":
+                elif row.tier == "low":
                     summary.low += 1
-            final_name = settled.get("suggested_zh") or (proposal.zh if proposal else "")
             writer.writerow(
                 [
                     molecule.cas,
                     molecule.preferred_name or "",
                     molecule.iupac_name or "",
                     molecule.formula or "",
-                    final_name,
-                    _alias_cell(
-                        _known_aliases(molecule.cas, molecule.preferred_name, proposal),
-                        settled.get("alias_zh", ""),
-                        final_name,
-                    ),
-                    "人工拟定"
-                    if was_reviewed
-                    else (_METHODS.get(proposal.origin, "") if proposal else ""),
-                    tier,
-                    settled.get("provenance")
-                    or _provenance(molecule.cas, molecule.preferred_name, proposal),
-                    settled.get("note") or _row_note(molecule, proposal),
+                    row.name,
+                    "、".join(row.aliases),
+                    row.method,
+                    row.tier,
+                    row.provenance,
+                    row.note,
                 ]
             )
     return summary

@@ -43,9 +43,11 @@ from .services.vocabulary import (
 )
 from .services.zh_names import (
     find_name_collisions,
+    find_shared_names,
     import_review_sheet,
     merge_reviewed_sheet,
     read_review_sheet,
+    read_reviewed_cells,
     write_zh_name_sheet,
 )
 
@@ -494,10 +496,19 @@ def main(argv: Sequence[str] | None = None) -> int:
             if kept is not None:
                 print(f"kept the previous copy at {kept}")
             print(f"wrote {target}: {sheet.describe()}")
-            collisions = find_name_collisions(session)
+            # The same cells the sheet was written from, so the checks below describe
+            # the file just written rather than the raw proposals.
+            decided = read_reviewed_cells(args.reviewed) if args.reviewed else {}
+            collisions = find_name_collisions(session, decided)
             for name, entries in sorted(collisions.items())[:10]:
                 joined = ", ".join(f"{cas} ({formula})" for cas, formula in entries)
                 print(f"  collision: {name} -> {joined}")
+            shared = find_shared_names(session, decided)
+            for name, carriers in sorted(shared.items()):
+                if name in collisions:
+                    continue
+                joined = ", ".join(f"{cas} ({formula}) {role}" for cas, formula, role in carriers)
+                print(f"  shared alias: {name} -> {joined}")
             print("proofread the suggested_zh column; nothing is applied automatically")
         elif args.command == "zh-names-import":
             reviewed = import_review_sheet(
