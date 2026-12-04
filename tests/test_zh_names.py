@@ -281,6 +281,43 @@ def test_a_source_backed_name_retires_the_iupac_only_note(session, tmp_path) -> 
     assert "仅有 IUPAC 名可用" not in row["note"]
 
 
+def test_a_provenance_alone_also_retires_the_iupac_only_note(session, tmp_path) -> None:
+    """Recording the source is itself the check, even when the reviewer kept our name."""
+    session.add(
+        Molecule(cas="290-37-9", preferred_name="290-37-9", iupac_name="pyrazine", formula="C4H4N2")
+    )
+    session.flush()
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","alias_zh","provenance"\n"290-37-9","对二氮杂苯","ChemicalBook"\n',
+        encoding="utf-8-sig",
+    )
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet, reviewed=reviewed)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert "仅有 IUPAC 名可用" not in row["note"]
+
+
+def test_our_own_derivation_keeps_the_iupac_only_note(session, tmp_path) -> None:
+    session.add(
+        Molecule(cas="290-37-9", preferred_name="290-37-9", iupac_name="pyrazine", formula="C4H4N2")
+    )
+    session.flush()
+    reviewed = tmp_path / "reviewed.csv"
+    reviewed.write_text(
+        '"cas","provenance"\n"290-37-9","构造"\n',
+        encoding="utf-8-sig",
+    )
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet, reviewed=reviewed)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert "仅有 IUPAC 名可用" in row["note"]
+
+
 def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
     """Flavornet's "octyl acetate" row is the 2-isomer (2051-50-5), not the 1-isomer."""
     assert propose_zh_name("octyl acetate", "octan-2-yl acetate", cas="2051-50-5").zh == (

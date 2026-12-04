@@ -1606,13 +1606,24 @@ def _provenance(cas: str, preferred_name: str | None, proposal: ZhNameProposal |
     return parent
 
 
+def _names_a_source(settled: dict[str, str]) -> bool:
+    """Did the reviewer say where the name came from, beyond "we derived it"?
+
+    Provenance alone counts: recording ChemicalBook for a rule-derived name means the
+    reviewer checked it against that page, so "only the IUPAC name was available" is
+    no longer true. ``构造`` is our own derivation and says nothing about a source.
+    """
+    parts = {part.strip() for part in (settled.get("provenance") or "").split("/") if part.strip()}
+    return bool(parts) and parts != {_OWN_DERIVATION}
+
+
 def _row_note(
     molecule: Molecule, proposal: ZhNameProposal | None, *, named_by_source: bool = False
 ) -> str:
     """Why this row needs a second look, beyond the naming itself.
 
-    ``named_by_source`` means the reviewer gave both a name and the source they took
-    it from, which retires the note saying only the IUPAC name was available.
+    ``named_by_source`` means the reviewer recorded where the name came from, which
+    retires the note saying only the IUPAC name was available.
     """
     notes: list[str] = []
     known = _NAME_CONFLICTS.get(molecule.cas)
@@ -1655,6 +1666,7 @@ class SheetSummary:
 _NAME_ROLE = "正名"
 _ALIAS_ROLE = "别名"
 _IUPAC_ONLY_NOTE = "仅有 IUPAC 名可用"
+_OWN_DERIVATION = "构造"
 
 
 def find_shared_names(
@@ -1875,11 +1887,7 @@ def _resolve_name_row(
         provenance=settled.get("provenance")
         or _provenance(molecule.cas, molecule.preferred_name, proposal),
         note=settled.get("note")
-        or _row_note(
-            molecule,
-            proposal,
-            named_by_source=bool(settled.get("suggested_zh") and settled.get("provenance")),
-        ),
+        or _row_note(molecule, proposal, named_by_source=_names_a_source(settled)),
         reviewed=bool(settled),
     )
 
