@@ -527,7 +527,7 @@
 "157615-33-3","ethenyl-dimethylpyrazine","2-ethenyl-3,5-dimethylpyrazine","C8H10N2","3,5-二甲基-2-乙烯基吡嗪","","人工拟定","high","乐研","英文名没有定位号，按 IUPAC 取名"
 "16251-77-7","16251-77-7","3-phenylbutanal","C10H12O","3-苯基丁醛","β-甲基苯丙醛","人工拟定","high","ChemicalBook/化源网","上游没有给英文名（en 列就是 CAS）；仅有 IUPAC 名可用"
 "17042-24-9","2-mercapto-3-pentanone","2-sulfanylpentan-3-one","C5H10OS","2-巯基-3-戊酮","","人工拟定","high","ChemicalBook/化源网",""
-"18127-01-0","18127-01-0","3-(4-tert-butylphenyl)propanal","C13H18O","3-(4-叔丁基苯基)丙醛","波洁洪醛、4-叔丁基苯丙醛、4-(1,1-二甲基乙基)苯丙醛","人工拟定","high","ChemicalBook","上游只给了 CAS；ChemicalBook 的英文名是 BOURGEONAL，中文名写成「4-(1,1-二甲基乙基)苯丙醛」是 CAS 索引式的写法——叔丁基＝1,1-二甲基乙基，与 IUPAC 的 3-(4-叔丁基苯基)丙醛 是同一物质（C13H18O，PubChem CID 64832）；80-54-6 的铃兰醛多一个 2-甲基，是另一种物质"
+"18127-01-0","18127-01-0","3-(4-tert-butylphenyl)propanal","C13H18O","波吉洪醛","波洁洪醛、波洁红醛、3-(4-叔丁基苯基)丙醛、4-叔丁基苯丙醛、4-(1,1-二甲基乙基)苯丙醛","人工拟定","high","维基/ChemicalBook","Bourgeonal 的音译在中文资料里有三种写法：维基 C13H18O 索引页与 CAS 并列的是「波吉洪醛」，ChemicalBook 作「波洁洪醛」，另有网站作「波洁红醛」——「洪／红」只是记音，与该物颜色无关：Bourgeonal 是无色液体（商品有时带淡黄）；「4-(1,1-二甲基乙基)苯丙醛」是 CAS 索引式，叔丁基＝1,1-二甲基乙基，与 IUPAC 名同物（CID 64832）；80-54-6 的铃兰醛多一个 2-甲基，分子式 C14H20O，是另一种物质"
 "18138-04-0","diethylmethyl pyrazine","2,3-diethyl-5-methylpyrazine","C9H14N2","2,3-二乙基-5-甲基吡嗪","","规则推导","low","构造","英文名没有定位号，按 IUPAC 取名"
 "18138-05-1","diethylmethylpyrazine","3,5-diethyl-2-methylpyrazine","C9H14N2","3,5-二乙基-2-甲基吡嗪","","规则推导","low","构造","英文名没有定位号，按 IUPAC 取名"
 "181589-32-2","ethenyl-ethylmethylpyrazine","2-ethenyl-3-ethyl-5-methylpyrazine","C9H12N2","2-乙烯基-3-乙基-5-甲基吡嗪","","规则推导","low","构造","英文名没有定位号，按 IUPAC 取名"
