@@ -578,7 +578,7 @@
 "544-76-3","hexadecane","hexadecane","C16H34","十六烷","","规则推导","low","构造",""
 "551-93-9","o-aminoacetophenone","1-(2-aminophenyl)ethanone","C8H9NO","1-(2-氨基苯基)乙酮","","规则推导","low","构造","仅有 IUPAC 名可用"
 "555-10-2","β-phellandrene","3-methylidene-6-propan-2-ylcyclohexene","C10H16","β-水芹烯","","规则推导","low","构造",""
-"55764-23-3","dimethylfuranthiol","2,5-dimethylfuran-3-thiol","C6H8OS","2,5-二甲基呋喃-3-硫醇","","规则推导","low","构造","英文名没有定位号，按 IUPAC 取名"
+"55764-23-3","dimethylfuranthiol","2,5-dimethylfuran-3-thiol","C6H8OS","2,5-二甲基-3-巯基呋喃","2,5-二甲基-3-呋喃硫醇、2,5-二甲基呋喃-3-硫醇","人工拟定","high","ChemicalBook/化源网","上游英文名 dimethylfuranthiol 没有定位号，2,5-/3- 按 PubChem 结构补；词式与 28588-74-1 一致用巯基式，ChemicalBook 的主名「2,5-二甲基-3-呋喃硫醇」与系统式都留作别名"
 "5704-20-1","2-hydroxy-3-pentanone","2-hydroxypentan-3-one","C5H10O2","2-羟基-3-戊酮","","规则推导","low","构造",""
 "578-58-5","2-methyl anisole","1-methoxy-2-methylbenzene","C8H10O","1-甲氧基-2-甲基苯","","规则推导","low","构造","英文名与结构不一致，按 IUPAC 取名"
 "581-42-0","2,6-dimethylnaphthalene","2,6-dimethylnaphthalene","C12H12","2,6-二甲基萘","","规则推导","low","构造",""
