@@ -5,11 +5,13 @@ from fastapi.testclient import TestClient
 
 from olfactory_map.models import Molecule
 from olfactory_map.services.structures import (
+    _ATOM_COLORS,
     _aligned_view,
     _all_chem,
     _chem,
     _layout,
     conformer_mol_block,
+    element_legend,
     render_3d_svg,
     render_svg,
 )
@@ -126,6 +128,45 @@ def test_the_detail_page_offers_the_interactive_viewer(client: TestClient, sessi
     # The static drawing stays as the fallback when the viewer cannot start.
     assert 'id="structure-3d-fallback"' in page
     assert "3Dmol-min.js" in page
+
+
+def test_the_legend_lists_the_elements_it_draws() -> None:
+    """The legend is built from the molecule, so it cannot name an element that is absent."""
+    legend = element_legend("COc1ccc(C=O)cc1")
+
+    assert [entry[0] for entry in legend] == ["C", "H", "O"]
+    assert [entry[1] for entry in legend] == ["碳", "氢", "氧"]
+    assert [entry[2] for entry in legend] == [
+        _ATOM_COLORS["C"],
+        _ATOM_COLORS["H"],
+        _ATOM_COLORS["O"],
+    ]
+
+
+def test_the_legend_spells_symbols_the_way_the_model_does() -> None:
+    """The viewer selects atoms by the SDF symbol, so the legend must say Cl, not CL."""
+    legend = element_legend("CC(C)(C)c1ccc(Cl)cc1")
+
+    assert ("Cl", "氯", _ATOM_COLORS["CL"]) in legend
+
+
+@pytest.mark.parametrize("smiles", [None, "", "   ", "not-a-smiles"])
+def test_no_legend_for_something_unparsable(smiles: str | None) -> None:
+    assert element_legend(smiles) == ()
+
+
+def test_the_detail_page_shows_the_element_legend(client: TestClient, session) -> None:
+    """A reader should not have to know CPK by heart to read the balls."""
+    session.add(Molecule(cas="121-33-5", preferred_name="vanillin", smiles="COc1ccc(C=O)cc1"))
+    session.commit()
+
+    page = client.get("/molecules/121-33-5").text
+
+    assert 'class="atom-legend"' in page
+    assert page.count('class="atom-swatch"') == 3
+    # The viewer paints from the same table, so the swatch and the ball agree.
+    assert f'"C": "{_ATOM_COLORS["C"]}"' in page
+    assert f'"O": "{_ATOM_COLORS["O"]}"' in page
 
 
 def test_the_api_serves_a_structure_we_drew(client: TestClient, session) -> None:

@@ -69,6 +69,10 @@ _TILT = 0.42  # radians: enough depth to read, not enough to foreshorten the ske
 _YAW = 0.30
 
 _ATOM_COLORS = {
+    # CPK-ish, softened to sit on the page's warm background. The static SVG, the
+    # interactive viewer and the legend all read this one table, so a ball and the
+    # swatch that explains it can never drift apart.
+    "H": "#e9edf2",
     "C": "#3c454f",
     "N": "#3f6dd3",
     "O": "#d34a4a",
@@ -78,6 +82,23 @@ _ATOM_COLORS = {
     "CL": "#2f9e44",
     "BR": "#a5512a",
     "I": "#7b4fa8",
+}
+_ELEMENT_NAMES_ZH = {
+    "H": "氢",
+    "C": "碳",
+    "N": "氮",
+    "O": "氧",
+    "S": "硫",
+    "P": "磷",
+    "F": "氟",
+    "CL": "氯",
+    "BR": "溴",
+    "I": "碘",
+    "B": "硼",
+    "SI": "硅",
+    "SE": "硒",
+    "NA": "钠",
+    "K": "钾",
 }
 _ATOM_RADII = {"C": 0.30, "N": 0.32, "O": 0.32, "S": 0.36, "P": 0.36}
 _FALLBACK_COLOR = "#5b6672"
@@ -419,6 +440,30 @@ def render_3d_svg(smiles: str | None) -> str | None:
 
 def _color(symbol: str) -> str:
     return _ATOM_COLORS.get(symbol, _FALLBACK_COLOR)
+
+
+@lru_cache(maxsize=512)
+def element_legend(smiles: str | None) -> tuple[tuple[str, str, str], ...]:
+    """The elements this molecule is made of, as (symbol, Chinese name, colour).
+
+    Carbon first, then hydrogen, then the rest alphabetically -- that is the order
+    a reader looks for them in, and it puts the skeleton ahead of the heteroatoms.
+    The colour comes from the same table the balls are painted with, so the swatch
+    and the ball it explains cannot disagree.
+    """
+    if not smiles or not smiles.strip():
+        return ()
+    molecule = _chem.MolFromSmiles(smiles)
+    if molecule is None:
+        return ()
+    # RDKit spells symbols the way the viewer and the SDF do ("Cl", not "CL"), while
+    # the colour table is keyed upper case; the legend shows the former.
+    symbols = {atom.GetSymbol() for atom in _chem.AddHs(molecule).GetAtoms()}
+    lead = {"C": 0, "H": 1}
+    return tuple(
+        (symbol, _ELEMENT_NAMES_ZH.get(symbol.upper(), symbol), _color(symbol.upper()))
+        for symbol in sorted(symbols, key=lambda item: (lead.get(item, 2), item))
+    )
 
 
 def _gradient_id(symbol: str) -> str:

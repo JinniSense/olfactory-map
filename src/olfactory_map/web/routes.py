@@ -32,7 +32,7 @@ from ..services.search import (
     search_molecules,
 )
 from ..services.stats import collect_stats
-from ..services.structures import render_3d_svg, render_svg
+from ..services.structures import element_legend, render_3d_svg, render_svg
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 STATIC_DIR = Path(__file__).parent / "static"
@@ -253,6 +253,13 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                 "conformer_url": (
                     f"/api/v1/molecules/{molecule.cas}/structure.sdf?v={ASSET_VERSION}"
                 ),
+                "structure_elements": [
+                    {"symbol": symbol, "zh": zh, "color": color}
+                    for symbol, zh, color in element_legend(molecule.smiles)
+                ],
+                "structure_colors": {
+                    symbol: color for symbol, _zh, color in element_legend(molecule.smiles)
+                },
                 "inchi_key": molecule.inchi_key,
                 "cas_aliases": sorted(alias.cas for alias in molecule.cas_aliases),
                 "external_refs": [

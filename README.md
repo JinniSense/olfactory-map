@@ -253,6 +253,8 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /stats` / `GET /stats/alignment` | 索引覆盖与按来源的 CAS 对齐情况 |
 | `GET /health` | 存活探针 |
 
+页面上的 3D 结构带**元素图例**（C 碳 / H 氢 / O 氧 …）。图例、可旋转的 3Dmol 视图与静态球棍图读同一张配色表 `structures._ATOM_COLORS`，所以色块和球永远是同一个颜色——3Dmol 的默认 Jmol 配色在这里被显式覆盖掉了。
+
 示例：
 
 ```text

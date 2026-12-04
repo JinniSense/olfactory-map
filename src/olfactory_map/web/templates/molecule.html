@@ -21,9 +21,22 @@
   <figure class="structure-3d">
     <div class="viewer-3d" id="viewer-3d"
          data-conformer="{{ molecule.conformer_url }}"
+         data-colors='{{ molecule.structure_colors|tojson }}'
          data-fallback="#structure-3d-fallback"></div>
     <div id="structure-3d-fallback">{{ molecule.structure_3d_svg|safe }}</div>
     <figcaption>3D：拖动旋转、滚轮缩放（按 SMILES 生成的最低能量构象，不是晶体结构）</figcaption>
+    {% if molecule.structure_elements %}
+    <ul class="atom-legend">
+      <li class="atom-legend-title">元素</li>
+      {% for element in molecule.structure_elements %}
+      <li title="{{ element.zh }}（{{ element.symbol }}）">
+        <span class="atom-swatch" style="--swatch: {{ element.color }}"></span>
+        <span class="atom-symbol">{{ element.symbol }}</span>
+        <span class="atom-name">{{ element.zh }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
   </figure>
   {% endif %}
   {% if molecule.inchi_key %}<p class="mono small">InChIKey {{ molecule.inchi_key }}</p>{% endif %}
@@ -149,9 +162,15 @@
           backgroundAlpha: 1
         });
         viewer.addModel(block, "sdf");
-        viewer.setStyle({}, {
-          stick: { radius: 0.14, colorscheme: "Jmol" },
-          sphere: { scale: 0.26, colorscheme: "Jmol" }
+        // Paint each element with the colour the legend beside the viewer shows,
+        // so the swatch and the ball always match.
+        var colors = {};
+        try { colors = JSON.parse(host.dataset.colors || "{}"); } catch (error) { colors = {}; }
+        Object.keys(colors).forEach(function (element) {
+          viewer.setStyle({ elem: element }, {
+            stick: { radius: 0.14, color: colors[element] },
+            sphere: { scale: 0.26, color: colors[element] }
+          });
         });
         viewer.zoomTo();
         viewer.render();
