@@ -1,5 +1,7 @@
 # 嗅图 · Olfactory Map
 
+**在线看：<https://jinnisense.github.io/olfactory-map/>** —— GitHub Pages 上的静态快照，由 `build-static` 生成，见[发布成静态站点](#发布成静态站点github-pages)。
+
 跨库气味索引与规范化层。**不重复收录分子**，而是通过 CAS 号对齐 TGSC、Flavornet、OlfactionBase 等上游数据库，补上中文描述词表和嗅觉传感器响应曲线，形成「分子—受体—传感器—中英描述」的四元可查索引。
 
 ```text
@@ -237,10 +239,15 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map" --branch gh-pages
-git push origin gh-pages
+# staged for gh-pages as commit 1a2b3c4
+# publish with: git push origin 1a2b3c4:refs/heads/gh-pages
 ```
 
-`--branch` 会用 git 底层命令把 `site/` 的内容做成 `gh-pages` 分支的一次提交（`site/` 里的文件就是分支根目录，不会多一层 `site/` 前缀），**不联网、不推**——推送仍是你手动那一步；内容没变时不会产生空提交。不想用这个参数也行：`git subtree push --prefix site origin gh-pages`，或 `npx gh-pages -d site -b gh-pages`（需要 Node）。
+`--branch` 把 `site/` 的内容做成**一个提交**（`site/` 里的文件就是分支根目录，不会多一层 `site/`），并把提交对象交给你，推送命令直接照抄最后一行的输出；内容没变时不会产生空提交。
+
+> **为什么不用一个真实的 `gh-pages` 分支**：它只装网站文件，没有 `.gitignore`、没有 `src/`。在 GitHub Desktop 里点一下切过去，它会把这当成「项目文件全被删了、缓存全变成新文件」，一不小心就提交出一个含 `data/cache/` 和数据库的分支（真踩过两次）。所以提交只挂在 `refs/published/gh-pages` 上——足够维持父提交链，又不会出现在分支列表里让你点。
+
+不想用这个参数也行：`git subtree push --prefix site origin gh-pages`，或 `npx gh-pages -d site -b gh-pages`（需要 Node）。
 
 `--site-url` 只影响「纠错」issue 正文里写哪个地址，省掉就写构建时的本地地址。
 
@@ -255,7 +262,7 @@ git push origin gh-pages
 | `export [--out PATH]` | 把整个索引导成一个 JSON（含未对齐记录） |
 | `import <file>` | 把 JSON 导入当前数据库（可重复执行，已存在的跳过） |
 | `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（六张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
-| `build-static [--out DIR] [--site-url URL] [--branch NAME]` | 把整站预渲染成静态文件（GitHub Pages 用），链接转相对路径、搜索转浏览器端；`--branch` 顺手把结果提交到本地 `gh-pages` 分支 |
+| `build-static [--out DIR] [--site-url URL] [--branch NAME]` | 把整站预渲染成静态文件（GitHub Pages 用），链接转相对路径、搜索转浏览器端；`--branch` 顺手把结果做成一个待推送的提交并打印推送命令 |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |

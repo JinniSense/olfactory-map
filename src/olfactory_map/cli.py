@@ -458,7 +458,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "build-static":
         from .api.app import create_app
-        from .web.static_site import build_static_site, publish_branch
+        from .web.static_site import build_static_site, publish_commit
 
         if args.site_url:
             settings = settings.model_copy(update={"site_url": args.site_url})
@@ -467,9 +467,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             site = build_static_site(app, session, args.out)
         print(f"wrote {site.describe()}")
         if args.branch:
-            commit = publish_branch(args.out, args.branch)
-            print(f"committed to local branch {args.branch} at {commit[:7]}")
-            print(f"publish with: git push origin {args.branch}")
+            commit, command = publish_commit(args.out, args.branch)
+            print(f"staged for {args.branch} as commit {commit[:7]}")
+            print(f"publish with: {command}")
         return 0
 
     with session_scope(session_factory) as session:

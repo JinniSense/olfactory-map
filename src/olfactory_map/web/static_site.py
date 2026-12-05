@@ -129,17 +129,25 @@ def _write_text(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8", newline="\n")
 
 
-def publish_branch(site_dir: Path, branch: str = "gh-pages") -> str:
-    """Commit ``site_dir`` as the whole tree of ``branch`` in the enclosing repo.
+def publish_commit(site_dir: Path, branch: str = "gh-pages") -> tuple[str, str]:
+    """Commit ``site_dir`` and hand back the commit plus the command that publishes it.
 
-    Nothing is pushed -- the branch ends up local, so publishing is still the push
-    the maintainer already does by hand. A rebuild that changes nothing returns the
-    existing commit instead of adding an empty one.
+    No ``refs/heads/<branch>`` is created on purpose. A ``gh-pages`` branch sitting
+    next to the project is a trap: it holds only the rendered site, so checking it out
+    in a GUI deletes the project's own tracked files and offers to commit the rest.
+    The commit is kept under ``refs/published/<branch>`` instead -- enough history for
+    the parent chain and to survive gc, but invisible to a branch switcher.
     """
     site = site_dir.resolve()
     repo = Path(_git(["rev-parse", "--show-toplevel"], cwd=site).strip())
     git_dir = repo / ".git"
     plain = ["--git-dir", str(git_dir)]
+    current = _git([*plain, "rev-parse", "--abbrev-ref", "HEAD"], cwd=repo, check=False).strip()
+    if current == branch:  # pragma: no cover - the guard that prevents the accident
+        raise RuntimeError(
+            f"you are on branch '{branch}'; switch back to the project branch first "
+            "(git switch main) -- this branch must never be checked out"
+        )
     # The files inside ``site`` have to become the branch's root, not ``site/...``,
     # which is what a plain "git add" would record because the worktree is the repo.
     scoped = [*plain, "--work-tree", str(site)]
@@ -151,18 +159,33 @@ def publish_branch(site_dir: Path, branch: str = "gh-pages") -> str:
     finally:
         index.unlink(missing_ok=True)
 
+    published = f"refs/published/{branch}"
     tip = _git(
-        [*plain, "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}"], cwd=repo, check=False
+        [*plain, "rev-parse", "--verify", "--quiet", published], cwd=repo, check=False
     ).strip()
+    command = f"git push origin {{sha}}:refs/heads/{branch}"
     if tip and _git([*plain, "rev-parse", f"{tip}^{{tree}}"], cwd=repo).strip() == tree:
-        return tip
+        _retire_branch(repo, git_dir, branch)
+        return tip, command.format(sha=tip)
 
     args = [*plain, "commit-tree", tree, "-m", "Publish the static site"]
     if tip:
         args += ["-p", tip]
     commit = _git(args, cwd=repo).strip()
-    _git([*plain, "branch", "-f", branch, commit], cwd=repo)
-    return commit
+    _git([*plain, "update-ref", published, commit], cwd=repo)
+    _retire_branch(repo, git_dir, branch)
+    return commit, command.format(sha=commit)
+
+
+def _retire_branch(repo: Path, git_dir: Path, branch: str) -> None:
+    """Drop a local branch of that name, if an earlier publish left one behind."""
+    exists = _git(
+        ["--git-dir", str(git_dir), "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}"],
+        cwd=repo,
+        check=False,
+    ).strip()
+    if exists:
+        _git(["--git-dir", str(git_dir), "branch", "-D", branch], cwd=repo)
 
 
 def _git(

@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from olfactory_map.api.app import create_app
 from olfactory_map.config import Settings
 from olfactory_map.web import routes
-from olfactory_map.web.static_site import _git, build_static_site, publish_branch
+from olfactory_map.web.static_site import _git, build_static_site, publish_commit
 
 
 @pytest.fixture()
@@ -126,18 +126,23 @@ def test_publishing_puts_the_site_at_the_branch_root(tmp_path: Path) -> None:
     subprocess.run(["git", "config", "user.name", "Tester"], cwd=repo, check=True)
     (repo / "site" / "index.html").write_text("<h1>hi</h1>", encoding="utf-8")
 
-    first = publish_branch(repo / "site", "gh-pages")
+    sha, command = publish_commit(repo / "site", "gh-pages")
 
-    listing = _git(["--git-dir", ".git", "ls-tree", "--name-only", "gh-pages"], cwd=repo)
+    assert command == f"git push origin {sha}:refs/heads/gh-pages"
+    assert _git(["--git-dir", ".git", "cat-file", "-t", sha], cwd=repo).strip() == "commit"
+    listing = _git(["--git-dir", ".git", "ls-tree", "--name-only", sha], cwd=repo)
     assert listing.strip().splitlines() == ["index.html"]
-    assert _git(["--git-dir", ".git", "show", "gh-pages:index.html"], cwd=repo).strip() == (
-        "<h1>hi</h1>"
+    assert (
+        _git(["--git-dir", ".git", "show", f"{sha}:index.html"], cwd=repo).strip() == "<h1>hi</h1>"
     )
+    # The trap this replaces: a real branch would let a GUI check it out and delete
+    # the project's own files.
+    assert _git(["--git-dir", ".git", "branch", "--list", "gh-pages"], cwd=repo).strip() == ""
 
     # Nothing changed, so no empty commit is added.
-    assert publish_branch(repo / "site", "gh-pages") == first
+    assert publish_commit(repo / "site", "gh-pages")[0] == sha
 
     (repo / "site" / "extra.html").write_text("<p>x</p>", encoding="utf-8")
-    second = publish_branch(repo / "site", "gh-pages")
-    assert second != first
-    assert _git(["--git-dir", ".git", "rev-parse", f"{second}^"], cwd=repo).strip() == first
+    second, _ = publish_commit(repo / "site", "gh-pages")
+    assert second != sha
+    assert _git(["--git-dir", ".git", "rev-parse", f"{second}^"], cwd=repo).strip() == sha
