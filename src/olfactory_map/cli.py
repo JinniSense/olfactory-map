@@ -258,6 +258,11 @@ def _build_parser() -> argparse.ArgumentParser:
         help="also commit the built files onto this local branch (e.g. gh-pages); "
         "pushing it is then the only step left",
     )
+    static_cmd.add_argument(
+        "--push",
+        action="store_true",
+        help="with --branch: push the commit to origin right away (uses your git credentials)",
+    )
 
     merge = sub.add_parser("merge", help="fold molecules that share an InChIKey into one record")
     merge.add_argument("--dry-run", action="store_true", help="show what would be merged")
@@ -458,7 +463,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "build-static":
         from .api.app import create_app
-        from .web.static_site import build_static_site, publish_commit
+        from .web.static_site import build_static_site, publish_commit, push_commit
 
         if args.site_url:
             settings = settings.model_copy(update={"site_url": args.site_url})
@@ -469,7 +474,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         if args.branch:
             commit, command = publish_commit(args.out, args.branch)
             print(f"staged for {args.branch} as commit {commit[:7]}")
-            print(f"publish with: {command}")
+            if args.push:
+                print(push_commit(commit, args.branch, repo=args.out.resolve()))
+            else:
+                print(f"publish with: {command}")
         return 0
 
     with session_scope(session_factory) as session:

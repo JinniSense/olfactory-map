@@ -190,6 +190,27 @@ def publish_commit(site_dir: Path, branch: str = "gh-pages") -> tuple[str, str]:
     return commit, command.format(sha=commit)
 
 
+def push_commit(commit: str, branch: str, *, repo: Path) -> str:
+    """Push a commit straight to ``refs/heads/<branch>`` and return git's own output.
+
+    Pushing a commit rather than a branch is what keeps a checkable-out ``gh-pages``
+    out of the repository; the credential prompt is git's, not ours.
+    """
+    result = subprocess.run(
+        ["git", "push", "origin", f"{commit}:refs/heads/{branch}"],
+        cwd=str(repo),
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    output = (result.stdout + result.stderr).strip()
+    if result.returncode != 0:
+        raise RuntimeError(output or f"git push exited {result.returncode}")
+    return output
+
+
 def _retire_branch(repo: Path, git_dir: Path, branch: str) -> None:
     """Drop a local branch of that name, if an earlier publish left one behind."""
     exists = _git(
