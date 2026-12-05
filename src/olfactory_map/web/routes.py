@@ -24,6 +24,8 @@ from ..models import (
     Source,
 )
 from ..services.audit import audit
+from ..services.experimental import lookup as lookup_experimental
+from ..services.experimental import mol_block as experimental_mol_block
 from ..services.merge import resolve_cas
 from ..services.search import (
     MoleculeFilter,
@@ -41,6 +43,7 @@ from ..services.structures import (
     heteroatom_key,
     heteroatoms,
     render_3d_svg,
+    render_3d_svg_from_block,
     render_svg,
 )
 
@@ -213,6 +216,31 @@ def _lead_name(molecule: Molecule, zh_name: str | None, en_name: str | None = No
     if preferred and preferred != molecule.cas:
         return preferred
     return en_name or zh_name or preferred or molecule.cas
+
+
+def _measured_structure(request: Request, cas: str) -> dict[str, Any] | None:
+    """The X-ray conformation, when one was downloaded for this molecule.
+
+    Rendered from the same SDF the viewer loads, so the still picture and the turning
+    model cannot disagree, and labelled with the entry it came from -- a measured
+    shape without its source is just another drawing.
+    """
+    settings = request.app.state.settings
+    directory = Path(settings.experimental_dir)
+    entry = lookup_experimental(directory, cas)
+    if entry is None:
+        return None
+    block = experimental_mol_block(directory, cas)
+    if block is None:
+        return None
+    return {
+        "pdb_id": entry.pdb_id,
+        "comp_id": entry.comp_id,
+        "atoms": entry.atoms,
+        "url": f"/api/v1/molecules/{cas}/structure-pdb.sdf?v={ASSET_VERSION}",
+        "svg": render_3d_svg_from_block(block),
+        "page": f"https://www.rcsb.org/structure/{entry.pdb_id}",
+    }
 
 
 def _element_chip(symbol: str) -> dict[str, str]:
@@ -463,6 +491,7 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                 "conformer_url": (
                     f"/api/v1/molecules/{molecule.cas}/structure.sdf?v={ASSET_VERSION}"
                 ),
+                "measured": _measured_structure(request, molecule.cas),
                 "structure_elements": [
                     {"symbol": symbol, "zh": zh, "color": color}
                     for symbol, zh, color in element_legend(molecule.smiles)

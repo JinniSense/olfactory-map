@@ -15,6 +15,31 @@ from olfactory_map.web import routes
 from olfactory_map.web.static_site import _git, build_static_site, publish_commit
 
 
+def _measured_block() -> str:
+    """A tiny mol block standing in for a PDB ligand: ethanol with coordinates."""
+    return (
+        "\n"
+        "  measured\n"
+        "\n"
+        "  3  2  0  0  0  0  0  0  0  0999 V2000\n"
+        "    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n"
+        "    1.5000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n"
+        "    2.0000    1.3000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n"
+        "  1  2  1  0\n"
+        "  2  3  1  0\n"
+        "M  END\n"
+    )
+
+
+def _write_measured(directory: Path, cas: str = "121-33-5") -> Path:
+    directory.mkdir(parents=True, exist_ok=True)
+    (directory / f"{cas}.sdf").write_text(_measured_block(), encoding="utf-8")
+    (directory / "INDEX.csv").write_text(
+        f"cas,pdb_id,comp_id,atoms\n{cas},1XLR,VNL,3\n", encoding="utf-8"
+    )
+    return directory
+
+
 @pytest.fixture()
 def built(seeded_client: TestClient, tmp_path: Path) -> tuple[Path, Path]:
     """A static build of the sample index, plus the folder it went into."""
@@ -28,10 +53,12 @@ def built(seeded_client: TestClient, tmp_path: Path) -> tuple[Path, Path]:
         assert vanillin is not None
         vanillin.smiles = "COC1=CC=C(C=O)C=C1O"
 
+    measured = _write_measured(tmp_path / "measured")
     app = create_app(
         settings=Settings(
             database_url="sqlite+pysqlite:///:memory:",
             site_url="https://example.org/site",
+            experimental_dir=str(measured),
         ),
         engine=seeded_client.app.state.engine,  # type: ignore[attr-defined]
     )
@@ -87,7 +114,7 @@ def test_the_3d_viewer_gets_a_file_instead_of_an_api(built: tuple[Path, Path]) -
     site, _ = built
 
     page = (site / "molecules" / "121-33-5" / "index.html").read_text(encoding="utf-8")
-    assert 'data-conformer="../../data/conformers/121-33-5.sdf"' in page
+    assert 'data-model="../../data/conformers/121-33-5.sdf"' in page
     assert (site / "data" / "conformers" / "121-33-5.sdf").is_file()
 
 
@@ -166,6 +193,18 @@ def test_the_fetchable_index_carries_the_neighbour_lists(built: tuple[Path, Path
 
     assert "neighbours" in entry
     assert all({"cas", "tanimoto"} <= set(item) for item in entry["neighbours"])
+
+
+def test_the_measured_structure_travels_with_the_site(built: tuple[Path, Path]) -> None:
+    """A downloaded PDB ligand is data too: the page has to point at the shipped file."""
+    site, _ = built
+
+    page = (site / "molecules" / "121-33-5" / "index.html").read_text(encoding="utf-8")
+    assert 'data-model="../../data/experimental/121-33-5.sdf"' in page
+    assert "PDB 1XLR" in page
+    assert (site / "data" / "experimental" / "121-33-5.sdf").is_file()
+    # The computed conformer still ships beside it; the two are different claims.
+    assert (site / "data" / "conformers" / "121-33-5.sdf").is_file()
 
 
 def test_the_build_does_not_leave_the_templates_in_static_mode(built: tuple[Path, Path]) -> None:

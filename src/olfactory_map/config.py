@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     # (the static build has no idea what host it will live under). Used in the
     # issue text so a report names a URL the maintainer can open.
     site_url: str = ""
+    # Measured ligand coordinates pulled from the PDB by `pdb-structures`, one SDF per
+    # molecule plus INDEX.csv. Empty means "do not offer the second 3D view".
+    experimental_dir: str = "data/experimental"
 
 
 @lru_cache(maxsize=1)

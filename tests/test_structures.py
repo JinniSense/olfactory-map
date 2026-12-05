@@ -125,7 +125,8 @@ def test_the_detail_page_offers_the_interactive_viewer(client: TestClient, sessi
 
     page = client.get("/molecules/121-33-5").text
 
-    assert 'id="viewer-3d"' in page
+    assert 'class="viewer-3d"' in page
+    assert 'data-model="/api/v1/molecules/121-33-5/structure.sdf' in page
     # The static drawing stays as the fallback when the viewer cannot start.
     assert 'id="structure-3d-fallback"' in page
     assert "3Dmol-min.js" in page

@@ -22,6 +22,7 @@ from .db import (
 from .ingest.adapters import ADAPTERS, get_adapter
 from .ingest.fetch import fetch_flavornet
 from .ingest.olfactionbase_pairs import fetch_pairs
+from .ingest.pdb import collect, dictionary_path, download_dictionary, write_ligands
 from .ingest.pipeline import Ingestor, IngestStats
 from .ingest.pubchem import PubChemClient, enrich_molecules, fill_missing_names
 from .ingest.resolutions import seed_resolutions
@@ -146,6 +147,18 @@ def _build_parser() -> argparse.ArgumentParser:
 
     audit_cmd = sub.add_parser("audit", help="report alignment and vocabulary gaps")
     audit_cmd.add_argument("--limit", type=int, default=20, help="rows per section")
+
+    structures = sub.add_parser(
+        "pdb-structures", help="fetch measured ligand coordinates (PDB) for the index"
+    )
+    structures.add_argument("--cas", nargs="*", default=None, help="specific CAS numbers")
+    structures.add_argument("--out", type=Path, default=Path("data/experimental"))
+    structures.add_argument("--cache-dir", type=Path, default=Path("data/cache/pdb"))
+    structures.add_argument(
+        "--download-dictionary",
+        action="store_true",
+        help="fetch the ~120 MB PDB ligand dictionary first (needed once)",
+    )
 
     conflicts = sub.add_parser(
         "conflicts", help="list ambiguous names and emit an adjudication stub"
@@ -568,6 +581,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(f"imported {loaded.describe()}")
         elif args.command == "audit":
             print(_format_audit(audit(session, limit=args.limit)))
+        elif args.command == "pdb-structures":
+            if args.download_dictionary or not dictionary_path(args.cache_dir).exists():
+                print(f"downloading the ligand dictionary to {args.cache_dir} …")
+                download_dictionary(args.cache_dir)
+            ligands, ligand_stats = collect(session, args.cache_dir, cas_numbers=args.cas)
+            written = write_ligands(ligands, args.out)
+            print(f"pdb ligands: {ligand_stats.describe()}")
+            print(f"wrote {written} measured conformations -> {args.out}")
         elif args.command == "vocab-suggest":
             print(
                 _format_suggestions(

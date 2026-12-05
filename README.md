@@ -292,6 +292,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 | `import <file>` | 把 JSON 导入当前数据库（可重复执行，已存在的跳过） |
 | `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（七张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
 | `dataset-import <DIR>` | 从数据包重建数据库（不联网），站点部署与本地复现都走这条 |
+| `pdb-structures [--cas ...] [--out DIR] [--cache-dir DIR] [--download-dictionary]` | 从 PDB 取实验构象（配体坐标），写到 `data/experimental/`；首次需下载约 120 MB 的配体字典 |
 | `build-static [--out DIR] [--site-url URL] [--branch NAME]` | 把整站预渲染成静态文件（GitHub Pages 用），链接转相对路径、搜索转浏览器端；`--branch` 顺手把结果做成一个待推送的提交并打印推送命令 |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
@@ -354,6 +355,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /molecules/{cas}/structure.svg` | 由库里存的 SMILES 现场绘制的结构式（RDKit），非第三方图片；无结构时 404 |
 | `GET /molecules/{cas}/structure-3d.svg` | 同一个 SMILES 的低能构象（ETKDG + MMFF）投影成的球棍图，固定视角、可缓存；无构象时 404 |
 | `GET /molecules/{cas}/structure.sdf` | 同一个构象的 mol 文件（含氢），给页面上的 3Dmol.js 做可旋转查看 |
+| `GET /molecules/{cas}/structure-pdb.sdf` | 实验坐标（PDB 配体）的 mol 文件；只有 `pdb-structures` 取到过的分子才有，否则 404 |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |
@@ -366,6 +368,8 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /health` | 存活探针 |
 
 页面上的 3D 结构带**元素图例**（C 碳 / H 氢 / O 氧 …）。图例、可旋转的 3Dmol 视图与静态球棍图读同一张配色表 `structures._ATOM_COLORS`，所以色块和球永远是同一个颜色——3Dmol 的默认 Jmol 配色在这里被显式覆盖掉了。
+
+**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。860 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
 
 检索卡片、受体页的分子表、受体列表和词表的每个概念，都只标**杂原子**（N 氮 / S 硫 / O 氧 / P 磷 / F·Cl·Br·I 卤素 / Se 硒），不标 C 和 H。理由是闻起来像什么通常由杂原子决定：同一个碳骨架换成硫醇、醇或腈，气味可以毫不相干。纯碳氢的分子（如柠檬烯）因此一个徽章都没有——这本身就是信息。颜色依然取自 `_ATOM_COLORS`，`heteroatoms()` 负责挑出并排序（N→S→O→P→卤素→Se，其余按字母），词表和受体列表则按概念／受体把成员的杂原子并起来，一眼能看出差别：**meaty** 的 17 个分子里 11 个带 S、5 个带 N，而 **creamy** 的 13 个全部只含氧；152 个受体里只有 16 个有含硫配体，其余基本是「含氧受体」（OR1G1 的 57 个配体：51 个含 O、5 个含 N、3 个含 S）。`data/molecules.json` 的每条记录也带 `elements` 字段。
 
@@ -666,6 +670,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 中文名校对与导入：860 行全部过目，504 条中文名已写入 `molecule_names`（含 35 条别名），`未核` 归零；校对结果记在 `docs/zh-names-reviewed.csv`，重新生成不会丢
 - [x] 英文名补齐：上游只记 CAS 的 139 个分子，用 `enrich --names` 从 PubChem 取回名字写进 `molecule_names`（`source=pubchem`），页面与检索从此按英文名行走
 - [x] 中文名补齐：最后 51 个分子也落了名（860/860）。这批化合物（少见倍半萜、氢过氧化物）在 ChemicalBook／化源网／ChemBK／维基都没有中文名——它们的「中文名」框里装的是英文，百度百科的同名词条指向别的化合物——所以名字由本项目的规则与 `_DERIVED_NAMES` 按结构推导，表里标「规则推导」并在 `note` 写明「无源站可核」；其中 4955-29-7 上游称 pinocarveol、结构实为乙酸酯，按结构取名并在注里说明
+- [x] 实验构象：`pdb-structures` 从 PDB 取回 95 个分子的 X 射线配体坐标，页面单独一张 3D 图并链到 PDB 条目（说明清楚「结合在蛋白里的构象 ≠ 纯物质晶体结构」）
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

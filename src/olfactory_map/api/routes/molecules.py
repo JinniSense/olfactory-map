@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from pathlib import Path
 
-from fastapi import APIRouter, HTTPException, Query, Response
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 
 from ...models import Molecule, MoleculeDescriptor
 from ...services.cas import extract_cas
+from ...services.experimental import mol_block as experimental_mol_block
 from ...services.search import MoleculeFilter, find_molecule_by_cas, search_molecules
 from ...services.structures import conformer_mol_block, render_3d_svg, render_png, render_svg
 from ..deps import SessionDep
@@ -220,6 +222,29 @@ def get_molecule_conformer(cas: str, session: SessionDep) -> Response:
     block = conformer_mol_block(molecule.smiles)
     if block is None:
         raise HTTPException(status_code=404, detail=f"no 3D conformer for '{cas}'")
+    return Response(
+        content=block,
+        media_type="chemical/x-mdl-molfile",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
+@router.get(
+    "/{cas}/structure-pdb.sdf",
+    response_class=Response,
+    summary="Measured ligand coordinates from the PDB, as a mol block",
+    responses={200: {"content": {"chemical/x-mdl-molfile": {}}}},
+)
+def get_molecule_measured_conformer(cas: str, request: Request, session: SessionDep) -> Response:
+    """The X-ray conformation, when `pdb-structures` found one for this molecule."""
+    normalized = extract_cas(cas) or cas.strip()
+    molecule = find_molecule_by_cas(session, normalized)
+    if molecule is None:
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+    directory = Path(request.app.state.settings.experimental_dir)
+    block = experimental_mol_block(directory, molecule.cas)
+    if block is None:
+        raise HTTPException(status_code=404, detail=f"no measured structure for '{cas}'")
     return Response(
         content=block,
         media_type="chemical/x-mdl-molfile",

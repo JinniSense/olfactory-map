@@ -20,8 +20,8 @@
   {% if molecule.structure_svg %}<div class="structure">{{ molecule.structure_svg|safe }}</div>{% endif %}
   {% if molecule.structure_3d_svg %}
   <figure class="structure-3d">
-    <div class="viewer-3d" id="viewer-3d"
-         data-conformer="{{ molecule.conformer_url }}"
+    <div class="viewer-3d"
+         data-model="{{ molecule.conformer_url }}"
          data-colors='{{ molecule.structure_colors|tojson }}'
          data-fallback="#structure-3d-fallback"></div>
     <div id="structure-3d-fallback">{{ molecule.structure_3d_svg|safe }}</div>
@@ -40,6 +40,19 @@
       {% endfor %}
     </ul>
     {% endif %}
+  </figure>
+  {% endif %}
+  {% if molecule.measured and molecule.measured.svg %}
+  <figure class="structure-3d measured">
+    <div class="viewer-3d"
+         data-model="{{ molecule.measured.url }}"
+         data-colors='{{ molecule.structure_colors|tojson }}'
+         data-fallback="#structure-measured-fallback"></div>
+    <div id="structure-measured-fallback">{{ molecule.measured.svg|safe }}</div>
+    <figcaption title="坐标来自 PDB 条目 {{ molecule.measured.pdb_id }} 的 X 射线结构，显示的是该分子结合在蛋白里的构象，不是纯物质的晶体结构。">
+      实验坐标：<a href="{{ molecule.measured.page }}" target="_blank" rel="noreferrer">PDB {{ molecule.measured.pdb_id }}</a>
+      的 X 射线结构（配体 {{ molecule.measured.comp_id }}，{{ molecule.measured.atoms }} 个原子）——这是它<strong>结合在蛋白里</strong>的形状，不是纯物质的晶体结构
+    </figcaption>
   </figure>
   {% endif %}
   {% if molecule.inchi_key %}<p class="mono small">InChIKey {{ molecule.inchi_key }}</p>{% endif %}
@@ -167,40 +180,47 @@
 <script src="{{ url_for('static', path='vendor/3Dmol-min.js') }}?v={{ asset_version }}"></script>
 <script>
   (function () {
-    var host = document.getElementById("viewer-3d");
-    var fallback = document.getElementById("structure-3d-fallback");
-    if (!host || !fallback || typeof $3Dmol === "undefined") return;
+    if (typeof $3Dmol === "undefined") return;
 
-    // The static SVG stays visible unless an interactive viewer really starts, so
-    // the page still shows a structure when the script is blocked or fails.
-    fetch(host.dataset.conformer)
-      .then(function (response) {
-        if (!response.ok) throw new Error("HTTP " + response.status);
-        return response.text();
-      })
-      .then(function (block) {
-        host.style.display = "block";
-        var viewer = $3Dmol.createViewer(host, {
-          backgroundColor: "#fbfaf7",
-          backgroundAlpha: 1
-        });
-        viewer.addModel(block, "sdf");
-        // Paint each element with the colour the legend beside the viewer shows,
-        // so the swatch and the ball always match.
-        var colors = {};
-        try { colors = JSON.parse(host.dataset.colors || "{}"); } catch (error) { colors = {}; }
-        Object.keys(colors).forEach(function (element) {
-          viewer.setStyle({ elem: element }, {
-            stick: { radius: 0.14, color: colors[element] },
-            sphere: { scale: 0.26, color: colors[element] }
+    // Both figures on this page -- the computed conformer and, when the PDB had one,
+    // the measured ligand -- start their viewer the same way. The static SVG stays
+    // visible unless a viewer really starts, so the page still shows a structure when
+    // the script is blocked or fails.
+    function start(host) {
+      var fallback = document.querySelector(host.dataset.fallback);
+      if (!fallback) return;
+      fetch(host.dataset.model)
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          return response.text();
+        })
+        .then(function (block) {
+          host.style.display = "block";
+          var viewer = $3Dmol.createViewer(host, {
+            backgroundColor: "#fbfaf7",
+            backgroundAlpha: 1
           });
-        });
-        viewer.zoomTo();
-        viewer.render();
-        fallback.hidden = true;
-        window.addEventListener("resize", function () { viewer.resize(); });
-      })
-      .catch(function () { /* keep the static drawing */ });
+          viewer.addModel(block, "sdf");
+          // Paint each element with the colour the legend beside the viewer shows,
+          // so the swatch and the ball always match.
+          var colors = {};
+          try { colors = JSON.parse(host.dataset.colors || "{}"); } catch (error) { colors = {}; }
+          Object.keys(colors).forEach(function (element) {
+            viewer.setStyle({ elem: element }, {
+              stick: { radius: 0.14, color: colors[element] },
+              sphere: { scale: 0.26, color: colors[element] }
+            });
+          });
+          viewer.zoomTo();
+          viewer.render();
+          fallback.hidden = true;
+          window.addEventListener("resize", function () { viewer.resize(); });
+        })
+        .catch(function () { /* keep the static drawing */ });
+    }
+
+    var hosts = document.querySelectorAll(".viewer-3d[data-model]");
+    for (var index = 0; index < hosts.length; index += 1) start(hosts[index]);
   })();
 </script>
 {% endif %}

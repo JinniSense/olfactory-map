@@ -24,6 +24,9 @@ _rdkit: Any = import_module("rdkit")
 _chem: Any = import_module("rdkit.Chem")
 _draw: Any = import_module("rdkit.Chem.Draw.rdMolDraw2D")
 _all_chem: Any = import_module("rdkit.Chem.AllChem")
+# RDKit brings numpy along, so the principal-axis view costs nothing extra; a pure
+# Python SVD here would be the only reason to write one.
+_numpy: Any = import_module("numpy")
 _depictor: Any = import_module("rdkit.Chem.rdDepictor")
 
 # RDKit writes parse failures to stderr; a bad SMILES is an expected input here,
@@ -369,7 +372,53 @@ def render_3d_svg(smiles: str | None) -> str | None:
     coords = [tuple(conformer.GetAtomPosition(atom.GetIdx()))[:3] for atom in atoms]
     target = [flat[atom.GetIdx()] for atom in atoms]
     rotated = _aligned_view(coords, target)
+    return _ball_and_stick_svg(
+        molecule, rotated, [atom.GetSymbol().upper() for atom in atoms], position
+    )
 
+
+@lru_cache(maxsize=256)
+def render_3d_svg_from_block(block: str | None) -> str | None:
+    """Ball-and-stick SVG from coordinates that came with the block, as measured.
+
+    Used for the PDB ligand view: those coordinates are already three-dimensional and
+    must not be re-embedded, or the picture would stop being the measured shape. The
+    orientation is the molecule's own widest spread, which is deterministic and needs
+    no reference drawing.
+    """
+    if not block or not block.strip():
+        return None
+    molecule = _chem.MolFromMolBlock(block, removeHs=True, sanitize=True)
+    if molecule is None or molecule.GetNumConformers() == 0:
+        return None
+    atoms = [atom for atom in molecule.GetAtoms() if atom.GetAtomicNum() > 1]
+    if not atoms:
+        return None
+    conformer = molecule.GetConformer()
+    position = {atom.GetIdx(): slot for slot, atom in enumerate(atoms)}
+    coords = [tuple(conformer.GetAtomPosition(atom.GetIdx()))[:3] for atom in atoms]
+    rotated = _principal_view(coords)
+    return _ball_and_stick_svg(
+        molecule, rotated, [atom.GetSymbol().upper() for atom in atoms], position
+    )
+
+
+def _principal_view(coords: list[tuple[float, float, float]]) -> list[tuple[float, float, float]]:
+    """Turn the molecule so its widest spread runs across the page."""
+    points = _numpy.asarray(coords, dtype=float)
+    points = points - points.mean(axis=0)
+    _vectors, _values, axes = _numpy.linalg.svd(points, full_matrices=False)
+    projected = points @ axes
+    return [(float(x), float(y), float(z)) for x, y, z in projected]
+
+
+def _ball_and_stick_svg(
+    molecule: Any,
+    rotated: list[tuple[float, float, float]],
+    symbols: list[str],
+    position: dict[int, int],
+) -> str:
+    """Paint a molecule that already has 3D coordinates, in the order given."""
     depth = [point[2] for point in rotated]
     near, far = max(depth), min(depth)
     reach = max(near - far, 1e-6)
@@ -390,7 +439,6 @@ def render_3d_svg(smiles: str | None) -> str | None:
         )
 
     screen = [project(point) for point in rotated]
-    symbols = [atom.GetSymbol().upper() for atom in atoms]
 
     sticks: list[tuple[float, str]] = []
     for bond in molecule.GetBonds():

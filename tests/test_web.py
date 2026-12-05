@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import re
+from pathlib import Path
 from urllib.parse import unquote
 
 from fastapi.testclient import TestClient
@@ -307,6 +308,44 @@ def test_an_english_name_found_later_takes_the_lead_back(seeded_client: TestClie
     # The Chinese name stays visible as the secondary chip.
     assert "乙醇" in body
     assert 'data-cas="64-17-5"' in home  # findable by the English name now
+
+
+def test_a_measured_structure_gets_its_own_viewer(
+    seeded_client: TestClient, tmp_path: Path
+) -> None:
+    """The PDB ligand is a second, separately labelled picture -- never a replacement."""
+    from olfactory_map.api.app import create_app
+    from olfactory_map.config import Settings
+
+    measured = tmp_path / "measured"
+    measured.mkdir()
+    (measured / "121-33-5.sdf").write_text(
+        "\n  measured\n\n  3  2  0  0  0  0  0  0  0  0999 V2000\n"
+        "    0.0000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n"
+        "    1.5000    0.0000    0.0000 C   0  0  0  0  0  0  0  0  0  0  0  0\n"
+        "    2.0000    1.3000    0.0000 O   0  0  0  0  0  0  0  0  0  0  0  0\n"
+        "  1  2  1  0\n  2  3  1  0\nM  END\n",
+        encoding="utf-8",
+    )
+    (measured / "INDEX.csv").write_text(
+        "cas,pdb_id,comp_id,atoms\n121-33-5,1XLR,VNL,3\n", encoding="utf-8"
+    )
+    app = create_app(
+        settings=Settings(
+            database_url="sqlite+pysqlite:///:memory:",
+            experimental_dir=str(measured),
+        ),
+        engine=seeded_client.app.state.engine,  # type: ignore[attr-defined]
+    )
+
+    with TestClient(app) as client:
+        page = client.get("/molecules/121-33-5").text
+        block = client.get("/api/v1/molecules/121-33-5/structure-pdb.sdf")
+
+    assert "PDB 1XLR" in page
+    assert 'class="structure-3d measured"' in page
+    assert block.status_code == 200
+    assert "V2000" in block.text
 
 
 def test_receptor_pages(seeded_client: TestClient) -> None:

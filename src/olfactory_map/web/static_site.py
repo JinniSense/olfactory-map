@@ -37,6 +37,7 @@ from ..models import (
     Receptor,
     SourceRecord,
 )
+from ..services import experimental
 from ..services.similarity import neighbour_map
 from ..services.structures import conformer_mol_block, heteroatoms, render_png
 from . import routes
@@ -45,9 +46,10 @@ from . import routes
 _ALL = 100_000
 # The host the fake request scope claims; every absolute URL we render starts with it.
 _HOST = "localhost"
-_ATTRS = re.compile(r'(?P<attr>\b(?:href|src|action|data-conformer)=")(?P<url>/[^"]*)"')
+_ATTRS = re.compile(r'(?P<attr>\b(?:href|src|action|data-conformer|data-model)=")(?P<url>/[^"]*)"')
 _IMAGE = re.compile(r'(?P<attr>(?:property|name)="(?:og|twitter):image" content=")(?P<url>[^"]+)"')
 _API_CONFORMER = re.compile(r"^api/v1/molecules/(?P<cas>[^/]+)/structure\.sdf$")
+_API_EXPERIMENTAL = re.compile(r"^api/v1/molecules/(?P<cas>[^/]+)/structure-pdb\.sdf$")
 _API_PREVIEW = re.compile(r"^api/v1/molecules/(?P<cas>[^/]+)/structure\.png$")
 
 
@@ -56,13 +58,15 @@ class StaticSiteStats:
     out: Path
     pages: int = 0
     conformers: int = 0
+    experimental: int = 0
     previews: int = 0
     bytes_: int = 0
 
     def describe(self) -> str:
         megabytes = self.bytes_ / 1_048_576
+        measured = f" experimental={self.experimental}" if self.experimental else ""
         return (
-            f"{self.out}: pages={self.pages} conformers={self.conformers} "
+            f"{self.out}: pages={self.pages} conformers={self.conformers}{measured} "
             f"previews={self.previews} size={megabytes:.1f} MB"
         )
 
@@ -130,6 +134,7 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     stats.conformers = _write_conformers(session, out_dir)
+    stats.experimental = _write_experimental(out_dir, app.state.settings)
     stats.previews = _write_previews(session, out_dir)
     _write_text(out_dir / "data" / "molecules.json", _index_json(session))
 
@@ -365,6 +370,9 @@ def _relativize(html: str, *, depth: int, site_url: str = "") -> str:
         api = _API_CONFORMER.match(body)
         if api:
             return f'{attr}{prefix}data/conformers/{api.group("cas")}.sdf"'
+        measured = _API_EXPERIMENTAL.match(body)
+        if measured:
+            return f'{attr}{prefix}data/experimental/{measured.group("cas")}.sdf"'
         preview = _API_PREVIEW.match(body)
         if preview:
             return f'{attr}{prefix}data/og/{preview.group("cas")}.png"'
@@ -427,6 +435,24 @@ def _write_conformers(session: Session, out_dir: Path) -> int:
         if block is None:
             continue
         _write_text(out_dir / "data" / "conformers" / f"{cas}.sdf", block)
+        written += 1
+    return written
+
+
+def _write_experimental(out_dir: Path, settings: Any) -> int:
+    """Copy the measured conformations the build was given, and nothing else.
+
+    They are downloaded data (``pdb-structures``), so the build ships whatever is on
+    disk: a run that never fetched them simply produces pages without the second 3D
+    view, which is the honest outcome.
+    """
+    source = Path(settings.experimental_dir)
+    written = 0
+    for cas in experimental.index(source):
+        block = experimental.mol_block(source, cas)
+        if block is None:
+            continue
+        _write_text(out_dir / "data" / "experimental" / f"{cas}.sdf", block)
         written += 1
     return written
 
