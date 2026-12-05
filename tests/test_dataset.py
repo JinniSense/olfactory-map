@@ -104,6 +104,29 @@ def test_the_chinese_name_travels_with_the_row_it_belongs_to(
     assert molecules["121-33-5"]["zh_name"] == "香兰素"
 
 
+def test_the_english_name_we_found_travels_too(seeded: Session, tmp_path: Path) -> None:
+    """A molecule upstream left as a bare CAS keeps its PubChem name across a rebuild."""
+    molecule = find_molecule_by_cas(seeded, "64-17-5")
+    assert molecule is not None
+    molecule.preferred_name = molecule.cas
+    seeded.add(
+        MoleculeName(
+            molecule_id=molecule.id,
+            lang="en",
+            text="Ethanol",
+            source="pubchem",
+            is_preferred=True,
+        )
+    )
+    seeded.flush()
+
+    _build(seeded, tmp_path / "pkg")
+
+    molecules = {item["cas"]: item for item in _rows(tmp_path / "pkg" / MOLECULES)}
+    assert molecules["64-17-5"]["en_name"] == "Ethanol"
+    assert molecules["64-17-5"]["preferred_name"] == "64-17-5"  # upstream's word stands
+
+
 def test_upstream_payloads_stay_out_of_the_package(seeded: Session, tmp_path: Path) -> None:
     """``export`` carries the raw upstream rows; this package must not."""
     _build(seeded, tmp_path / "pkg")

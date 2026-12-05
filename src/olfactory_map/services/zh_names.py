@@ -310,6 +310,31 @@ ESTABLISHED_ALIASES: dict[str, tuple[str, ...]] = {
     "vanillic acid": ("4-羟基-3-甲氧基苯甲酸",),
 }
 
+
+@lru_cache(maxsize=1)
+def _english_index() -> dict[str, frozenset[str]]:
+    """Chinese name -> the English names this project's own table spells for it.
+
+    Built by inversion because the direction varies: several English names share one
+    Chinese one (紫罗兰酮 covers ionone and its α/β isomers), and the reverse lookup is
+    what lets a source's spelling be checked against a name already trusted here.
+    """
+    index: dict[str, set[str]] = {}
+    for english, chinese in ESTABLISHED.items():
+        index.setdefault(chinese, set()).add(english)
+    for english, aliases in ESTABLISHED_ALIASES.items():
+        for alias in aliases:
+            index.setdefault(alias, set()).add(english)
+    return {chinese: frozenset(names) for chinese, names in index.items()}
+
+
+def english_names_for(chinese: str | None) -> frozenset[str]:
+    """The English names behind a Chinese name, empty when the table has none."""
+    if not chinese:
+        return frozenset()
+    return _english_index().get(chinese.strip(), frozenset())
+
+
 # Where each name was actually checked. Keys are the English name exactly as the row
 # carries it, because a source that documents 香芹醇 does not document 顺式-香芹醇:
 # when only the parent is on the page, the stereo prefix in front of it is our own

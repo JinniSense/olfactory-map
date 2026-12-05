@@ -254,7 +254,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 - **搜索改在浏览器里做**。首页一次带出全部 860 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
 - **3D 视图不再请求 API**。构象在构建时写成 `data/conformers/<cas>.sdf`，`data-conformer` 指向它。
 
-代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、别名、概念、气味词、来源、受体证据数、杂原子 `elements`、结构邻居 `neighbours`，外加详情页的相对地址，任何静态前端都能直接 fetch。
+代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、英文名（本项目补的那部分）、别名、概念、气味词、来源、受体证据数、杂原子 `elements`、结构邻居 `neighbours`，外加详情页的相对地址，任何静态前端都能直接 fetch。
 
 发布是**自动的**：`.github/workflows/pages.yml` 在每次 push `main` 时跑一遍
 
@@ -297,7 +297,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
 | `fetch olfactionbase [--max-pages N] [--delay S] [--out PATH]` | 抓取 OlfactionBase 的 OR–气味物质对表 |
-| `enrich [--limit N] [--cas ...] [--cache-dir PATH] [--refresh]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey / IUPAC 名 |
+| `enrich [--limit N] [--cas ...] [--cache-dir PATH] [--refresh] [--names]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey / IUPAC 名；`--names` 额外给上游没记名字的分子补英文名 |
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
 | `conflicts [--limit N] [--write PATH]` | 列出同名歧义，并可导出待人工填写的裁定表 |
 | `vocab-suggest [--threshold S] [--top N] [--duplicates]` | 为未归类描述词提议概念；`--duplicates` 列出不同概念里的近似重复词 |
@@ -310,6 +310,8 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 `enrich` 只接受 PubChem 的精确同义词匹配（`name_type=complete`），不用模糊名搜索，也不用 `RegistryID` 交叉引用 —— 原因见下文「InChIKey 从哪来」。
 
 缓存带 `version` 字段：请求的字段增加、或匹配规则收紧时版本号随之提升，旧缓存条目会被自动重新抓取，而不是带着旧规则的结果继续复用。
+
+`enrich --names` 补的是**上游没记名字**的那批分子（860 个里有 139 个 `preferred_name` 就是 CAS）。名字取自 PubChem 的同义词表，规则是：跳过 CAS 号与 `DTXSID`／`MFCD`／`CHEBI` 一类的登记码，优先取本项目自己的中文名表已经认定的那个英文拼写（苯甲醚 就是 anisole，而不是 PubChem 排在前面的 methoxybenzene），剩下的按 PubChem 的顺序取第一个，全大写的名字会转成化学惯用的写法（`METHYL HEPTANOATE` → `Methyl heptanoate`、`TRANS-2-OCTENOIC ACID` → `trans-2-Octenoic acid`）。写进的是 `molecule_names`（`lang=en`、`source=pubchem`），**不动 `preferred_name`** —— 那个字段是上游说的什么就留什么。
 | `fit` | 对全部 `(传感器, 分子)` 组合重拟合响应曲线 |
 | `stats` | 打印分子数、对齐率、描述词与曲线统计 |
 | `serve [--host] [--port] [--reload]` | 启动 HTTP API |
@@ -348,7 +350,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | 端点 | 说明 |
 | --- | --- |
 | `GET /molecules?q=&descriptor=&concept=&category=&lang=&source=` | `q` 为自由文本（CAS／名称／InChIKey／分子式／SMILES／描述词），按相关度排序；`concept` 按概念、`category` 按整类；其余为精确筛选。返回分页摘要 |
-| `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases`；有中文名时带 `zh_name` |
+| `GET /molecules/{cas}` | 四元详情：描述词（含来源归属）、上游引用、受体活性、传感器曲线；合并过的 CAS 也能查到，并返回 `cas_aliases`；有中文名时带 `zh_name`，本项目补过英文名时带 `en_name` |
 | `GET /molecules/{cas}/structure.svg` | 由库里存的 SMILES 现场绘制的结构式（RDKit），非第三方图片；无结构时 404 |
 | `GET /molecules/{cas}/structure-3d.svg` | 同一个 SMILES 的低能构象（ETKDG + MMFF）投影成的球棍图，固定视角、可缓存；无构象时 404 |
 | `GET /molecules/{cas}/structure.sdf` | 同一个构象的 mol 文件（含氢），给页面上的 3Dmol.js 做可旋转查看 |
@@ -407,7 +409,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 | `sources` / `source_records` | 上游来源与其原始行；`(source_id, external_id)` 唯一，`molecule_id` 为空即未对齐 |
 | `descriptor_concepts` / `descriptors` / `molecule_descriptors` | 语言无关概念 → 具体语言词条 → 分子关联（含来源与排序） |
 | `name_resolutions` | 人工裁定的同名歧义表：`(raw_name, source)` → CAS + 统一首选名 |
-| `molecule_names` | 本项目补的译名（中文名），与上游英文名分开存放；同一分子同语言可多条，其中一条为 `preferred` |
+| `molecule_names` | 本项目补的名字，与上游 `preferred_name` 分开存放：中文名（`lang=zh`，经校对）、英文名（`lang=en`，`source=pubchem`，只给上游没记名字的分子）；同一分子同语言可多条，其中一条为 `preferred` |
 | `receptors` / `receptor_activities` | 嗅觉受体与活性证据；OlfactionBase 的 OR–气味物质对只给"是否结合"，`ec50_um` 留空 |
 | `sensors` / `sensor_response_points` / `sensor_response_curves` | 仪器通道、浓度–响应点、幂律拟合结果 `response = a * concentration_ppm ** b` |
 
@@ -662,6 +664,8 @@ tests/            单元测试与 fixture 导出样例
 - [x] 中文别名：以 ChemicalBook／盖德／化源网的中文别名为线索逐条核对后写入 `alias_zh`（已入 35 条）
 - [ ] 实物照片：暂不做，详情页只给维基共享资源的外链（嵌入需随图附作者与许可）
 - [x] 中文名校对与导入：860 行全部过目，504 条中文名已写入 `molecule_names`（含 35 条别名），`未核` 归零；校对结果记在 `docs/zh-names-reviewed.csv`，重新生成不会丢
+- [x] 英文名补齐：上游只记 CAS 的 139 个分子，用 `enrich --names` 从 PubChem 取回名字写进 `molecule_names`（`source=pubchem`），页面与检索从此按英文名行走
+- [ ] 中文名补齐：仍有 51 个分子没有中文名（多是少见倍半萜与含硫化合物），需要逐条查源站后录入
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

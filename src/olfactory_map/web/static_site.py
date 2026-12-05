@@ -448,11 +448,13 @@ def _index_json(session: Session) -> str:
     nearby = neighbour_map(session)
     for molecule in molecules:
         zh = [name for name in molecule.names if name.lang == "zh"]
+        en = [name for name in molecule.names if name.lang == "en"]
         rows.append(
             {
                 "cas": molecule.cas,
                 "name": molecule.preferred_name,
                 "zh_name": next((n.text for n in zh if n.is_preferred), None),
+                "en_name": next((n.text for n in en if n.is_preferred), None),
                 "zh_aliases": sorted(n.text for n in zh if not n.is_preferred),
                 "iupac_name": molecule.iupac_name,
                 "formula": molecule.formula,

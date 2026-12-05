@@ -110,9 +110,14 @@ _DESCRIPTION = (
 )
 
 
-def _molecule_description(molecule: Molecule, zh_name: str | None) -> str:
+def _molecule_description(
+    molecule: Molecule, zh_name: str | None, en_name: str | None = None
+) -> str:
     """What a search result or a share card should say about this molecule."""
     name = zh_name or molecule.preferred_name or molecule.cas
+    # The English name is what a shared link gets indexed under, so it rides along.
+    if en_name and en_name != name:
+        name = f"{name}（{en_name}）"
     parts = [f"{name}（CAS {molecule.cas}）"]
     if molecule.formula:
         parts.append(f"分子式 {molecule.formula}")
@@ -146,13 +151,11 @@ def _neighbour_rows(session: Session, near: Sequence[Neighbour]) -> list[dict[st
         molecule = by_cas.get(item.cas)
         if molecule is None:  # pragma: no cover - the fingerprint came from this table
             continue
-        zh = next(
-            (name.text for name in molecule.names if name.lang == "zh" and name.is_preferred), None
-        )
+        zh = _preferred_name(molecule, "zh")
         output.append(
             {
                 "cas": molecule.cas,
-                "display_name": _lead_name(molecule, zh),
+                "display_name": _lead_name(molecule, zh, _preferred_name(molecule, "en")),
                 "zh_name": zh,
                 "formula": molecule.formula,
                 "score": round(item.score, 3),
@@ -192,17 +195,24 @@ def _report_url(request: Request, molecule: Molecule, zh_name: str | None) -> st
     return f"{base}?{query}"
 
 
-def _lead_name(molecule: Molecule, zh_name: str | None) -> str:
+def _preferred_name(molecule: Molecule, lang: str) -> str | None:
+    return next(
+        (name.text for name in molecule.names if name.lang == lang and name.is_preferred), None
+    )
+
+
+def _lead_name(molecule: Molecule, zh_name: str | None, en_name: str | None = None) -> str:
     """The name a page or card leads with.
 
     Upstream leaves ``preferred_name`` as the bare CAS for the molecules whose trade
     name it never recorded, and a heading that only repeats the CAS says nothing, so
-    the Chinese name takes the lead there.
+    a name we found elsewhere takes the lead there: English first (it is what a
+    chemical is indexed under), the Chinese name after it.
     """
     preferred = (molecule.preferred_name or "").strip()
     if preferred and preferred != molecule.cas:
         return preferred
-    return zh_name or preferred or molecule.cas
+    return en_name or zh_name or preferred or molecule.cas
 
 
 def _element_chip(symbol: str) -> dict[str, str]:
@@ -224,7 +234,9 @@ def _card_keys(molecule: Molecule) -> str:
     """
     parts = [molecule.preferred_name or "", molecule.cas, molecule.formula or ""]
     parts.append(molecule.inchi_key or "")
-    parts.extend(name.text for name in molecule.names if name.lang == "zh")
+    # Both languages: PubChem's name is what an English search will type, the Chinese
+    # name what a Chinese one will.
+    parts.extend(name.text for name in molecule.names)
     parts.extend(link.descriptor.text for link in molecule.descriptor_links)
     return " ".join(part for part in parts if part).lower()
 
@@ -238,15 +250,14 @@ def _card(molecule: Molecule) -> dict[str, Any]:
     ]
     # A search for an alias (酱油酮) hits two isomers, so the card has to say which
     # one it is -- the English name alone does not settle it.
-    zh_name = next(
-        (name.text for name in molecule.names if name.lang == "zh" and name.is_preferred),
-        None,
-    )
+    zh_name = _preferred_name(molecule, "zh")
+    en_name = _preferred_name(molecule, "en")
     return {
         "cas": molecule.cas,
         "preferred_name": molecule.preferred_name,
-        "display_name": _lead_name(molecule, zh_name),
+        "display_name": _lead_name(molecule, zh_name, en_name),
         "zh_name": zh_name,
+        "en_name": en_name,
         # Not "keys": a card is a dict, and ``molecule.keys`` is the dict method.
         "search_keys": _card_keys(molecule),
         # The concept filters run in the browser on the static site, so each card
@@ -404,16 +415,14 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
     if molecule is None:  # pragma: no cover - resolve_cas just found it
         raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
 
-    zh_name = next(
-        (name.text for name in molecule.names if name.lang == "zh" and name.is_preferred),
-        None,
-    )
+    zh_name = _preferred_name(molecule, "zh")
+    en_name = _preferred_name(molecule, "en")
 
     return templates.TemplateResponse(
         request,
         "molecule.html",
         {
-            "description": _molecule_description(molecule, zh_name),
+            "description": _molecule_description(molecule, zh_name, en_name),
             "neighbours": _neighbour_rows(session, neighbours(session, molecule.cas)),
             "page_meta": _page_meta(
                 request,
@@ -425,8 +434,9 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
             "molecule": {
                 "cas": molecule.cas,
                 "preferred_name": molecule.preferred_name,
-                "display_name": _lead_name(molecule, zh_name),
+                "display_name": _lead_name(molecule, zh_name, en_name),
                 "zh_name": zh_name,
+                "en_name": en_name,
                 "report_url": _report_url(request, molecule, zh_name),
                 # The reviewed aliases and the note explaining them are the answer to
                 # "why is this name here"; without them the page shows a name nobody

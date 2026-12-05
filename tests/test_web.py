@@ -275,6 +275,40 @@ def test_a_molecule_without_an_english_name_leads_with_its_chinese_one(
     assert "<title>乙醇 · 64-17-5</title>" in body
 
 
+def test_an_english_name_found_later_takes_the_lead_back(seeded_client: TestClient) -> None:
+    """Once PubChem's name is recorded, the page reads like the other 700 molecules."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        molecule = find_molecule_by_cas(session, "64-17-5")
+        assert molecule is not None
+        molecule.preferred_name = "64-17-5"
+        session.add_all(
+            [
+                MoleculeName(
+                    molecule_id=molecule.id,
+                    lang="zh",
+                    text="乙醇",
+                    source="review",
+                    is_preferred=True,
+                ),
+                MoleculeName(
+                    molecule_id=molecule.id,
+                    lang="en",
+                    text="Ethanol",
+                    source="pubchem",
+                    is_preferred=True,
+                ),
+            ]
+        )
+
+    body = seeded_client.get("/molecules/64-17-5").text
+    home = seeded_client.get("/", params={"q": "ethanol"}).text
+
+    assert "<title>Ethanol · 64-17-5</title>" in body
+    # The Chinese name stays visible as the secondary chip.
+    assert "乙醇" in body
+    assert 'data-cas="64-17-5"' in home  # findable by the English name now
+
+
 def test_receptor_pages(seeded_client: TestClient) -> None:
     listing = seeded_client.get("/receptors")
     assert listing.status_code == 200

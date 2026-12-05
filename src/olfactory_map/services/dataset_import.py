@@ -49,6 +49,7 @@ class DatasetImportStats:
     molecules: int = 0
     cas_aliases: int = 0
     names: int = 0
+    en_names: int = 0
     concepts: int = 0
     descriptors: int = 0
     descriptor_links: int = 0
@@ -65,6 +66,7 @@ class DatasetImportStats:
             "molecules": self.molecules,
             "cas_aliases": self.cas_aliases,
             "names": self.names,
+            "en_names": self.en_names,
             "concepts": self.concepts,
             "descriptors": self.descriptors,
             "descriptor_links": self.descriptor_links,
@@ -80,6 +82,7 @@ def import_dataset(session: Session, folder: Path) -> DatasetImportStats:
     sources = _sources(session, _rows(folder / SOURCES), stats)
     molecules = _molecules(session, _rows(folder / MOLECULES), stats)
     _cas_aliases(session, _rows(folder / MOLECULES), molecules, stats)
+    _english_names(session, _rows(folder / MOLECULES), molecules, stats)
     _names(session, _rows(folder / NAMES_ZH), molecules, stats)
     descriptors = _descriptors(session, _rows(folder / CONCEPTS), stats)
     _descriptor_links(session, _rows(folder / ODOR), molecules, descriptors, sources, stats)
@@ -168,6 +171,37 @@ def _cas_aliases(
             session.add(MoleculeCas(molecule_id=molecule.id, cas=alias))
             known.add(alias)
             stats.cas_aliases += 1
+
+
+def _english_names(
+    session: Session,
+    rows: list[dict[str, str]],
+    molecules: dict[str, Molecule],
+    stats: DatasetImportStats,
+) -> None:
+    """Restore the English name recorded for molecules upstream left as a bare CAS."""
+    taken = {
+        name.molecule_id
+        for name in session.scalars(select(MoleculeName))
+        if name.lang == "en" and name.is_preferred
+    }
+    for row in rows:
+        molecule = molecules.get(row["cas"].strip())
+        if molecule is None or not (row.get("en_name") or "").strip():
+            continue
+        if molecule.id in taken:
+            continue
+        session.add(
+            MoleculeName(
+                molecule_id=molecule.id,
+                lang="en",
+                text=row["en_name"].strip(),
+                source="pubchem",
+                is_preferred=True,
+            )
+        )
+        taken.add(molecule.id)
+        stats.en_names += 1
 
 
 def _names(

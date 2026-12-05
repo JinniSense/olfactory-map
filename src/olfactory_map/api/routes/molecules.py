@@ -90,6 +90,14 @@ def _zh_name(molecule: Molecule) -> str | None:
     return next((name.text for name in names if name.is_preferred), names[0].text)
 
 
+def _en_name(molecule: Molecule) -> str | None:
+    """The English name we added where upstream had none (see ``enrich --names``)."""
+    return next(
+        (name.text for name in molecule.names if name.lang == "en" and name.is_preferred),
+        None,
+    )
+
+
 def _detail(molecule: Molecule) -> MoleculeDetailOut:
     return MoleculeDetailOut(
         **_summary(molecule).model_dump(),
@@ -98,6 +106,7 @@ def _detail(molecule: Molecule) -> MoleculeDetailOut:
         smiles=molecule.smiles,
         inchi_key=molecule.inchi_key,
         zh_name=_zh_name(molecule),
+        en_name=_en_name(molecule),
         cas_aliases=sorted(alias.cas for alias in molecule.cas_aliases),
         descriptors=_molecule_descriptors(molecule),
         external_refs=[

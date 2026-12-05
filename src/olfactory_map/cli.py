@@ -23,7 +23,7 @@ from .ingest.adapters import ADAPTERS, get_adapter
 from .ingest.fetch import fetch_flavornet
 from .ingest.olfactionbase_pairs import fetch_pairs
 from .ingest.pipeline import Ingestor, IngestStats
-from .ingest.pubchem import PubChemClient, enrich_molecules
+from .ingest.pubchem import PubChemClient, enrich_molecules, fill_missing_names
 from .ingest.resolutions import seed_resolutions
 from .services.audit import AuditReport, NameConflict, audit
 from .services.dataset import DATASET_NAME, build_dataset
@@ -137,6 +137,11 @@ def _build_parser() -> argparse.ArgumentParser:
         "--refresh",
         action="store_true",
         help="ignore the cache and re-resolve every molecule (fixes stale CIDs)",
+    )
+    enrich.add_argument(
+        "--names",
+        action="store_true",
+        help="also record PubChem's name for molecules upstream left as a bare CAS",
     )
 
     audit_cmd = sub.add_parser("audit", help="report alignment and vocabulary gaps")
@@ -534,6 +539,12 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"already_complete={stats.already_complete} "
                 f"not_found={stats.not_found} failed={stats.failed}"
             )
+            if args.names:
+                named = fill_missing_names(session, client, cas_numbers=args.cas)
+                print(
+                    f"names: requested={named.requested} named={named.named} "
+                    f"not_found={named.not_found} failed={named.failed}"
+                )
         elif args.command == "export":
             count = write_export(session, args.out)
             print(f"exported {count} molecules -> {args.out}")

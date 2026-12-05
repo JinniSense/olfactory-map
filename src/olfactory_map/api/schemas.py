@@ -114,6 +114,13 @@ class MoleculeDetailOut(MoleculeSummaryOut):
         default=None,
         description="Chinese name supplied by this project (not an upstream fact)",
     )
+    en_name: str | None = Field(
+        default=None,
+        description=(
+            "English name supplied by this project where upstream recorded only the CAS "
+            "(PubChem's own name for the compound)"
+        ),
+    )
     cas_aliases: list[str] = Field(
         default_factory=list,
         description="Other CAS numbers that denote the same substance (merged registrations)",

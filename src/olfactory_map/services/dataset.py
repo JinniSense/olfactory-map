@@ -53,6 +53,7 @@ _MOLECULE_COLUMNS = (
     "cas",
     "preferred_name",
     "zh_name",
+    "en_name",
     "iupac_name",
     "formula",
     "molecular_weight",
@@ -176,11 +177,16 @@ def _molecule_rows(molecules: Sequence[Molecule]) -> Iterable[Sequence[Any]]:
         zh = [name for name in molecule.names if name.lang == "zh"]
         preferred = next((name.text for name in zh if name.is_preferred), "")
         aliases = sorted(name.text for name in zh if not name.is_preferred)
+        en_name = next(
+            (name.text for name in molecule.names if name.lang == "en" and name.is_preferred),
+            "",
+        )
         langs = [link.descriptor.lang for link in molecule.descriptor_links]
         yield (
             molecule.cas,
             molecule.preferred_name or "",
             preferred,
+            en_name,
             molecule.iupac_name or "",
             molecule.formula or "",
             "" if molecule.molecular_weight is None else molecule.molecular_weight,
@@ -428,6 +434,9 @@ def _readme(manifest: DatasetManifest, *, author: str) -> str:
 - `molecules.cas_aliases` —— 同一化合物在上游被重复登记时合并掉的其它 CAS，`;` 分隔。
 - `molecules.zh_name` / `zh_aliases` —— 本项目整理的译名。上游只给英文名，中文名一律单独
   存放、单独追溯出处，绝不冒充上游事实；上游没给英文名的分子，`preferred_name` 就是 CAS。
+- `molecules.en_name` —— 上游没记英文名（`preferred_name` 等于 CAS）时，本项目从 PubChem
+  取的分子名（取其同义词表里第一个可读的名字，`DTXSID`／`MFCD` 一类的登记码会被跳过）。
+  它同样是本项目的补充，不改写 `preferred_name`；站点和检索页用它给这类分子打头。
 - `zh_names.kind` —— `preferred` 是该分子的正名，`alias` 是别名；一个分子最多一个正名。
 - `zh_names.provenance` —— `review` 表示由本项目编辑整理（人工拟定，或从 ChemicalBook／
   化源网／维基页面核对后录入）。`note` 里写着「待人工复核」的，说明名字来自网页、还没有人

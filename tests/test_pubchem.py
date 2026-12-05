@@ -5,10 +5,17 @@ import json
 from pathlib import Path
 from urllib.error import HTTPError
 
+import pytest
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from olfactory_map.ingest.pubchem import CACHE_VERSION, PubChemClient, enrich_molecules
+from olfactory_map.ingest.pubchem import (
+    CACHE_VERSION,
+    PubChemClient,
+    enrich_molecules,
+    fill_missing_names,
+    pick_title,
+)
 from olfactory_map.models import Molecule
 
 CIDS_JSON = json.dumps({"IdentifierList": {"CID": [1183]}})
@@ -29,6 +36,23 @@ PROPERTIES_JSON = json.dumps(
     }
 )
 NOT_FOUND_JSON = json.dumps({"IdentifierList": {}})
+SYNONYMS_JSON = json.dumps(
+    {
+        "InformationList": {
+            "Information": [
+                {
+                    "CID": 1183,
+                    "Synonym": [
+                        "Vanillin",
+                        "121-33-5",
+                        "4-Hydroxy-3-methoxybenzaldehyde",
+                        "MFCD00006942",
+                    ],
+                }
+            ]
+        }
+    }
+)
 
 
 def _client(tmp_path: Path, calls: list[str], not_found: bool = False) -> PubChemClient:
@@ -36,6 +60,8 @@ def _client(tmp_path: Path, calls: list[str], not_found: bool = False) -> PubChe
         calls.append(url)
         if "/cids/" in url:
             return NOT_FOUND_JSON if not_found else CIDS_JSON
+        if "/synonyms/" in url:
+            return SYNONYMS_JSON
         return PROPERTIES_JSON
 
     return PubChemClient(tmp_path / "cache", delay=0, fetch=fetch)
@@ -52,9 +78,12 @@ def test_lookup_maps_cas_to_properties(tmp_path: Path) -> None:
     assert compound.smiles == "COC1=C(C=CC(=C1)C=O)O"
     assert compound.inchi_key == "MWOOGOJBHIARFG-UHFFFAOYSA-N"
     assert compound.iupac_name == "4-hydroxy-3-methoxybenzaldehyde"
-    assert len(calls) == 2
+    assert len(calls) == 3
     assert "compound/name/121-33-5" in calls[0]
     assert "IUPACName" in calls[1]
+    assert "synonyms" in calls[2]
+    # The registry code later in the list is not the name a person would search for.
+    assert compound.title == "Vanillin"
 
 
 def test_cache_avoids_a_second_request(tmp_path: Path) -> None:
@@ -244,7 +273,7 @@ def test_refresh_replaces_a_stale_cache_entry(tmp_path: Path) -> None:
 
     refreshed = client.lookup("103-26-4", refresh=True)
     assert refreshed is not None and refreshed.cid == 1183
-    assert len(calls) == 2
+    assert len(calls) == 3
 
 
 def test_cache_written_by_an_older_version_is_refetched(tmp_path: Path) -> None:
@@ -257,7 +286,7 @@ def test_cache_written_by_an_older_version_is_refetched(tmp_path: Path) -> None:
     calls: list[str] = []
     compound = _client(tmp_path, calls).lookup("121-33-5")
 
-    assert len(calls) == 2  # cids + properties
+    assert len(calls) == 3  # cids + properties + synonyms
     assert compound is not None
     assert compound.iupac_name == "4-hydroxy-3-methoxybenzaldehyde"
 
@@ -277,3 +306,73 @@ def test_unspecified_properties_are_not_required(tmp_path: Path) -> None:
     assert compound.formula == "H2O"
     assert compound.smiles is None
     assert compound.molecular_weight is None
+
+
+@pytest.mark.parametrize(
+    ("synonyms", "expected"),
+    [
+        (["Anisole", "100-66-3", "Methoxybenzene"], "Anisole"),
+        # A registry code ahead of the name must not become the name.
+        (["DTXSID9047415", "MFCD00008354", "Ethyl linalool"], "Ethyl linalool"),
+        # PubChem sometimes only carries the name in capitals.
+        (["ANISOLE", "100-66-3"], "Anisole"),
+        (["1-OCTANETHIOL", "Octane-1-thiol"], "1-Octanethiol"),
+        # Only the first word is capitalised, as the trade writes it.
+        (["ETHYL VANILLIN"], "Ethyl vanillin"),
+        (["9-DECEN-1-OL"], "9-Decen-1-ol"),
+        # A stereo prefix keeps its lowercase, and a lone "p-"/"n-" is a prefix, while
+        # a "P" that merely starts the word is not.
+        (["TRANS-2-OCTENOIC ACID"], "trans-2-Octenoic acid"),
+        (["PENTYL HEXANOATE"], "Pentyl hexanoate"),
+        (["P-CRESOL"], "p-Cresol"),
+        (["100-66-3", "12345-67-8"], None),
+        ([], None),
+    ],
+)
+def test_the_name_picked_is_one_a_person_would_type(synonyms: list[str], expected: str | None):
+    assert pick_title(synonyms) == expected
+
+
+def test_a_name_we_already_trust_wins_over_pubchems_order() -> None:
+    """PubChem lists Methoxybenzene first; 苯甲醚 is anisole, and that is what we show."""
+    synonyms = ["ANISOLE", "Methoxybenzene", "100-66-3"]
+
+    assert pick_title(synonyms, preferred={"anisole"}) == "Anisole"
+
+
+def test_filling_names_leaves_an_upstream_name_alone(session: Session, tmp_path: Path) -> None:
+    """``preferred_name`` is upstream's word; our addition goes beside it, not over it."""
+    session.add_all(
+        [
+            Molecule(cas="121-33-5", preferred_name="vanillin", smiles="COC1=CC=C(C=O)C=C1O"),
+            Molecule(cas="100-66-3", preferred_name="100-66-3", smiles="COc1ccccc1"),
+        ]
+    )
+    session.flush()
+
+    calls: list[str] = []
+    stats = fill_missing_names(session, _client(tmp_path, calls))
+
+    assert stats.requested == 1  # only the row upstream left as a CAS
+    assert stats.named == 1
+
+    named = session.scalar(select(Molecule).where(Molecule.cas == "100-66-3"))
+    assert named is not None
+    assert named.preferred_name == "100-66-3"  # untouched
+    names = [name for name in named.names if name.lang == "en"]
+    assert [(name.text, name.source, name.is_preferred) for name in names] == [
+        ("Vanillin", "pubchem", True)
+    ]
+
+    untouched = session.scalar(select(Molecule).where(Molecule.cas == "121-33-5"))
+    assert untouched is not None and not untouched.names
+
+
+def test_filling_names_is_idempotent(session: Session, tmp_path: Path) -> None:
+    session.add(Molecule(cas="100-66-3", preferred_name="100-66-3", smiles="COc1ccccc1"))
+    session.flush()
+
+    fill_missing_names(session, _client(tmp_path, []))
+    again = fill_missing_names(session, _client(tmp_path, []))
+
+    assert again.requested == 0  # it already has a name of ours

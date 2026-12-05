@@ -38,3 +38,4 @@ docs/*.generated.csv
 
 # Rendered static site (built locally, published to the gh-pages branch)
 site/
+*.bak-*
