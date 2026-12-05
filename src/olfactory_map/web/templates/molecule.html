@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% block title %}{{ molecule.preferred_name }} · {{ molecule.cas }}{% endblock %}
+{% block title %}{{ molecule.display_name }} · {{ molecule.cas }}{% endblock %}
 {% block content %}
 <p class="crumbs"><a href="{{ url_for('search_page') }}">← 返回检索</a></p>
 
 <header class="molecule-head">
-  <h1>{{ molecule.preferred_name }}{% if molecule.zh_name %} <span class="zh-name">{{ molecule.zh_name }}</span>{% endif %}</h1>
+  <h1>{{ molecule.display_name }}{% if molecule.zh_name and molecule.zh_name != molecule.display_name %} <span class="zh-name">{{ molecule.zh_name }}</span>{% endif %}</h1>
   <div class="head-meta">
     <code class="cas big">{{ molecule.cas }}</code>
     {% for alias in molecule.cas_aliases %}<code class="cas alias" title="合并的重复登记">{{ alias }}</code>{% endfor %}

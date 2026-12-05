@@ -150,6 +150,32 @@ def test_unknown_molecule_is_a_404(seeded_client: TestClient) -> None:
     assert seeded_client.get("/molecules/9999-99-8").status_code == 404
 
 
+def test_a_molecule_without_an_english_name_leads_with_its_chinese_one(
+    seeded_client: TestClient,
+) -> None:
+    """Upstream leaves preferred_name as the CAS; a heading that repeats it says nothing."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        molecule = find_molecule_by_cas(session, "64-17-5")
+        assert molecule is not None
+        molecule.preferred_name = "64-17-5"
+        session.add(
+            MoleculeName(
+                molecule_id=molecule.id,
+                lang="zh",
+                text="乙醇",
+                source="review",
+                is_preferred=True,
+            )
+        )
+
+    body = seeded_client.get("/molecules/64-17-5").text
+
+    heading = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.S)
+    assert heading is not None
+    assert heading.group(1).strip() == "乙醇"
+    assert "<title>乙醇 · 64-17-5</title>" in body
+
+
 def test_receptor_pages(seeded_client: TestClient) -> None:
     listing = seeded_client.get("/receptors")
     assert listing.status_code == 200

@@ -70,6 +70,19 @@ def _page_url(request: Request, offset: int) -> str:
     return f"{request.url.path}?{urlencode(params)}"
 
 
+def _lead_name(molecule: Molecule, zh_name: str | None) -> str:
+    """The name a page or card leads with.
+
+    Upstream leaves ``preferred_name`` as the bare CAS for the molecules whose trade
+    name it never recorded, and a heading that only repeats the CAS says nothing, so
+    the Chinese name takes the lead there.
+    """
+    preferred = (molecule.preferred_name or "").strip()
+    if preferred and preferred != molecule.cas:
+        return preferred
+    return zh_name or preferred or molecule.cas
+
+
 def _card(molecule: Molecule) -> dict[str, Any]:
     zh = [
         link.descriptor.text for link in molecule.descriptor_links if link.descriptor.lang == "zh"
@@ -77,15 +90,17 @@ def _card(molecule: Molecule) -> dict[str, Any]:
     en = [
         link.descriptor.text for link in molecule.descriptor_links if link.descriptor.lang == "en"
     ]
+    # A search for an alias (酱油酮) hits two isomers, so the card has to say which
+    # one it is -- the English name alone does not settle it.
+    zh_name = next(
+        (name.text for name in molecule.names if name.lang == "zh" and name.is_preferred),
+        None,
+    )
     return {
         "cas": molecule.cas,
         "preferred_name": molecule.preferred_name,
-        # A search for an alias (酱油酮) hits two isomers, so the card has to say which
-        # one it is -- the English name alone does not settle it.
-        "zh_name": next(
-            (name.text for name in molecule.names if name.lang == "zh" and name.is_preferred),
-            None,
-        ),
+        "display_name": _lead_name(molecule, zh_name),
+        "zh_name": zh_name,
         "formula": molecule.formula,
         "descriptors_zh": list(dict.fromkeys(zh))[:6],
         "descriptors_en": list(dict.fromkeys(en))[:6],
@@ -213,6 +228,11 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
     if molecule is None:  # pragma: no cover - resolve_cas just found it
         raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
 
+    zh_name = next(
+        (name.text for name in molecule.names if name.lang == "zh" and name.is_preferred),
+        None,
+    )
+
     return templates.TemplateResponse(
         request,
         "molecule.html",
@@ -220,14 +240,8 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
             "molecule": {
                 "cas": molecule.cas,
                 "preferred_name": molecule.preferred_name,
-                "zh_name": next(
-                    (
-                        name.text
-                        for name in molecule.names
-                        if name.lang == "zh" and name.is_preferred
-                    ),
-                    None,
-                ),
+                "display_name": _lead_name(molecule, zh_name),
+                "zh_name": zh_name,
                 # The reviewed aliases and the note explaining them are the answer to
                 # "why is this name here"; without them the page shows a name nobody
                 # can check (酱油酮 on two furanone isomers).
