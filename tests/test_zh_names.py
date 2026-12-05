@@ -381,6 +381,28 @@ def test_a_hydroperoxide_keeps_its_peroxy_oxygen() -> None:
     assert proposal.origin == RULE_ORIGIN
 
 
+def test_a_row_with_no_source_name_says_so_instead_of_looking_pending(session, tmp_path) -> None:
+    """The rows settled as nameless carry that decision, so the sheet is not a to-do."""
+    session.add(
+        Molecule(
+            cas="10208-80-7",
+            preferred_name="α-muurolene",
+            iupac_name=(
+                "(1S,4aS,8aR)-4,7-dimethyl-1-propan-2-yl-1,2,4a,5,6,8a-hexahydronaphthalene"
+            ),
+            formula="C15H24",
+        )
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert row["suggested_zh"] == ""
+    assert "都没有中文名" in row["note"]
+
+
 def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
     """Flavornet's "octyl acetate" row is the 2-isomer (2051-50-5), not the 1-isomer."""
     assert propose_zh_name("octyl acetate", "octan-2-yl acetate", cas="2051-50-5").zh == (

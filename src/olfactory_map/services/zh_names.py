@@ -1217,6 +1217,7 @@ _CAS_NAMES: dict[str, str] = {
 _SOURCE_RESOURCE = "zh_source_names.csv"
 _SOURCE_PROVENANCE = "ChemicalBook"
 _WIKI_PROVENANCE = "维基"
+_SOURCES_ZH = "ChemicalBook／化源网／维基"
 
 
 @lru_cache(maxsize=1)
@@ -1683,12 +1684,18 @@ def _names_a_source(settled: dict[str, str]) -> bool:
 
 
 def _row_note(
-    molecule: Molecule, proposal: ZhNameProposal | None, *, named_by_source: bool = False
+    molecule: Molecule,
+    proposal: ZhNameProposal | None,
+    *,
+    named_by_source: bool = False,
+    has_name: bool = True,
 ) -> str:
     """Why this row needs a second look, beyond the naming itself.
 
     ``named_by_source`` means the reviewer recorded where the name came from, which
-    retires the note saying only the IUPAC name was available.
+    retires the note saying only the IUPAC name was available. ``has_name`` is False
+    for the rows that are settled as nameless, so the sheet says so instead of
+    looking unfinished.
     """
     notes: list[str] = []
     known = _NAME_CONFLICTS.get(molecule.cas)
@@ -1704,6 +1711,8 @@ def _row_note(
         stale = named_by_source and proposal.note == _IUPAC_ONLY_NOTE
         if not stale:
             notes.append(proposal.note)
+    if not has_name:
+        notes.append(f"{_SOURCES_ZH} 都没有中文名，页面按英文名显示")
     return "；".join(dict.fromkeys(notes))
 
 
@@ -1968,7 +1977,12 @@ def _resolve_name_row(
         provenance=settled.get("provenance")
         or _provenance(molecule.cas, molecule.preferred_name, proposal),
         note=settled.get("note")
-        or _row_note(molecule, proposal, named_by_source=_names_a_source(settled)),
+        or _row_note(
+            molecule,
+            proposal,
+            named_by_source=_names_a_source(settled),
+            has_name=bool(final_name),
+        ),
         reviewed=bool(settled),
     )
 
