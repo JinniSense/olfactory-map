@@ -214,6 +214,25 @@ ESTABLISHED: dict[str, str] = {
     "guaiene": "愈创木烯",
     "cadinol": "杜松醇",
     "zingiberene": "姜烯",
+    # Parents that only ever turn up in trace-amount research, written from the
+    # conventions the rest of this table follows rather than read off a source page:
+    # none of 化源网, ChemicalBook, ChemBK or Wikipedia carries a Chinese name for the
+    # 51 rows these unlock, so they stay 未核 until someone checks one. The Chinese
+    # trade does use them (大根香叶烯 D, α-木罗烯), the point is that no page here
+    # proves it.
+    "muurolene": "木罗烯",
+    "germacrene": "大根香叶烯",
+    "calamenene": "白菖烯",
+    "p-menthene": "对薄荷烯",
+    "myrtenal": "桃金娘烯醛",
+    "piperitol": "胡椒醇",
+    "pinocarveol": "松香芹醇",
+    "pinenol": "蒎烯醇",
+    "piperitone": "胡椒酮",
+    "linden ether": "椴树醚",
+    "fucoserratene": "墨角藻烯",
+    "asaricin": "细辛素",
+    "pyrrolizine": "吡咯嗪",
     "bergamotene": "香柑油烯",
     "curcumene": "姜黄烯",
     "carene": "蒈烯",
@@ -1239,6 +1258,64 @@ _CAS_NAMES: dict[str, str] = {
     "2051-50-5": "乙酸-2-辛酯",
 }
 
+# Names nobody else has: the 51 rows upstream left without a name are mostly trace
+# sesquiterpenes and hydroperoxides, and none of ChemicalBook, 化源网, ChemBK or
+# Wikipedia carries a Chinese name for them (their "中文名" fields hold the English
+# name, or the page is about a different compound -- 胡椒醇 there is piperonyl
+# alcohol, not piperitol). So these were written out by hand from the English name
+# and the structure, and they say so: 规则推导, with a note pointing at the lack of a
+# source. Two of them contradict their own row and the note says why.
+_DERIVED_NAMES: dict[str, tuple[str, str]] = {
+    "114791-16-1": (
+        "3,8-二甲基-5-异丙基-2,4a,5,6,7,8-六氢萘-2-醇",
+        "上游名 cadina-1 被截断，按 IUPAC 结构推导",
+    ),
+    "1197-15-5": ("1,3-对薄荷二烯-7-醛", ""),
+    "131092-10-9": ("二甲氧基甲苯", "上游名未给取代位置，按族名直译"),
+    "13837-75-7": ("顺式-柠檬烯环氧化物", ""),
+    "13955-48-1": ("环氧对薄荷烯", ""),
+    "14009-71-3": ("顺式-芳樟醇吡喃氧化物", ""),
+    "15456-69-6": ("顺-6-十二烯-γ-内酯", ""),
+    "18368-95-1": ("对薄荷三烯", ""),
+    "18675-35-9": ("异二氢香芹醇", ""),
+    "19888-33-6": ("葎草烯氧化物", ""),
+    "2313-01-1": ("5-乙基-3H-呋喃-2-酮", ""),
+    "23986-74-5": ("大根香叶烯 D", ""),
+    "24703-35-3": ("双环大根香叶烯", ""),
+    "26548-78-7": ("2-甲基四氢呋喃-3-硫醇", ""),
+    "27576-03-0": ("对,α-二甲基苯乙烯", ""),
+    "28839-13-6": ("乙酸对薄荷-1-烯-9-酯", ""),
+    "29790-29-2": ("氧代-β-紫罗兰酮", ""),
+    "29837-12-5": ("杜松二烯", "该 CAS 结构为 C8H4，与上游给的 C15H24 不符，名字只对应上游名"),
+    "32495-14-0": ("对薄荷二烯氢过氧化物", ""),
+    "359794-78-8": ("1,5-辛二烯酮", "上游名未给酮基位置，按族名直译"),
+    "3792-53-8": ("顺式-二氢香芹酮", ""),
+    "39647-11-5": ("二氢表茉莉酮酸甲酯", ""),
+    "465-31-6": ("水合莰烯", ""),
+    "4955-29-7": (
+        "乙酸松香芹酯",
+        "上游名写 pinocarveol，但该 CAS 的分子式与 IUPAC 名都是乙酸酯，按结构取名",
+    ),
+    "4959-35-7": ("反式-柠檬烯环氧化物", ""),
+    "55041-85-5": ("乙酰吡咯嗪", ""),
+    "56747-96-7": ("石竹烯醇", ""),
+    "57461-21-9": ("(E)-4-(2,3,6-三甲基苯基)丁-3-烯-2-酮", ""),
+    "58334-55-7": ("姜烯醇", ""),
+    "58615-39-7": ("异胡椒酮", ""),
+    "619-62-5": ("对-2-薄荷烯-1-醇", ""),
+    "65128-99-6": ("5-甲基-5H-环戊并吡嗪", ""),
+    "70286-20-3": ("1-(4-甲基环己-3-烯-1-基)乙酮", ""),
+    "73744-93-1": ("倍半水芹烯", ""),
+    "77026-83-6": ("2-氢过氧基-1-亚甲基-4-异丙烯基环己烷", ""),
+    "77026-84-7": ("(2S,4S)-2-氢过氧基-1-亚甲基-4-异丙烯基环己烷", ""),
+    "81018-77-1": ("(Z)-4-(2,3,6-三甲基苯基)丁-3-烯-2-酮", ""),
+    "92760-25-3": ("2,3-脱氢-1,8-桉叶油醇", ""),
+    "94268-57-2": ("2-氢过氧基-1-甲基-4-异丙烯基环己-1-烯", ""),
+    "95722-42-2": ("表茉莉酮酸甲酯", ""),
+    "95908-33-1": ("羟基白菖烯", ""),
+}
+_DERIVED_NOTE = "英文名拼不出中文名，按结构与命名惯例推导，无源站可核"
+
 _SOURCE_RESOURCE = "zh_source_names.csv"
 _SOURCE_PROVENANCE = "ChemicalBook"
 _WIKI_PROVENANCE = "维基"
@@ -1417,6 +1494,11 @@ def propose_zh_name(
             checked = "（该页分子式与库内一致）" if iupac_name else ""
             note = f"规则给不出名字，取自{source}的 CAS 页面{checked}，待人工复核"
         return ZhNameProposal(name, SOURCE_ORIGIN, "medium", note)
+
+    derived = _DERIVED_NAMES.get(cas) if cas else None
+    if derived is not None:
+        name, note = derived
+        return ZhNameProposal(name, RULE_ORIGIN, "medium", note or _DERIVED_NOTE)
 
     english = preferred_name.strip() if preferred_name and preferred_name.strip() else ""
     iupac = iupac_name.strip() if iupac_name and iupac_name.strip() else ""

@@ -381,16 +381,35 @@ def test_a_hydroperoxide_keeps_its_peroxy_oxygen() -> None:
     assert proposal.origin == RULE_ORIGIN
 
 
+def test_a_name_no_source_carries_is_marked_as_ours() -> None:
+    """These 51 names are this project's own derivation, and the sheet has to say so."""
+    proposal = propose_zh_name(
+        "germacrene D", "(1E,6E,8S)-1-methyl-5-methylidene-...", cas="23986-74-5"
+    )
+
+    assert proposal is not None
+    assert proposal.zh == "大根香叶烯 D"
+    assert proposal.origin == RULE_ORIGIN
+    assert "无源站可核" in proposal.note
+
+
+def test_a_derived_name_can_contradict_its_own_row_and_says_why() -> None:
+    """4955-29-7 is called pinocarveol upstream but its formula is the acetate."""
+    proposal = propose_zh_name("pinocarveol", "...", cas="4955-29-7")
+
+    assert proposal is not None
+    assert proposal.zh == "乙酸松香芹酯"
+    assert "按结构取名" in proposal.note
+
+
 def test_a_row_with_no_source_name_says_so_instead_of_looking_pending(session, tmp_path) -> None:
     """The rows settled as nameless carry that decision, so the sheet is not a to-do."""
     session.add(
         Molecule(
-            cas="10208-80-7",
-            preferred_name="α-muurolene",
-            iupac_name=(
-                "(1S,4aS,8aR)-4,7-dimethyl-1-propan-2-yl-1,2,4a,5,6,8a-hexahydronaphthalene"
-            ),
-            formula="C15H24",
+            cas="9999-99-8",
+            preferred_name="unobtainium ether",
+            iupac_name="",
+            formula="",
         )
     )
     session.flush()
