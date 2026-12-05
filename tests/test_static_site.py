@@ -110,6 +110,7 @@ def test_the_static_site_carries_a_fetchable_index(built: tuple[Path, Path]) -> 
     vanillin = next(row for row in payload["molecules"] if row["cas"] == "121-33-5")
     assert vanillin["url"] == "molecules/121-33-5/"
     assert vanillin["smiles"]
+    assert vanillin["elements"] == ["O"]
 
 
 def test_the_static_site_tells_crawlers_where_things_are(built: tuple[Path, Path]) -> None:

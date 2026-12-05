@@ -486,6 +486,48 @@ def element_legend(smiles: str | None) -> tuple[tuple[str, str, str], ...]:
     )
 
 
+# The order a reader scans heteroatoms in: the ones that usually decide the smell
+# first, the halogens together, then the rare ones. Anything else keeps RDKit's
+# alphabetical place at the end.
+_HETERO_ORDER = ("N", "S", "O", "P", "F", "CL", "BR", "I", "SE")
+
+
+@lru_cache(maxsize=4096)
+def heteroatoms(smiles: str | None) -> tuple[tuple[str, str, str], ...]:
+    """Everything in the molecule except carbon and hydrogen, as (symbol, name, colour).
+
+    These are what a flavour chemist looks at after the skeleton: a thiol and an
+    alcohol smell nothing alike even when the rest of the molecule matches.
+    """
+    found = [item for item in element_legend(smiles) if item[0].upper() not in {"C", "H"}]
+    return tuple(sorted(found, key=lambda item: heteroatom_key(item[0])))
+
+
+def heteroatom_key(symbol: str) -> tuple[int, str]:
+    """Sort key that puts the familiar heteroatoms first, the rest alphabetically."""
+    upper = symbol.upper()
+    if upper in _HETERO_ORDER:
+        return (_HETERO_ORDER.index(upper), upper)
+    return (len(_HETERO_ORDER), upper)
+
+
+def element_style(symbol: str) -> tuple[str, str]:
+    """(Chinese name, colour) for one element, using the same table as the balls."""
+    upper = symbol.upper()
+    return _ELEMENT_NAMES_ZH.get(upper, symbol), _color(upper)
+
+
+def contrast_ink(color: str) -> str:
+    """White or near-black, whichever stays legible on a swatch of this colour."""
+    try:
+        channels = [int(color[index : index + 2], 16) / 255 for index in (1, 3, 5)]
+    except ValueError:
+        return "#ffffff"
+    red, green, blue = channels
+    luminance = 0.2126 * red + 0.7152 * green + 0.0722 * blue
+    return "#1c2126" if luminance > 0.6 else "#ffffff"
+
+
 def _gradient_id(symbol: str) -> str:
     return f"atom-{symbol.lower()}"
 

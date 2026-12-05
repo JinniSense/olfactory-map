@@ -254,7 +254,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 - **搜索改在浏览器里做**。首页一次带出全部 860 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
 - **3D 视图不再请求 API**。构象在构建时写成 `data/conformers/<cas>.sdf`，`data-conformer` 指向它。
 
-代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、别名、概念、气味词、来源、受体证据数，外加详情页的相对地址，任何静态前端都能直接 fetch。
+代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、别名、概念、气味词、来源、受体证据数、杂原子 `elements`、结构邻居 `neighbours`，外加详情页的相对地址，任何静态前端都能直接 fetch。
 
 发布是**自动的**：`.github/workflows/pages.yml` 在每次 push `main` 时跑一遍
 
@@ -364,6 +364,8 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /health` | 存活探针 |
 
 页面上的 3D 结构带**元素图例**（C 碳 / H 氢 / O 氧 …）。图例、可旋转的 3Dmol 视图与静态球棍图读同一张配色表 `structures._ATOM_COLORS`，所以色块和球永远是同一个颜色——3Dmol 的默认 Jmol 配色在这里被显式覆盖掉了。
+
+检索卡片、受体页的分子表和词表的每个概念，都只标**杂原子**（N 氮 / S 硫 / O 氧 / P 磷 / F·Cl·Br·I 卤素 / Se 硒），不标 C 和 H。理由是闻起来像什么通常由杂原子决定：同一个碳骨架换成硫醇、醇或腈，气味可以毫不相干。纯碳氢的分子（如柠檬烯）因此一个徽章都没有——这本身就是信息。颜色依然取自 `_ATOM_COLORS`，`heteroatoms()` 负责挑出并排序（N→S→O→P→卤素→Se，其余按字母），词表则按概念聚合，一眼能看出差别：**meaty** 的 17 个分子里 11 个带 S、5 个带 N，而 **creamy** 的 13 个全部只含氧。`data/molecules.json` 的每条记录也带 `elements` 字段。
 
 示例：
 

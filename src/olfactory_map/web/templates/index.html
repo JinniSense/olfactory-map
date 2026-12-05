@@ -57,6 +57,7 @@
       {% if molecule.zh_name and molecule.zh_name != molecule.display_name %}<span class="zh-name">{{ molecule.zh_name }}</span>{% endif %}
       <code class="cas">{{ molecule.cas }}</code>
       {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
+      {% for element in molecule.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% endfor %}
     </div>
     {% if molecule.descriptors_zh or molecule.descriptors_en %}
     <div class="chips">

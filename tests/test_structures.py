@@ -12,6 +12,7 @@ from olfactory_map.services.structures import (
     _layout,
     conformer_mol_block,
     element_legend,
+    heteroatoms,
     render_3d_svg,
     render_svg,
 )
@@ -153,6 +154,26 @@ def test_the_legend_spells_symbols_the_way_the_model_does() -> None:
 @pytest.mark.parametrize("smiles", [None, "", "   ", "not-a-smiles"])
 def test_no_legend_for_something_unparsable(smiles: str | None) -> None:
     assert element_legend(smiles) == ()
+
+
+def test_the_heteroatoms_are_what_is_left_after_the_skeleton() -> None:
+    """Carbon and hydrogen decide the shape; everything else usually decides the smell."""
+    assert [entry[0] for entry in heteroatoms("COc1ccc(C=O)cc1")] == ["O"]
+    assert [entry[0] for entry in heteroatoms("CC1=CCC(CC1)C(=C)C")] == []
+
+
+def test_the_heteroatoms_come_in_the_order_a_reader_looks_for_them() -> None:
+    # Nitrogen and sulfur first, the halogens together, then whatever else.
+    assert [entry[0] for entry in heteroatoms("FC(Cl)(Br)I.SCSPNCCO")] == [
+        "N",
+        "S",
+        "O",
+        "P",
+        "F",
+        "Cl",
+        "Br",
+        "I",
+    ]
 
 
 def test_the_detail_page_shows_the_element_legend(client: TestClient, session) -> None:

@@ -34,7 +34,15 @@ from ..services.search import (
 )
 from ..services.similarity import Neighbour, neighbours
 from ..services.stats import collect_stats
-from ..services.structures import element_legend, render_3d_svg, render_svg
+from ..services.structures import (
+    contrast_ink,
+    element_legend,
+    element_style,
+    heteroatom_key,
+    heteroatoms,
+    render_3d_svg,
+    render_svg,
+)
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 STATIC_DIR = Path(__file__).parent / "static"
@@ -197,6 +205,16 @@ def _lead_name(molecule: Molecule, zh_name: str | None) -> str:
     return zh_name or preferred or molecule.cas
 
 
+def _element_chip(symbol: str) -> dict[str, str]:
+    name, color = element_style(symbol)
+    return {"symbol": symbol, "zh": name, "color": color, "ink": contrast_ink(color)}
+
+
+def _element_chips(smiles: str | None) -> list[dict[str, str]]:
+    """The heteroatoms of a molecule, ready for a chip in a card or a table cell."""
+    return [_element_chip(symbol) for symbol, _name, _color in heteroatoms(smiles)]
+
+
 def _card_keys(molecule: Molecule) -> str:
     """What a free-text search looks at, lowercased into one string.
 
@@ -248,6 +266,9 @@ def _card(molecule: Molecule) -> dict[str, Any]:
             }
         ),
         "langs": sorted({link.descriptor.lang for link in molecule.descriptor_links}),
+        # A thiol and an alcohol smell nothing alike even with the same skeleton, so
+        # the heteroatoms belong on the card, not only in the 3D legend.
+        "elements": _element_chips(molecule.smiles),
         "formula": molecule.formula,
         "descriptors_zh": list(dict.fromkeys(zh))[:6],
         "descriptors_en": list(dict.fromkeys(en))[:6],
@@ -543,6 +564,7 @@ def receptor_page(request: Request, symbol: str, session: SessionDep) -> HTMLRes
             "cas": molecule.cas,
             "preferred_name": molecule.preferred_name,
             "formula": molecule.formula,
+            "elements": _element_chips(molecule.smiles),
             "assay": activity.assay,
             "ec50_um": activity.ec50_um,
         }
@@ -586,6 +608,20 @@ def vocabulary_page(request: Request, session: SessionDep) -> HTMLResponse:
             .group_by(Descriptor.concept_id)
         ).all()
     )
+    # Which heteroatoms the molecules behind each concept carry: "meaty" is mostly
+    # sulfur and nitrogen, "floral" mostly oxygen. That contrast is the point of the
+    # vocabulary page, and it is one query away.
+    by_concept: dict[int, set[str]] = {}
+    for concept_id, smiles in session.execute(
+        select(Descriptor.concept_id, Molecule.smiles)
+        .join(MoleculeDescriptor, MoleculeDescriptor.descriptor_id == Descriptor.id)
+        .join(Molecule, Molecule.id == MoleculeDescriptor.molecule_id)
+        .where(Descriptor.concept_id.is_not(None))
+    ).all():
+        if concept_id is None:
+            continue
+        found = by_concept.setdefault(int(concept_id), set())
+        found.update(symbol for symbol, _zh, _color in heteroatoms(smiles))
     rows: list[dict[str, Any]] = []
     alias_count = 0
     for concept in concepts:
@@ -603,6 +639,10 @@ def vocabulary_page(request: Request, session: SessionDep) -> HTMLResponse:
                 "zh": zh,
                 "en": en,
                 "molecule_count": int(usage.get(concept.id, 0)),
+                "elements": [
+                    _element_chip(symbol)
+                    for symbol in sorted(by_concept.get(concept.id, set()), key=heteroatom_key)
+                ],
             }
         )
     return templates.TemplateResponse(

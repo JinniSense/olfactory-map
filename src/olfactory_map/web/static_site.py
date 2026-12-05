@@ -38,7 +38,7 @@ from ..models import (
     SourceRecord,
 )
 from ..services.similarity import neighbour_map
-from ..services.structures import conformer_mol_block, render_png
+from ..services.structures import conformer_mol_block, heteroatoms, render_png
 from . import routes
 
 # More than the catalogue holds: the page is rendered once, with everything on it.
@@ -459,6 +459,7 @@ def _index_json(session: Session) -> str:
                 "molecular_weight": molecule.molecular_weight,
                 "smiles": molecule.smiles,
                 "inchi_key": molecule.inchi_key,
+                "elements": [symbol for symbol, _name, _color in heteroatoms(molecule.smiles)],
                 "concepts": sorted(
                     {
                         link.descriptor.concept.slug

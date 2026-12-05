@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 
 from olfactory_map.db import session_scope
 from olfactory_map.ingest.adapters import get_adapter
+from olfactory_map.ingest.olfactionbase_pairs import RawReceptorPair
 from olfactory_map.ingest.pipeline import Ingestor
 from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.search import find_molecule_by_cas
@@ -293,6 +294,62 @@ def test_vocabulary_page(seeded_client: TestClient) -> None:
     assert "中英描述词表" in response.text
     assert "floral" in response.text
     assert "花香" in response.text
+
+
+def _card(body: str, cas: str) -> str:
+    """The markup of one search result card, so assertions stay inside its molecule."""
+    start = body.index(f'data-cas="{cas}"')
+    return body[start : body.index("</li>", start)]
+
+
+def test_a_card_badges_the_atoms_that_are_not_carbon(seeded_client: TestClient) -> None:
+    """Sulfur and nitrogen are why two molecules with one skeleton smell differently."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        session.add(
+            Molecule(
+                cas="98-02-2",
+                preferred_name="2-furfurylthiol",
+                formula="C5H6OS",
+                smiles="SCC1=CC=CO1",
+            )
+        )
+
+    body = seeded_client.get("/").text
+
+    thiol = _card(body, "98-02-2")
+    assert 'title="硫（S）">S</span>' in thiol
+    assert 'title="氧（O）">O</span>' in thiol
+    # Limonene is pure carbon and hydrogen: there is nothing to badge.
+    assert 'class="element"' not in _card(body, "138-86-3")
+
+
+def test_a_receptor_row_says_which_heteroatoms_the_ligand_has(seeded_client: TestClient) -> None:
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        session.add(Molecule(cas="98-02-2", preferred_name="2-furfurylthiol", smiles="SCC1=CC=CO1"))
+        Ingestor(session).ingest_receptor_pairs(
+            [RawReceptorPair(cas="98-02-2", receptor="OR1G1", organism="Human")]
+        )
+
+    body = seeded_client.get("/receptors/OR1G1").text
+
+    row = body[body.index("98-02-2") : body.index("</tr>", body.index("98-02-2"))]
+    assert 'title="硫（S）">S</span>' in row
+
+
+def test_the_vocabulary_says_what_the_members_of_a_concept_are_made_of(
+    seeded_client: TestClient,
+) -> None:
+    """Vanilla is all oxygen, meaty is mostly sulfur and nitrogen -- the page should say so."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        vanillin = find_molecule_by_cas(session, "121-33-5")
+        assert vanillin is not None
+        vanillin.smiles = "COC1=CC=C(C=O)C=C1O"
+
+    body = seeded_client.get("/vocabulary").text
+
+    vanilla = body[body.index('?concept=vanilla"') :]
+    vanilla = vanilla[: vanilla.index("</article>")]
+    assert 'title="氧（O）">O</span>' in vanilla
 
 
 def test_status_page(seeded_client: TestClient) -> None:

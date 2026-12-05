@@ -18,7 +18,9 @@
       {% for descriptor in concept.zh %}<span class="chip zh">{{ descriptor }}</span>{% endfor %}
       {% for descriptor in concept.en %}<span class="chip en">{{ descriptor }}</span>{% endfor %}
     </div>
-    <p class="meta small">{{ concept.molecule_count }} 个分子使用了该概念</p>
+    <p class="meta small">{{ concept.molecule_count }} 个分子使用了该概念{% if concept.elements %} · 杂原子
+      {% for element in concept.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% endfor %}
+    {% endif %}</p>
   </article>
   {% endfor %}
 </div>

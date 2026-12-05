@@ -17,13 +17,16 @@
   <h2>响应的分子</h2>
   {% if molecules %}
   <table class="table">
-    <thead><tr><th>分子</th><th>CAS</th><th>分子式</th><th>实验</th><th>EC50 (µM)</th></tr></thead>
+    <thead><tr><th>分子</th><th>CAS</th><th>分子式</th><th>杂原子</th><th>实验</th><th>EC50 (µM)</th></tr></thead>
     <tbody>
     {% for molecule in molecules %}
       <tr>
         <td><a href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.preferred_name }}</a></td>
         <td class="mono">{{ molecule.cas }}</td>
         <td>{{ molecule.formula or '—' }}</td>
+        <td class="element-cell">
+          {% for element in molecule.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% else %}<span class="meta small">—</span>{% endfor %}
+        </td>
         <td>{{ molecule.assay }}</td>
         <td>{{ '%.3g'|format(molecule.ec50_um) if molecule.ec50_um else '—' }}</td>
       </tr>

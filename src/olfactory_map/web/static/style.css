@@ -161,6 +161,14 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 .cas.big { font-size: 13.5px; }
 .cas.alias { background: var(--alias-bg); color: var(--alias-ink); }
 .formula { color: var(--muted); font-size: 12.5px; }
+.element {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; padding: 0 4px; border-radius: 3px;
+  background: var(--element-color, var(--muted));
+  color: var(--element-ink, #fff); font-size: 11px; font-weight: 600; line-height: 16px;
+  letter-spacing: 0.02em; margin-left: 3px;
+}
+.element-cell .element { margin: 0 3px 0 0; }
 
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
 .chip { border-radius: 3px; padding: 1px 8px; font-size: 12.5px; line-height: 1.7; }
