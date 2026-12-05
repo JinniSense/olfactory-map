@@ -252,6 +252,12 @@ def _build_parser() -> argparse.ArgumentParser:
         help="public address the site will live at, used in the 纠错 issue text "
         "(e.g. https://jinnisense.github.io/olfactory-map)",
     )
+    static_cmd.add_argument(
+        "--branch",
+        default="",
+        help="also commit the built files onto this local branch (e.g. gh-pages); "
+        "pushing it is then the only step left",
+    )
 
     merge = sub.add_parser("merge", help="fold molecules that share an InChIKey into one record")
     merge.add_argument("--dry-run", action="store_true", help="show what would be merged")
@@ -452,7 +458,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     if args.command == "build-static":
         from .api.app import create_app
-        from .web.static_site import build_static_site
+        from .web.static_site import build_static_site, publish_branch
 
         if args.site_url:
             settings = settings.model_copy(update={"site_url": args.site_url})
@@ -460,6 +466,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         with session_scope(app.state.session_factory) as session:
             site = build_static_site(app, session, args.out)
         print(f"wrote {site.describe()}")
+        if args.branch:
+            commit = publish_branch(args.out, args.branch)
+            print(f"committed to local branch {args.branch} at {commit[:7]}")
+            print(f"publish with: git push origin {args.branch}")
         return 0
 
     with session_scope(session_factory) as session:

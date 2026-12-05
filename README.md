@@ -236,10 +236,13 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 发布（仓库 Settings → Pages → Source 选 **Deploy from a branch**，分支 `gh-pages`、目录 `/`）：
 
 ```powershell
-npx --yes gh-pages -d site -b gh-pages -m "publish site"
+.\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map" --branch gh-pages
+git push origin gh-pages
 ```
 
-没有 Node 就把 `site/` 的内容推到 `gh-pages` 分支（`git subtree push --prefix site origin gh-pages`，或用一个临时 clone）。`--site-url` 只影响「纠错」issue 正文里写哪个地址，省掉就写构建时的本地地址。
+`--branch` 会用 git 底层命令把 `site/` 的内容做成 `gh-pages` 分支的一次提交（`site/` 里的文件就是分支根目录，不会多一层 `site/` 前缀），**不联网、不推**——推送仍是你手动那一步；内容没变时不会产生空提交。不想用这个参数也行：`git subtree push --prefix site origin gh-pages`，或 `npx gh-pages -d site -b gh-pages`（需要 Node）。
+
+`--site-url` 只影响「纠错」issue 正文里写哪个地址，省掉就写构建时的本地地址。
 
 > 静态站是快照：数据改了要重新 `build-static` 再发布。`site/` 在 `.gitignore` 里，不占仓库体积。
 
@@ -252,7 +255,7 @@ npx --yes gh-pages -d site -b gh-pages -m "publish site"
 | `export [--out PATH]` | 把整个索引导成一个 JSON（含未对齐记录） |
 | `import <file>` | 把 JSON 导入当前数据库（可重复执行，已存在的跳过） |
 | `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（六张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
-| `build-static [--out DIR] [--site-url URL]` | 把整站预渲染成静态文件（GitHub Pages 用），链接转相对路径、搜索转浏览器端 |
+| `build-static [--out DIR] [--site-url URL] [--branch NAME]` | 把整站预渲染成静态文件（GitHub Pages 用），链接转相对路径、搜索转浏览器端；`--branch` 顺手把结果提交到本地 `gh-pages` 分支 |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |

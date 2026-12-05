@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -11,7 +12,7 @@ from fastapi.testclient import TestClient
 from olfactory_map.api.app import create_app
 from olfactory_map.config import Settings
 from olfactory_map.web import routes
-from olfactory_map.web.static_site import build_static_site
+from olfactory_map.web.static_site import _git, build_static_site, publish_branch
 
 
 @pytest.fixture()
@@ -114,3 +115,29 @@ def test_the_static_site_carries_a_fetchable_index(built: tuple[Path, Path]) -> 
 def test_the_build_does_not_leave_the_templates_in_static_mode(built: tuple[Path, Path]) -> None:
     """The global is process-wide; the server that shares it must not inherit the flag."""
     assert "static_site" not in routes.templates.env.globals
+
+
+def test_publishing_puts_the_site_at_the_branch_root(tmp_path: Path) -> None:
+    """Pages serves the branch root: index.html must not end up under site/."""
+    repo = tmp_path / "repo"
+    (repo / "site").mkdir(parents=True)
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.email", "t@example.com"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.name", "Tester"], cwd=repo, check=True)
+    (repo / "site" / "index.html").write_text("<h1>hi</h1>", encoding="utf-8")
+
+    first = publish_branch(repo / "site", "gh-pages")
+
+    listing = _git(["--git-dir", ".git", "ls-tree", "--name-only", "gh-pages"], cwd=repo)
+    assert listing.strip().splitlines() == ["index.html"]
+    assert _git(["--git-dir", ".git", "show", "gh-pages:index.html"], cwd=repo).strip() == (
+        "<h1>hi</h1>"
+    )
+
+    # Nothing changed, so no empty commit is added.
+    assert publish_branch(repo / "site", "gh-pages") == first
+
+    (repo / "site" / "extra.html").write_text("<p>x</p>", encoding="utf-8")
+    second = publish_branch(repo / "site", "gh-pages")
+    assert second != first
+    assert _git(["--git-dir", ".git", "rev-parse", f"{second}^"], cwd=repo).strip() == first

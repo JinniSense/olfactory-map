@@ -17,8 +17,10 @@ matchable card, and the script hides what the query excludes.
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
+import subprocess
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -125,6 +127,60 @@ def _write_page(out_dir: Path, path: str, body: str) -> None:
 def _write_text(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def publish_branch(site_dir: Path, branch: str = "gh-pages") -> str:
+    """Commit ``site_dir`` as the whole tree of ``branch`` in the enclosing repo.
+
+    Nothing is pushed -- the branch ends up local, so publishing is still the push
+    the maintainer already does by hand. A rebuild that changes nothing returns the
+    existing commit instead of adding an empty one.
+    """
+    site = site_dir.resolve()
+    repo = Path(_git(["rev-parse", "--show-toplevel"], cwd=site).strip())
+    git_dir = repo / ".git"
+    plain = ["--git-dir", str(git_dir)]
+    # The files inside ``site`` have to become the branch's root, not ``site/...``,
+    # which is what a plain "git add" would record because the worktree is the repo.
+    scoped = [*plain, "--work-tree", str(site)]
+    index = git_dir / f"index.{branch}.tmp"
+    try:
+        env = {**os.environ, "GIT_INDEX_FILE": str(index)}
+        _git([*scoped, "add", "-A", "."], cwd=site, env=env)
+        tree = _git([*scoped, "write-tree"], cwd=site, env=env).strip()
+    finally:
+        index.unlink(missing_ok=True)
+
+    tip = _git(
+        [*plain, "rev-parse", "--verify", "--quiet", f"refs/heads/{branch}"], cwd=repo, check=False
+    ).strip()
+    if tip and _git([*plain, "rev-parse", f"{tip}^{{tree}}"], cwd=repo).strip() == tree:
+        return tip
+
+    args = [*plain, "commit-tree", tree, "-m", "Publish the static site"]
+    if tip:
+        args += ["-p", tip]
+    commit = _git(args, cwd=repo).strip()
+    _git([*plain, "branch", "-f", branch, commit], cwd=repo)
+    return commit
+
+
+def _git(
+    args: list[str], *, cwd: Path, env: dict[str, str] | None = None, check: bool = True
+) -> str:
+    result = subprocess.run(
+        ["git", *args],
+        cwd=str(cwd),
+        env=env,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+        errors="replace",
+        check=False,
+    )
+    if check and result.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} failed: {result.stderr.strip()}")
+    return result.stdout
 
 
 def _relativize(html: str, *, depth: int) -> str:
