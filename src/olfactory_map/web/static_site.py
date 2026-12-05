@@ -75,7 +75,8 @@ def build_static_site(app: FastAPI, session: Session, out_dir: Path) -> StaticSi
 
     routes.templates.env.globals["static_site"] = True
     try:
-        stats = _write_site(app, session, out_dir)
+        site_url = (app.state.settings.site_url or "").rstrip("/")
+        stats = _write_site(app, session, out_dir, site_url)
     finally:
         routes.templates.env.globals.pop("static_site", None)
 
@@ -83,29 +84,45 @@ def build_static_site(app: FastAPI, session: Session, out_dir: Path) -> StaticSi
     return stats
 
 
-def _write_site(app: FastAPI, session: Session, out_dir: Path) -> StaticSiteStats:
+def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) -> StaticSiteStats:
     stats = StaticSiteStats(out=out_dir)
-    _write_page(out_dir, "", _html(routes.search_page(_request(app, "/"), session, limit=_ALL)))
+    _write_page(
+        out_dir,
+        "",
+        _html(routes.search_page(_request(app, "/"), session, limit=_ALL)),
+        site_url=site_url,
+    )
     stats.pages += 1
 
     for cas in session.scalars(select(Molecule.cas).order_by(Molecule.cas)):
         page = routes.molecule_page(_request(app, f"/molecules/{cas}"), cas, session)
-        _write_page(out_dir, f"molecules/{cas}", _html(page))
+        _write_page(out_dir, f"molecules/{cas}", _html(page), site_url=site_url)
         stats.pages += 1
 
     _write_page(
-        out_dir, "receptors", _html(routes.receptors_page(_request(app, "/receptors"), session))
+        out_dir,
+        "receptors",
+        _html(routes.receptors_page(_request(app, "/receptors"), session)),
+        site_url=site_url,
     )
     stats.pages += 1
     for symbol in session.scalars(select(Receptor.symbol).order_by(Receptor.symbol)):
         page = routes.receptor_page(_request(app, f"/receptors/{symbol}"), symbol, session)
-        _write_page(out_dir, f"receptors/{symbol}", _html(page))
+        _write_page(out_dir, f"receptors/{symbol}", _html(page), site_url=site_url)
         stats.pages += 1
 
     _write_page(
-        out_dir, "vocabulary", _html(routes.vocabulary_page(_request(app, "/vocabulary"), session))
+        out_dir,
+        "vocabulary",
+        _html(routes.vocabulary_page(_request(app, "/vocabulary"), session)),
+        site_url=site_url,
     )
-    _write_page(out_dir, "status", _html(routes.status_page(_request(app, "/status"), session)))
+    _write_page(
+        out_dir,
+        "status",
+        _html(routes.status_page(_request(app, "/status"), session)),
+        site_url=site_url,
+    )
     stats.pages += 2
 
     shutil.copytree(routes.STATIC_DIR, out_dir / "static")
@@ -130,11 +147,11 @@ def _html(response: Any) -> str:
     return body.decode("utf-8") if isinstance(body, bytes) else str(body)
 
 
-def _write_page(out_dir: Path, path: str, body: str) -> None:
+def _write_page(out_dir: Path, path: str, body: str, *, site_url: str = "") -> None:
     segments = [part for part in path.split("/") if part]
     target = out_dir.joinpath(*segments, "index.html")
     target.parent.mkdir(parents=True, exist_ok=True)
-    _write_text(target, _relativize(body, depth=len(segments)))
+    _write_text(target, _relativize(body, depth=len(segments), site_url=site_url))
 
 
 def _write_text(path: Path, text: str) -> None:
@@ -303,7 +320,7 @@ def _git(
     return result.stdout
 
 
-def _relativize(html: str, *, depth: int) -> str:
+def _relativize(html: str, *, depth: int, site_url: str = "") -> str:
     """Turn absolute links into ones that work from this page's depth."""
     # ``url_for`` builds full URLs against the request scope we faked, so drop the
     # host first; everything left that starts with "/" is ours to rewrite.
@@ -330,20 +347,27 @@ def _relativize(html: str, *, depth: int) -> str:
             body += "/"
         return f'{attr}{prefix}{body}{"?" + query if query else ""}"'
 
-    html = _IMAGE.sub(lambda match: _local_preview(match, prefix), html)
+    html = _IMAGE.sub(lambda match: _local_preview(match, prefix, site_url), html)
     return _ATTRS.sub(replace, html)
 
 
-def _local_preview(match: re.Match[str], prefix: str) -> str:
-    """Point og:image at the file the build wrote, whatever host it was written for."""
+def _local_preview(match: re.Match[str], prefix: str, site_url: str) -> str:
+    """Point og:image at the file the build wrote.
+
+    Absolute when the site's address is known: crawlers ignore a relative og:image,
+    which would make every share look like it had no picture at all.
+    """
     url = match.group("url")
     if "/static/brand/" in url:
-        return f'{match.group("attr")}{prefix}static/brand/{url.rsplit("/", 1)[-1]}"'
-    cas = re.search(r"/molecules/([^/]+)/structure\.png$", url)
-    name = f"{cas.group(1)}.png" if cas else url.rsplit("/", 1)[-1]
-    if not name.endswith(".png"):  # pragma: no cover - templates only emit previews
-        return match.group(0)
-    return f'{match.group("attr")}{prefix}data/og/{name}"'
+        path = f"static/brand/{url.rsplit('/', 1)[-1]}"
+    else:
+        cas = re.search(r"/molecules/([^/]+)/structure\.png$", url)
+        name = f"{cas.group(1)}.png" if cas else url.rsplit("/", 1)[-1]
+        if not name.endswith(".png"):  # pragma: no cover - templates only emit previews
+            return match.group(0)
+        path = f"data/og/{name}"
+    target = f"{site_url}/{path}" if site_url else f"{prefix}{path}"
+    return f'{match.group("attr")}{target}"'
 
 
 def _request(app: FastAPI, path: str, query: str = "") -> Request:
