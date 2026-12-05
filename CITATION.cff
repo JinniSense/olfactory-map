@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this index or the data package built from it, cite it as below."
+type: dataset
+authors:
+  - family-names: Shi
+    given-names: Jinghai
+title: "嗅图 Olfactory Map: a cross-catalogue odour index aligned by CAS"
+abstract: >-
+  860 molecules aligned by CAS Registry Number across Flavornet and OlfactionBase,
+  with structure from PubChem, a reviewed Chinese name per molecule and a bilingual
+  odour-concept vocabulary. The curated part (names, alignment, vocabulary) is
+  CC BY 4.0; the code is Apache-2.0; upstream descriptor and receptor rows keep the
+  terms of the sites they came from.
+version: 0.1.0
+date-released: 2026-12-05
+license: CC-BY-4.0
+repository-code: "https://github.com/JinniSense/olfactory-map"
+keywords:
+  - odour
+  - olfaction
+  - odorant
+  - olfactory receptor
+  - chemistry
+  - dataset

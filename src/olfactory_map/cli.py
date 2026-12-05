@@ -8,6 +8,7 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from . import __version__
 from .config import get_settings
 from .db import (
     create_db_engine,
@@ -25,6 +26,7 @@ from .ingest.pipeline import Ingestor, IngestStats
 from .ingest.pubchem import PubChemClient, enrich_molecules
 from .ingest.resolutions import seed_resolutions
 from .services.audit import AuditReport, NameConflict, audit
+from .services.dataset import DATASET_NAME, build_dataset
 from .services.merge import (
     MergeResult,
     merge_all_duplicates,
@@ -221,6 +223,22 @@ def _build_parser() -> argparse.ArgumentParser:
 
     import_cmd = sub.add_parser("import", help="load a JSON dump into the database")
     import_cmd.add_argument("file", type=Path, help="dump produced by 'export'")
+
+    dataset_cmd = sub.add_parser(
+        "dataset", help="write the citable data package (CSV tables + manifest + CITATION.cff)"
+    )
+    dataset_cmd.add_argument(
+        "--out",
+        type=Path,
+        default=Path("dist"),
+        help="directory to write into; a versioned folder is created inside it",
+    )
+    dataset_cmd.add_argument(
+        "--version", default=None, help="dataset version (default: the package version)"
+    )
+    dataset_cmd.add_argument(
+        "--author", default="The olfactory-map authors", help="name that goes in CITATION.cff"
+    )
 
     merge = sub.add_parser("merge", help="fold molecules that share an InChIKey into one record")
     merge.add_argument("--dry-run", action="store_true", help="show what would be merged")
@@ -476,6 +494,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"{key}={value}" for key, value in imported.as_dict().items() if value
             )
             print(f"imported {summary}" if summary else "nothing imported (already up to date)")
+        elif args.command == "dataset":
+            manifest = build_dataset(
+                session,
+                args.out / f"{DATASET_NAME}-{args.version or __version__}",
+                version=args.version,
+                author=args.author,
+            )
+            print(f"wrote {manifest.describe()}")
         elif args.command == "audit":
             print(_format_audit(audit(session, limit=args.limit)))
         elif args.command == "vocab-suggest":

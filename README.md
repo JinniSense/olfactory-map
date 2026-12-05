@@ -140,6 +140,39 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 - 导入按自然键 upsert，**可重复执行**：已存在的行跳过并计入 `skipped`。
 - 导出文件属数据，`data/export/` 已在 `.gitignore` 中。
 
+## 引用与数据包
+
+上面的 JSON 是给机器搬库用的（含上游原始行）。要**让别人引用这份索引**，用另一个命令，它产出的是可发表的表格：
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map dataset --out dist --author "Shi Jinghai"
+# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 82 KB）
+```
+
+一个包里有六张 CSV（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
+`receptor_evidence` / `sources`）、`README.md`（字段说明、来源与许可、已知局限）、
+`CITATION.cff`，以及 `MANIFEST.json`——后者记版本、构建提交号、每个文件的行数与
+SHA-256，下载的人可以核对有没有被改动。同目录下还会打一个 `.zip`（条目时间戳固定，
+同一份数据重建两次字节一致），发 Release 时上传它就够了。
+
+几条刻意的规矩：
+
+- **不带上游原始行**。`export` 里的 `payload` 原样来自 Flavornet 等站点，二次分发要
+  各自授权；这里只留对齐后的标识、名字与逐行标了 `source` 的观测值。
+- **行序稳定**：全部按 `cas` 排序，同一份数据重建两次字节一致（有测试锁定）。
+- **中文名单独成表**，`kind` 分正名／别名，`note` 保留"待人工复核"这类存疑信息——名字
+  是谁定的、可信到什么程度，读者自己判断。
+- 版本号默认取包版本，发布时用 `--version 1.0.0` 覆盖；`CITATION.cff` 里的
+  `version` / `date-released` 随之生成。
+
+许可分三层：标识与结构（PubChem，化学事实）随包自由使用；**本项目整理的部分**（中文名、
+对齐关系、词表）按 **CC BY 4.0**，引用即可；上游描述词与受体证据按各自原站条款，再分发前
+请核对。仓库根的 `CITATION.cff` 供 GitHub 的 "Cite this repository" 使用。
+
+想拿到 DOI：在 GitHub 上打 tag 发 Release，再到 Zenodo 打开该仓库的归档开关，第一次发布
+会生成 DOI，把它补进 `CITATION.cff` 的 `doi:` 字段即可。发版时把 `dist\olfactory-map-<版本>.zip`
+作为 Release 附件上传，引用的人就有稳定下载地址了。
+
 **Postgres 兼容性检查**：`tests/test_postgres_compat.py` 用 PostgreSQL 方言编译全部建表 DDL 与应用查询（搜索、聚合、审计），在没有服务器的情况下也能发现 SQLite 专属写法。设置 `OLFACTORY_MAP_TEST_POSTGRES_URL` 后，**整个测试套件会跑在真实 Postgres 上**：
 
 ```powershell
@@ -189,6 +222,7 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | `db upgrade` / `db current` / `db head` | 应用迁移 / 查看当前版本 / 查看最新版本 |
 | `export [--out PATH]` | 把整个索引导成一个 JSON（含未对齐记录） |
 | `import <file>` | 把 JSON 导入当前数据库（可重复执行，已存在的跳过） |
+| `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（六张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
