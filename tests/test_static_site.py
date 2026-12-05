@@ -112,6 +112,35 @@ def test_the_static_site_carries_a_fetchable_index(built: tuple[Path, Path]) -> 
     assert vanillin["smiles"]
 
 
+def test_the_static_site_tells_crawlers_where_things_are(built: tuple[Path, Path]) -> None:
+    site, _ = built
+
+    robots = (site / "robots.txt").read_text(encoding="utf-8")
+    assert "Sitemap: https://example.org/site/sitemap.xml" in robots
+
+    sitemap = (site / "sitemap.xml").read_text(encoding="utf-8")
+    assert "<loc>https://example.org/site/molecules/121-33-5</loc>" in sitemap
+    assert "<loc>https://example.org/site/receptors/OR1G1</loc>" in sitemap
+    assert sitemap.count("<url>") == 8  # home + 3 molecules + receptors + 1 + 2 more
+
+
+def test_a_missing_page_still_knows_the_way_home(built: tuple[Path, Path]) -> None:
+    site, _ = built
+
+    page = (site / "404.html").read_text(encoding="utf-8")
+    # Pages serves this file from any depth, so the links cannot be relative.
+    assert 'href="https://example.org/site/"' in page
+    assert 'href="https://example.org/site/vocabulary/"' in page
+
+
+def test_each_molecule_page_points_at_its_own_preview_picture(built: tuple[Path, Path]) -> None:
+    site, _ = built
+
+    page = (site / "molecules" / "121-33-5" / "index.html").read_text(encoding="utf-8")
+    assert 'property="og:image" content="../../data/og/121-33-5.png"' in page
+    assert (site / "data" / "og" / "121-33-5.png").read_bytes().startswith(b"\x89PNG")
+
+
 def test_the_build_does_not_leave_the_templates_in_static_mode(built: tuple[Path, Path]) -> None:
     """The global is process-wide; the server that shares it must not inherit the flag."""
     assert "static_site" not in routes.templates.env.globals

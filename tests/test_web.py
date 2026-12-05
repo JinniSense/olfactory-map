@@ -167,6 +167,49 @@ def test_every_page_links_to_the_issue_tracker(seeded_client: TestClient) -> Non
     assert "https://github.com/JinniSense/olfactory-map/issues/new" in body
 
 
+def test_a_shared_link_carries_a_title_a_summary_and_a_picture(
+    seeded_client: TestClient,
+) -> None:
+    """A bare <title> is all a chat app shows otherwise."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        molecule = find_molecule_by_cas(session, "121-33-5")
+        assert molecule is not None
+        molecule.smiles = "COC1=CC=C(C=O)C=C1O"
+        session.add(
+            MoleculeName(
+                molecule_id=molecule.id,
+                lang="zh",
+                text="香兰素",
+                source="review",
+                is_preferred=True,
+            )
+        )
+
+    body = seeded_client.get("/molecules/121-33-5").text
+
+    description = re.search(r'<meta name="description" content="([^"]+)"', body)
+    assert description is not None
+    assert "香兰素" in description.group(1)
+    assert "121-33-5" in description.group(1)
+    assert '<meta property="og:title" content="Vanillin · 121-33-5">' in body
+    assert '<meta property="og:image" content="http://testserver' in body
+    assert "/structure.png" in body
+    assert '<meta name="twitter:card" content="summary_large_image">' in body
+
+
+def test_the_preview_picture_is_a_png(seeded_client: TestClient) -> None:
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        molecule = find_molecule_by_cas(session, "121-33-5")
+        assert molecule is not None
+        molecule.smiles = "COC1=CC=C(C=O)C=C1O"
+
+    response = seeded_client.get("/api/v1/molecules/121-33-5/structure.png")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"] == "image/png"
+    assert response.content.startswith(b"\x89PNG")
+
+
 def test_unknown_molecule_is_a_404(seeded_client: TestClient) -> None:
     assert seeded_client.get("/molecules/9999-99-8").status_code == 404
 

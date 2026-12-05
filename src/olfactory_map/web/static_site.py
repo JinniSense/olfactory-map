@@ -37,7 +37,7 @@ from ..models import (
     Receptor,
     SourceRecord,
 )
-from ..services.structures import conformer_mol_block
+from ..services.structures import conformer_mol_block, render_png
 from . import routes
 
 # More than the catalogue holds: the page is rendered once, with everything on it.
@@ -45,7 +45,9 @@ _ALL = 100_000
 # The host the fake request scope claims; every absolute URL we render starts with it.
 _HOST = "localhost"
 _ATTRS = re.compile(r'(?P<attr>\b(?:href|src|action|data-conformer)=")(?P<url>/[^"]*)"')
+_IMAGE = re.compile(r'(?P<attr>(?:property|name)="(?:og|twitter):image" content=")(?P<url>[^"]+)"')
 _API_CONFORMER = re.compile(r"^api/v1/molecules/(?P<cas>[^/]+)/structure\.sdf$")
+_API_PREVIEW = re.compile(r"^api/v1/molecules/(?P<cas>[^/]+)/structure\.png$")
 
 
 @dataclass(slots=True)
@@ -53,12 +55,14 @@ class StaticSiteStats:
     out: Path
     pages: int = 0
     conformers: int = 0
+    previews: int = 0
     bytes_: int = 0
 
     def describe(self) -> str:
         megabytes = self.bytes_ / 1_048_576
         return (
-            f"{self.out}: pages={self.pages} conformers={self.conformers} size={megabytes:.1f} MB"
+            f"{self.out}: pages={self.pages} conformers={self.conformers} "
+            f"previews={self.previews} size={megabytes:.1f} MB"
         )
 
 
@@ -108,7 +112,16 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path) -> StaticSiteStat
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     stats.conformers = _write_conformers(session, out_dir)
+    stats.previews = _write_previews(session, out_dir)
     _write_text(out_dir / "data" / "molecules.json", _index_json(session))
+
+    site_url = (app.state.settings.site_url or "").rstrip("/")
+    paths = [""] + [f"molecules/{cas}" for cas in session.scalars(select(Molecule.cas))]
+    paths += ["receptors"] + [
+        f"receptors/{symbol}" for symbol in session.scalars(select(Receptor.symbol))
+    ]
+    paths += ["vocabulary", "status"]
+    _write_crawler_files(out_dir, site_url=site_url, paths=paths)
     return stats
 
 
@@ -188,6 +201,69 @@ def _retire_branch(repo: Path, git_dir: Path, branch: str) -> None:
         _git(["--git-dir", str(git_dir), "branch", "-D", branch], cwd=repo)
 
 
+def _write_previews(session: Session, out_dir: Path) -> int:
+    """One PNG per molecule for link previews -- crawlers do not read SVG."""
+    written = 0
+    for cas, smiles in session.execute(select(Molecule.cas, Molecule.smiles)).all():
+        png = render_png(smiles)
+        if png is None:
+            continue
+        target = out_dir / "data" / "og" / f"{cas}.png"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(png)
+        written += 1
+    return written
+
+
+def _write_crawler_files(out_dir: Path, *, site_url: str, paths: list[str]) -> None:
+    """robots.txt, sitemap.xml and a 404 page that knows where the site root is."""
+    if site_url:
+        (out_dir / "robots.txt").write_text(
+            f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n", encoding="utf-8"
+        )
+        urls = "".join(f"  <url><loc>{site_url}/{path}</loc></url>\n" for path in _sorted(paths))
+        (out_dir / "sitemap.xml").write_text(
+            '<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}</urlset>\n",
+            encoding="utf-8",
+        )
+    root = f"{site_url}/" if site_url else "/"
+    _write_text(out_dir / "404.html", _not_found_page(root))
+
+
+def _sorted(paths: list[str]) -> list[str]:
+    """Deterministic sitemap order: the home page first, then by path."""
+    return sorted(dict.fromkeys(paths))
+
+
+def _not_found_page(root: str) -> str:
+    """A 404 that still works: Pages serves it from any depth, so the links are absolute."""
+    return f"""<!DOCTYPE html>
+<html lang="zh" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面不存在 · 嗅图</title>
+  <link rel="stylesheet" href="{root}static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{root}">嗅图 <span>Olfactory Map</span></a>
+</header>
+<main class="wrap">
+  <h1>这个页面不存在</h1>
+  <p class="empty">
+    地址可能拼错了，或者这个分子已经不在这份索引里。
+    可以回<a href="{root}">检索页</a>按 CAS、名称或气味词重新找，
+    或者看看<a href="{root}receptors/">受体索引</a>、<a href="{root}vocabulary/">词表</a>。
+  </p>
+</main>
+</body>
+</html>
+"""
+
+
 def _git(
     args: list[str], *, cwd: Path, env: dict[str, str] | None = None, check: bool = True
 ) -> str:
@@ -223,6 +299,9 @@ def _relativize(html: str, *, depth: int) -> str:
         api = _API_CONFORMER.match(body)
         if api:
             return f'{attr}{prefix}data/conformers/{api.group("cas")}.sdf"'
+        preview = _API_PREVIEW.match(body)
+        if preview:
+            return f'{attr}{prefix}data/og/{preview.group("cas")}.png"'
         if not body:
             return f'{attr}{prefix or "./"}"'
         last = body.rsplit("/", 1)[-1]
@@ -230,7 +309,18 @@ def _relativize(html: str, *, depth: int) -> str:
             body += "/"
         return f'{attr}{prefix}{body}{"?" + query if query else ""}"'
 
+    html = _IMAGE.sub(lambda match: _local_preview(match, prefix), html)
     return _ATTRS.sub(replace, html)
+
+
+def _local_preview(match: re.Match[str], prefix: str) -> str:
+    """Point og:image at the file the build wrote, whatever host it was written for."""
+    url = match.group("url")
+    cas = re.search(r"/molecules/([^/]+)/structure\.png$", url)
+    name = f"{cas.group(1)}.png" if cas else url.rsplit("/", 1)[-1]
+    if not name.endswith(".png"):  # pragma: no cover - templates only emit previews
+        return match.group(0)
+    return f'{match.group("attr")}{prefix}data/og/{name}"'
 
 
 def _request(app: FastAPI, path: str, query: str = "") -> Request:

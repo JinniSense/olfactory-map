@@ -105,6 +105,26 @@ _FALLBACK_COLOR = "#5b6672"
 _FALLBACK_RADIUS = 0.32
 
 
+# --- link previews ---------------------------------------------------------------
+# Social networks do not render SVG, so a share of a molecule page needs a raster.
+_OG_SIZE = 600
+
+
+@lru_cache(maxsize=1024)
+def render_png(smiles: str | None, size: int = _OG_SIZE) -> bytes | None:
+    """A square PNG of ``smiles`` for Open Graph previews, or ``None`` if unparseable."""
+    if not smiles or not smiles.strip():
+        return None
+    molecule = _chem.MolFromSmiles(smiles)
+    if molecule is None:
+        return None
+    drawer = _draw.MolDraw2DCairo(size, size)
+    drawer.drawOptions().addStereoAnnotation = True
+    drawer.DrawMolecule(molecule)
+    drawer.FinishDrawing()
+    return bytes(drawer.GetDrawingText())
+
+
 def _sub(a: Vec3, b: Vec3) -> Vec3:
     return (a[0] - b[0], a[1] - b[1], a[2] - b[2])
 

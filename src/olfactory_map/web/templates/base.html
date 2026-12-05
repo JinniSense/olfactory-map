@@ -5,6 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark light">
   <title>{% block title %}嗅图 · Olfactory Map{% endblock %}</title>
+  <meta name="description" content="{{ description }}">
+  {% if page_meta and page_meta.canonical %}<link rel="canonical" href="{{ page_meta.canonical }}">{% endif %}
+  <meta property="og:site_name" content="嗅图 · Olfactory Map">
+  <meta property="og:title" content="{{ self.title() }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  {% if page_meta and page_meta.canonical %}<meta property="og:url" content="{{ page_meta.canonical }}">{% endif %}
+  {% if page_meta and page_meta.og_image %}
+  <meta property="og:image" content="{{ page_meta.og_image }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ page_meta.og_image }}">
+  {% else %}
+  <meta name="twitter:card" content="summary">
+  {% endif %}
   <link rel="stylesheet" href="{{ url_for('static', path='style.css') }}?v={{ asset_version }}">
   <script>
     // Apply the saved theme before paint so the page never flashes the wrong colours.

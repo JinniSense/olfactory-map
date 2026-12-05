@@ -70,6 +70,51 @@ def _page_url(request: Request, offset: int) -> str:
     return f"{request.url.path}?{urlencode(params)}"
 
 
+def _absolute(request: Request, path: str) -> str:
+    """Absolutise a path against the configured public address, when there is one.
+
+    ``canonical`` and Open Graph need a full URL; the static build knows the host it
+    will live on, the live server knows the host it is being asked on.
+    """
+    site = (request.app.state.settings.site_url or "").rstrip("/")
+    return f"{site}{path}" if site else str(request.base_url).rstrip("/") + path
+
+
+def _page_meta(request: Request, path: str, *, image: str | None = None) -> dict[str, str | None]:
+    """Canonical address and preview image for one page."""
+    return {
+        "canonical": _absolute(request, path),
+        "og_image": _absolute(request, image) if image else None,
+    }
+
+
+_DESCRIPTION = (
+    "嗅图 · Olfactory Map：860 个气味分子按 CAS 对齐，配中文名、中英气味描述词、"
+    "嗅觉受体证据与结构式，可检索、可下载。"
+)
+
+
+def _molecule_description(molecule: Molecule, zh_name: str | None) -> str:
+    """What a search result or a share card should say about this molecule."""
+    name = zh_name or molecule.preferred_name or molecule.cas
+    parts = [f"{name}（CAS {molecule.cas}）"]
+    if molecule.formula:
+        parts.append(f"分子式 {molecule.formula}")
+    zh_terms = [
+        link.descriptor.text for link in molecule.descriptor_links if link.descriptor.lang == "zh"
+    ]
+    en_terms = [
+        link.descriptor.text for link in molecule.descriptor_links if link.descriptor.lang == "en"
+    ]
+    terms = list(dict.fromkeys(zh_terms or en_terms))[:6]
+    if terms:
+        parts.append("气味：" + "、".join(terms))
+    evidence = len(molecule.receptor_activities)
+    if evidence:
+        parts.append(f"{evidence} 条受体证据")
+    return " · ".join(parts)
+
+
 def _report_url(request: Request, molecule: Molecule, zh_name: str | None) -> str:
     """The prefilled "纠错" issue: the reader only has to say what is wrong.
 
@@ -259,6 +304,8 @@ def search_page(
         {
             "items": [_card(molecule) for molecule in molecules],
             "total": total,
+            "description": _DESCRIPTION,
+            "page_meta": _page_meta(request, "/"),
             "query": {
                 "q": q,
                 "concept": concept,
@@ -306,6 +353,14 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
         request,
         "molecule.html",
         {
+            "description": _molecule_description(molecule, zh_name),
+            "page_meta": _page_meta(
+                request,
+                f"/molecules/{molecule.cas}",
+                image=(
+                    f"/api/v1/molecules/{molecule.cas}/structure.png" if molecule.smiles else None
+                ),
+            ),
             "molecule": {
                 "cas": molecule.cas,
                 "preferred_name": molecule.preferred_name,
@@ -419,7 +474,15 @@ def receptors_page(
     return templates.TemplateResponse(
         request,
         "receptors.html",
-        {"receptors": rows, "query": {"q": q, "species": species}, "species": all_species},
+        {
+            "receptors": rows,
+            "query": {"q": q, "species": species},
+            "species": all_species,
+            "description": (
+                f"嗅觉受体索引：{len(rows)} 个受体，逐个列出它们响应的气味分子与实验证据。"
+            ),
+            "page_meta": _page_meta(request, "/receptors"),
+        },
     )
 
 
@@ -456,6 +519,11 @@ def receptor_page(request: Request, symbol: str, session: SessionDep) -> HTMLRes
                 "name": receptor.name,
             },
             "molecules": molecules,
+            "description": (
+                f"{receptor.symbol}（{receptor.species}）响应的 {len(molecules)} 个气味分子，"
+                "含实验类型与 EC50。"
+            ),
+            "page_meta": _page_meta(request, f"/receptors/{receptor.symbol}"),
         },
     )
 
@@ -500,7 +568,15 @@ def vocabulary_page(request: Request, session: SessionDep) -> HTMLResponse:
     return templates.TemplateResponse(
         request,
         "vocabulary.html",
-        {"concepts": rows, "alias_count": alias_count},
+        {
+            "concepts": rows,
+            "alias_count": alias_count,
+            "description": (
+                f"气味概念词表：{len(rows)} 个概念、{alias_count} 个中英描述词，"
+                "每个词标出覆盖的分子数。"
+            ),
+            "page_meta": _page_meta(request, "/vocabulary"),
+        },
     )
 
 
@@ -533,5 +609,10 @@ def status_page(request: Request, session: SessionDep) -> HTMLResponse:
                 ],
             },
             "report": report,
+            "description": (
+                f"索引状态：{stats.molecules} 个分子、{stats.receptor_activities} 条受体证据、"
+                "四项数据质量检查与来源覆盖。"
+            ),
+            "page_meta": _page_meta(request, "/status"),
         },
     )

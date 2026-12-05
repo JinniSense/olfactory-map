@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Query, Response
 from ...models import Molecule, MoleculeDescriptor
 from ...services.cas import extract_cas
 from ...services.search import MoleculeFilter, find_molecule_by_cas, search_molecules
-from ...services.structures import conformer_mol_block, render_3d_svg, render_svg
+from ...services.structures import conformer_mol_block, render_3d_svg, render_png, render_svg
 from ..deps import SessionDep
 from ..schemas import (
     MoleculeDescriptorOut,
@@ -236,6 +236,28 @@ def get_molecule_structure_3d(cas: str, session: SessionDep) -> Response:
     return Response(
         content=svg,
         media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
+@router.get(
+    "/{cas}/structure.png",
+    response_class=Response,
+    summary="Square PNG for link previews",
+    responses={200: {"content": {"image/png": {}}}},
+)
+def get_molecule_structure_png(cas: str, session: SessionDep) -> Response:
+    """Social networks do not render SVG, so the OG image is a raster."""
+    normalized = extract_cas(cas) or cas.strip()
+    molecule = find_molecule_by_cas(session, normalized)
+    if molecule is None:
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+    png = render_png(molecule.smiles)
+    if png is None:
+        raise HTTPException(status_code=404, detail=f"no structure for '{cas}'")
+    return Response(
+        content=png,
+        media_type="image/png",
         headers={"Cache-Control": "public, max-age=86400"},
     )
 
