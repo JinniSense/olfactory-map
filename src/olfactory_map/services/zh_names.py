@@ -1208,18 +1208,20 @@ _CAS_NAMES: dict[str, str] = {
 
 _SOURCE_RESOURCE = "zh_source_names.csv"
 _SOURCE_PROVENANCE = "ChemicalBook"
-_SOURCE_NOTE = "规则给不出名字，取自 ChemicalBook 页面（该页分子式与库内一致），待人工复核"
+_WIKI_PROVENANCE = "维基"
 
 
 @lru_cache(maxsize=1)
-def _source_names() -> dict[str, str]:
-    """Chinese names read off a source page, for rows no rule could reach.
+def _source_names() -> dict[str, tuple[str, str]]:
+    """Chinese names read off a source page, for rows no rule could reach, as
+    ``cas -> (name, provenance)``.
 
-    Harvested from ChemicalBook and kept only where the page's own formula matched
-    the one we hold -- that check is what marked 29837-12-5 (a C8H4 record the site
-    files as C15H24) as unusable. They stop at ``medium`` because the pages do
-    sometimes describe a different compound outright: 5704-20-1 had been filled with
-    邻氨基苯乙酮, which is C8H9NO. A person still has to look.
+    Harvested from ChemicalBook, 化源网 and Wikipedia, and kept only where the page's
+    own formula matched the one we hold -- that check is what marked 29837-12-5 (a
+    C8H4 record the sites file as C15H24) as unusable. They stop at ``medium``
+    because the pages do sometimes describe a different compound outright:
+    5704-20-1 had been filled with 邻氨基苯乙酮, which is C8H9NO. A person still has
+    to look.
     """
     try:
         text = (
@@ -1229,12 +1231,12 @@ def _source_names() -> dict[str, str]:
         )
     except (FileNotFoundError, ModuleNotFoundError):
         return {}
-    names: dict[str, str] = {}
+    names: dict[str, tuple[str, str]] = {}
     for row in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
         cas = (row.get("cas_number") or "").strip()
         name = (row.get("zh_name") or "").strip()
         if cas and name:
-            names[cas] = name
+            names[cas] = (name, (row.get("source") or _SOURCE_PROVENANCE).strip())
     return names
 
 
@@ -1361,7 +1363,16 @@ def propose_zh_name(
 
     sourced = _source_names().get(cas) if cas else None
     if sourced is not None:
-        return ZhNameProposal(sourced, SOURCE_ORIGIN, "medium", _SOURCE_NOTE)
+        name, source = sourced
+        if source == _WIKI_PROVENANCE:
+            # Wikipedia has no per-CAS page; the article is matched by the CAS it quotes.
+            note = "规则给不出名字，取自维基条目（正文出现本 CAS），待人工复核"
+        else:
+            # The formula check only means something where we hold a structure; the
+            # two essential oils have none, so the note must not claim one.
+            checked = "（该页分子式与库内一致）" if iupac_name else ""
+            note = f"规则给不出名字，取自{source}的 CAS 页面{checked}，待人工复核"
+        return ZhNameProposal(name, SOURCE_ORIGIN, "medium", note)
 
     english = preferred_name.strip() if preferred_name and preferred_name.strip() else ""
     iupac = iupac_name.strip() if iupac_name and iupac_name.strip() else ""
@@ -1630,7 +1641,7 @@ def _provenance(cas: str, preferred_name: str | None, proposal: ZhNameProposal |
     if proposal is None:
         return ""
     if proposal.origin == SOURCE_ORIGIN:
-        return _SOURCE_PROVENANCE
+        return _source_names().get(cas, ("", _SOURCE_PROVENANCE))[1]
     if proposal.origin == RULE_ORIGIN:
         return "构造"
     settled = _CAS_PROVENANCE.get(cas)
