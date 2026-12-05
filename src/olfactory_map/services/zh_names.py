@@ -19,6 +19,8 @@ import re
 import subprocess
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from functools import lru_cache
+from importlib import resources
 from pathlib import Path
 
 from sqlalchemy import select
@@ -28,6 +30,7 @@ from ..models import Molecule, MoleculeName
 
 ESTABLISHED_ORIGIN = "established"
 RULE_ORIGIN = "rule"
+SOURCE_ORIGIN = "source"
 
 # Established Chinese names, keyed by the English name without stereo prefixes.
 # Only names used by the flavour and fragrance trade are listed: a systematic
@@ -1203,6 +1206,38 @@ _CAS_NAMES: dict[str, str] = {
     "2051-50-5": "乙酸-2-辛酯",
 }
 
+_SOURCE_RESOURCE = "zh_source_names.csv"
+_SOURCE_PROVENANCE = "ChemicalBook"
+_SOURCE_NOTE = "规则给不出名字，取自 ChemicalBook 页面（该页分子式与库内一致），待人工复核"
+
+
+@lru_cache(maxsize=1)
+def _source_names() -> dict[str, str]:
+    """Chinese names read off a source page, for rows no rule could reach.
+
+    Harvested from ChemicalBook and kept only where the page's own formula matched
+    the one we hold -- that check is what marked 29837-12-5 (a C8H4 record the site
+    files as C15H24) as unusable. They stop at ``medium`` because the pages do
+    sometimes describe a different compound outright: 5704-20-1 had been filled with
+    邻氨基苯乙酮, which is C8H9NO. A person still has to look.
+    """
+    try:
+        text = (
+            resources.files("olfactory_map.data")
+            .joinpath(_SOURCE_RESOURCE)
+            .read_text(encoding="utf-8")
+        )
+    except (FileNotFoundError, ModuleNotFoundError):
+        return {}
+    names: dict[str, str] = {}
+    for row in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
+        cas = (row.get("cas_number") or "").strip()
+        name = (row.get("zh_name") or "").strip()
+        if cas and name:
+            names[cas] = name
+    return names
+
+
 # Names the sources give that same molecule; written to the sheet's `alias_zh`.
 _CAS_ALIASES: dict[str, tuple[str, ...]] = {
     "123123-38-6": ("桉叶醇",),
@@ -1324,6 +1359,10 @@ def propose_zh_name(
     if settled is not None:
         return ZhNameProposal(settled, ESTABLISHED_ORIGIN, "high")
 
+    sourced = _source_names().get(cas) if cas else None
+    if sourced is not None:
+        return ZhNameProposal(sourced, SOURCE_ORIGIN, "medium", _SOURCE_NOTE)
+
     english = preferred_name.strip() if preferred_name and preferred_name.strip() else ""
     iupac = iupac_name.strip() if iupac_name and iupac_name.strip() else ""
 
@@ -1369,7 +1408,11 @@ def propose_zh_name(
 
 
 _CONFIDENCE_ORDER = {"high": 0, "medium": 1, "low": 2, "": 3}
-_METHODS = {ESTABLISHED_ORIGIN: "人工拟定", RULE_ORIGIN: "规则推导"}
+_METHODS = {
+    ESTABLISHED_ORIGIN: "人工拟定",
+    RULE_ORIGIN: "规则推导",
+    SOURCE_ORIGIN: "源站核对",
+}
 
 # Spreadsheets on a Chinese Windows save CSV as the system code page unless told
 # otherwise, so a returned sheet is often GBK rather than UTF-8.
@@ -1586,6 +1629,8 @@ def _provenance(cas: str, preferred_name: str | None, proposal: ZhNameProposal |
     """Where the suggested name came from: a source, the rule, or both."""
     if proposal is None:
         return ""
+    if proposal.origin == SOURCE_ORIGIN:
+        return _SOURCE_PROVENANCE
     if proposal.origin == RULE_ORIGIN:
         return "构造"
     settled = _CAS_PROVENANCE.get(cas)

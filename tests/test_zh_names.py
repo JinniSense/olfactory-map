@@ -10,6 +10,7 @@ from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.zh_names import (
     ESTABLISHED_ORIGIN,
     RULE_ORIGIN,
+    SOURCE_ORIGIN,
     ZhNameProposal,
     _alias_cell,
     _known_aliases,
@@ -334,6 +335,41 @@ def test_a_capital_greek_letter_in_a_name_is_lowered(session, tmp_path) -> None:
 
     assert row["suggested_zh"] == "β-硝基苯乙烷"
     assert row["alias_zh"] == "α-硝基苯乙烷"
+
+
+def test_a_row_no_rule_could_name_takes_the_source_name(session, tmp_path) -> None:
+    """ChemicalBook's 中文名称 stands in where the rules give up, but only at medium."""
+    proposal = propose_zh_name(
+        "1-terpinen-4-ol",
+        "4-methyl-1-propan-2-ylcyclohex-3-en-1-ol",
+        cas="562-74-3",
+    )
+
+    assert proposal is not None
+    assert (proposal.zh, proposal.origin, proposal.confidence) == (
+        "4-萜烯醇",
+        SOURCE_ORIGIN,
+        "medium",
+    )
+
+    session.add(
+        Molecule(
+            cas="562-74-3",
+            preferred_name="1-terpinen-4-ol",
+            iupac_name="4-methyl-1-propan-2-ylcyclohex-3-en-1-ol",
+            formula="C10H18O",
+        )
+    )
+    session.flush()
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert (row["method"], row["confidence"], row["provenance"]) == (
+        "源站核对",
+        "medium",
+        "ChemicalBook",
+    )
 
 
 def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
