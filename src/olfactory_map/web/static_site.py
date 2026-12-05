@@ -139,7 +139,34 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     ]
     paths += ["vocabulary", "status"]
     _write_crawler_files(out_dir, site_url=site_url, paths=paths)
+    _write_pages_ignore(out_dir)
     return stats
+
+
+# The published branch holds the rendered site and nothing else, but it lives in the
+# same working directory as the project -- so the project's own files have to be
+# invisible there. Without this, a GUI offers to commit the database and the caches
+# every time somebody looks at that branch.
+_PAGES_IGNORE = """\
+# Written by `olfactory-map build-static`: this branch is the site, not the project.
+/*.db
+/site/
+/data/export/
+/.venv/
+/src/
+/tests/
+/docs/
+/dist/
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+__pycache__/
+*.pyc
+"""
+
+
+def _write_pages_ignore(out_dir: Path) -> None:
+    _write_text(out_dir / ".gitignore", _PAGES_IGNORE)
 
 
 def _html(response: Any) -> str:

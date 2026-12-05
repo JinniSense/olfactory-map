@@ -149,6 +149,15 @@ def test_each_molecule_page_points_at_its_own_preview_picture(built: tuple[Path,
     assert 'rel="icon"' in home
 
 
+def test_the_published_branch_ignores_the_project_around_it(built: tuple[Path, Path]) -> None:
+    """Otherwise a GUI offers to commit the database every time that branch is open."""
+    site, _ = built
+
+    ignore = (site / ".gitignore").read_text(encoding="utf-8")
+    assert "/*.db" in ignore
+    assert "/src/" in ignore and "/site/" in ignore
+
+
 def test_the_build_does_not_leave_the_templates_in_static_mode(built: tuple[Path, Path]) -> None:
     """The global is process-wide; the server that shares it must not inherit the flag."""
     assert "static_site" not in routes.templates.env.globals
