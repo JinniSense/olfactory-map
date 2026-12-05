@@ -24,6 +24,7 @@
       <span class="tag">{{ receptor.family or '—' }}</span>
       <span class="tag">{{ receptor.species }}</span>
       <span class="tag accent">{{ receptor.activities }} 个分子</span>
+      {% for element in receptor.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="这些分子里的{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% endfor %}
     </div>
   </li>
   {% endfor %}

@@ -321,6 +321,30 @@ def test_receptor_pages(seeded_client: TestClient) -> None:
     assert seeded_client.get("/receptors/NOPE1").status_code == 404
 
 
+def test_the_receptor_list_says_what_its_ligands_are_made_of(seeded_client: TestClient) -> None:
+    """Before opening a receptor, a reader can see whether it answers to sulfur."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        session.add(Molecule(cas="98-02-2", preferred_name="2-furfurylthiol", smiles="SCC1=CC=CO1"))
+        session.add(
+            Molecule(cas="5989-27-5", preferred_name="limonene", smiles="CC1=CCC(CC1)C(=C)C")
+        )
+        Ingestor(session).ingest_receptor_pairs(
+            [
+                RawReceptorPair(cas="98-02-2", receptor="OR1G1", organism="Human"),
+                RawReceptorPair(cas="5989-27-5", receptor="OR7D4", organism="Human"),
+            ]
+        )
+
+    body = seeded_client.get("/receptors").text
+
+    row = body[body.index(">OR1G1<") : body.index("</li>", body.index(">OR1G1<"))]
+    assert 'title="这些分子里的硫（S）">S</span>' in row
+    assert 'title="这些分子里的氧（O）">O</span>' in row
+    # Limonene is pure carbon and hydrogen, so that receptor shows no badge at all.
+    plain = body[body.index(">OR7D4<") : body.index("</li>", body.index(">OR7D4<"))]
+    assert 'class="element"' not in plain
+
+
 def test_vocabulary_page(seeded_client: TestClient) -> None:
     response = seeded_client.get("/vocabulary")
 

@@ -525,6 +525,17 @@ def receptors_page(
             )
         ).all()
     )
+    # What the ligands of each receptor are made of. A receptor that only ever answers
+    # to alcohols looks like an oxygen receptor; the ones that answer to thiols do not.
+    # One join over 862 activities, so this costs nothing to show.
+    by_receptor: dict[int, set[str]] = {}
+    for receptor_id, smiles in session.execute(
+        select(ReceptorActivity.receptor_id, Molecule.smiles).join(
+            Molecule, Molecule.id == ReceptorActivity.molecule_id
+        )
+    ).all():
+        found = by_receptor.setdefault(int(receptor_id), set())
+        found.update(symbol for symbol, _name, _color in heteroatoms(smiles))
     stmt = select(Receptor).order_by(Receptor.symbol)
     if q:
         stmt = stmt.where(Receptor.symbol.ilike(f"%{q.strip()}%"))
@@ -536,6 +547,10 @@ def receptors_page(
             "family": receptor.family,
             "species": receptor.species,
             "activities": int(counts.get(receptor.id, 0)),
+            "elements": [
+                _element_chip(symbol)
+                for symbol in sorted(by_receptor.get(receptor.id, set()), key=heteroatom_key)
+            ],
         }
         for receptor in session.scalars(stmt)
     ]
