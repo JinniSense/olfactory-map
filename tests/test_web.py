@@ -197,6 +197,16 @@ def test_a_shared_link_carries_a_title_a_summary_and_a_picture(
     assert '<meta name="twitter:card" content="summary_large_image">' in body
 
 
+def test_the_tab_shows_the_brand_mark_and_the_front_page_shares_the_banner(
+    seeded_client: TestClient,
+) -> None:
+    body = seeded_client.get("/").text
+
+    assert 'rel="icon" type="image/png" sizes="32x32" href="http://testserver/static/brand/' in body
+    assert 'rel="apple-touch-icon"' in body
+    assert 'property="og:image" content="http://testserver/static/brand/banner.png"' in body
+
+
 def test_the_preview_picture_is_a_png(seeded_client: TestClient) -> None:
     with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
         molecule = find_molecule_by_cas(session, "121-33-5")

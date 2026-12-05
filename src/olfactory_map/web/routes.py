@@ -80,8 +80,14 @@ def _absolute(request: Request, path: str) -> str:
     return f"{site}{path}" if site else str(request.base_url).rstrip("/") + path
 
 
-def _page_meta(request: Request, path: str, *, image: str | None = None) -> dict[str, str | None]:
-    """Canonical address and preview image for one page."""
+def _page_meta(
+    request: Request, path: str, *, image: str | None = "/static/brand/banner.png"
+) -> dict[str, str | None]:
+    """Canonical address and preview image for one page.
+
+    Pages that are not about one molecule share the site banner, so a link to the
+    front page previews with the name and the logo instead of nothing.
+    """
     return {
         "canonical": _absolute(request, path),
         "og_image": _absolute(request, image) if image else None,

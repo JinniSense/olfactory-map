@@ -140,6 +140,11 @@ def test_each_molecule_page_points_at_its_own_preview_picture(built: tuple[Path,
     assert 'property="og:image" content="../../data/og/121-33-5.png"' in page
     assert (site / "data" / "og" / "121-33-5.png").read_bytes().startswith(b"\x89PNG")
 
+    home = (site / "index.html").read_text(encoding="utf-8")
+    assert 'property="og:image" content="static/brand/banner.png"' in home
+    assert (site / "static" / "brand" / "banner.png").is_file()
+    assert 'rel="icon"' in home
+
 
 def test_the_build_does_not_leave_the_templates_in_static_mode(built: tuple[Path, Path]) -> None:
     """The global is process-wide; the server that shares it must not inherit the flag."""

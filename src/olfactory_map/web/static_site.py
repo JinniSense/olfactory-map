@@ -316,6 +316,8 @@ def _relativize(html: str, *, depth: int) -> str:
 def _local_preview(match: re.Match[str], prefix: str) -> str:
     """Point og:image at the file the build wrote, whatever host it was written for."""
     url = match.group("url")
+    if "/static/brand/" in url:
+        return f'{match.group("attr")}{prefix}static/brand/{url.rsplit("/", 1)[-1]}"'
     cas = re.search(r"/molecules/([^/]+)/structure\.png$", url)
     name = f"{cas.group(1)}.png" if cas else url.rsplit("/", 1)[-1]
     if not name.endswith(".png"):  # pragma: no cover - templates only emit previews

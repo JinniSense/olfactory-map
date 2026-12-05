@@ -20,6 +20,10 @@ Flavornet, TGSC (The Good Scents Company), OlfactionBase, PubChem and any other
 upstream names mentioned in the code or documentation are the property of their
 respective owners.
 
+The JinniSense mark in src/olfactory_map/web/static/brand/ is the project
+owner's own logo, reproduced here with permission. It is not covered by the
+Apache License, Version 2.0, and may not be reused without the owner's consent.
+
 --------------------------------------------------------------------------------
 UPSTREAM DATA SOURCES
 
