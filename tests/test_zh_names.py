@@ -372,6 +372,15 @@ def test_a_row_no_rule_could_name_takes_the_source_name(session, tmp_path) -> No
     )
 
 
+def test_a_hydroperoxide_keeps_its_peroxy_oxygen() -> None:
+    """3-hydroperoxyoct-1-ene is -OOH, not -OH: 过氧氢基, never a bare 羟基."""
+    proposal = propose_zh_name("octenhydroperoxide", "3-hydroperoxyoct-1-ene")
+
+    assert proposal is not None
+    assert proposal.zh == "3-过氧氢基-1-辛烯"
+    assert proposal.origin == RULE_ORIGIN
+
+
 def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
     """Flavornet's "octyl acetate" row is the 2-isomer (2051-50-5), not the 1-isomer."""
     assert propose_zh_name("octyl acetate", "octan-2-yl acetate", cas="2051-50-5").zh == (

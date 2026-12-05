@@ -882,7 +882,12 @@ _CHAIN_SUBSTITUENTS = {
     "methoxy": "甲氧基",
     "ethoxy": "乙氧基",
     "hydroxy": "羟基",
+    # -OOH: 过氧氢基 is the Chinese for hydroperoxy; the peroxy oxygen is what makes
+    # it different from a plain 羟基 and it must not be dropped.
+    "hydroperoxy": "过氧氢基",
     "sulfanyl": "巯基",
+    "methylsulfanyl": "甲硫基",
+    "isothiocyanato": "异硫氰基",
     "amino": "氨基",
     "oxo": "氧代",
     "ethenyl": "乙烯基",
@@ -942,9 +947,11 @@ def _render_chain_name(name: str) -> str | None:
     unsat = parent.group("unsat")
     floc = parent.group("floc")
     suffix = parent.group("suffix")
-    if not unsat and (suffix == "e" or len(parent.group("dlocs") or "")):
-        # A bare -e is an alkane, and a double-bond locant with no 烯 has nothing
-        # to hang on; neither is read here.
+    if not unsat and ((suffix == "e" and not pieces) or len(parent.group("dlocs") or "")):
+        # A bare -e with no substituent is a plain alkane, which ``_RULES`` already
+        # names; a double-bond locant with no 烯 has nothing to hang on. Neither is
+        # read here. A substituted alkane (1-isothiocyanato-4-methylsulfanylbutane)
+        # is a real name, so it does come through.
         return None
     if unsat:
         # 十一碳二烯, not 十一二烯: a multi-character numeral needs 碳 to stay
@@ -961,7 +968,8 @@ def _render_chain_name(name: str) -> str | None:
     elif floc:
         return None
     else:
-        pieces.append(root)
+        # A substituted alkane keeps its 烷: 1-异硫氰基-4-甲硫基丁烷, not …丁.
+        pieces.append(f"{root}烷" if suffix == "e" else root)
     return _join_chain(pieces) + _SUFFIX_ZH[suffix]
 
 
