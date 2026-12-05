@@ -124,11 +124,17 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     )
     _write_page(
         out_dir,
+        "contrasts",
+        _html(routes.contrasts_page(_request(app, "/contrasts"), session)),
+        site_url=site_url,
+    )
+    _write_page(
+        out_dir,
         "status",
         _html(routes.status_page(_request(app, "/status"), session)),
         site_url=site_url,
     )
-    stats.pages += 2
+    stats.pages += 3
 
     shutil.copytree(routes.STATIC_DIR, out_dir / "static")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -143,7 +149,7 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     paths += ["receptors"] + [
         f"receptors/{symbol}" for symbol in session.scalars(select(Receptor.symbol))
     ]
-    paths += ["vocabulary", "status"]
+    paths += ["vocabulary", "contrasts", "status"]
     _write_crawler_files(out_dir, site_url=site_url, paths=paths)
     _write_pages_ignore(out_dir)
     return stats

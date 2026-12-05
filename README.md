@@ -89,6 +89,7 @@ python -m venv .venv
 | `/molecules/{cas}` | 分子详情：结构（2D/3D）、结构相近的分子、中英描述词（按概念分组）、上游来源、受体证据、传感器曲线；合并过的 CAS 也能打开 |
 | `/receptors` · `/receptors/{symbol}` | 按受体浏览，`OR1G1` 这类受体点进去就是它响应的分子列表 |
 | `/vocabulary` | 中英词表与每个概念的覆盖分子数 |
+| `/contrasts` | 气味相投、结构不像：每个概念里共享一个描述词却最不相似的一对分子 |
 | `/status` | 索引规模、来源覆盖率、四项数据质量检查 |
 
 界面默认是 VS Code Dark+ 深色主题（`#1e1e1e` 背景、`#252526` 面板），顶栏按钮可切浅色，选择存在 `localStorage` 里、首屏不闪。样式表带 mtime 版本号，避免改样式后浏览器仍用缓存。Web 路由不进入 OpenAPI schema，`/docs` 仍是纯 API 文档。
@@ -100,6 +101,8 @@ $env:OLFACTORY_MAP_ISSUE_URL = "https://github.com/<you>/<repo>/issues/new"
 ```
 
 **结构相近的分子**：每个分子页列出按结构最接近的 8 个（Morgan 指纹 r=2／2048 位，Tanimoto 相似度），并在 `data/molecules.json` 里以 `neighbours` 字段给出同样的列表，方便第三方复用。算法在 `services/similarity.py`，整张 846×846 矩阵算一次约 0.5 秒，按数据库状态缓存在内存里，不落库。
+
+**气味相投，结构不像**（`/contrasts`）：每个气味概念里，挑出**共享同一个描述词、结构却最不像**的一对分子并排画出来。要求「共享同一个词」而不是「同一个概念」，是因为要说明的正是「同一个词可以指向完全不同的化学」；相似度 0 的意思是两个指纹没有任何共同片段。57 个概念有可比较的一对，算法在 `services/contrast.py`（同样按输入缓存，不落库）。这一页是阅读清单而不是机理：受体认的是形状，气味却可以靠完全不同的化学达到。
 
 > 指纹**关掉了立体化学**：`(R)`- 与 `(S)`-香芹酮一个像薄荷一个像葛缕子，但结构上是同一个分子，藏起一个反而是在撒谎。所以对映体的相似度是 100%，页面上也能看到它们并排列出。
 >
@@ -246,7 +249,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 # wrote site: pages=1018 conformers=845 size=18.8 MB
 ```
 
-一次产出：首页 + 860 个分子页 + 154 个受体页 + 受体列表 + 词表 + 状态页（共 1018 个 HTML）、845 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 860 个分子页 + 154 个受体页 + 受体列表 + 词表 + 反差页 + 状态页（共 1019 个 HTML）、845 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
@@ -671,6 +674,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 英文名补齐：上游只记 CAS 的 139 个分子，用 `enrich --names` 从 PubChem 取回名字写进 `molecule_names`（`source=pubchem`），页面与检索从此按英文名行走
 - [x] 中文名补齐：最后 51 个分子也落了名（860/860）。这批化合物（少见倍半萜、氢过氧化物）在 ChemicalBook／化源网／ChemBK／维基都没有中文名——它们的「中文名」框里装的是英文，百度百科的同名词条指向别的化合物——所以名字由本项目的规则与 `_DERIVED_NAMES` 按结构推导，表里标「规则推导」并在 `note` 写明「无源站可核」；其中 4955-29-7 上游称 pinocarveol、结构实为乙酸酯，按结构取名并在注里说明
 - [x] 实验构象：`pdb-structures` 从 PDB 取回 95 个分子的 X 射线配体坐标，页面单独一张 3D 图并链到 PDB 条目（说明清楚「结合在蛋白里的构象 ≠ 纯物质晶体结构」）
+- [x] 气味相投、结构不像：`/contrasts` 给 57 个概念各挑一对「共享描述词、结构最不像」的分子，并排画出结构（`services/contrast.py`）
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

@@ -24,6 +24,7 @@ from ..models import (
     Source,
 )
 from ..services.audit import audit
+from ..services.contrast import contrasts
 from ..services.experimental import lookup as lookup_experimental
 from ..services.experimental import mol_block as experimental_mol_block
 from ..services.merge import resolve_cas
@@ -710,6 +711,62 @@ def vocabulary_page(request: Request, session: SessionDep) -> HTMLResponse:
                 "每个词标出覆盖的分子数。"
             ),
             "page_meta": _page_meta(request, "/vocabulary"),
+        },
+    )
+
+
+@router.get("/contrasts", response_class=HTMLResponse, name="contrasts_page")
+def contrasts_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """Same word, different molecule: the least alike pair inside each odour concept."""
+    pairs = contrasts(session)
+    involved = sorted({pair.a for pair in pairs} | {pair.b for pair in pairs})
+    molecules = {
+        molecule.cas: molecule
+        for molecule in session.scalars(
+            select(Molecule).options(selectinload(Molecule.names)).where(Molecule.cas.in_(involved))
+        )
+    }
+
+    def side(cas: str) -> dict[str, Any] | None:
+        molecule = molecules.get(cas)
+        if molecule is None:  # pragma: no cover - the pair came from this table
+            return None
+        return {
+            "cas": cas,
+            "name": _lead_name(
+                molecule,
+                _preferred_name(molecule, "zh"),
+                _preferred_name(molecule, "en"),
+            ),
+            "zh_name": _preferred_name(molecule, "zh"),
+            "formula": molecule.formula,
+            "elements": _element_chips(molecule.smiles),
+            "structure_svg": render_svg(molecule.smiles),
+        }
+
+    rows = [
+        {
+            "concept": pair.concept,
+            "category": pair.category,
+            "members": pair.members,
+            "score": pair.score,
+            "percent": f"{pair.score * 100:.0f}",
+            "terms": pair.terms,
+            "left": side(pair.a),
+            "right": side(pair.b),
+        }
+        for pair in pairs
+    ]
+    return templates.TemplateResponse(
+        request,
+        "contrasts.html",
+        {
+            "contrasts": rows,
+            "description": (
+                f"气味相投、结构不像：{len(rows)} 个气味概念里最不相似的一对分子，"
+                "结构相似度用 Morgan 指纹与 Tanimoto 计算。"
+            ),
+            "page_meta": _page_meta(request, "/contrasts"),
         },
     )
 

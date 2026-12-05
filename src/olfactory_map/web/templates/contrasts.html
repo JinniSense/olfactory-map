@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}气味相投 · 结构不像 · 嗅图{% endblock %}
+{% block content %}
+<h1>气味相投，结构不像</h1>
+<p class="meta">
+  每个气味概念下面，挑出<strong>共享同一个描述词、结构却最不像</strong>的一对分子。
+  相似度是 Morgan 指纹（r=2, 2048 位）的 Tanimoto：<strong>0 表示两个分子的指纹没有任何共同片段</strong>。
+  这是阅读清单，不是机理——它说明同一股气味可以靠完全不同的化学达到，并不说明它们怎么被闻到。
+</p>
+<p class="meta small">
+  {{ contrasts|length }} 个概念有可比较的一对；概念里分子太少（不足 3 个）或没有共同描述词的不列。
+  <a href="{{ url_for('vocabulary_page') }}">← 回词表</a>
+</p>
+
+{% if contrasts %}
+<ul class="contrasts">
+  {% for item in contrasts %}
+  <li class="contrast">
+    <div class="contrast-head">
+      <a class="name" href="{{ url_for('search_page') }}?concept={{ item.concept }}">{{ item.category or item.concept }}</a>
+      <code class="cas">{{ item.concept }}</code>
+      <span class="tag">{{ item.members }} 个分子</span>
+      <span class="tag score" title="Morgan 指纹的 Tanimoto 相似度：越低，两种分子的结构越不相干">相似度 {{ item.percent }}%</span>
+    </div>
+    <p class="contrast-words">共同描述词：
+      {% for term in item.terms %}<span class="chip">{{ term }}</span>{% endfor %}
+    </p>
+    <div class="contrast-pair">
+      {% for side in (item.left, item.right) %}
+      {% if side %}
+      <figure class="contrast-side">
+        {% if side.structure_svg %}<div class="structure-small">{{ side.structure_svg|safe }}</div>{% endif %}
+        <figcaption>
+          <a href="{{ url_for('molecule_page', cas=side.cas) }}">{{ side.name }}</a>
+          {% if side.zh_name and side.zh_name != side.name %}<span class="zh-name">{{ side.zh_name }}</span>{% endif %}
+          <code class="cas">{{ side.cas }}</code>
+          {% if side.formula %}<span class="formula">{{ side.formula }}</span>{% endif %}
+          {% for element in side.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% endfor %}
+        </figcaption>
+      </figure>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">还没有可比较的概念：至少要有三个分子共享同一个描述词。</p>
+{% endif %}
+{% endblock %}
