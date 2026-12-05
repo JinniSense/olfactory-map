@@ -49,6 +49,26 @@
   {% endif %}
 </header>
 
+<section class="panel">
+  <h2>结构相近的分子</h2>
+  {% if neighbours %}
+  <ul class="neighbours">
+    {% for item in neighbours %}
+    <li>
+      <a class="name" href="{{ url_for('molecule_page', cas=item.cas) }}">{{ item.display_name }}</a>
+      {% if item.zh_name and item.zh_name != item.display_name %}<span class="zh-name">{{ item.zh_name }}</span>{% endif %}
+      <code class="cas">{{ item.cas }}</code>
+      {% if item.formula %}<span class="formula">{{ item.formula }}</span>{% endif %}
+      <span class="score" title="Morgan 指纹（r=2, 2048 位）的 Tanimoto 相似度">{{ item.percent }}%</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="meta small">按结构算的相似度，不是气味相似度：结构相近常常气味相近，但也常常不是——那正是这份索引存在的理由。</p>
+  {% else %}
+  <p class="empty">没有可比的分子结构。</p>
+  {% endif %}
+</section>
+
 <div class="grid">
   <section class="panel">
     <h2>中英描述词</h2>

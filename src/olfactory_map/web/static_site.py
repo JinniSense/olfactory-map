@@ -37,6 +37,7 @@ from ..models import (
     Receptor,
     SourceRecord,
 )
+from ..services.similarity import neighbour_map
 from ..services.structures import conformer_mol_block, render_png
 from . import routes
 
@@ -444,6 +445,7 @@ def _index_json(session: Session) -> str:
     ).all()
 
     rows = []
+    nearby = neighbour_map(session)
     for molecule in molecules:
         zh = [name for name in molecule.names if name.lang == "zh"]
         rows.append(
@@ -484,6 +486,10 @@ def _index_json(session: Session) -> str:
                     {record.source.slug for record in molecule.source_records if record.source}
                 ),
                 "receptor_evidence": len(molecule.receptor_activities),
+                "neighbours": [
+                    {"cas": item.cas, "tanimoto": round(item.score, 3)}
+                    for item in nearby.get(molecule.cas, [])
+                ],
                 "url": f"molecules/{molecule.cas}/",
             }
         )

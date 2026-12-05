@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from olfactory_map.db import session_scope
 from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.pipeline import Ingestor
-from olfactory_map.models import MoleculeName
+from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.search import find_molecule_by_cas
 
 _HITS = re.compile(r"命中 <strong>(\d+)</strong>")
@@ -205,6 +205,30 @@ def test_the_tab_shows_the_brand_mark_and_the_front_page_shares_the_banner(
     assert 'rel="icon" type="image/png" sizes="32x32" href="http://testserver/static/brand/' in body
     assert 'rel="apple-touch-icon"' in body
     assert 'property="og:image" content="http://testserver/static/brand/banner.png"' in body
+
+
+def test_a_molecule_page_lists_the_structures_closest_to_it(seeded_client: TestClient) -> None:
+    """The neighbour list is the "what else looks like this" entry point."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        vanillin = find_molecule_by_cas(session, "121-33-5")
+        assert vanillin is not None
+        vanillin.smiles = "COC1=CC=C(C=O)C=C1O"
+        session.add(
+            Molecule(
+                cas="121-32-4",
+                preferred_name="ethyl vanillin",
+                formula="C9H10O3",
+                smiles="CCOC1=C(O)C=CC(C=O)=C1",
+            )
+        )
+
+    body = seeded_client.get("/molecules/121-33-5").text
+
+    assert "结构相近的分子" in body
+    section = body.split("结构相近的分子", 1)[1].split("</section>", 1)[0]
+    assert "121-32-4" in section
+    assert "ethyl vanillin" in section
+    assert re.search(r">\d+%<", section), "the score must be shown"
 
 
 def test_the_preview_picture_is_a_png(seeded_client: TestClient) -> None:

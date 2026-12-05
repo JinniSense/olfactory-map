@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
@@ -10,7 +11,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy import func, select
-from sqlalchemy.orm import selectinload
+from sqlalchemy.orm import Session, selectinload
 
 from ..api.deps import SessionDep
 from ..models import (
@@ -31,6 +32,7 @@ from ..services.search import (
     resolve_concept_ids,
     search_molecules,
 )
+from ..services.similarity import Neighbour, neighbours
 from ..services.stats import collect_stats
 from ..services.structures import element_legend, render_3d_svg, render_svg
 
@@ -119,6 +121,37 @@ def _molecule_description(molecule: Molecule, zh_name: str | None) -> str:
     if evidence:
         parts.append(f"{evidence} 条受体证据")
     return " · ".join(parts)
+
+
+def _neighbour_rows(session: Session, near: Sequence[Neighbour]) -> list[dict[str, Any]]:
+    """Neighbours with the names a reader can recognise, in rank order."""
+    if not near:
+        return []
+    rows = session.scalars(
+        select(Molecule)
+        .options(selectinload(Molecule.names))
+        .where(Molecule.cas.in_([item.cas for item in near]))
+    ).all()
+    by_cas = {row.cas: row for row in rows}
+    output: list[dict[str, Any]] = []
+    for item in near:
+        molecule = by_cas.get(item.cas)
+        if molecule is None:  # pragma: no cover - the fingerprint came from this table
+            continue
+        zh = next(
+            (name.text for name in molecule.names if name.lang == "zh" and name.is_preferred), None
+        )
+        output.append(
+            {
+                "cas": molecule.cas,
+                "display_name": _lead_name(molecule, zh),
+                "zh_name": zh,
+                "formula": molecule.formula,
+                "score": round(item.score, 3),
+                "percent": f"{item.score * 100:.0f}",
+            }
+        )
+    return output
 
 
 def _report_url(request: Request, molecule: Molecule, zh_name: str | None) -> str:
@@ -360,6 +393,7 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
         "molecule.html",
         {
             "description": _molecule_description(molecule, zh_name),
+            "neighbours": _neighbour_rows(session, neighbours(session, molecule.cas)),
             "page_meta": _page_meta(
                 request,
                 f"/molecules/{molecule.cas}",

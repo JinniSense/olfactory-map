@@ -156,6 +156,17 @@ def test_the_published_branch_ignores_the_project_around_it(built: tuple[Path, P
     assert "/src/" in ignore and "/site/" in ignore
 
 
+def test_the_fetchable_index_carries_the_neighbour_lists(built: tuple[Path, Path]) -> None:
+    """Third parties should get the graph too, not only the rendered pages."""
+    site, _ = built
+
+    payload = json.loads((site / "data" / "molecules.json").read_text(encoding="utf-8"))
+    entry = payload["molecules"][0]
+
+    assert "neighbours" in entry
+    assert all({"cas", "tanimoto"} <= set(item) for item in entry["neighbours"])
+
+
 def test_the_build_does_not_leave_the_templates_in_static_mode(built: tuple[Path, Path]) -> None:
     """The global is process-wide; the server that shares it must not inherit the flag."""
     assert "static_site" not in routes.templates.env.globals
