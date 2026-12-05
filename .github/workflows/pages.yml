@@ -1,0 +1,73 @@
+name: Pages
+
+# The site is a snapshot of the index, so there is nothing to keep running: the job
+# rebuilds a database from the published CSVs, renders every page, and hands the
+# result to Pages. Pushing main is the whole release process.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  build:
+    name: Render the static site
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      # No scraper, no network: the package under data/dataset is what the project
+      # publishes anyway, and it rebuilds to the numbers the tests know about.
+      - name: Rebuild the index from the data package
+        run: |
+          set -euo pipefail
+          olfactory-map dataset-import data/dataset
+          olfactory-map stats
+          olfactory-map audit
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Render every page
+        run: |
+          olfactory-map build-static --out site --site-url "${{ steps.pages.outputs.base_url }}"
+          test -f site/index.html
+          test -f site/sitemap.xml
+          test -f site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

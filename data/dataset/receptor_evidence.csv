@@ -1,0 +1,863 @@
+﻿cas,receptor,family,organism,assay,ec50_um,efficacy,source
+100-06-1,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+100-51-6,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+100-51-6,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+100-52-7,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+100-52-7,MOR171-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+100-52-7,MOR256-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+100-52-7,MOR258-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+100-52-7,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+100-52-7,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+100-66-3,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+101-86-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+103-36-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+103-37-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+103-60-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+10321-71-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+10339-55-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+104-09-6,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+104-21-2,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+104-53-0,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+104-53-0,OR3A1,OR,Human,OR-odorant pair,,,olfactionbase
+104-54-1,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+104-65-4,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+104-67-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+104-76-7,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+104-93-8,OR2M4,OR,Human,OR-odorant pair,,,olfactionbase
+10486-19-8,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+105-54-4,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+105-54-4,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+105-86-2,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+105-87-3,OR10A6,OR,Human,OR-odorant pair,,,olfactionbase
+105-87-3,OR10G7,OR,Human,OR-odorant pair,,,olfactionbase
+105-87-3,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+105-87-3,OR2J1,OR,Human,OR-odorant pair,,,olfactionbase
+105-87-3,OR4X2,OR,Human,OR-odorant pair,,,olfactionbase
+105-87-3,OR56A4,OR,Human,OR-odorant pair,,,olfactionbase
+105-87-3,OR5AL1,OR,Human,OR-odorant pair,,,olfactionbase
+105-87-3,OR5P3,OR,Human,OR-odorant pair,,,olfactionbase
+105-90-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+105-95-3,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+106-21-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+106-22-9,MOR118-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-22-9,MOR125-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-22-9,MOR136-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-22-9,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-22-9,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+106-22-9,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+106-22-9,OR2M7,OR,Human,OR-odorant pair,,,olfactionbase
+106-22-9,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+106-24-1,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-24-1,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-24-1,MOR236-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-24-1,MOR268-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-24-1,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+106-24-1,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+106-24-1,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+106-24-1,OR2B11,OR,Human,OR-odorant pair,,,olfactionbase
+106-24-1,OR2M7,OR,Human,OR-odorant pair,,,olfactionbase
+106-24-1,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+106-29-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+106-30-9,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+106-35-4,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-35-4,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-35-4,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-35-4,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-35-4,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+106-35-4,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+106-68-3,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-68-3,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-68-3,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-68-3,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+106-68-3,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+106-68-3,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+106-72-9,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+106-73-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+107-87-9,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+107-87-9,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+107-92-6,OR10G7,OR,Human,OR-odorant pair,,,olfactionbase
+107-92-6,OR10H1,OR,Human,OR-odorant pair,,,olfactionbase
+107-92-6,OR11H4,OR,Human,OR-odorant pair,,,olfactionbase
+107-92-6,OR2J3,OR,Human,OR-odorant pair,,,olfactionbase
+107-92-6,OR2T1,OR,Human,OR-odorant pair,,,olfactionbase
+107-92-6,OR4Q3,OR,Human,OR-odorant pair,,,olfactionbase
+107-92-6,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+107-92-6,OR8U8,OR,Human,OR-odorant pair,,,olfactionbase
+108-39-4,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR136-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR185-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR251-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR253-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR258-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR273-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR277-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+108-94-1,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+108-94-1,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+109-08-0,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+109-21-7,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+109-52-4,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+109-52-4,MOR31-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-38-3,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+110-39-4,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-41-8,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-43-0,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-43-0,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-43-0,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-43-0,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-43-0,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-43-0,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+110-43-0,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+110-54-3,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-62-3,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+110-93-0,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+110-93-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+11050-62-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+111-11-5,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+111-13-7,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-13-7,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-13-7,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-13-7,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-13-7,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+111-13-7,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+111-14-8,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR22-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR23-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR30-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR31-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR31-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR40-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR42-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR5-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,MOR8-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-14-8,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+111-20-6,MOR42-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-20-6,MOR42-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-27-3,MOR106-13P,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-27-3,MOR204-32,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-27-3,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-27-3,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+111-27-3,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+111-27-3,OR5P3,OR,Human,OR-odorant pair,,,olfactionbase
+111-65-9,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-66-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR106-13P,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR171-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR204-32,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR261-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-70-6,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+111-70-6,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+111-70-6,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+111-70-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+111-70-6,OR5P3,OR,Human,OR-odorant pair,,,olfactionbase
+111-71-7,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-71-7,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-71-7,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-71-7,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-71-7,MOR256-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-71-7,MOR263-5,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-71-7,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+111-71-7,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+111-71-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+111-71-7,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+111-71-7,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+111-87-5,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR22-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR23-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR261-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR268-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR31-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,MOR40-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-87-5,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+111-87-5,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+111-87-5,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+111-87-5,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+111-87-5,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+111-88-6,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-88-6,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-88-6,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+111-88-6,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+111-88-6,OR2C1,OR,Human,OR-odorant pair,,,olfactionbase
+111-88-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+111-88-6,OR4Q3,OR,Human,OR-odorant pair,,,olfactionbase
+1117-61-9,MOR118-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1117-61-9,MOR125-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1117-61-9,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+1117-61-9,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+112-05-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR18-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR22-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR23-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR260-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR30-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR31-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR32-11,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR32-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR37-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR40-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR40-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR42-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR42-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR5-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,MOR8-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-05-0,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+112-05-0,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+112-05-0,OR51E1,OR,Human,OR-odorant pair,,,olfactionbase
+112-05-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+112-12-9,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+112-23-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-30-1,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-30-1,MOR261-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-30-1,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+112-30-1,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+112-30-1,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+112-30-1,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+112-31-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-31-2,MOR30-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-31-2,MOR37-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-31-2,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+112-31-2,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+112-32-3,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-37-8,MOR23-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-37-8,MOR31-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-37-8,MOR32-11,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-37-8,MOR40-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-37-8,MOR42-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-44-7,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-44-7,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-44-7,MOR32-11,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-44-7,MOR40-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-44-7,MOR42-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-44-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+112-44-7,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+112-44-7,OR4D2,OR,Human,OR-odorant pair,,,olfactionbase
+112-53-8,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+112-54-9,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+112-54-9,MOR31-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1128-08-1,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1128-08-1,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1128-08-1,MOR205-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1128-08-1,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1128-08-1,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1128-08-1,MOR273-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1128-08-1,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1128-08-1,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+1128-08-1,OR1N2,OR,Human,OR-odorant pair,,,olfactionbase
+1128-08-1,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+115-95-7,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+118-71-8,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+119-61-9,MOR162-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+119-61-9,MOR259-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+119-61-9,MOR269-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+119-61-9,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+119-61-9,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+1191-16-8,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1191-16-8,MOR180-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1191-16-8,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1191-16-8,MOR250-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1191-16-8,MOR258-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1191-16-8,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1191-16-8,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1191-16-8,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR105-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR107-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR136-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1195-79-5,MOR273-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1197-06-4,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+1197-06-4,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+120-57-0,MOR258-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+120-58-1,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1205-17-0,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+1205-17-0,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+1205-17-0,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+1205-17-0,OR3A1,OR,Human,OR-odorant pair,,,olfactionbase
+1205-17-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+121-32-4,MOR174-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+121-32-4,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+121-32-4,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+121-32-4,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+121-32-4,OR2A25,OR,Human,OR-odorant pair,,,olfactionbase
+121-32-4,OR3A1,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+121-33-5,MOR224-7P,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+121-33-5,OR10G7,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,OR1L3,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,OR2G2,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,OR2M4,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,OR2T10,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,OR2T34,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,OR5AC2,OR,Human,OR-odorant pair,,,olfactionbase
+121-33-5,OR7D4,OR,Human,OR-odorant pair,,,olfactionbase
+121-34-6,MOR15-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+121-34-6,MOR9-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+121-39-1,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+122-63-4,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+122-74-7,OR14A2,OR,Human,OR-odorant pair,,,olfactionbase
+122-78-1,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+122-78-1,OR10A6,OR,Human,OR-odorant pair,,,olfactionbase
+122-78-1,OR10G7,OR,Human,OR-odorant pair,,,olfactionbase
+122-78-1,OR10H2,OR,Human,OR-odorant pair,,,olfactionbase
+122-79-2,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+122-79-2,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+122-79-2,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+122-79-2,MOR223-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+122-79-2,MOR250-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+122-79-2,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+123-11-5,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+123-11-5,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+123-66-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+123-72-8,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+123-92-2,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+123-92-2,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+123-96-6,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+123-96-6,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+124-07-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR22-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR23-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR25-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR256-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR30-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR31-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR32-11,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR32-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR40-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR40-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR42-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR42-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR5-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,MOR8-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-07-2,OR11H7P,OR,Human,OR-odorant pair,,,olfactionbase
+124-07-2,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+124-07-2,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+124-12-9,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-13-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-13-0,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-13-0,MOR23-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-13-0,MOR256-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-13-0,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+124-13-0,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+124-13-0,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+124-13-0,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+124-13-0,OR1N1,OR,Human,OR-odorant pair,,,olfactionbase
+124-13-0,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+124-13-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+124-19-6,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-19-6,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-19-6,MOR30-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-19-6,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-19-6,MOR37-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-19-6,MOR40-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+124-19-6,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+124-19-6,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+124-19-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+124-19-6,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+124-19-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+124-19-6,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+124-25-4,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+125109-85-5,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+13019-22-2,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+13019-22-2,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+13074-65-2,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+138-86-3,MOR276-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+138-86-3,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+140-10-3,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+140-11-4,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+140-11-4,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+140-11-4,MOR223-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+140-11-4,MOR261-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+140-11-4,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+140-11-4,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+140-11-4,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+140-11-4,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+140-11-4,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+140-11-4,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+140-67-0,OR2M4,OR,Human,OR-odorant pair,,,olfactionbase
+140-67-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+141-12-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+141-27-5,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+141-27-5,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+141-27-5,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+141-27-5,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+141-27-5,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+141-27-5,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+142-19-8,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+142-62-1,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+142-62-1,MOR31-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+142-62-1,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+142-62-1,OR51L1,OR,Human,OR-odorant pair,,,olfactionbase
+142-62-1,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+142-92-7,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+143-07-7,MOR31-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+143-07-7,MOR42-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+143-08-8,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+143-08-8,MOR22-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+143-08-8,MOR31-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+143-08-8,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+143-08-8,MOR40-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+143-08-8,MOR40-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+143-08-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+143-08-8,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+143-08-8,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+143-08-8,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+143-08-8,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+14371-10-9,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+14371-10-9,OR5AL1,OR,Human,OR-odorant pair,,,olfactionbase
+1455-21-6,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1455-21-6,MOR260-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1455-21-6,MOR261-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1455-21-6,MOR268-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1455-21-6,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+1455-21-6,OR2C1,OR,Human,OR-odorant pair,,,olfactionbase
+1455-21-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+1490-04-6,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+15174-47-7,OR3A1,OR,Human,OR-odorant pair,,,olfactionbase
+16251-77-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+16251-77-7,OR3A1,OR,Human,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR2-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR222-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR223-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR236-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR261-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR268-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1797-74-6,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+1797-74-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+1797-74-6,OR51L1,OR,Human,OR-odorant pair,,,olfactionbase
+1797-74-6,OR5K1,OR,Human,OR-odorant pair,,,olfactionbase
+18127-01-0,OR3A1,OR,Human,OR-odorant pair,,,olfactionbase
+18127-01-0,OR7D4,OR,Human,OR-odorant pair,,,olfactionbase
+18479-57-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+18479-58-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+1871-67-6,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+1885-38-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+20125-84-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+21662-09-9,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+21834-92-4,MOR42-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR105-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR129-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR136-6,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR184-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR204-6,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR232-5,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR250-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2244-16-8,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+2244-16-8,OR2C1,OR,Human,OR-odorant pair,,,olfactionbase
+2244-16-8,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+2244-16-8,OR5P3,OR,Human,OR-odorant pair,,,olfactionbase
+2244-16-8,OR9G1,OR,Human,OR-odorant pair,,,olfactionbase
+2277-19-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2306-78-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+2432-51-1,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+2432-51-1,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+2463-53-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+2463-63-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+24683-00-9,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+24851-98-7,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+2497-25-8,OR1C1,OR,Human,OR-odorant pair,,,olfactionbase
+25152-84-5,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+25152-84-5,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+2550-26-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+2550-40-5,OR2M7,OR,Human,OR-odorant pair,,,olfactionbase
+25634-93-9,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+2705-87-5,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+2721-22-4,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+2785-89-9,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+2785-89-9,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+28664-35-9,OR10A6,OR,Human,OR-odorant pair,,,olfactionbase
+288-47-1,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+288-47-1,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+290-37-9,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+29414-47-9,MOR180-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+29414-47-9,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+300-57-2,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+300-57-2,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+30390-50-2,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+30390-50-2,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+31906-04-4,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+31906-04-4,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+31906-04-4,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+31906-04-4,MOR267-13,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+31906-04-4,OR10J5,OR,Human,OR-odorant pair,,,olfactionbase
+31906-04-4,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+31906-04-4,OR2AT4,OR,Human,OR-odorant pair,,,olfactionbase
+31983-27-4,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+3301-94-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+334-48-5,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR25-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR260-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR30-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR32-11,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR32-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR33-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR37-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR40-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR40-4,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR42-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR42-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,MOR5-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+334-48-5,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+334-48-5,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+33467-73-1,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+33673-62-0,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+3391-86-4,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+35854-86-5,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+37172-53-5,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+37677-14-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+3848-24-6,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+3848-24-6,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+3848-24-6,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+3848-24-6,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+3848-24-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+3913-71-1,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+39255-32-8,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+39255-32-8,OR5AC2,OR,Human,OR-odorant pair,,,olfactionbase
+40716-66-3,OR2B3,OR,Human,OR-odorant pair,,,olfactionbase
+40716-66-3,OR2M4,OR,Human,OR-odorant pair,,,olfactionbase
+41496-43-9,OR3A1,OR,Human,OR-odorant pair,,,olfactionbase
+4180-23-8,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+4180-23-8,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+43052-87-5,OR1L3,OR,Human,OR-odorant pair,,,olfactionbase
+43052-87-5,OR2G2,OR,Human,OR-odorant pair,,,olfactionbase
+43052-87-5,OR2T10,OR,Human,OR-odorant pair,,,olfactionbase
+43052-87-5,OR2T34,OR,Human,OR-odorant pair,,,olfactionbase
+43052-87-5,OR5AC2,OR,Human,OR-odorant pair,,,olfactionbase
+4437-20-1,OR9G1,OR,Human,OR-odorant pair,,,olfactionbase
+4437-51-8,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4437-51-8,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4437-51-8,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4437-51-8,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4437-51-8,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+464-48-2,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-48-2,MOR105-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-48-2,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-48-2,MOR107-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-48-2,MOR128-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-48-2,MOR136-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-48-2,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-48-2,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-48-2,MOR277-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR105-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR107-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR128-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR136-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR185-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR251-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+464-49-3,MOR277-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4695-62-9,MOR136-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4695-62-9,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4695-62-9,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4695-62-9,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4695-62-9,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4695-62-9,MOR273-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+470-67-7,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4748-78-1,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+4819-67-4,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+4864-61-3,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+503-74-2,MOR31-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+503-74-2,OR11H7P,OR,Human,OR-odorant pair,,,olfactionbase
+503-74-2,OR1S2,OR,Human,OR-odorant pair,,,olfactionbase
+503-74-2,OR2B11,OR,Human,OR-odorant pair,,,olfactionbase
+503-74-2,OR2C1,OR,Human,OR-odorant pair,,,olfactionbase
+503-74-2,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+503-74-2,OR2M2,OR,Human,OR-odorant pair,,,olfactionbase
+503-74-2,OR4A4P,OR,Human,OR-odorant pair,,,olfactionbase
+503-74-2,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+505-57-7,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+513-86-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+51566-62-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+51566-62-2,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+53398-78-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+53448-07-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+540-07-8,MOR256-17,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+540-18-1,OR2AG1,OR,Human,OR-odorant pair,,,olfactionbase
+543-39-5,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+5435-64-3,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+55066-48-3,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+55418-52-5,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+557-48-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+589-98-0,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+589-98-0,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+591-78-6,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+591-78-6,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+591-78-6,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+591-78-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+5910-87-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+5910-87-2,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+592-84-7,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+5988-91-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+5988-91-0,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+5989-27-5,MOR276-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+60-29-7,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+628-63-7,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+628-63-7,MOR256-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+628-63-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+628-63-7,OR6F1,OR,Human,OR-odorant pair,,,olfactionbase
+628-99-9,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+628-99-9,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+629-33-4,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6380-24-1,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+64275-73-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR105-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR136-6,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR184-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR204-6,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR232-5,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+6485-40-1,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+6485-40-1,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+6485-40-1,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+6485-40-1,OR5K1,OR,Human,OR-odorant pair,,,olfactionbase
+6485-40-1,OR5P3,OR,Human,OR-odorant pair,,,olfactionbase
+65405-70-1,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+65416-14-0,OR2G2,OR,Human,OR-odorant pair,,,olfactionbase
+65416-14-0,OR2T10,OR,Human,OR-odorant pair,,,olfactionbase
+65416-14-0,OR5AC2,OR,Human,OR-odorant pair,,,olfactionbase
+66-25-1,MOR1-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+66-25-1,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+66-25-1,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+66-25-1,MOR4-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+66-25-1,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+66-25-1,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+6728-31-0,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+67634-15-5,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+67634-15-5,OR2T34,OR,Human,OR-odorant pair,,,olfactionbase
+67634-15-5,OR5B17,OR,Human,OR-odorant pair,,,olfactionbase
+68039-47-4,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+693-54-9,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+693-54-9,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+69300-15-8,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+695-06-7,MOR185-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+695-06-7,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+695-06-7,MOR258-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+695-06-7,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+695-06-7,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+705-86-2,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+706-14-9,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+706-14-9,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+71-41-0,MOR106-13P,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+71-41-0,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+710-04-3,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+713-95-1,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+7370-92-5,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+74-93-1,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7492-66-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7492-67-3,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+7492-70-8,OR51E1,OR,Human,OR-odorant pair,,,olfactionbase
+75-07-0,MOR261-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+75-07-0,MOR268-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7540-51-4,MOR136-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7540-51-4,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7540-51-4,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+7540-51-4,OR2M7,OR,Human,OR-odorant pair,,,olfactionbase
+7540-51-4,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+7549-37-3,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7549-37-3,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+76-22-2,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+7756-96-9,OR10A6,OR,Human,OR-odorant pair,,,olfactionbase
+7756-96-9,OR8B3,OR,Human,OR-odorant pair,,,olfactionbase
+7774-82-5,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7786-58-5,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7787-20-4,MOR107-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7787-20-4,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+7787-20-4,MOR273-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+78-69-3,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+78-70-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+78-70-6,OR2B11,OR,Human,OR-odorant pair,,,olfactionbase
+78-70-6,OR2J3,OR,Human,OR-odorant pair,,,olfactionbase
+78-84-2,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+78-93-3,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+79-09-4,OR1E1,OR,Human,OR-odorant pair,,,olfactionbase
+79-09-4,OR51E2,OR,Human,OR-odorant pair,,,olfactionbase
+79-31-2,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+79-77-6,OR2B3,OR,Human,OR-odorant pair,,,olfactionbase
+79-77-6,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+80-26-2,OR2T10,OR,Human,OR-odorant pair,,,olfactionbase
+80-54-6,MOR175-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+80-54-6,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+80-54-6,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+80-54-6,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+80-54-6,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+80-54-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+80-54-6,OR3A1,OR,Human,OR-odorant pair,,,olfactionbase
+8007-80-5,OR10G7,OR,Human,OR-odorant pair,,,olfactionbase
+8007-80-5,OR51E1,OR,Human,OR-odorant pair,,,olfactionbase
+8022-96-6,OR10A6,OR,Human,OR-odorant pair,,,olfactionbase
+8022-96-6,OR10H2,OR,Human,OR-odorant pair,,,olfactionbase
+8022-96-6,OR2A25,OR,Human,OR-odorant pair,,,olfactionbase
+8022-96-6,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+8022-96-6,OR2J3,OR,Human,OR-odorant pair,,,olfactionbase
+8022-96-6,OR4N4,OR,Human,OR-odorant pair,,,olfactionbase
+80466-34-8,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+821-55-6,MOR103-15,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+821-55-6,MOR203-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+821-55-6,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+821-55-6,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+821-55-6,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+83926-73-2,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+89-43-0,OR1A1,OR,Human,OR-odorant pair,,,olfactionbase
+89-43-0,OR1A2,OR,Human,OR-odorant pair,,,olfactionbase
+89-83-8,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+90-05-1,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+90-05-1,OR2T1,OR,Human,OR-odorant pair,,,olfactionbase
+91-22-5,OR10G3,OR,Human,OR-odorant pair,,,olfactionbase
+91-22-5,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+91-22-5,OR2C1,OR,Human,OR-odorant pair,,,olfactionbase
+91-64-5,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR129-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR161-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR162-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR170-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR185-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR204-6,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR207-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR250-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR258-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR258-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR259-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+91-64-5,OR2J2,OR,Human,OR-odorant pair,,,olfactionbase
+91-64-5,OR2J3,OR,Human,OR-odorant pair,,,olfactionbase
+91-64-5,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+91-64-5,OR5P3,OR,Human,OR-odorant pair,,,olfactionbase
+925-78-0,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+925-78-0,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+928-96-1,OR10J5,OR,Human,OR-odorant pair,,,olfactionbase
+928-96-1,OR2F1,OR,Human,OR-odorant pair,,,olfactionbase
+928-96-1,OR2J3,OR,Human,OR-odorant pair,,,olfactionbase
+928-96-1,OR8B3,OR,Human,OR-odorant pair,,,olfactionbase
+928-96-1,OR8K3,OR,Human,OR-odorant pair,,,olfactionbase
+93-08-3,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+93-15-2,MOR204-34,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-15-2,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-15-2,OR10A6,OR,Human,OR-odorant pair,,,olfactionbase
+93-15-2,OR10G7,OR,Human,OR-odorant pair,,,olfactionbase
+93-15-2,OR10H5,OR,Human,OR-odorant pair,,,olfactionbase
+93-15-2,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+93-15-2,OR51L1,OR,Human,OR-odorant pair,,,olfactionbase
+93-16-3,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-16-3,MOR204-34,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-16-3,MOR224-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-16-3,MOR267-13,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-28-7,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-28-7,MOR224-5,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-28-7,MOR224-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-28-7,MOR244-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-28-7,OR10AG1,OR,Human,OR-odorant pair,,,olfactionbase
+93-28-7,OR10G7,OR,Human,OR-odorant pair,,,olfactionbase
+93-28-7,OR1D5,OR,Human,OR-odorant pair,,,olfactionbase
+93-28-7,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+93-28-7,OR2B3,OR,Human,OR-odorant pair,,,olfactionbase
+93-28-7,OR5AC2,OR,Human,OR-odorant pair,,,olfactionbase
+93-28-7,OR5B17,OR,Human,OR-odorant pair,,,olfactionbase
+93-28-7,OR7C1,OR,Human,OR-odorant pair,,,olfactionbase
+93-28-7,OR8D1,OR,Human,OR-odorant pair,,,olfactionbase
+93-29-8,MOR204-34,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-29-8,MOR224-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-51-6,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+93-51-6,OR13C3,OR,Human,OR-odorant pair,,,olfactionbase
+93-51-6,OR51D1,OR,Human,OR-odorant pair,,,olfactionbase
+93-60-7,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+93-92-5,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+94-30-4,OR1D2,OR,Human,OR-odorant pair,,,olfactionbase
+94-59-7,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+94-59-7,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+95-16-9,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+95-16-9,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+97-53-0,MOR139-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-53-0,MOR174-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-53-0,MOR224-5,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-53-0,MOR224-7P,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-53-0,MOR224-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-53-0,OR10G3,OR,Human,OR-odorant pair,,,olfactionbase
+97-53-0,OR14A16,OR,Human,OR-odorant pair,,,olfactionbase
+97-53-0,OR2A25,OR,Human,OR-odorant pair,,,olfactionbase
+97-53-0,OR2T1,OR,Human,OR-odorant pair,,,olfactionbase
+97-53-0,OR51E2,OR,Human,OR-odorant pair,,,olfactionbase
+97-53-0,OR52B6,OR,Human,OR-odorant pair,,,olfactionbase
+97-54-1,MOR224-5,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-54-1,MOR224-7P,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-54-1,MOR224-9,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-54-1,OR10G4,OR,Human,OR-odorant pair,,,olfactionbase
+97-54-1,OR11H6,OR,Human,OR-odorant pair,,,olfactionbase
+97-54-1,OR2B11,OR,Human,OR-odorant pair,,,olfactionbase
+97-54-1,OR7D4,OR,Human,OR-odorant pair,,,olfactionbase
+97-62-1,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-62-1,MOR273-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+97-62-1,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+98-86-2,MOR105-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR106-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR129-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR139-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR161-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR162-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR170-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR171-2,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR171-3,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR185-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR189-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR207-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR250-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR258-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR271-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR272-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,MOR41-1,MOR,Mus musculus,OR-odorant pair,,,olfactionbase
+98-86-2,OR1E3,OR,Human,OR-odorant pair,,,olfactionbase
+98-86-2,OR1G1,OR,Human,OR-odorant pair,,,olfactionbase
+98-86-2,OR2W1,OR,Human,OR-odorant pair,,,olfactionbase
+98-86-2,OR52D1,OR,Human,OR-odorant pair,,,olfactionbase
+98-86-2,OR5P3,OR,Human,OR-odorant pair,,,olfactionbase

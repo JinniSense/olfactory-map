@@ -47,6 +47,7 @@ ODOR = "odor_descriptors.csv"
 CONCEPTS = "concepts.csv"
 RECEPTORS = "receptor_evidence.csv"
 SOURCES = "sources.csv"
+RECORDS = "source_records.csv"
 
 _MOLECULE_COLUMNS = (
     "cas",
@@ -78,6 +79,7 @@ _RECEPTOR_COLUMNS = (
     "source",
 )
 _SOURCE_COLUMNS = ("slug", "name", "url", "license_note")
+_RECORD_COLUMNS = ("cas", "source", "external_id", "raw_name", "raw_cas", "match_method")
 
 
 @dataclass(slots=True)
@@ -125,6 +127,9 @@ def build_dataset(
         _write_csv(out_dir / CONCEPTS, _CONCEPT_COLUMNS, _concept_rows(session)),
         _write_csv(out_dir / RECEPTORS, _RECEPTOR_COLUMNS, _receptor_rows(molecules)),
         _write_csv(out_dir / SOURCES, _SOURCE_COLUMNS, _source_rows(session)),
+        # Without these the site cannot show which upstream rows a molecule came
+        # from -- and a rebuild from the package would quietly lose the alignment.
+        _write_csv(out_dir / RECORDS, _RECORD_COLUMNS, _record_rows(session)),
     ]
 
     manifest = DatasetManifest(version=resolved, generated_at=stamp.isoformat(), path=out_dir)
@@ -265,6 +270,31 @@ def _source_rows(session: Session) -> Iterable[Sequence[Any]]:
         yield (source.slug, source.name, source.url or "", source.license_note or "")
 
 
+def _record_rows(session: Session) -> Iterable[Sequence[Any]]:
+    """Which upstream row each molecule was aligned from.
+
+    The payload those rows carried stays out (it is the upstream's text, not ours),
+    but the keys are ours to publish: they say where every fact came from.
+    """
+    records = session.scalars(
+        select(SourceRecord)
+        .options(
+            selectinload(SourceRecord.source).selectinload(Source.records),
+            selectinload(SourceRecord.molecule),
+        )
+        .order_by(SourceRecord.source_id, SourceRecord.external_id)
+    ).all()
+    for record in records:
+        yield (
+            record.molecule.cas if record.molecule else "",
+            record.source.slug if record.source else "",
+            record.external_id,
+            record.raw_name or "",
+            record.raw_cas or "",
+            record.match_method,
+        )
+
+
 # --------------------------------------------------------------------------- #
 # files
 # --------------------------------------------------------------------------- #
@@ -376,6 +406,7 @@ def _readme(manifest: DatasetManifest, *, author: str) -> str:
             (CONCEPTS, "概念词表：同一概念下的中英词条，`;` 分隔"),
             (RECEPTORS, "受体证据一行一条：受体、家族、物种、实验、EC50、效力"),
             (SOURCES, "上游来源清单，含各自的使用条款说明"),
+            (RECORDS, "每个分子是从上游哪一行对过来的（原始行的内容不随包发布）"),
         )
     )
     return f"""# 嗅图 · Olfactory Map 数据集 v{manifest.version}

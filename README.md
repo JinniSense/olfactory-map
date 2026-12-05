@@ -151,11 +151,26 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 # -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 82 KB）
 ```
 
-一个包里有六张 CSV（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
-`receptor_evidence` / `sources`）、`README.md`（字段说明、来源与许可、已知局限）、
-`CITATION.cff`，以及 `MANIFEST.json`——后者记版本、构建提交号、每个文件的行数与
-SHA-256，下载的人可以核对有没有被改动。同目录下还会打一个 `.zip`（条目时间戳固定，
+一个包里有**七张 CSV**（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
+`receptor_evidence` / `sources` / `source_records`）、`README.md`（字段说明、来源与许可、
+已知局限）、`CITATION.cff`，以及 `MANIFEST.json`——后者记版本、构建提交号、每个文件的行数
+与 SHA-256，下载的人可以核对有没有被改动。同目录下还会打一个 `.zip`（条目时间戳固定，
 同一份数据重建两次字节一致），发 Release 时上传它就够了。
+
+`source_records.csv` 是给「重建」用的：它记着每个分子是从上游哪一行对过来的（源、外部
+ID、原始名、对齐方式），站点上「上游来源」那张表和目录页的来源标签都靠它。**原始行的内容
+（`payload`）仍然不随包发布。**
+
+这套表能**反向重建整个索引**，不需要联网也不需要抓取：
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map dataset-import data\dataset
+# imported sources=2 molecules=860 cas_aliases=15 names=1097 concepts=75
+#          descriptors=601 descriptor_links=1240 receptors=154 activities=862 records=733
+```
+
+`data/dataset/` 里就存着一份（365 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
+的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
 
 几条刻意的规矩：
 
@@ -235,23 +250,31 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、别名、概念、气味词、来源、受体证据数，外加详情页的相对地址，任何静态前端都能直接 fetch。
 
-发布（仓库 Settings → Pages → Source 选 **Deploy from a branch**，分支 `gh-pages`、目录 `/`）：
+发布是**自动的**：`.github/workflows/pages.yml` 在每次 push `main` 时跑一遍
+
+1. `pip install -e .`（装着 RDKit）
+2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
+3. `build-static --site-url <Pages 地址>` —— 渲染 1018 个页面 + 845 个构象 + 846 张预览图
+4. 交给 `actions/deploy-pages` 发布
+
+所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
+
+> 仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**
+>（不再是 Deploy from a branch）
+
+手动构建（本地预览、或想发一版而暂时不想改 `main`）仍然可以：
 
 ```powershell
-.\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map" --branch gh-pages
-# staged for gh-pages as commit 1a2b3c4
-# publish with: git push origin 1a2b3c4:refs/heads/gh-pages
+.\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
+# wrote site: pages=1018 conformers=845 previews=846 size=32.9 MB
 ```
 
-`--branch` 把 `site/` 的内容做成**一个提交**（`site/` 里的文件就是分支根目录，不会多一层 `site/`），并把提交对象交给你，推送命令直接照抄最后一行的输出；内容没变时不会产生空提交。
+再用任意静态服务器看：`python -m http.server 8010 --directory site`。
 
-> **为什么不用一个真实的 `gh-pages` 分支**：它只装网站文件，没有 `.gitignore`、没有 `src/`。在 GitHub Desktop 里点一下切过去，它会把这当成「项目文件全被删了、缓存全变成新文件」，一不小心就提交出一个含 `data/cache/` 和数据库的分支（真踩过两次）。所以提交只挂在 `refs/published/gh-pages` 上——足够维持父提交链，又不会出现在分支列表里让你点。
-
-不想用这个参数也行：`git subtree push --prefix site origin gh-pages`，或 `npx gh-pages -d site -b gh-pages`（需要 Node）。
-
-`--site-url` 只影响「纠错」issue 正文里写哪个地址，省掉就写构建时的本地地址。
-
-> 静态站是快照：数据改了要重新 `build-static` 再发布。`site/` 在 `.gitignore` 里，不占仓库体积。
+> `--branch gh-pages` 那条老路还在（把构建结果做成一个提交推到 `gh-pages` 分支），但
+> **不再需要**：Actions 接管之后那个分支可以删掉。留着它的唯一理由是你想同时保留一份
+> 「构建产物分支」。注意别再在 GitHub Desktop 里 checkout 那个分支——它只装网站文件，切过去
+> 会把项目文件当成「被删除」。
 
 ## 命令行
 
@@ -261,7 +284,8 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 | `db upgrade` / `db current` / `db head` | 应用迁移 / 查看当前版本 / 查看最新版本 |
 | `export [--out PATH]` | 把整个索引导成一个 JSON（含未对齐记录） |
 | `import <file>` | 把 JSON 导入当前数据库（可重复执行，已存在的跳过） |
-| `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（六张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
+| `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（七张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
+| `dataset-import <DIR>` | 从数据包重建数据库（不联网），站点部署与本地复现都走这条 |
 | `build-static [--out DIR] [--site-url URL] [--branch NAME]` | 把整站预渲染成静态文件（GitHub Pages 用），链接转相对路径、搜索转浏览器端；`--branch` 顺手把结果做成一个待推送的提交并打印推送命令 |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |

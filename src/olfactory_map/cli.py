@@ -27,6 +27,7 @@ from .ingest.pubchem import PubChemClient, enrich_molecules
 from .ingest.resolutions import seed_resolutions
 from .services.audit import AuditReport, NameConflict, audit
 from .services.dataset import DATASET_NAME, build_dataset
+from .services.dataset_import import import_dataset
 from .services.merge import (
     MergeResult,
     merge_all_duplicates,
@@ -239,6 +240,12 @@ def _build_parser() -> argparse.ArgumentParser:
     dataset_cmd.add_argument(
         "--author", default="The olfactory-map authors", help="name that goes in CITATION.cff"
     )
+
+    dataset_import = sub.add_parser(
+        "dataset-import",
+        help="rebuild the database from a data package (the CSVs written by 'dataset')",
+    )
+    dataset_import.add_argument("folder", type=Path, help="package directory to read")
 
     static_cmd = sub.add_parser(
         "build-static", help="render the whole site to files for GitHub Pages"
@@ -545,6 +552,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 author=args.author,
             )
             print(f"wrote {manifest.describe()}")
+        elif args.command == "dataset-import":
+            loaded = import_dataset(session, args.folder)
+            print(f"imported {loaded.describe()}")
         elif args.command == "audit":
             print(_format_audit(audit(session, limit=args.limit)))
         elif args.command == "vocab-suggest":
