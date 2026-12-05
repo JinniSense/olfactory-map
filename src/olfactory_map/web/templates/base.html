@@ -26,7 +26,7 @@
     <a href="{{ url_for('receptors_page') }}">受体</a>
     <a href="{{ url_for('vocabulary_page') }}">词表</a>
     <a href="{{ url_for('status_page') }}">状态</a>
-    <a href="/docs" target="_blank" rel="noreferrer">API</a>
+    {% if not static_site %}<a href="/docs" target="_blank" rel="noreferrer">API</a>{% endif %}
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色">浅色</button>
   </nav>
 </header>
@@ -35,6 +35,7 @@
 </main>
 <footer class="foot">
   跨库气味索引与规范化层 · 数据按 CAS 对齐，不镜像上游库
+  {% if static_site %}· <a href="/data/molecules.json">数据 JSON</a>{% endif %}
   · <a href="{{ request.app.state.settings.issue_url }}" target="_blank" rel="noreferrer">发现问题，提个 issue</a>
 </footer>
 <script>

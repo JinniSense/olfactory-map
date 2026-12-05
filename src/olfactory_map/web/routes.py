@@ -77,7 +77,10 @@ def _report_url(request: Request, molecule: Molecule, zh_name: str | None) -> st
     were looking at) goes in the body, so a report cannot end up as "这个不对" with
     no way to tell which of 860 molecules it meant.
     """
-    base: str = request.app.state.settings.issue_url
+    settings = request.app.state.settings
+    base: str = settings.issue_url
+    host = (settings.site_url or "").rstrip("/")
+    page_url = f"{host}{request.url.path}" if host else str(request.url)
     body = "\n".join(
         [
             "**哪里不对**：（例如：中文名写错 / CAS 对不上 / 气味词有误 / 结构图画错）",
@@ -89,7 +92,7 @@ def _report_url(request: Request, molecule: Molecule, zh_name: str | None) -> st
             f"- 英文名：{molecule.preferred_name}",
             f"- 中文名：{zh_name or '（无）'}",
             f"- 分子式：{molecule.formula or '（无）'}",
-            f"- 页面：{request.url}",
+            f"- 页面：{page_url}",
         ]
     )
     label = zh_name or molecule.preferred_name
@@ -110,6 +113,20 @@ def _lead_name(molecule: Molecule, zh_name: str | None) -> str:
     return zh_name or preferred or molecule.cas
 
 
+def _card_keys(molecule: Molecule) -> str:
+    """What a free-text search looks at, lowercased into one string.
+
+    The static build filters cards in the browser, so the text the server would have
+    matched has to travel with the card: names in both languages, formula, InChIKey
+    and the descriptor terms.
+    """
+    parts = [molecule.preferred_name or "", molecule.cas, molecule.formula or ""]
+    parts.append(molecule.inchi_key or "")
+    parts.extend(name.text for name in molecule.names if name.lang == "zh")
+    parts.extend(link.descriptor.text for link in molecule.descriptor_links)
+    return " ".join(part for part in parts if part).lower()
+
+
 def _card(molecule: Molecule) -> dict[str, Any]:
     zh = [
         link.descriptor.text for link in molecule.descriptor_links if link.descriptor.lang == "zh"
@@ -128,6 +145,25 @@ def _card(molecule: Molecule) -> dict[str, Any]:
         "preferred_name": molecule.preferred_name,
         "display_name": _lead_name(molecule, zh_name),
         "zh_name": zh_name,
+        # Not "keys": a card is a dict, and ``molecule.keys`` is the dict method.
+        "search_keys": _card_keys(molecule),
+        # The concept filters run in the browser on the static site, so each card
+        # carries the slugs (and the categories they belong to) it answers to.
+        "concept_slugs": sorted(
+            {
+                link.descriptor.concept.slug
+                for link in molecule.descriptor_links
+                if link.descriptor.concept
+            }
+        ),
+        "categories": sorted(
+            {
+                concept.category
+                for link in molecule.descriptor_links
+                if (concept := link.descriptor.concept) and concept.category
+            }
+        ),
+        "langs": sorted({link.descriptor.lang for link in molecule.descriptor_links}),
         "formula": molecule.formula,
         "descriptors_zh": list(dict.fromkeys(zh))[:6],
         "descriptors_en": list(dict.fromkeys(en))[:6],
@@ -194,10 +230,14 @@ def search_page(
     lang: str | None = None,
     source: str | None = None,
     offset: int = 0,
+    limit: int = PAGE_SIZE,
 ) -> HTMLResponse:
     # "Same family" turns the selected concept into its category, so 花香 reaches
     # 紫罗兰 as well; without it the search stays on the one concept.
     family = bool(whole_family) and bool(concept)
+    # The static build asks for every match at once and filters in the browser; a
+    # page size above the catalogue is how it gets there.
+    page_size = max(limit, 1)
     flt = MoleculeFilter(
         q=q or None,
         concept=None if family else (concept or None),
@@ -205,11 +245,14 @@ def search_page(
         descriptor=descriptor or None,
         lang=lang or None,
         source=source or None,
-        limit=PAGE_SIZE,
+        limit=page_size,
         offset=max(offset, 0),
     )
     molecules, total = search_molecules(session, flt)
 
+    concepts = session.scalars(
+        select(DescriptorConcept).order_by(DescriptorConcept.category, DescriptorConcept.slug)
+    ).all()
     return templates.TemplateResponse(
         request,
         "index.html",
@@ -225,21 +268,20 @@ def search_page(
                 "source": source,
                 "offset": flt.offset,
             },
-            "concepts": session.scalars(
-                select(DescriptorConcept).order_by(
-                    DescriptorConcept.category, DescriptorConcept.slug
-                )
-            ).all(),
+            "concepts": concepts,
+            "concept_map": {item.slug: item.category or "" for item in concepts},
             "sources": [
                 {"slug": row.slug, "name": row.name}
                 for row in session.scalars(select(Source).order_by(Source.slug))
             ],
             "concept_label": _concept_label(session, concept) if concept else None,
             "family_label": resolve_category(session, concept) if family and concept else None,
-            "prev_url": _page_url(request, max(flt.offset - PAGE_SIZE, 0)) if flt.offset else None,
+            "prev_url": (
+                _page_url(request, max(flt.offset - page_size, 0)) if flt.offset else None
+            ),
             "next_url": (
-                _page_url(request, flt.offset + PAGE_SIZE)
-                if flt.offset + PAGE_SIZE < total
+                _page_url(request, flt.offset + page_size)
+                if flt.offset + page_size < total
                 else None
             ),
         },

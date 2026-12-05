@@ -32,16 +32,26 @@
 </form>
 
 <p class="meta">
+  {% if static_site %}
+  命中 <strong id="hit-count">{{ total }}</strong> 个分子 <span id="hit-scope"></span>
+  {% else %}
   命中 <strong>{{ total }}</strong> 个分子
   {% if family_label %}· 分类 <strong>{{ family_label }}</strong>（含同类）{% elif concept_label %}· 概念 <strong>{{ concept_label }}</strong>{% endif %}
   {% if query.descriptor %}· 描述词 <strong>{{ query.descriptor }}</strong>{% endif %}
   {% if query.q %}· 关键词 <strong>{{ query.q }}</strong>{% endif %}
+  {% endif %}
 </p>
 
 {% if items %}
-<ul class="cards">
+<ul class="cards"{% if static_site %} data-cards{% endif %}>
   {% for molecule in items %}
-  <li class="card">
+  <li class="card"
+      data-cas="{{ molecule.cas }}"
+      data-keys="{{ molecule.search_keys }}"
+      data-concepts="{{ molecule.concept_slugs|join(' ') }}"
+      data-categories="{{ molecule.categories|join(' ') }}"
+      data-sources="{{ molecule.source_slugs|join(' ') }}"
+      data-langs="{{ molecule.langs|join(' ') }}">
     <div class="card-head">
       <a class="name" href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.display_name }}</a>
       {% if molecule.zh_name and molecule.zh_name != molecule.display_name %}<span class="zh-name">{{ molecule.zh_name }}</span>{% endif %}
@@ -62,11 +72,20 @@
   {% endfor %}
 </ul>
 
+{% if static_site %}
+<nav class="pager" data-pager hidden>
+  <span data-prev></span>
+  <span class="meta small" data-range></span>
+  <span data-next></span>
+</nav>
+<p class="empty" data-empty hidden>没有匹配的分子。试试换个描述词，或到 <a href="{{ url_for('vocabulary_page') }}">词表</a> 看看有哪些概念。</p>
+{% else %}
 <nav class="pager">
   <span>{% if prev_url %}<a href="{{ prev_url }}">← 上一页</a>{% endif %}</span>
   <span class="meta small">第 {{ query.offset + 1 }}–{{ [query.offset + items|length, total]|min }} 条，共 {{ total }} 条</span>
   <span>{% if next_url %}<a href="{{ next_url }}">下一页 →</a>{% endif %}</span>
 </nav>
+{% endif %}
 {% elif query.q or query.concept or query.descriptor %}
 <p class="empty">没有匹配的分子。试试换个描述词，或到 <a href="{{ url_for('vocabulary_page') }}">词表</a> 看看有哪些概念。</p>
 {% else %}
@@ -77,5 +96,11 @@
   <a href="{{ url_for('search_page') }}?concept=floral">floral（花香）</a>、
   <a href="{{ url_for('search_page') }}?concept=meaty">meaty（肉香）</a>。
 </p>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if static_site %}
+<script type="application/json" id="concept-map">{{ concept_map|tojson }}</script>
+<script src="{{ url_for('static', path='search.js') }}" defer></script>
 {% endif %}
 {% endblock %}

@@ -1,0 +1,116 @@
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+from urllib.parse import unquote
+
+import pytest
+from fastapi.testclient import TestClient
+
+from olfactory_map.api.app import create_app
+from olfactory_map.config import Settings
+from olfactory_map.web import routes
+from olfactory_map.web.static_site import build_static_site
+
+
+@pytest.fixture()
+def built(seeded_client: TestClient, tmp_path: Path) -> tuple[Path, Path]:
+    """A static build of the sample index, plus the folder it went into."""
+    from olfactory_map.db import session_scope
+    from olfactory_map.services.search import find_molecule_by_cas
+
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        # The sample index carries no structures (enrich would fetch them from
+        # PubChem), but the 3D path is exactly what the build has to rewrite.
+        vanillin = find_molecule_by_cas(session, "121-33-5")
+        assert vanillin is not None
+        vanillin.smiles = "COC1=CC=C(C=O)C=C1O"
+
+    app = create_app(
+        settings=Settings(
+            database_url="sqlite+pysqlite:///:memory:",
+            site_url="https://example.org/site",
+        ),
+        engine=seeded_client.app.state.engine,  # type: ignore[attr-defined]
+    )
+    with session_scope(app.state.session_factory) as session:
+        build_static_site(app, session, tmp_path / "site")
+    return tmp_path / "site", tmp_path
+
+
+def test_the_pages_a_reader_asks_for_are_all_there(built: tuple[Path, Path]) -> None:
+    site, _ = built
+
+    assert (site / "index.html").is_file()
+    assert (site / "molecules" / "121-33-5" / "index.html").is_file()
+    assert (site / "receptors" / "index.html").is_file()
+    assert (site / "receptors" / "OR1G1" / "index.html").is_file()
+    assert (site / "vocabulary" / "index.html").is_file()
+    assert (site / "status" / "index.html").is_file()
+    assert (site / ".nojekyll").is_file()
+    assert (site / "static" / "style.css").is_file()
+    assert (site / "static" / "search.js").is_file()
+
+
+def test_links_are_relative_so_any_subpath_works(built: tuple[Path, Path]) -> None:
+    """GitHub serves a project at /<repo>/; root-absolute links would miss it."""
+    site, _ = built
+
+    home = (site / "index.html").read_text(encoding="utf-8")
+    assert 'href="static/style.css' in home
+    assert 'href="molecules/121-33-5/"' in home
+    assert 'action="./"' in home
+    assert not re.search(r'(href|src|action)="/[^"]*"', home)
+    assert "https://localhost" not in home
+
+    page = (site / "molecules" / "121-33-5" / "index.html").read_text(encoding="utf-8")
+    assert 'href="../../static/style.css' in page
+    assert 'href="../../receptors/"' in page
+
+
+def test_the_search_page_ships_every_card_for_the_browser_to_filter(
+    built: tuple[Path, Path],
+) -> None:
+    """The filter needs data-keys; the dict method of that name must not leak in."""
+    site, _ = built
+
+    home = (site / "index.html").read_text(encoding="utf-8")
+    assert home.count('class="card"') == 3
+    assert "built-in method" not in home
+    assert re.search(r'data-keys="[^"]*vanillin', home)
+    assert '<script src="static/search.js"' in home
+
+
+def test_the_3d_viewer_gets_a_file_instead_of_an_api(built: tuple[Path, Path]) -> None:
+    site, _ = built
+
+    page = (site / "molecules" / "121-33-5" / "index.html").read_text(encoding="utf-8")
+    assert 'data-conformer="../../data/conformers/121-33-5.sdf"' in page
+    assert (site / "data" / "conformers" / "121-33-5.sdf").is_file()
+
+
+def test_the_report_link_names_the_published_page(built: tuple[Path, Path]) -> None:
+    """A report has to say which URL it is about; the build knows the host it will live on."""
+    site, _ = built
+
+    page = (site / "molecules" / "121-33-5" / "index.html").read_text(encoding="utf-8")
+    link = re.search(r'class="report" href="([^"]+)"', page)
+    assert link is not None
+    assert "https://example.org/site/molecules/121-33-5" in unquote(link.group(1))
+
+
+def test_the_static_site_carries_a_fetchable_index(built: tuple[Path, Path]) -> None:
+    site, _ = built
+
+    payload = json.loads((site / "data" / "molecules.json").read_text(encoding="utf-8"))
+    assert payload["format"] == "olfactory-map-index"
+    assert {row["cas"] for row in payload["molecules"]} == {"121-33-5", "138-86-3", "64-17-5"}
+    vanillin = next(row for row in payload["molecules"] if row["cas"] == "121-33-5")
+    assert vanillin["url"] == "molecules/121-33-5/"
+    assert vanillin["smiles"]
+
+
+def test_the_build_does_not_leave_the_templates_in_static_mode(built: tuple[Path, Path]) -> None:
+    """The global is process-wide; the server that shares it must not inherit the flag."""
+    assert "static_site" not in routes.templates.env.globals

@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     # Where the "纠错" link on a molecule page sends the reader. Points at this
     # project's issue form; override it if you run a fork or a private tracker.
     issue_url: str = "https://github.com/JinniSense/olfactory-map/issues/new"
+    # The address this site is published at, when it is not the one being served
+    # (the static build has no idea what host it will live under). Used in the
+    # issue text so a report names a URL the maintainer can open.
+    site_url: str = ""
 
 
 @lru_cache(maxsize=1)

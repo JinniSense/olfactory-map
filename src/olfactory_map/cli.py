@@ -240,6 +240,19 @@ def _build_parser() -> argparse.ArgumentParser:
         "--author", default="The olfactory-map authors", help="name that goes in CITATION.cff"
     )
 
+    static_cmd = sub.add_parser(
+        "build-static", help="render the whole site to files for GitHub Pages"
+    )
+    static_cmd.add_argument(
+        "--out", type=Path, default=Path("site"), help="directory to write the site into"
+    )
+    static_cmd.add_argument(
+        "--site-url",
+        default="",
+        help="public address the site will live at, used in the 纠错 issue text "
+        "(e.g. https://jinnisense.github.io/olfactory-map)",
+    )
+
     merge = sub.add_parser("merge", help="fold molecules that share an InChIKey into one record")
     merge.add_argument("--dry-run", action="store_true", help="show what would be merged")
     merge.add_argument(
@@ -436,6 +449,18 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     ensure_schema(engine)
     session_factory = create_session_factory(engine)
+
+    if args.command == "build-static":
+        from .api.app import create_app
+        from .web.static_site import build_static_site
+
+        if args.site_url:
+            settings = settings.model_copy(update={"site_url": args.site_url})
+        app = create_app(settings=settings, engine=engine)
+        with session_scope(app.state.session_factory) as session:
+            site = build_static_site(app, session, args.out)
+        print(f"wrote {site.describe()}")
+        return 0
 
     with session_scope(session_factory) as session:
         if args.command == "init-db":

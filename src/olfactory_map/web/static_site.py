@@ -1,0 +1,254 @@
+"""Render the whole site to files for a host that serves files and nothing else.
+
+GitHub Pages cannot run Python, so the pages are rendered here, once, against the same
+templates the live site uses -- the output is the site minus the server. Two things
+have to be rewritten on the way out:
+
+* links. ``url_for`` produces root-absolute paths, which break under
+  ``https://user.github.io/olfactory-map/``; each page's links are made relative to its
+  own depth instead, so the same build works at any path (and from ``file://``).
+* the 3D viewer. It fetches a conformer from ``/api/v1/...``; here every conformer is
+  written out once under ``data/conformers/`` and the attribute points there.
+
+Search becomes client-side (``static/search.js``): the home page ships with every
+matchable card, and the script hides what the query excludes.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from fastapi import FastAPI
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
+from starlette.requests import Request
+
+from ..models import (
+    Molecule,
+    MoleculeDescriptor,
+    Receptor,
+    SourceRecord,
+)
+from ..services.structures import conformer_mol_block
+from . import routes
+
+# More than the catalogue holds: the page is rendered once, with everything on it.
+_ALL = 100_000
+# The host the fake request scope claims; every absolute URL we render starts with it.
+_HOST = "localhost"
+_ATTRS = re.compile(r'(?P<attr>\b(?:href|src|action|data-conformer)=")(?P<url>/[^"]*)"')
+_API_CONFORMER = re.compile(r"^api/v1/molecules/(?P<cas>[^/]+)/structure\.sdf$")
+
+
+@dataclass(slots=True)
+class StaticSiteStats:
+    out: Path
+    pages: int = 0
+    conformers: int = 0
+    bytes_: int = 0
+
+    def describe(self) -> str:
+        megabytes = self.bytes_ / 1_048_576
+        return (
+            f"{self.out}: pages={self.pages} conformers={self.conformers} size={megabytes:.1f} MB"
+        )
+
+
+def build_static_site(app: FastAPI, session: Session, out_dir: Path) -> StaticSiteStats:
+    """Write ``out_dir`` as a complete static copy of the site."""
+    if out_dir.exists():
+        # A page left over from the previous build is a page that says something wrong.
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True)
+
+    routes.templates.env.globals["static_site"] = True
+    try:
+        stats = _write_site(app, session, out_dir)
+    finally:
+        routes.templates.env.globals.pop("static_site", None)
+
+    stats.bytes_ = sum(path.stat().st_size for path in out_dir.rglob("*") if path.is_file())
+    return stats
+
+
+def _write_site(app: FastAPI, session: Session, out_dir: Path) -> StaticSiteStats:
+    stats = StaticSiteStats(out=out_dir)
+    _write_page(out_dir, "", _html(routes.search_page(_request(app, "/"), session, limit=_ALL)))
+    stats.pages += 1
+
+    for cas in session.scalars(select(Molecule.cas).order_by(Molecule.cas)):
+        page = routes.molecule_page(_request(app, f"/molecules/{cas}"), cas, session)
+        _write_page(out_dir, f"molecules/{cas}", _html(page))
+        stats.pages += 1
+
+    _write_page(
+        out_dir, "receptors", _html(routes.receptors_page(_request(app, "/receptors"), session))
+    )
+    stats.pages += 1
+    for symbol in session.scalars(select(Receptor.symbol).order_by(Receptor.symbol)):
+        page = routes.receptor_page(_request(app, f"/receptors/{symbol}"), symbol, session)
+        _write_page(out_dir, f"receptors/{symbol}", _html(page))
+        stats.pages += 1
+
+    _write_page(
+        out_dir, "vocabulary", _html(routes.vocabulary_page(_request(app, "/vocabulary"), session))
+    )
+    _write_page(out_dir, "status", _html(routes.status_page(_request(app, "/status"), session)))
+    stats.pages += 2
+
+    shutil.copytree(routes.STATIC_DIR, out_dir / "static")
+    (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+
+    stats.conformers = _write_conformers(session, out_dir)
+    _write_text(out_dir / "data" / "molecules.json", _index_json(session))
+    return stats
+
+
+def _html(response: Any) -> str:
+    body = getattr(response, "body", b"")
+    return body.decode("utf-8") if isinstance(body, bytes) else str(body)
+
+
+def _write_page(out_dir: Path, path: str, body: str) -> None:
+    segments = [part for part in path.split("/") if part]
+    target = out_dir.joinpath(*segments, "index.html")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    _write_text(target, _relativize(body, depth=len(segments)))
+
+
+def _write_text(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def _relativize(html: str, *, depth: int) -> str:
+    """Turn absolute links into ones that work from this page's depth."""
+    # ``url_for`` builds full URLs against the request scope we faked, so drop the
+    # host first; everything left that starts with "/" is ours to rewrite.
+    html = html.replace(f"https://{_HOST}/", "/").replace(f"http://{_HOST}/", "/")
+    prefix = "../" * depth
+
+    def replace(match: re.Match[str]) -> str:
+        url = match.group("url")
+        attr = match.group("attr")
+        if url.startswith("//"):
+            return match.group(0)
+        body, _, query = url.partition("?")
+        body = body.lstrip("/")
+        api = _API_CONFORMER.match(body)
+        if api:
+            return f'{attr}{prefix}data/conformers/{api.group("cas")}.sdf"'
+        if not body:
+            return f'{attr}{prefix or "./"}"'
+        last = body.rsplit("/", 1)[-1]
+        if "." not in last:
+            body += "/"
+        return f'{attr}{prefix}{body}{"?" + query if query else ""}"'
+
+    return _ATTRS.sub(replace, html)
+
+
+def _request(app: FastAPI, path: str, query: str = "") -> Request:
+    """A Request that the templates can render against without a server in between."""
+    scope = {
+        "type": "http",
+        "asgi": {"version": "3.0"},
+        "http_version": "1.1",
+        "method": "GET",
+        "scheme": "https",
+        "path": path,
+        "raw_path": path.encode(),
+        "root_path": "",
+        "query_string": query.encode(),
+        "headers": [(b"host", b"localhost")],
+        "client": ("127.0.0.1", 1),
+        "server": ("localhost", 443),
+        "app": app,
+        "router": app.router,
+        "session": {},
+    }
+    return Request(scope)
+
+
+def _write_conformers(session: Session, out_dir: Path) -> int:
+    written = 0
+    for cas, smiles in session.execute(select(Molecule.cas, Molecule.smiles)).all():
+        block = conformer_mol_block(smiles)
+        if block is None:
+            continue
+        _write_text(out_dir / "data" / "conformers" / f"{cas}.sdf", block)
+        written += 1
+    return written
+
+
+def _index_json(session: Session) -> str:
+    """The machine-readable side of the static site: what the API used to answer."""
+    molecules = session.scalars(
+        select(Molecule)
+        .options(
+            selectinload(Molecule.names),
+            selectinload(Molecule.descriptor_links).selectinload(MoleculeDescriptor.descriptor),
+            selectinload(Molecule.source_records).selectinload(SourceRecord.source),
+            selectinload(Molecule.receptor_activities),
+        )
+        .order_by(Molecule.cas)
+    ).all()
+
+    rows = []
+    for molecule in molecules:
+        zh = [name for name in molecule.names if name.lang == "zh"]
+        rows.append(
+            {
+                "cas": molecule.cas,
+                "name": molecule.preferred_name,
+                "zh_name": next((n.text for n in zh if n.is_preferred), None),
+                "zh_aliases": sorted(n.text for n in zh if not n.is_preferred),
+                "iupac_name": molecule.iupac_name,
+                "formula": molecule.formula,
+                "molecular_weight": molecule.molecular_weight,
+                "smiles": molecule.smiles,
+                "inchi_key": molecule.inchi_key,
+                "concepts": sorted(
+                    {
+                        link.descriptor.concept.slug
+                        for link in molecule.descriptor_links
+                        if link.descriptor.concept
+                    }
+                ),
+                "descriptors": {
+                    "zh": sorted(
+                        {
+                            link.descriptor.text
+                            for link in molecule.descriptor_links
+                            if link.descriptor.lang == "zh"
+                        }
+                    ),
+                    "en": sorted(
+                        {
+                            link.descriptor.text
+                            for link in molecule.descriptor_links
+                            if link.descriptor.lang == "en"
+                        }
+                    ),
+                },
+                "sources": sorted(
+                    {record.source.slug for record in molecule.source_records if record.source}
+                ),
+                "receptor_evidence": len(molecule.receptor_activities),
+                "url": f"molecules/{molecule.cas}/",
+            }
+        )
+
+    payload = {
+        "format": "olfactory-map-index",
+        "version": 1,
+        "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
+        "molecules": rows,
+    }
+    return json.dumps(payload, ensure_ascii=False, indent=1) + "\n"

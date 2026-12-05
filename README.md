@@ -214,6 +214,35 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 
 迁移跑在调用方自己的连接上，因此内存 SQLite（测试）也会被正确迁移，不会另开一个空库。`render_as_batch=True` 让 SQLite 也能做改列（重建表）操作。
 
+## 发布成静态站点（GitHub Pages）
+
+GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预渲染成一套 HTML，用同一个模板、同一份数据，只是把服务器去掉：
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
+# wrote site: pages=1018 conformers=845 size=18.8 MB
+```
+
+一次产出：首页 + 860 个分子页 + 154 个受体页 + 受体列表 + 词表 + 状态页（共 1018 个 HTML）、845 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+
+构建时做的三件改写：
+
+- **链接全部变成相对路径**。`url_for` 输出的是根绝对路径（`/molecules/...`），放到 `https://<user>.github.io/olfactory-map/` 下就全断了；每页按自己的深度重写成 `../../molecules/...`，于是同一份构建放在任意子路径、甚至 `file://` 下都能打开。
+- **搜索改在浏览器里做**。首页一次带出全部 860 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
+- **3D 视图不再请求 API**。构象在构建时写成 `data/conformers/<cas>.sdf`，`data-conformer` 指向它。
+
+代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、别名、概念、气味词、来源、受体证据数，外加详情页的相对地址，任何静态前端都能直接 fetch。
+
+发布（仓库 Settings → Pages → Source 选 **Deploy from a branch**，分支 `gh-pages`、目录 `/`）：
+
+```powershell
+npx --yes gh-pages -d site -b gh-pages -m "publish site"
+```
+
+没有 Node 就把 `site/` 的内容推到 `gh-pages` 分支（`git subtree push --prefix site origin gh-pages`，或用一个临时 clone）。`--site-url` 只影响「纠错」issue 正文里写哪个地址，省掉就写构建时的本地地址。
+
+> 静态站是快照：数据改了要重新 `build-static` 再发布。`site/` 在 `.gitignore` 里，不占仓库体积。
+
 ## 命令行
 
 | 命令 | 作用 |
@@ -223,6 +252,7 @@ Schema 由 **Alembic** 管理，迁移脚本随包分发（`src/olfactory_map/mi
 | `export [--out PATH]` | 把整个索引导成一个 JSON（含未对齐记录） |
 | `import <file>` | 把 JSON 导入当前数据库（可重复执行，已存在的跳过） |
 | `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（六张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
+| `build-static [--out DIR] [--site-url URL]` | 把整站预渲染成静态文件（GitHub Pages 用），链接转相对路径、搜索转浏览器端 |
 | `seed` | 重新载入描述词表（词表 JSON 更新后使用） |
 | `ingest <source> <file> [--sensor] [--pairs] [--force] [--no-resolve]` | 导入上游导出文件；`--pairs` 导入受体–气味物质对 |
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
