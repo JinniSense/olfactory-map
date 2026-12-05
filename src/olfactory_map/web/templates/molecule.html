@@ -25,7 +25,9 @@
          data-colors='{{ molecule.structure_colors|tojson }}'
          data-fallback="#structure-3d-fallback"></div>
     <div id="structure-3d-fallback">{{ molecule.structure_3d_svg|safe }}</div>
-    <figcaption>3D：拖动旋转、滚轮缩放（按 SMILES 生成的最低能量构象，不是晶体结构）</figcaption>
+    <figcaption title="3D 坐标由 RDKit 用 ETKDGv3 生成、再用 MMFF94 力场做能量最小化得到，属于计算模型；晶体结构要用 X 射线衍射测单晶，本库没有这类数据。">
+      3D：拖动旋转、滚轮缩放（按 SMILES <strong>计算</strong>出的低能构象，ETKDG 生成 + MMFF94 优化；不是 X 射线测出的晶体结构）
+    </figcaption>
     {% if molecule.structure_elements %}
     <ul class="atom-legend">
       <li class="atom-legend-title">元素</li>
