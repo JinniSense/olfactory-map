@@ -24,6 +24,9 @@ class Settings(BaseSettings):
     database_url: str = "sqlite+pysqlite:///./olfactory_map.db"
     api_prefix: str = "/api/v1"
     seed_vocab_on_startup: bool = True
+    # Where the "纠错" link on a molecule page sends the reader. Points at this
+    # project's issue form; override it if you run a fork or a private tracker.
+    issue_url: str = "https://github.com/JinniSense/olfactory-map/issues/new"
 
 
 @lru_cache(maxsize=1)

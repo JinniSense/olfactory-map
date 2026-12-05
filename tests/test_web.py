@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import html
 import re
+from urllib.parse import unquote
 
 from fastapi.testclient import TestClient
 
@@ -144,6 +146,25 @@ def test_search_cards_show_the_chinese_name(seeded_client: TestClient) -> None:
 
     assert 'class="zh-name"' in body
     assert "香兰素" in body
+
+
+def test_a_reader_can_report_a_wrong_name_in_one_click(seeded_client: TestClient) -> None:
+    """The issue must arrive knowing which row it is about; 860 molecules, one bug."""
+    body = seeded_client.get("/molecules/121-33-5").text
+
+    link = re.search(r'class="report" href="([^"]+)"', body)
+    assert link is not None
+    url = html.unescape(link.group(1))
+    assert url.startswith("https://github.com/JinniSense/olfactory-map/issues/new?")
+    assert "121-33-5" in unquote(url)
+    assert "vanillin" in unquote(url).lower()
+    assert "127.0.0.1" in unquote(url) or "testserver" in unquote(url)
+
+
+def test_every_page_links_to_the_issue_tracker(seeded_client: TestClient) -> None:
+    body = seeded_client.get("/").text
+
+    assert "https://github.com/JinniSense/olfactory-map/issues/new" in body
 
 
 def test_unknown_molecule_is_a_404(seeded_client: TestClient) -> None:

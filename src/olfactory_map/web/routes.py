@@ -70,6 +70,33 @@ def _page_url(request: Request, offset: int) -> str:
     return f"{request.url.path}?{urlencode(params)}"
 
 
+def _report_url(request: Request, molecule: Molecule, zh_name: str | None) -> str:
+    """The prefilled "纠错" issue: the reader only has to say what is wrong.
+
+    Everything needed to find the row again (CAS, both names, formula, the URL they
+    were looking at) goes in the body, so a report cannot end up as "这个不对" with
+    no way to tell which of 860 molecules it meant.
+    """
+    base: str = request.app.state.settings.issue_url
+    body = "\n".join(
+        [
+            "**哪里不对**：（例如：中文名写错 / CAS 对不上 / 气味词有误 / 结构图画错）",
+            "",
+            "**应该是什么**：",
+            "",
+            "---",
+            f"- CAS：{molecule.cas}",
+            f"- 英文名：{molecule.preferred_name}",
+            f"- 中文名：{zh_name or '（无）'}",
+            f"- 分子式：{molecule.formula or '（无）'}",
+            f"- 页面：{request.url}",
+        ]
+    )
+    label = zh_name or molecule.preferred_name
+    query = urlencode({"title": f"[数据纠错] {molecule.cas} {label}", "body": body})
+    return f"{base}?{query}"
+
+
 def _lead_name(molecule: Molecule, zh_name: str | None) -> str:
     """The name a page or card leads with.
 
@@ -242,6 +269,7 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                 "preferred_name": molecule.preferred_name,
                 "display_name": _lead_name(molecule, zh_name),
                 "zh_name": zh_name,
+                "report_url": _report_url(request, molecule, zh_name),
                 # The reviewed aliases and the note explaining them are the answer to
                 # "why is this name here"; without them the page shows a name nobody
                 # can check (酱油酮 on two furanone isomers).

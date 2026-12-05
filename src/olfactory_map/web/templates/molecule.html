@@ -10,6 +10,7 @@
     {% for alias in molecule.cas_aliases %}<code class="cas alias" title="合并的重复登记">{{ alias }}</code>{% endfor %}
     {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
     {% if molecule.molecular_weight %}<span class="formula">{{ '%.2f'|format(molecule.molecular_weight) }} g/mol</span>{% endif %}
+    {% if molecule.report_url %}<a class="report" href="{{ molecule.report_url }}" target="_blank" rel="noreferrer" title="在 GitHub 上提 issue，本页信息会自动带上">纠错</a>{% endif %}
   </div>
   {% if molecule.iupac_name %}<p class="iupac">{{ molecule.iupac_name }}</p>{% endif %}
   {% if molecule.zh_aliases %}

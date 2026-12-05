@@ -91,6 +91,12 @@ python -m venv .venv
 
 界面默认是 VS Code Dark+ 深色主题（`#1e1e1e` 背景、`#252526` 面板），顶栏按钮可切浅色，选择存在 `localStorage` 里、首屏不闪。样式表带 mtime 版本号，避免改样式后浏览器仍用缓存。Web 路由不进入 OpenAPI schema，`/docs` 仍是纯 API 文档。
 
+**纠错入口**：分子详情页右上的「纠错」直接打开本仓库的 New Issue，标题（`[数据纠错] CAS 中文名`）与正文（CAS、英文名、中文名、分子式、当前页面 URL）都已填好——报告的人只需要写清哪里不对，不用自己找 CAS；页脚另有一个不带预填的通用入口。换了 fork 或私有 tracker 时改一个环境变量即可：
+
+```powershell
+$env:OLFACTORY_MAP_ISSUE_URL = "https://github.com/<you>/<repo>/issues/new"
+```
+
 也可以直接用控制台脚本 `olfactory-map <command>`（安装后进入 PATH）。
 
 数据库默认是本目录下的 `olfactory_map.db`，可用环境变量切换：
