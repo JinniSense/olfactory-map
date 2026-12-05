@@ -403,6 +403,26 @@ def test_a_row_with_no_source_name_says_so_instead_of_looking_pending(session, t
     assert "都没有中文名" in row["note"]
 
 
+def test_a_source_name_does_not_lend_its_geometry_to_another_isomer(session, tmp_path) -> None:
+    """31983-27-4 is the (2Z) nitrile; ChemicalBook prints (E) for it."""
+    session.add(
+        Molecule(
+            cas="31983-27-4",
+            preferred_name="31983-27-4",
+            iupac_name="(2Z)-3,7-dimethylocta-2,6-dienenitrile",
+            formula="C10H15N",
+        )
+    )
+    session.flush()
+
+    sheet = tmp_path / "sheet.csv"
+    write_zh_name_sheet(session, sheet)
+    row = next(iter(csv.DictReader(io.StringIO(sheet.read_text("utf-8-sig")))))
+
+    assert row["suggested_zh"] == "3,7-二甲基-2,6-辛二烯腈"
+    assert "(2Z)" in row["note"]
+
+
 def test_a_locant_less_name_does_not_name_the_wrong_ester() -> None:
     """Flavornet's "octyl acetate" row is the 2-isomer (2051-50-5), not the 1-isomer."""
     assert propose_zh_name("octyl acetate", "octan-2-yl acetate", cas="2051-50-5").zh == (

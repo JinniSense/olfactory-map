@@ -426,7 +426,7 @@
 "31501-11-8","(Z)-3-hexenyl hexanoate","[(Z)-hex-3-enyl] hexanoate","C12H22O2","己酸叶醇酯","己酸顺式-3-己烯酯","人工拟定","high","ChemicalBook/化源网",""
 "31823-43-5","3-nonenal","non-3-enal","C9H16O","3-壬烯醛","","人工拟定","high","盖德化工网",""
 "31906-04-4","31906-04-4","4-(4-hydroxy-4-methylpentyl)cyclohex-3-ene-1-carbaldehyde","C13H22O2","新铃兰醛","","源站核对","medium","ChemicalBook","上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核"
-"31983-27-4","31983-27-4","(2Z)-3,7-dimethylocta-2,6-dienenitrile","C10H15N","(E)-3,7-二甲基-2,6-辛二烯腈","","源站核对","medium","ChemicalBook","上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核"
+"31983-27-4","31983-27-4","(2Z)-3,7-dimethylocta-2,6-dienenitrile","C10H15N","3,7-二甲基-2,6-辛二烯腈","","源站核对","medium","ChemicalBook/PubChem","ChemicalBook 的中文名写成 (E)-，但 PubChem CID 1551245 与库内 IUPAC 都是 (2Z)，两边分子式相同、只差构型，故去掉构型前缀；上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook/PubChem的 CAS 页面（该页分子式与库内一致），待人工复核"
 "3289-28-9","ethyl cyclohexanoate","ethyl cyclohexanecarboxylate","C9H16O2","环己甲酸乙酯","","源站核对","medium","ChemicalBook","规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核"
 "3301-94-8","3301-94-8","6-butyloxan-2-one","C9H16O2","δ-壬内酯","丁位壬内酯","人工拟定","high","ChemicalBook/化源网","上游没有给英文名（en 列就是 CAS）"
 "33467-73-1","33467-73-1","[(Z)-hex-3-enyl] formate","C7H12O2","甲酸顺式-3-己烯酯","甲酸叶醇酯","人工拟定","high","ChemicalBook/化源网","上游没有给英文名（en 列就是 CAS）"

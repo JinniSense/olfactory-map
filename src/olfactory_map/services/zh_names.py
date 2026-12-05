@@ -1271,6 +1271,16 @@ _CAS_ALIASES: dict[str, tuple[str, ...]] = {
     "27538-10-9": ("酱油酮", "HEMF"),
 }
 
+# Source pages that name a geometry the structure does not have. A formula check
+# cannot catch this -- both isomers of an alkene are the same C10H15N -- so the
+# conflicting prefix is dropped and the note says why; the CAS still pins the row.
+_GEOMETRY_CONFLICTS: dict[str, str] = {
+    "31983-27-4": (
+        "ChemicalBook 的中文名写成 (E)-，但 PubChem CID 1551245 与库内 IUPAC 都是 (2Z)，"
+        "两边分子式相同、只差构型，故去掉构型前缀"
+    ),
+}
+
 
 def _looks_truncated(name: str) -> bool:
     """A name ending in a bare locant was cut off by a comma somewhere upstream."""
@@ -1701,6 +1711,9 @@ def _row_note(
     known = _NAME_CONFLICTS.get(molecule.cas)
     if known:
         notes.append(known)
+    geometry = _GEOMETRY_CONFLICTS.get(molecule.cas)
+    if geometry:
+        notes.append(geometry)
     if molecule.preferred_name == molecule.cas:
         notes.append("上游没有给英文名（en 列就是 CAS）")
     elif molecule.preferred_name and _looks_truncated(molecule.preferred_name):
