@@ -3,14 +3,16 @@ alcoholic,酒香,en,alcohol;alcoholic;cognac;fermented;whiskey;wine;winey
 alcoholic,酒香,zh,发酵;威士忌;干邑;酒味;酒精;酒香
 aldehydic,醛香,en,aldehyde;aldehydic
 aldehydic,醛香,zh,脂肪醛;醛香
-alkane,石油,en,alkane;mineral oil;paraffin;petroleum
+alkane,石油,en,alkane;hydrocarbon;mineral oil;paraffin;petroleum
 alkane,石油,zh,烷烃;石油;石蜡
 amber,琥珀,en,amber;ambery;labdanum
 amber,琥珀,zh,劳丹脂;琥珀;琥珀香
-animal,动物,en,animal;animalic;cat;crushed bug;faecal;fecal;sweat;sweaty
+animal,动物,en,animal;animalic;cat;crushed bug;faecal;fecal;mousy;sweat;sweaty
 animal,动物,zh,动物;动物香;汗味;猫味;粪臭;虫臭
-anise,辛香,en,anise;aniseed;anisic;caraway;dill;fennel;licorice;liquorice
+anise,辛香,en,anise;aniseed;anisic;caraway;dill;fennel;licorice;liquorice;sassafras
 anise,辛香,zh,八角;甘草;茴香;莳萝;葛缕子
+aromatic,化学,en,aromatic;benzene;benzene-like;toluene;xylene
+aromatic,化学,zh,芳香族;苯样;苯系
 balsamic,香脂,en,balm;balsamic;benzoin
 balsamic,香脂,zh,安息香;香脂;香膏
 bitter,苦,en,bitter
@@ -27,7 +29,7 @@ cereal,谷香,en,cereal;cereals;grain;grainy
 cereal,谷香,zh,谷物;谷香
 cheesy,发酵,en,cheese;cheesy
 cheesy,发酵,zh,奶酪;干酪;芝士
-chemical,化学,en,alkaline;bleach;chemical;chlorine;paint;pesticide;plastic;rubber;swimming pool;vinyl
+chemical,化学,en,acrylic;alkaline;aniline;bleach;bromine;chemical;chlorine;halogen;paint;pesticide;plastic;rubber;swimming pool;vinyl
 chemical,化学,zh,乙烯基;农药;化学;塑料;橡胶;氯味;油漆;漂白粉味;碱味
 citrus,柑橘,en,bergamot;citrus;grapefruit;lemon;lime;mandarin;orange;orange peel;tart lime
 citrus,柑橘,zh,柑橘;柚子;柠檬;橘子;橙子;橙皮;青柠
@@ -43,21 +45,21 @@ dusty,土质,en,chalky;dust;dusty
 dusty,土质,zh,尘土;灰尘;粉笔味
 earthy,土质,en,beet;earth;earthy;humus;soil
 earthy,土质,zh,土味;壤香;泥土;甜菜
-ethereal,醚香,en,ether;ethereal;solvent
+ethereal,醚香,en,acetone;chloroform;ether;ethereal;solvent
 ethereal,醚香,zh,溶剂感;醚香
 fatty,脂肪,en,fat;fatty;greasy;oil;oily;tallow
 fatty,脂肪,zh,油;油哈;油脂;牛羊脂;脂肪
-fishy,腐败,en,amine;fish;fishy
+fishy,腐败,en,amine;fish;fishy;herring
 fishy,腐败,zh,腥味;鱼腥
-floral,花香,en,camomile;floral;flower;flowery;geranium;hawthorne;hyacinth;jasmine;lilac;lily;magnolia;muguet;rose;rosy
+floral,花香,en,camomile;floral;flower;flowery;geranium;hawthorne;heliotrope;hyacinth;jasmine;lilac;lily;magnolia;muguet;rose;rosy
 floral,花香,zh,天竺葵;山楂花;木兰;洋甘菊;玫瑰;玫瑰香;百合;紫丁香;花香;花香味;花香调;茉莉;铃兰;风信子
-fresh,清新,en,fresh;freshness
+fresh,清新,en,fresh;freshness;refreshing
 fresh,清新,zh,清新;清爽
 fried,油炸,en,fried;frying
 fried,油炸,zh,油炸;煎炸
 fruity,果香,en,apple;apple peel;banana;black currant;ester;fruit;fruity;pear;pineapple;plum;prune;raspberry;strawberry
 fruity,果香,zh,李子;果味;果香;树莓;梨;水果香;苹果;苹果皮;草莓;西梅;覆盆子;香蕉;黑加仑
-garlic,硫味,en,alliaceous;garlic;onion
+garlic,硫味,en,alliaceous;garlic;leek;onion
 garlic,硫味,zh,大蒜;洋葱;葱;蒜味
 gasoline,化学,en,fuel;gasoline;petrol
 gasoline,化学,zh,汽油;燃油
@@ -67,7 +69,7 @@ green,青香,en,box tree;grass;grassy;green;green leaf;leaf;leafy
 green,青香,zh,叶;绿叶;草香;青草;青香;黄杨
 hay,青香,en,coumarin;hay;straw
 hay,青香,zh,干草;稻草;香豆素
-herbal,药草,en,basil;coriander;herb;herbaceous;herbal;lavender;thyme
+herbal,药草,en,basil;coriander;herb;herbaceous;herbal;lavender;thyme;thymol
 herbal,药草,zh,百里香;罗勒;草本;药草;薰衣草;香草植物;香菜
 leather,皮革,en,leather;leathery
 leather,皮革,zh,皮具;皮革
@@ -77,7 +79,7 @@ marine,海洋,en,marine;oceanic;sea;seaweed
 marine,海洋,zh,海水;海洋;海藻;海风
 meaty,肉香,en,broth;cooked meat;meat;meat broth;meaty;roast beef;roasted meat
 meaty,肉香,zh,炖肉;烤肉;牛肉;肉汤;肉香
-medicinal,药草,en,iodine;iodoform;medicinal;medicine;pharmaceutical
+medicinal,药草,en,disinfectant;iodine;iodoform;medicinal;medicine;pharmaceutical
 medicinal,药草,zh,消毒水;碘味;药味;药水味
 melon,瓜香,en,melon;watermelon
 melon,瓜香,zh,瓜香;甜瓜;西瓜
@@ -85,7 +87,7 @@ metallic,金属,en,metal;metallic;rusty
 metallic,金属,zh,金属;铁锈
 minty,清凉,en,cooling;menthol;mint;minty;peppermint;spearmint;wintergreen
 minty,清凉,zh,冬青;清凉;绿薄荷;胡椒薄荷;薄荷
-moldy,霉味,en,mildew;mold;moldy;mould;mouldy;must;musty;stale;wet cloth
+moldy,霉味,en,mildew;moist;mold;moldy;mould;mouldy;must;musty;stale;wet cloth
 moldy,霉味,zh,发霉;湿抹布味;潮湿;陈腐味;霉味
 mossy,土质,en,moss;mossy;oakmoss
 mossy,土质,zh,橡苔;苔藓;苔香
@@ -95,7 +97,7 @@ musky,麝香,en,musk;musky
 musky,麝香,zh,麝香;麝香调
 mustard,辛辣,en,horseradish;mustard;wasabi
 mustard,辛辣,zh,山葵;芥末;辣根
-nutty,坚果,en,almond;almond shell;bitter almond;hazelnut;nut;nutty;peanut;peanut butter;roasted nut;walnut
+nutty,坚果,en,almond;almond shell;benzaldehyde;bitter almond;hazelnut;nut;nutty;peanut;peanut butter;roasted nut;walnut
 nutty,坚果,zh,坚果;杏仁;杏仁壳;核桃;榛子;烤坚果;花生;花生酱;苦杏仁
 peach,果香,en,apricot;nectarine;peach
 peach,果香,zh,杏;桃子;桃香
@@ -107,27 +109,27 @@ potato,土质,en,cooked potato;potato
 potato,土质,zh,土豆;马铃薯
 powdery,粉香,en,orris;powder;powdery
 powdery,粉香,zh,粉末感;粉香;鸢尾
-pungent,辛辣,en,acrid;ammonia;ammoniacal;choking;irritating;pungency;pungent;sharp;suffocating
+pungent,辛辣,en,acrid;ammonia;ammoniacal;ammonical;biting;choking;irritant;irritating;nauseating;penetrating;pungency;pungent;sharp;suffocating
 pungent,辛辣,zh,冲鼻;刺激;刺鼻;呛鼻;氨味;窒息感
-putrid,腐败,en,decayed;putrid;rancid;rotten
+putrid,腐败,en,decayed;putrid;rancid;rancidity;rotten
 putrid,腐败,zh,腐烂;腐臭;腐败
-resinous,树脂,en,pine resin;resin;resinous;terpentine;turpentine
+resinous,树脂,en,pine resin;piney;resin;resinous;terpene;terpentine;turpentine
 resinous,树脂,zh,乳香树脂;松节油;松香;树脂
 roasted,焙烤,en,baked;roast;roasted;toasted
 roasted,焙烤,zh,烘焙;烤香;焙烤
-smoky,烟熏,en,burnt;charred;phenol;phenolic;smoke;smoky;tar
+smoky,烟熏,en,burnt;charred;empyreumatic;phenol;phenolic;smoke;smoky;tar
 smoky,烟熏,zh,烟味;烟熏;焦味;焦油;苯酚
 soapy,皂香,en,soap;soapy
 soapy,皂香,zh,皂香;肥皂
-sour,酸,en,acid;acidic;sour;vinegar
+sour,酸,en,acetic;acid;acidic;acidulous;sour;vinegar
 sour,酸,zh,酸;酸味;醋味;醋酸
 soy,豆香,en,hummus;soy;soy sauce;soya
 soy,豆香,zh,大豆;豆香;酱油
-spicy,辛香,en,cinnamon;clove;curry;nutmeg;pepper;spice;spicy;weak spice
+spicy,辛香,en,cinnamon;clove;curry;nutmeg;pepper;spice;spicey;spicy;weak spice
 spicy,辛香,zh,丁香;咖喱;微辛;肉桂;肉豆蔻;胡椒;辛辣;辛香
-sulfurous,硫味,en,cabbage;mercaptan;rotten egg;skunk;skunky;sulfur;sulfurous;sulphurous
+sulfurous,硫味,en,cabbage;mercaptan;mercaptans;rotten egg;skunk;skunky;sulfide;sulfidic;sulfur;sulfurous;sulphurous
 sulfurous,硫味,zh,卷心菜;硫化;硫味;臭蛋
-sweet,甜香,en,honey;honeyed;marshmallow;sugary;sweet
+sweet,甜香,en,honey;honeyed;marshmallow;sugary;sweet;sweetish
 sweet,甜香,zh,棉花糖;甜味;甜气;甜香;蜜香
 tea,茶香,en,green tea;tea;tealike
 tea,茶香,zh,绿茶;茶叶;茶香

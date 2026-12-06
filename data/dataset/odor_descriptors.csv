@@ -2,12 +2,15 @@
 100-00-5,en,sweet,sweet,pubchem_odor,0
 100-01-6,en,ammonia,pungent,pubchem_odor,0
 100-01-6,en,pungent,pungent,pubchem_odor,0
+100-37-8,en,nauseating,pungent,pubchem_odor,0
 100-39-0,en,pungent,pungent,pubchem_odor,1
 100-39-0,en,sharp,pungent,pubchem_odor,0
+100-41-4,en,aromatic,aromatic,pubchem_odor,0
 100-42-5,en,balsamic,balsamic,flavornet,0
 100-42-5,en,gasoline,gasoline,flavornet,1
 100-42-5,en,balsamic,balsamic,pubchem_odor,1
 100-42-5,en,floral,floral,pubchem_odor,2
+100-42-5,en,penetrating,pungent,pubchem_odor,3
 100-42-5,en,sweet,sweet,pubchem_odor,0
 100-43-6,en,pungent,pungent,pubchem_odor,0
 100-44-7,en,irritating,pungent,pubchem_odor,0
@@ -17,12 +20,14 @@
 100-47-0,en,oil,fatty,pubchem_odor,0
 100-51-6,en,flower,floral,flavornet,1
 100-51-6,en,sweet,sweet,flavornet,0
+100-51-6,en,aromatic,aromatic,pubchem_odor,0
 100-52-7,en,almond,nutty,flavornet,0
 100-52-7,en,burnt sugar,caramel,flavornet,1
 100-52-7,en,almond,nutty,pubchem_odor,1
 100-52-7,en,oil,fatty,pubchem_odor,0
 100-53-8,en,garlic,garlic,pubchem_odor,0
 100-61-8,en,ammonia,pungent,pubchem_odor,0
+100-63-0,en,aromatic,aromatic,pubchem_odor,0
 100-66-3,en,anise,anise,pubchem_odor,1
 100-66-3,en,sweet,sweet,pubchem_odor,0
 100-69-6,en,pungent,pungent,pubchem_odor,0
@@ -31,6 +36,7 @@
 100-92-5,en,amine,fishy,pubchem_odor,1
 100-92-5,en,fishy,fishy,pubchem_odor,0
 1002-16-0,en,sweet,sweet,pubchem_odor,0
+10024-97-2,en,sweetish,sweet,pubchem_odor,0
 10025-67-9,en,suffocating,pungent,pubchem_odor,0
 10025-78-2,en,acrid,pungent,pubchem_odor,0
 10025-85-1,en,chemical,chemical,curated,2
@@ -49,10 +55,13 @@
 10035-10-6,en,sharp,pungent,pubchem_odor,0
 10049-04-4,en,acid,sour,pubchem_odor,1
 10049-04-4,en,chlorine,chemical,pubchem_odor,0
+10061-01-5,en,chloroform,ethereal,pubchem_odor,0
+10061-02-6,en,chloroform,ethereal,pubchem_odor,0
 101-14-4,en,amine,fishy,pubchem_odor,0
 101-41-7,en,honey,sweet,pubchem_odor,0
 101-41-7,en,jasmine,floral,pubchem_odor,1
 101-77-9,en,amine,fishy,pubchem_odor,0
+101-81-5,en,orange,citrus,pubchem_odor,0
 101-83-7,en,fishy,fishy,pubchem_odor,0
 101-84-8,en,geranium,floral,pubchem_odor,0
 101-90-6,en,phenolic,smoky,pubchem_odor,0
@@ -60,12 +69,14 @@
 101-97-3,en,sweet,sweet,flavornet,1
 101-97-3,en,honey,sweet,pubchem_odor,1
 101-97-3,en,sweet,sweet,pubchem_odor,0
+101-99-5,en,aromatic,aromatic,pubchem_odor,0
 10102-43-9,en,sharp,pungent,pubchem_odor,0
 10102-43-9,en,sweet,sweet,pubchem_odor,1
 10102-44-0,en,irritating,pungent,pubchem_odor,0
 101200-48-0,en,pungent,pungent,pubchem_odor,0
 102-69-2,en,amine,fishy,pubchem_odor,0
 102-70-5,en,ammonia,pungent,pubchem_odor,0
+102-71-6,en,ammonical,pungent,pubchem_odor,0
 102-76-1,en,fatty,fatty,pubchem_odor,0
 102-77-2,en,sweet,sweet,pubchem_odor,0
 102-82-9,en,ammonia,pungent,pubchem_odor,0
@@ -78,6 +89,7 @@
 10294-33-4,en,sharp,pungent,pubchem_odor,0
 10294-34-5,en,irritating,pungent,pubchem_odor,1
 10294-34-5,en,pungent,pungent,pubchem_odor,0
+103-23-1,en,aromatic,aromatic,pubchem_odor,0
 103-26-4,en,strawberry,fruity,flavornet,0
 103-36-6,en,cinnamon,spicy,flavornet,1
 103-36-6,en,flower,floral,flavornet,0
@@ -89,6 +101,7 @@
 103-45-7,en,tobacco,tobacco,flavornet,2
 103-50-4,en,almond,nutty,pubchem_odor,0
 103-64-0,en,hyacinth,floral,pubchem_odor,0
+103-69-5,en,aniline,chemical,pubchem_odor,0
 103-71-9,en,acrid,pungent,pubchem_odor,0
 103-82-2,en,flower,floral,flavornet,1
 103-82-2,en,honey,sweet,flavornet,0
@@ -115,6 +128,7 @@
 104-76-7,en,sweet,sweet,pubchem_odor,1
 104-82-5,en,irritating,pungent,pubchem_odor,0
 104-87-0,en,floral,floral,pubchem_odor,0
+104-90-5,en,penetrating,pungent,pubchem_odor,1
 104-90-5,en,sharp,pungent,pubchem_odor,0
 104-93-8,en,floral,floral,pubchem_odor,0
 104-94-9,en,amine,fishy,pubchem_odor,0
@@ -126,6 +140,9 @@
 10486-19-8,en,flower,floral,flavornet,0
 10486-19-8,en,must,moldy,flavornet,2
 10486-19-8,en,sweet,sweet,flavornet,1
+105-05-5,en,aromatic,aromatic,pubchem_odor,0
+105-05-5,en,benzene,aromatic,pubchem_odor,1
+105-05-5,en,toluene,aromatic,pubchem_odor,2
 105-08-8,en,sweet,sweet,pubchem_odor,0
 105-13-5,en,flower,floral,flavornet,0
 105-21-5,en,fat,fatty,flavornet,1
@@ -137,6 +154,7 @@
 105-39-5,en,fruity,fruity,pubchem_odor,0
 105-39-5,en,pungent,pungent,pubchem_odor,1
 105-41-9,en,amine,fishy,pubchem_odor,0
+105-46-4,en,ester,fruity,pubchem_odor,1
 105-46-4,en,fruity,fruity,pubchem_odor,0
 105-53-3,en,apple,fruity,flavornet,0
 105-53-3,en,ester,fruity,pubchem_odor,1
@@ -188,6 +206,7 @@
 106-33-2,en,leaf,green,flavornet,0
 106-35-4,en,green,green,pubchem_odor,0
 106-36-5,en,pineapple,fruity,flavornet,0
+106-37-6,en,xylene,aromatic,pubchem_odor,0
 106-41-2,en,medicinal,medicinal,curated,1
 106-41-2,en,phenolic,smoky,curated,0
 106-42-3,en,sweet,sweet,pubchem_odor,0
@@ -198,12 +217,16 @@
 106-46-7,en,chemical,chemical,curated,2
 106-46-7,en,mothball,camphor,curated,0
 106-46-7,en,musty,moldy,curated,1
+106-46-7,en,aromatic,aromatic,pubchem_odor,0
 106-47-8,en,amine,fishy,pubchem_odor,0
+106-47-8,en,sweetish,sweet,pubchem_odor,0
 106-48-9,en,medicinal,medicinal,curated,1
 106-48-9,en,phenolic,smoky,curated,0
 106-48-9,en,phenolic,smoky,pubchem_odor,0
+106-49-0,en,aromatic,aromatic,pubchem_odor,0
 106-49-0,en,wine,alcoholic,pubchem_odor,0
 106-51-4,en,chlorine,chemical,pubchem_odor,0
+106-51-4,en,penetrating,pungent,pubchem_odor,0
 106-65-0,en,ethereal,ethereal,pubchem_odor,0
 106-65-0,en,winey,alcoholic,pubchem_odor,1
 106-68-3,en,butter,creamy,flavornet,1
@@ -218,44 +241,56 @@
 106-72-9,en,melon,melon,flavornet,2
 106-83-2,en,fatty,fatty,pubchem_odor,0
 106-83-2,en,fruity,fruity,pubchem_odor,1
+106-89-8,en,chloroform,ethereal,pubchem_odor,2
 106-89-8,en,irritating,pungent,pubchem_odor,2
 106-89-8,en,pungent,pungent,pubchem_odor,1
 106-89-8,en,sweet,sweet,pubchem_odor,0
 106-91-2,en,fruity,fruity,pubchem_odor,0
+106-93-4,en,chloroform,ethereal,pubchem_odor,0
 106-94-5,en,sweet,sweet,pubchem_odor,0
 106-95-6,en,pungent,pungent,pubchem_odor,0
 106-96-7,en,sharp,pungent,pubchem_odor,0
+106-98-9,en,aromatic,aromatic,pubchem_odor,0
+106-99-0,en,aromatic,aromatic,pubchem_odor,0
+1067-33-0,en,acetic,sour,pubchem_odor,0
 1067-33-0,en,acid,sour,pubchem_odor,0
 107-02-8,en,acrid,pungent,pubchem_odor,1
 107-02-8,en,burnt,smoky,pubchem_odor,3
 107-02-8,en,pungent,pungent,pubchem_odor,2
 107-02-8,en,sharp,pungent,pubchem_odor,0
+107-04-0,en,chloroform,ethereal,pubchem_odor,0
 107-05-1,en,pungent,pungent,pubchem_odor,0
+107-06-2,en,chloroform,ethereal,pubchem_odor,0
 107-07-3,en,ethereal,ethereal,pubchem_odor,0
 107-10-8,en,ammonia,pungent,pubchem_odor,0
 107-11-9,en,ammonia,pungent,pubchem_odor,0
 107-12-0,en,ethereal,ethereal,pubchem_odor,0
+107-12-0,en,sweetish,sweet,pubchem_odor,0
 107-14-2,en,pungent,pungent,pubchem_odor,0
 107-15-3,en,ammonia,pungent,pubchem_odor,0
 107-18-6,en,mustard,mustard,pubchem_odor,1
 107-18-6,en,pungent,pungent,pubchem_odor,0
 107-19-7,en,geranium,floral,pubchem_odor,0
 107-20-0,en,acrid,pungent,pubchem_odor,0
+107-20-0,en,penetrating,pungent,pubchem_odor,1
 107-25-5,en,sweet,sweet,pubchem_odor,0
 107-30-2,en,irritating,pungent,pubchem_odor,0
 107-37-9,en,irritating,pungent,pubchem_odor,1
 107-37-9,en,pungent,pungent,pubchem_odor,0
 107-39-1,en,gasoline,gasoline,pubchem_odor,0
+107-41-5,en,sweetish,sweet,pubchem_odor,0
 107-72-2,en,acid,sour,pubchem_odor,1
 107-72-2,en,pungent,pungent,pubchem_odor,2
 107-72-2,en,sharp,pungent,pubchem_odor,0
 107-87-9,en,ether,ethereal,flavornet,0
 107-87-9,en,fruit,fruity,flavornet,1
+107-87-9,en,acetone,ethereal,pubchem_odor,0
 107-92-6,en,cheese,cheesy,flavornet,1
 107-92-6,en,rancid,putrid,flavornet,0
 107-92-6,en,sweat,animal,flavornet,2
 107-92-6,en,rancid,putrid,pubchem_odor,0
 107-96-0,en,acrid,pungent,pubchem_odor,0
+107-96-0,en,sulfide,sulfurous,pubchem_odor,1
 1072-83-9,en,bread,bready,flavornet,2
 1072-83-9,en,nut,nutty,flavornet,0
 1072-83-9,en,walnut,nutty,flavornet,1
@@ -264,13 +299,16 @@
 108-01-0,en,amine,fishy,pubchem_odor,0
 108-05-4,en,irritating,pungent,pubchem_odor,1
 108-05-4,en,sharp,pungent,pubchem_odor,0
+108-05-4,en,sweetish,sweet,pubchem_odor,2
 108-18-9,en,ammonia,pungent,pubchem_odor,0
 108-18-9,en,fish,fishy,pubchem_odor,0
 108-20-3,en,camphor,camphor,pubchem_odor,3
 108-20-3,en,pungent,pungent,pubchem_odor,2
 108-20-3,en,sharp,pungent,pubchem_odor,1
 108-20-3,en,sweet,sweet,pubchem_odor,0
+108-21-4,en,aromatic,aromatic,pubchem_odor,0
 108-23-6,en,pungent,pungent,pubchem_odor,0
+108-24-7,en,acetic,sour,pubchem_odor,0
 108-31-6,en,pungent,pungent,pubchem_odor,0
 108-38-3,en,plastic,chemical,flavornet,0
 108-38-3,en,sweet,sweet,pubchem_odor,0
@@ -280,28 +318,39 @@
 108-42-9,en,sweet,sweet,pubchem_odor,0
 108-43-0,en,phenol,smoky,pubchem_odor,0
 108-44-1,en,amine,fishy,pubchem_odor,0
+108-44-1,en,aromatic,aromatic,pubchem_odor,0
 108-48-5,en,peppermint,minty,pubchem_odor,0
 108-50-9,en,cocoa,cocoa,flavornet,1
 108-50-9,en,roast beef,meaty,flavornet,2
 108-50-9,en,roasted nut,nutty,flavornet,0
 108-62-3,en,menthol,minty,pubchem_odor,0
+108-63-4,en,aromatic,aromatic,pubchem_odor,0
 108-64-5,en,fruit,fruity,flavornet,0
 108-65-6,en,ether,ethereal,pubchem_odor,1
 108-65-6,en,sweet,sweet,pubchem_odor,0
+108-75-8,en,aromatic,aromatic,pubchem_odor,0
 108-77-0,en,pungent,pungent,pubchem_odor,0
 108-83-8,en,peppermint,minty,pubchem_odor,0
 108-84-9,en,fruity,fruity,pubchem_odor,0
+108-86-1,en,aromatic,aromatic,pubchem_odor,0
+108-87-2,en,benzene,aromatic,pubchem_odor,0
 108-88-3,en,paint,chemical,flavornet,0
+108-88-3,en,benzene,aromatic,pubchem_odor,2
 108-88-3,en,pungent,pungent,pubchem_odor,1
 108-88-3,en,sweet,sweet,pubchem_odor,0
+108-89-4,en,sweetish,sweet,pubchem_odor,0
 108-91-8,en,amine,fishy,pubchem_odor,1
 108-91-8,en,fishy,fishy,pubchem_odor,0
 108-93-0,en,camphor,camphor,pubchem_odor,0
+108-94-1,en,acetone,ethereal,pubchem_odor,1
 108-94-1,en,peppermint,minty,pubchem_odor,0
 108-95-2,en,phenol,smoky,flavornet,0
 108-95-2,en,acrid,pungent,pubchem_odor,1
+108-95-2,en,aromatic,aromatic,pubchem_odor,0
 108-95-2,en,sweet,sweet,pubchem_odor,0
 108-98-5,en,garlic,garlic,pubchem_odor,0
+108-98-5,en,penetrating,pungent,pubchem_odor,0
+108-99-6,en,sweetish,sweet,pubchem_odor,0
 109-06-8,en,sweat,animal,flavornet,0
 109-08-0,en,popcorn,popcorn,flavornet,0
 109-20-6,en,apple,fruity,flavornet,2
@@ -317,17 +366,23 @@
 109-74-0,en,sharp,pungent,pubchem_odor,0
 109-74-0,en,suffocating,pungent,pubchem_odor,1
 109-83-1,en,fishy,fishy,pubchem_odor,0
+109-87-5,en,chloroform,ethereal,pubchem_odor,0
 109-89-7,en,ammonia,pungent,pubchem_odor,1
 109-89-7,en,fishy,fishy,pubchem_odor,0
 109-90-0,en,pungent,pungent,pubchem_odor,0
 109-94-4,en,pungent,pungent,flavornet,0
 109-94-4,en,fruity,fruity,pubchem_odor,0
 109-95-5,en,sweet,sweet,pubchem_odor,0
+109-97-7,en,chloroform,ethereal,pubchem_odor,1
+109-97-7,en,empyreumatic,smoky,pubchem_odor,0
 109-99-9,en,ether,ethereal,pubchem_odor,0
 110-00-9,en,ethereal,ethereal,pubchem_odor,0
 110-01-0,en,cabbage,sulfurous,flavornet,0
 110-02-1,en,garlic,garlic,flavornet,0
+110-02-1,en,aromatic,aromatic,pubchem_odor,0
+110-02-1,en,benzene,aromatic,pubchem_odor,1
 110-12-3,en,fruity,fruity,pubchem_odor,0
+110-16-7,en,acidulous,sour,pubchem_odor,0
 110-18-9,en,ammoniacal,pungent,pubchem_odor,0
 110-19-0,en,apple,fruity,flavornet,1
 110-19-0,en,banana,fruity,flavornet,2
@@ -338,7 +393,9 @@
 110-42-9,en,wine,alcoholic,flavornet,0
 110-43-0,en,soap,soapy,flavornet,0
 110-43-0,en,fruity,fruity,pubchem_odor,0
+110-43-0,en,penetrating,pungent,pubchem_odor,0
 110-46-3,en,fruity,fruity,pubchem_odor,0
+110-46-3,en,penetrating,pungent,pubchem_odor,0
 110-54-3,en,alkane,alkane,flavornet,0
 110-54-3,en,gasoline,gasoline,pubchem_odor,0
 110-62-3,en,almond,nutty,flavornet,0
@@ -346,6 +403,7 @@
 110-62-3,en,pungent,pungent,flavornet,2
 110-62-3,en,acrid,pungent,pubchem_odor,0
 110-62-3,en,pungent,pungent,pubchem_odor,1
+110-66-7,en,penetrating,pungent,pubchem_odor,0
 110-71-4,en,ethereal,ethereal,pubchem_odor,1
 110-71-4,en,sharp,pungent,pubchem_odor,0
 110-80-5,en,ether,ethereal,pubchem_odor,1
@@ -355,7 +413,9 @@
 110-83-8,en,sweet,sweet,pubchem_odor,0
 110-85-0,en,amine,fishy,pubchem_odor,0
 110-86-1,en,rancid,putrid,flavornet,0
+110-86-1,en,nauseating,pungent,pubchem_odor,1
 110-86-1,en,sharp,pungent,pubchem_odor,0
+110-88-3,en,chloroform,ethereal,pubchem_odor,0
 110-89-4,en,amine,fishy,pubchem_odor,0
 110-91-8,en,amine,fishy,pubchem_odor,0
 110-93-0,en,mushroom,mushroom,flavornet,1
@@ -366,6 +426,7 @@
 110-93-0,en,green,green,pubchem_odor,1
 110-96-3,en,amine,fishy,pubchem_odor,0
 110516-60-4,en,caramel,caramel,flavornet,0
+11097-69-1,en,hydrocarbon,alkane,pubchem_odor,0
 111-11-5,en,orange,citrus,flavornet,0
 111-11-5,en,fruity,fruity,pubchem_odor,1
 111-11-5,en,orange,citrus,pubchem_odor,2
@@ -403,6 +464,7 @@
 111-71-7,en,fatty,fatty,pubchem_odor,0
 111-71-7,en,pungent,pungent,pubchem_odor,1
 111-76-2,en,ether,ethereal,pubchem_odor,0
+111-77-3,en,solvent,ethereal,pubchem_odor,0
 111-82-0,en,coconut,coconut,flavornet,1
 111-82-0,en,fat,fatty,flavornet,0
 111-82-0,en,fatty,fatty,pubchem_odor,0
@@ -418,6 +480,7 @@
 111-87-5,en,rose,floral,pubchem_odor,2
 111-92-2,en,ammonia,pungent,pubchem_odor,0
 1113-02-6,en,mercaptan,sulfurous,pubchem_odor,0
+1114-71-2,en,aromatic,aromatic,pubchem_odor,0
 11141-17-6,en,garlic,garlic,pubchem_odor,0
 11141-17-6,en,sulfur,sulfurous,pubchem_odor,1
 1115-11-3,en,fruit,fruity,flavornet,1
@@ -463,6 +526,7 @@
 112-54-9,en,fat,fatty,flavornet,1
 112-54-9,en,lily,floral,flavornet,0
 112-57-2,en,ammoniacal,pungent,pubchem_odor,0
+112-57-2,en,penetrating,pungent,pubchem_odor,1
 112-61-8,en,fat,fatty,flavornet,0
 112-62-9,en,fatty,fatty,pubchem_odor,0
 112-70-9,en,must,moldy,flavornet,0
@@ -476,8 +540,10 @@
 1125-27-5,en,sharp,pungent,pubchem_odor,0
 1126-51-8,en,roast,roasted,flavornet,0
 1126-51-8,en,smoke,smoky,flavornet,1
+113-18-8,en,aromatic,aromatic,pubchem_odor,1
 113-18-8,en,pungent,pungent,pubchem_odor,0
 113-59-7,en,amine,fishy,pubchem_odor,0
+1134-23-2,en,aromatic,aromatic,pubchem_odor,0
 113486-29-6,en,fruit,fruity,flavornet,1
 113486-29-6,en,straw,hay,flavornet,0
 1139-30-6,en,herb,herbal,flavornet,0
@@ -488,6 +554,8 @@
 115-10-6,en,ethereal,ethereal,pubchem_odor,0
 115-18-4,en,herb,herbal,flavornet,0
 115-26-4,en,fishy,fishy,pubchem_odor,0
+115-29-7,en,terpene,resinous,pubchem_odor,0
+115-31-1,en,terpene,resinous,pubchem_odor,0
 115-44-6,en,caramel,caramel,pubchem_odor,0
 115-67-3,en,fruity,fruity,pubchem_odor,0
 115-71-9,en,sandalwood,woody,pubchem_odor,1
@@ -500,6 +568,7 @@
 115-95-7,en,pear,fruity,pubchem_odor,3
 115-99-1,en,citrus,citrus,flavornet,0
 115-99-1,en,coriander,herbal,flavornet,1
+116-01-8,en,aromatic,aromatic,pubchem_odor,0
 116-06-3,en,sulfurous,sulfurous,pubchem_odor,0
 116-16-5,en,musty,moldy,pubchem_odor,0
 116-26-7,en,herb,herbal,flavornet,0
@@ -517,6 +586,8 @@
 118-79-6,en,iodine,medicinal,curated,2
 118-79-6,en,marine,marine,curated,1
 118-79-6,en,phenolic,smoky,curated,0
+118-79-6,en,bromine,chemical,pubchem_odor,1
+118-79-6,en,penetrating,pungent,pubchem_odor,0
 1189-09-9,en,flower,floral,flavornet,0
 1189-09-9,en,fruit,fruity,flavornet,2
 1189-09-9,en,green,green,flavornet,1
@@ -524,9 +595,12 @@
 119-36-8,en,wintergreen,minty,pubchem_odor,0
 119-53-9,en,sweet,sweet,pubchem_odor,0
 119-61-9,en,geranium,floral,pubchem_odor,0
+119-64-2,en,benzene,aromatic,pubchem_odor,0
 119-64-2,en,menthol,minty,pubchem_odor,0
 119-84-6,en,herbal,herbal,pubchem_odor,0
+119168-77-3,en,aromatic,aromatic,pubchem_odor,0
 1192-62-7,en,balsamic,balsamic,flavornet,0
+1194-65-6,en,aromatic,aromatic,pubchem_odor,0
 1195-32-0,en,citrus,citrus,flavornet,0
 1195-32-0,en,pine,woody,flavornet,1
 1195-92-2,en,fruit,fruity,flavornet,0
@@ -537,15 +611,18 @@
 1197-07-5,en,solvent,ethereal,flavornet,1
 1197-15-5,en,fat,fatty,flavornet,0
 1197-15-5,en,spice,spicy,flavornet,1
+120-12-7,en,aromatic,aromatic,pubchem_odor,0
 120-51-4,en,balsamic,balsamic,flavornet,0
 120-51-4,en,herb,herbal,flavornet,2
 120-51-4,en,oil,fatty,flavornet,1
 120-51-4,en,almond,nutty,pubchem_odor,1
 120-51-4,en,balsamic,balsamic,pubchem_odor,0
+120-57-0,en,heliotrope,floral,pubchem_odor,0
 120-62-7,en,sweet,sweet,pubchem_odor,0
 120-72-9,en,burnt,smoky,flavornet,1
 120-72-9,en,mothball,camphor,flavornet,0
 120-72-9,en,floral,floral,pubchem_odor,0
+120-82-1,en,aromatic,aromatic,pubchem_odor,0
 120-83-2,en,medicinal,medicinal,curated,1
 120-83-2,en,musty,moldy,curated,2
 120-83-2,en,phenolic,smoky,curated,0
@@ -560,12 +637,14 @@
 1209-71-8,en,wax,waxy,flavornet,0
 121-32-4,en,vanilla,vanilla,pubchem_odor,0
 121-33-5,en,vanilla,vanilla,flavornet,0
+121-33-5,en,sweetish,sweet,pubchem_odor,0
 121-39-1,en,fruity,fruity,pubchem_odor,0
 121-39-1,en,strawberry,fruity,pubchem_odor,1
 121-44-8,en,ammoniacal,pungent,pubchem_odor,0
 121-45-9,en,irritating,pungent,pubchem_odor,0
 121-45-9,en,oily,fatty,pubchem_odor,1
 121-45-9,en,pungent,pungent,pubchem_odor,0
+121-60-8,en,acetic,sour,pubchem_odor,0
 121-60-8,en,acid,sour,pubchem_odor,0
 121-69-7,en,amine,fishy,pubchem_odor,0
 121-75-5,en,skunk,sulfurous,pubchem_odor,0
@@ -575,6 +654,7 @@
 122-00-9,en,bitter almond,nutty,flavornet,0
 122-03-2,en,acid,sour,flavornet,0
 122-03-2,en,sharp,pungent,flavornet,1
+122-09-8,en,amine,fishy,pubchem_odor,0
 122-39-4,en,floral,floral,pubchem_odor,0
 122-40-7,en,jasmine,floral,pubchem_odor,0
 122-48-5,en,pungent,pungent,pubchem_odor,0
@@ -589,7 +669,9 @@
 122-97-4,en,cinnamon,spicy,flavornet,0
 122-97-4,en,fruit,fruity,flavornet,2
 122-97-4,en,floral,floral,pubchem_odor,0
+122-99-6,en,aromatic,aromatic,pubchem_odor,0
 122008-85-9,en,almond,nutty,pubchem_odor,0
+122008-85-9,en,aromatic,aromatic,pubchem_odor,1
 1222-05-5,en,musk,musky,pubchem_odor,0
 122836-35-5,en,sulfur,sulfurous,pubchem_odor,0
 123-01-3,en,oily,fatty,pubchem_odor,0
@@ -603,6 +685,7 @@
 123-15-9,en,cheese,cheesy,pubchem_odor,0
 123-25-1,en,fruit,fruity,flavornet,1
 123-25-1,en,wine,alcoholic,flavornet,0
+123-28-4,en,sweetish,sweet,pubchem_odor,0
 123-32-0,en,cocoa,cocoa,flavornet,0
 123-32-0,en,medicine,medicinal,flavornet,3
 123-32-0,en,roast beef,meaty,flavornet,2
@@ -618,6 +701,7 @@
 123-51-3,en,malt,malty,flavornet,1
 123-51-3,en,whiskey,alcoholic,flavornet,0
 123-62-6,en,rancid,putrid,pubchem_odor,0
+123-63-7,en,aromatic,aromatic,pubchem_odor,0
 123-66-0,en,apple peel,fruity,flavornet,0
 123-66-0,en,fruit,fruity,flavornet,1
 123-72-8,en,green,green,flavornet,1
@@ -627,14 +711,17 @@
 123-73-9,en,flower,floral,flavornet,0
 123-75-1,en,alkaline,chemical,flavornet,0
 123-75-1,en,ammoniacal,pungent,pubchem_odor,0
+123-79-5,en,aromatic,aromatic,pubchem_odor,0
 123-86-4,en,pear,fruity,flavornet,0
 123-86-4,en,fruity,fruity,pubchem_odor,0
 123-92-2,en,banana,fruity,flavornet,0
 123-92-2,en,pear,fruity,pubchem_odor,0
 123-96-6,en,fat,fatty,flavornet,1
 123-96-6,en,mushroom,mushroom,flavornet,0
+123-96-6,en,aromatic,aromatic,pubchem_odor,0
 123123-38-6,en,sweet,sweet,flavornet,0
 123123-38-6,en,wood,woody,flavornet,1
+124-02-7,en,refreshing,fresh,pubchem_odor,0
 124-06-1,en,ether,ethereal,flavornet,0
 124-07-2,en,cheese,cheesy,flavornet,1
 124-07-2,en,sweat,animal,flavornet,0
@@ -668,12 +755,17 @@
 125-12-2,en,pine,woody,pubchem_odor,0
 1254-78-0,en,alcohol,alcoholic,pubchem_odor,0
 125811-37-2,en,mint,minty,flavornet,0
+126-06-7,en,halogen,chemical,pubchem_odor,0
 126-15-8,en,fruity,fruity,pubchem_odor,0
 126-22-7,en,ester,fruity,pubchem_odor,0
+126-30-7,en,sweetish,sweet,pubchem_odor,0
 126-75-0,en,mercaptan,sulfurous,pubchem_odor,0
+126-98-7,en,almond,nutty,pubchem_odor,2
 126-98-7,en,bitter,bitter,pubchem_odor,0
+126-98-7,en,bitter almond,nutty,pubchem_odor,1
 126-99-8,en,ether,ethereal,pubchem_odor,1
 126-99-8,en,pungent,pungent,pubchem_odor,0
+12616-35-2,en,aromatic,aromatic,pubchem_odor,0
 127-18-4,en,ether,ethereal,pubchem_odor,0
 127-19-5,en,amine,fishy,pubchem_odor,0
 127-41-3,en,violet,violet,flavornet,1
@@ -688,21 +780,27 @@
 127-91-3,en,resinous,resinous,pubchem_odor,2
 127-91-3,en,turpentine,resinous,pubchem_odor,0
 127-91-3,en,woody,woody,pubchem_odor,1
+128-08-5,en,bromine,chemical,pubchem_odor,0
 128-09-6,en,chlorine,chemical,pubchem_odor,0
 128-37-0,en,musty,moldy,pubchem_odor,0
 128386-31-2,en,metal,metallic,flavornet,0
 128639-02-1,en,petroleum,alkane,pubchem_odor,0
 1303-00-0,en,garlic,garlic,pubchem_odor,0
 13071-79-9,en,mercaptan,sulfurous,pubchem_odor,0
+131-11-3,en,aromatic,aromatic,pubchem_odor,0
 13109-70-1,en,herb,herbal,flavornet,0
 13109-70-1,en,wood,woody,flavornet,1
 131092-10-9,en,hummus,soy,flavornet,0
 1314-80-3,en,rotten,putrid,pubchem_odor,0
+1314-80-3,en,rotten egg,sulfurous,pubchem_odor,1
+1314-96-1,en,moist,moldy,pubchem_odor,1
+1314-96-1,en,sulfide,sulfurous,pubchem_odor,0
 131671-56-2,en,fish,fishy,flavornet,0
 13171-00-1,en,animal,animal,pubchem_odor,2
 13171-00-1,en,musky,musky,pubchem_odor,0
 13171-00-1,en,sweet,sweet,pubchem_odor,1
 131929-60-7,en,stale,moldy,pubchem_odor,0
+1321-65-9,en,aromatic,aromatic,pubchem_odor,0
 1321-89-7,en,fruit,fruity,pubchem_odor,1
 1321-89-7,en,sweet,sweet,pubchem_odor,0
 133447-37-7,en,roast,roasted,flavornet,0
@@ -710,6 +808,7 @@
 13360-64-0,en,sweet,sweet,flavornet,1
 13360-65-1,en,potato,potato,flavornet,0
 13360-65-1,en,roast,roasted,flavornet,1
+1338-23-4,en,acetone,ethereal,pubchem_odor,0
 134-20-3,en,flower,floral,flavornet,1
 134-20-3,en,honey,sweet,flavornet,0
 134-20-3,en,grape,grape,pubchem_odor,0
@@ -725,8 +824,12 @@
 13474-59-4,en,tea,tea,flavornet,2
 13474-59-4,en,warm,warm,flavornet,1
 13474-59-4,en,wood,woody,flavornet,0
+135-01-3,en,aromatic,aromatic,pubchem_odor,0
+135-01-3,en,benzene,aromatic,pubchem_odor,1
+135-01-3,en,toluene,aromatic,pubchem_odor,2
 135-19-3,en,phenol,smoky,pubchem_odor,0
 135158-54-2,en,burnt,smoky,pubchem_odor,0
+136-45-8,en,aromatic,aromatic,pubchem_odor,0
 136-60-7,en,balsamic,balsamic,flavornet,0
 136-77-6,en,pungent,pungent,pubchem_odor,0
 13623-11-5,en,earth,earthy,flavornet,0
@@ -752,6 +855,7 @@
 13837-75-7,en,citrus,citrus,flavornet,1
 13837-75-7,en,fresh,fresh,flavornet,0
 13838-16-9,en,sweet,sweet,pubchem_odor,0
+13889-92-4,en,penetrating,pungent,pubchem_odor,0
 139-87-7,en,amine,fishy,pubchem_odor,0
 13925-00-3,en,peanut butter,nutty,flavornet,0
 13925-00-3,en,wood,woody,flavornet,1
@@ -764,11 +868,14 @@
 140-11-4,en,boiled vegetable,vegetal,flavornet,1
 140-11-4,en,fresh,fresh,flavornet,0
 140-11-4,en,pear,fruity,pubchem_odor,0
+140-29-4,en,aromatic,aromatic,pubchem_odor,0
 140-67-0,en,anise,anise,flavornet,1
 140-67-0,en,licorice,anise,flavornet,0
 140-67-0,en,anise,anise,pubchem_odor,0
 140-67-0,en,sweet,sweet,pubchem_odor,1
 140-88-5,en,acrid,pungent,pubchem_odor,0
+140-88-5,en,penetrating,pungent,pubchem_odor,1
+1400-61-9,en,cereal,cereal,pubchem_odor,0
 1400-61-9,en,cereals,cereal,pubchem_odor,0
 14009-71-3,en,citrus,citrus,flavornet,0
 14009-71-3,en,green,green,flavornet,1
@@ -794,10 +901,12 @@
 141-79-7,en,spearmint,minty,pubchem_odor,0
 141-97-9,en,fruity,fruity,pubchem_odor,1
 141-97-9,en,green,green,pubchem_odor,0
+141112-29-0,en,acetic,sour,pubchem_odor,0
 141112-29-0,en,acid,sour,pubchem_odor,0
 142-28-9,en,sweet,sweet,pubchem_odor,0
 142-62-1,en,sweat,animal,flavornet,0
 142-68-7,en,pungent,pungent,pubchem_odor,0
+142-68-7,en,sweetish,sweet,pubchem_odor,1
 142-82-5,en,alkane,alkane,flavornet,0
 142-82-5,en,gasoline,gasoline,pubchem_odor,0
 142-84-7,en,ammonia,pungent,pubchem_odor,0
@@ -825,6 +934,7 @@
 147150-35-4,en,mint,minty,pubchem_odor,0
 147159-48-6,en,cucumber,vegetal,flavornet,0
 148-24-3,en,phenolic,smoky,pubchem_odor,0
+14838-15-4,en,aromatic,aromatic,pubchem_odor,0
 149-73-5,en,pungent,pungent,pubchem_odor,0
 1490-04-6,en,menthol,minty,pubchem_odor,1
 1490-04-6,en,peppermint,minty,pubchem_odor,0
@@ -843,6 +953,7 @@
 151-18-8,en,amine,fishy,pubchem_odor,0
 151-56-4,en,ammonia,pungent,pubchem_odor,1
 151-56-4,en,pungent,pungent,pubchem_odor,0
+151-67-7,en,sweetish,sweet,pubchem_odor,0
 15186-51-3,en,mint,minty,flavornet,0
 153233-91-1,en,musty,moldy,pubchem_odor,0
 15352-77-9,en,herb,herbal,flavornet,1
@@ -853,7 +964,10 @@
 15423-57-1,en,wood,woody,flavornet,0
 15456-69-6,en,soap,soapy,flavornet,0
 15537-55-0,en,balsamic,balsamic,flavornet,0
+156-59-2,en,sweetish,sweet,pubchem_odor,0
+156-60-5,en,sweetish,sweet,pubchem_odor,0
 156052-68-5,en,licorice,anise,pubchem_odor,0
+15625-89-5,en,acrylic,chemical,pubchem_odor,0
 15625-89-5,en,pungent,pungent,pubchem_odor,0
 1565-80-6,en,malt,malty,flavornet,0
 1569-50-2,en,green,green,flavornet,0
@@ -872,7 +986,9 @@
 1576-95-0,en,rubber,chemical,flavornet,2
 1576-96-1,en,mushroom,mushroom,flavornet,0
 157615-33-3,en,earth,earthy,flavornet,0
+15950-66-0,en,disinfectant,medicinal,pubchem_odor,0
 1596-84-5,en,amine,fishy,pubchem_odor,0
+16079-88-2,en,halogen,chemical,pubchem_odor,0
 1618-26-4,en,garlic,garlic,flavornet,0
 1618-26-4,en,sulfur,sulfurous,flavornet,1
 16219-75-3,en,turpentine,resinous,pubchem_odor,0
@@ -881,6 +997,8 @@
 1629-60-3,en,cooked vegetable,vegetal,flavornet,0
 1629-60-3,en,metal,metallic,flavornet,1
 1632-73-1,en,camphor,camphor,flavornet,0
+1634-04-4,en,terpene,resinous,pubchem_odor,0
+163515-14-8,en,aromatic,aromatic,pubchem_odor,0
 16409-45-3,en,earthy,earthy,pubchem_odor,0
 16409-45-3,en,fruity,fruity,pubchem_odor,1
 16491-36-4,en,green,green,flavornet,1
@@ -902,6 +1020,7 @@
 17066-67-0,en,herb,herbal,flavornet,0
 1717-00-6,en,ethereal,ethereal,pubchem_odor,0
 1731-84-6,en,coconut,coconut,flavornet,0
+173159-57-4,en,aromatic,aromatic,pubchem_odor,0
 17699-14-8,en,herb,herbal,flavornet,0
 17699-14-8,en,wax,waxy,flavornet,1
 17699-16-0,en,balsamic,balsamic,flavornet,1
@@ -909,9 +1028,11 @@
 17804-35-2,en,acrid,pungent,pubchem_odor,0
 1786-08-9,en,flower,floral,flavornet,1
 1786-08-9,en,oil,fatty,flavornet,0
+1794-86-1,en,penetrating,pungent,pubchem_odor,0
 18031-40-8,en,fat,fatty,flavornet,0
 18060-79-2,en,horseradish,mustard,flavornet,1
 18060-79-2,en,mustard,mustard,flavornet,0
+1809-19-4,en,penetrating,pungent,pubchem_odor,0
 18138-04-0,en,meat,meaty,flavornet,1
 18138-04-0,en,potato,potato,flavornet,0
 18138-04-0,en,roast,roasted,flavornet,2
@@ -947,7 +1068,9 @@
 1918-02-1,en,chlorine,chemical,pubchem_odor,0
 1928-43-4,en,pungent,pungent,pubchem_odor,1
 1928-43-4,en,sweet,sweet,pubchem_odor,0
+1929-77-7,en,aromatic,aromatic,pubchem_odor,0
 19322-27-1,en,caramel,caramel,flavornet,0
+1948-33-0,en,aromatic,aromatic,pubchem_odor,0
 19700-21-1,en,beet,earthy,flavornet,0
 19700-21-1,en,earth,earthy,flavornet,1
 19788-49-9,en,sulfur,sulfurous,flavornet,0
@@ -956,7 +1079,9 @@
 19888-33-6,en,herb,herbal,flavornet,0
 19912-62-0,en,herb,herbal,flavornet,0
 19912-62-0,en,weak spice,spicy,flavornet,1
+20020-02-4,en,aromatic,aromatic,pubchem_odor,0
 20053-88-7,en,hyacinth,floral,flavornet,0
+2008-41-5,en,aromatic,aromatic,pubchem_odor,0
 2016-57-1,en,amine,fishy,pubchem_odor,0
 2021-28-5,en,flower,floral,flavornet,0
 2027-17-0,en,sweet,sweet,pubchem_odor,0
@@ -977,6 +1102,7 @@
 20816-12-0,en,acrid,pungent,pubchem_odor,0
 20816-12-0,en,chlorine,chemical,pubchem_odor,1
 208465-21-8,en,pungent,pungent,pubchem_odor,0
+2104-64-5,en,aromatic,aromatic,pubchem_odor,0
 2111-75-3,en,spice,spicy,flavornet,0
 21145-77-7,en,musk,musky,pubchem_odor,0
 21284-22-0,en,green tea,tea,flavornet,2
@@ -997,9 +1123,11 @@
 21944-83-2,en,soap,soapy,flavornet,1
 219714-96-2,en,musty,moldy,pubchem_odor,0
 22047-25-2,en,roast,roasted,flavornet,0
+2212-67-1,en,aromatic,aromatic,pubchem_odor,0
 2216-51-5,en,peppermint,minty,flavornet,0
 2216-51-5,en,peppermint,minty,pubchem_odor,0
 22248-79-9,en,chemical,chemical,pubchem_odor,0
+2234-13-1,en,aromatic,aromatic,pubchem_odor,0
 2238-07-5,en,irritating,pungent,pubchem_odor,0
 2243-33-6,en,dill,anise,flavornet,0
 2244-16-8,en,caraway,anise,flavornet,0
@@ -1050,6 +1178,8 @@
 24295-03-2,en,sulfur,sulfurous,flavornet,2
 24415-26-7,en,mushroom,mushroom,flavornet,1
 24415-26-7,en,pungent,pungent,flavornet,0
+24560-94-9,en,hydrocarbon,alkane,pubchem_odor,1
+24560-94-9,en,terpene,resinous,pubchem_odor,0
 2463-53-8,en,cucumber,vegetal,flavornet,0
 2463-53-8,en,fat,fatty,flavornet,1
 2463-53-8,en,green,green,flavornet,2
@@ -1078,11 +1208,14 @@
 25343-57-1,en,caramel,caramel,flavornet,0
 25415-67-2,en,fruit,fruity,flavornet,0
 25496-72-4,en,sweet,sweet,pubchem_odor,0
+25639-42-3,en,aromatic,aromatic,pubchem_odor,0
 25639-42-3,en,menthol,minty,pubchem_odor,0
 257-07-8,en,pepper,spicy,pubchem_odor,0
 25773-40-4,en,earth,earthy,flavornet,1
 25773-40-4,en,pea,vegetal,flavornet,0
 25779-13-9,en,sweet,sweet,flavornet,0
+2597-03-7,en,aromatic,aromatic,pubchem_odor,0
+26225-79-6,en,aromatic,aromatic,pubchem_odor,0
 2628-17-3,en,almond shell,nutty,flavornet,0
 2639-63-6,en,apple peel,fruity,flavornet,0
 26486-13-5,en,meat,meaty,flavornet,0
@@ -1093,6 +1226,7 @@
 26927-90-2,en,pine,woody,flavornet,0
 2696-92-6,en,choking,pungent,pubchem_odor,0
 2698-41-1,en,pepper,spicy,pubchem_odor,0
+271-89-6,en,aromatic,aromatic,pubchem_odor,0
 27154-44-5,en,musty,moldy,pubchem_odor,0
 27300-27-2,en,caramel,caramel,flavornet,0
 27400-71-1,en,herb,herbal,flavornet,0
@@ -1103,6 +1237,7 @@
 2756-56-1,en,turpentine,resinous,flavornet,1
 27576-03-0,en,gasoline,gasoline,flavornet,0
 2765-11-9,en,fresh,fresh,flavornet,0
+27813-02-1,en,acrylic,chemical,pubchem_odor,0
 2782-57-2,en,chlorine,chemical,pubchem_odor,0
 2785-87-7,en,phenol,smoky,flavornet,0
 2785-89-9,en,clove,spicy,flavornet,1
@@ -1110,6 +1245,7 @@
 28069-72-9,en,cucumber,vegetal,flavornet,0
 2807-30-9,en,ethereal,ethereal,pubchem_odor,0
 28231-03-0,en,fruit,fruity,flavornet,0
+28249-77-6,en,aromatic,aromatic,pubchem_odor,0
 2825-91-4,en,peach,peach,flavornet,0
 2835-39-4,en,fruit,fruity,pubchem_odor,0
 28588-74-1,en,meat,meaty,flavornet,0
@@ -1155,7 +1291,10 @@
 30021-74-0,en,spice,spicy,flavornet,2
 30021-74-0,en,wood,woody,flavornet,1
 302-01-2,en,ammonia,pungent,pubchem_odor,0
+302-01-2,en,penetrating,pungent,pubchem_odor,0
 302-17-0,en,acrid,pungent,pubchem_odor,0
+302-17-0,en,aromatic,aromatic,pubchem_odor,0
+302-17-0,en,penetrating,pungent,pubchem_odor,1
 302-79-4,en,floral,floral,pubchem_odor,0
 302-79-4,en,powder,powdery,pubchem_odor,1
 3025-30-7,en,pear,fruity,flavornet,0
@@ -1167,6 +1306,7 @@
 30364-38-6,en,licorice,anise,flavornet,0
 304-55-2,en,mercaptan,sulfurous,pubchem_odor,0
 306-83-2,en,ethereal,ethereal,pubchem_odor,0
+3064-70-8,en,aromatic,aromatic,pubchem_odor,1
 3064-70-8,en,pungent,pungent,pubchem_odor,0
 30673-36-0,en,whiskey,alcoholic,flavornet,0
 309-00-2,en,chemical,chemical,pubchem_odor,0
@@ -1179,11 +1319,14 @@
 31539-84-1,en,lemon,citrus,flavornet,1
 31823-43-5,en,cucumber,vegetal,flavornet,0
 31823-43-5,en,fat,fatty,flavornet,0
+3244-90-4,en,aromatic,aromatic,pubchem_odor,0
 32495-14-0,en,turpentine,resinous,flavornet,0
 3268-49-3,en,cooked potato,potato,flavornet,0
 3268-49-3,en,meat,meaty,pubchem_odor,1
 3268-49-3,en,onion,garlic,pubchem_odor,0
+328-84-7,en,aromatic,aromatic,pubchem_odor,0
 3289-28-9,en,fruit,fruity,flavornet,0
+3290-01-5,en,penetrating,pungent,pubchem_odor,0
 3322-93-8,en,ester,fruity,pubchem_odor,0
 33245-39-5,en,medicinal,medicinal,pubchem_odor,0
 333-41-5,en,ester,fruity,pubchem_odor,0
@@ -1197,6 +1340,8 @@
 33504-66-4,en,sweat,animal,flavornet,0
 33580-05-1,en,green,green,flavornet,0
 33580-05-1,en,plastic,chemical,flavornet,1
+33629-47-9,en,aromatic,aromatic,pubchem_odor,0
+3380-34-5,en,aromatic,aromatic,pubchem_odor,0
 3387-41-5,en,pepper,spicy,flavornet,0
 3387-41-5,en,turpentine,resinous,flavornet,1
 3387-41-5,en,wood,woody,flavornet,2
@@ -1205,11 +1350,13 @@
 33880-83-0,en,wax,waxy,flavornet,1
 3391-86-4,en,mushroom,mushroom,flavornet,0
 34047-39-7,en,fruit,fruity,flavornet,0
+34256-82-1,en,aromatic,aromatic,pubchem_odor,0
 34300-94-2,en,meat broth,meaty,flavornet,0
 34318-21-3,en,spice,spicy,flavornet,0
 34590-94-8,en,ether,ethereal,pubchem_odor,0
 3478-94-2,en,musty,moldy,pubchem_odor,0
 3478-94-2,en,straw,hay,pubchem_odor,1
+34786-70-4,en,cereal,cereal,pubchem_odor,0
 34786-70-4,en,cereals,cereal,pubchem_odor,0
 34995-77-2,en,flower,floral,flavornet,0
 352-93-2,en,garlic,garlic,pubchem_odor,0
@@ -1281,6 +1428,7 @@
 4166-20-5,en,caramel,caramel,flavornet,0
 4170-30-3,en,pungent,pungent,pubchem_odor,0
 4170-30-3,en,suffocating,pungent,pubchem_odor,1
+42576-02-3,en,aromatic,aromatic,pubchem_odor,0
 431-03-8,en,butter,creamy,flavornet,0
 431-03-8,en,chlorine,chemical,pubchem_odor,0
 431-89-0,en,ethereal,ethereal,pubchem_odor,0
@@ -1297,6 +1445,7 @@
 4484-72-4,en,acid,sour,pubchem_odor,1
 4484-72-4,en,pungent,pungent,pubchem_odor,2
 4484-72-4,en,sharp,pungent,pubchem_odor,0
+458-88-8,en,mousy,animal,pubchem_odor,0
 4586-22-5,en,earth,earthy,flavornet,0
 460-19-5,en,acrid,pungent,pubchem_odor,1
 460-19-5,en,almond,nutty,pubchem_odor,0
@@ -1304,6 +1453,7 @@
 4602-84-0,en,flowery,floral,pubchem_odor,0
 463-04-7,en,ethereal,ethereal,pubchem_odor,0
 463-04-7,en,fruity,fruity,pubchem_odor,1
+463-51-4,en,penetrating,pungent,pubchem_odor,0
 463-71-8,en,choking,pungent,pubchem_odor,1
 463-71-8,en,sharp,pungent,pubchem_odor,0
 463-82-1,en,gasoline,gasoline,pubchem_odor,0
@@ -1318,6 +1468,7 @@
 470-82-6,en,mint,minty,flavornet,0
 470-82-6,en,sweet,sweet,flavornet,1
 470-82-6,en,camphor,camphor,pubchem_odor,0
+471-25-0,en,acetic,sour,pubchem_odor,0
 471-25-0,en,acid,sour,pubchem_odor,0
 472-97-9,en,earth,earthy,flavornet,0
 472-97-9,en,moss,mossy,flavornet,1
@@ -1335,6 +1486,7 @@
 483-77-2,en,spice,spicy,flavornet,1
 484-31-1,en,spice,spicy,flavornet,1
 484-31-1,en,wood,woody,flavornet,0
+485-31-4,en,aromatic,aromatic,pubchem_odor,0
 4861-58-9,en,fruit,fruity,flavornet,1
 4861-58-9,en,sweet,sweet,flavornet,0
 487-11-6,en,flower,floral,flavornet,1
@@ -1345,6 +1497,7 @@
 489-40-7,en,wood,woody,flavornet,0
 489-86-1,en,balsamic,balsamic,flavornet,1
 489-86-1,en,wood,woody,flavornet,0
+4904-61-4,en,terpene,resinous,pubchem_odor,0
 491-02-1,en,menthol,minty,flavornet,0
 491-04-3,en,herb,herbal,flavornet,0
 491-04-3,en,fresh,fresh,pubchem_odor,0
@@ -1360,8 +1513,10 @@
 4959-35-7,en,fresh,fresh,flavornet,0
 498-02-2,en,vanilla,vanilla,flavornet,0
 498-16-8,en,herb,herbal,flavornet,0
+499-75-2,en,thymol,herbal,pubchem_odor,0
 50-00-0,en,pungent,pungent,pubchem_odor,0
 50-00-0,en,suffocating,pungent,pubchem_odor,1
+50-32-8,en,aromatic,aromatic,pubchem_odor,0
 50-53-3,en,amine,fishy,pubchem_odor,0
 5009-32-5,en,baked,roasted,flavornet,0
 501-52-0,en,balsamic,balsamic,flavornet,0
@@ -1374,12 +1529,14 @@
 502-69-2,en,fat,fatty,flavornet,0
 502-99-8,en,fruit,fruity,flavornet,0
 502-99-8,en,wet cloth,moldy,flavornet,1
+503-30-0,en,aromatic,aromatic,pubchem_odor,0
 503-38-8,en,hay,hay,pubchem_odor,0
 503-74-2,en,acid,sour,flavornet,1
 503-74-2,en,rancid,putrid,flavornet,2
 503-74-2,en,sweat,animal,flavornet,0
 503-74-2,en,cheese,cheesy,pubchem_odor,1
 503-74-2,en,rancid,putrid,pubchem_odor,0
+50471-44-8,en,aromatic,aromatic,pubchem_odor,0
 505-10-2,en,potato,potato,flavornet,1
 505-10-2,en,sweet,sweet,flavornet,0
 505-57-7,en,apple,fruity,flavornet,0
@@ -1387,12 +1544,14 @@
 505-57-7,en,green,green,flavornet,1
 505-57-7,en,rancid,putrid,flavornet,1
 505-60-2,en,sweet,sweet,pubchem_odor,0
+506-68-3,en,penetrating,pungent,pubchem_odor,0
 506-77-4,en,acrid,pungent,pubchem_odor,0
 506-77-4,en,choking,pungent,pubchem_odor,1
 506-78-5,en,pungent,pungent,pubchem_odor,0
 506-96-7,en,sharp,pungent,pubchem_odor,0
 507-70-0,en,camphor,camphor,flavornet,0
 507-70-0,en,camphor,camphor,pubchem_odor,0
+507-70-0,en,piney,resinous,pubchem_odor,0
 50746-10-6,en,cat,animal,flavornet,0
 50746-10-6,en,roast,roasted,flavornet,1
 50862-12-9,en,apple,fruity,flavornet,0
@@ -1400,6 +1559,7 @@
 50933-33-0,en,sweet,sweet,pubchem_odor,0
 51-28-5,en,musty,moldy,pubchem_odor,1
 51-28-5,en,sweet,sweet,pubchem_odor,0
+51-75-2,en,herring,fishy,pubchem_odor,0
 51193-77-2,en,nut,nutty,flavornet,0
 513-85-9,en,fruit,fruity,flavornet,0
 513-85-9,en,onion,garlic,flavornet,1
@@ -1417,6 +1577,7 @@
 523-50-2,en,hay,hay,pubchem_odor,0
 52558-99-3,en,garlic,garlic,flavornet,0
 5258-11-7,en,flower,floral,flavornet,0
+526-73-8,en,aromatic,aromatic,pubchem_odor,0
 526-75-0,en,sweet,sweet,pubchem_odor,0
 5273-85-8,en,flower,floral,flavornet,1
 5273-85-8,en,spice,spicy,flavornet,0
@@ -1429,12 +1590,15 @@
 531-59-9,en,balsamic,balsamic,flavornet,0
 531-59-9,en,sweet,sweet,flavornet,1
 532-27-4,en,apple,fruity,pubchem_odor,0
+532-34-3,en,aromatic,aromatic,pubchem_odor,0
 533-74-4,en,pungent,pungent,pubchem_odor,0
 53398-85-9,en,herb,herbal,flavornet,0
 53398-85-9,en,sweet,sweet,flavornet,1
+534-15-6,en,aromatic,aromatic,pubchem_odor,0
 53448-07-0,en,fat,fatty,flavornet,1
 53448-07-0,en,green,green,flavornet,2
 53448-07-0,en,soap,soapy,flavornet,0
+536-33-4,en,sulfide,sulfurous,pubchem_odor,0
 536-60-7,en,herb,herbal,flavornet,1
 536-60-7,en,wood,woody,flavornet,0
 537-46-2,en,geranium,floral,pubchem_odor,0
@@ -1451,6 +1615,7 @@
 54-91-1,en,fruity,fruity,pubchem_odor,1
 54-91-1,en,sharp,pungent,pubchem_odor,0
 540-18-1,en,banana,fruity,flavornet,0
+540-54-5,en,chloroform,ethereal,pubchem_odor,0
 540-59-0,en,acrid,pungent,pubchem_odor,1
 540-59-0,en,ethereal,ethereal,pubchem_odor,0
 540-73-8,en,ammonia,pungent,pubchem_odor,1
@@ -1470,10 +1635,12 @@
 542-75-6,en,pungent,pungent,pubchem_odor,0
 542-76-7,en,acrid,pungent,pubchem_odor,0
 542-88-1,en,suffocating,pungent,pubchem_odor,0
+542-92-7,en,terpene,resinous,pubchem_odor,0
 54290-12-9,en,alkane,alkane,flavornet,0
 543-49-7,en,mushroom,mushroom,flavornet,0
 543-59-9,en,sweet,sweet,pubchem_odor,0
 544-01-4,en,fruity,fruity,pubchem_odor,0
+544-63-8,en,rancidity,putrid,pubchem_odor,0
 544-76-3,en,alkane,alkane,flavornet,0
 546-49-6,en,green,green,flavornet,0
 546-49-6,en,herb,herbal,flavornet,1
@@ -1492,6 +1659,7 @@
 551-93-9,en,sweet,sweet,flavornet,1
 552-02-3,en,green,green,flavornet,0
 552-02-3,en,sweet,sweet,flavornet,1
+552-22-7,en,aromatic,aromatic,pubchem_odor,0
 55283-68-6,en,amine,fishy,pubchem_odor,0
 554-12-1,en,fruity,fruity,pubchem_odor,1
 554-12-1,en,sweet,sweet,pubchem_odor,0
@@ -1521,8 +1689,10 @@
 562-74-3,en,nutmeg,spicy,flavornet,1
 562-74-3,en,turpentine,resinous,flavornet,0
 562-74-3,en,pine,woody,pubchem_odor,0
+563-47-3,en,penetrating,pungent,pubchem_odor,1
 563-47-3,en,sharp,pungent,pubchem_odor,0
 563-80-4,en,camphor,camphor,flavornet,0
+563-80-4,en,acetone,ethereal,pubchem_odor,0
 565-69-5,en,mint,minty,flavornet,0
 56747-96-7,en,earth,earthy,flavornet,1
 56747-96-7,en,moss,mossy,flavornet,0
@@ -1539,7 +1709,9 @@
 57-15-8,en,camphor,camphor,pubchem_odor,0
 57-50-1,en,caramel,caramel,pubchem_odor,0
 57-57-8,en,pungent,pungent,pubchem_odor,0
+57-74-9,en,aromatic,aromatic,pubchem_odor,1
 57-74-9,en,chlorine,chemical,pubchem_odor,1
+57-74-9,en,penetrating,pungent,pubchem_odor,0
 57-74-9,en,pungent,pungent,pubchem_odor,0
 5704-20-1,en,earth,earthy,flavornet,1
 5704-20-1,en,nut,nutty,flavornet,2
@@ -1562,6 +1734,7 @@
 581-42-0,en,grass,green,flavornet,0
 58181-76-3,en,flower,floral,flavornet,0
 58181-76-3,en,oil,fatty,flavornet,1
+583-60-8,en,acetone,ethereal,pubchem_odor,0
 58334-55-7,en,metal,metallic,flavornet,0
 584-02-1,en,fruit,fruity,flavornet,0
 584-84-9,en,pungent,pungent,pubchem_odor,1
@@ -1573,6 +1746,7 @@
 586-82-3,en,must,moldy,flavornet,0
 58615-39-7,en,fruit,fruity,flavornet,1
 58615-39-7,en,sweet,sweet,flavornet,0
+58877-88-6,en,aromatic,aromatic,pubchem_odor,0
 589-38-8,en,ether,ethereal,flavornet,0
 589-38-8,en,grape,grape,flavornet,1
 589-75-3,en,fruit,fruity,flavornet,0
@@ -1582,11 +1756,15 @@
 589-98-0,en,nut,nutty,flavornet,1
 58985-18-5,en,citrus,citrus,flavornet,1
 58985-18-5,en,pine,woody,flavornet,0
+59-52-9,en,mercaptan,sulfurous,pubchem_odor,1
+59-52-9,en,mercaptans,sulfurous,pubchem_odor,2
 59-52-9,en,pungent,pungent,pubchem_odor,0
+590-18-1,en,aromatic,aromatic,pubchem_odor,0
 590-36-3,en,pungent,pungent,flavornet,0
 590-86-3,en,malt,malty,flavornet,0
 590-86-3,en,apple,fruity,pubchem_odor,0
 591-78-6,en,ether,ethereal,flavornet,0
+591-78-6,en,acetone,ethereal,pubchem_odor,0
 591-78-6,en,pungent,pungent,pubchem_odor,0
 591-87-7,en,acrid,pungent,pubchem_odor,0
 5910-87-2,en,fat,fatty,flavornet,0
@@ -1620,6 +1798,8 @@
 5948-04-9,en,herb,herbal,flavornet,1
 5948-04-9,en,warm,warm,flavornet,0
 59669-26-0,en,sulfurous,sulfurous,pubchem_odor,0
+598-14-1,en,biting,pungent,pubchem_odor,0
+598-14-1,en,irritant,pungent,pubchem_odor,1
 598-31-2,en,pungent,pungent,pubchem_odor,0
 598-78-7,en,pungent,pungent,pubchem_odor,0
 5989-27-5,en,citrus,citrus,flavornet,0
@@ -1636,6 +1816,8 @@
 60-12-8,en,spice,spicy,flavornet,1
 60-12-8,en,rose,floral,pubchem_odor,0
 60-29-7,en,pungent,pungent,pubchem_odor,0
+60-29-7,en,sweetish,sweet,pubchem_odor,0
+60-34-4,en,amine,fishy,pubchem_odor,0
 60-51-5,en,camphor,camphor,pubchem_odor,0
 60-57-1,en,chemical,chemical,pubchem_odor,0
 600-14-6,en,butter,creamy,flavornet,1
@@ -1661,12 +1843,14 @@
 608-33-3,en,phenolic,smoky,curated,0
 6125-24-2,en,flower,floral,flavornet,0
 6125-24-2,en,spice,spicy,flavornet,1
+614-45-9,en,aromatic,aromatic,pubchem_odor,0
 615-53-2,en,sweet,sweet,pubchem_odor,0
 615-58-7,en,fishy,fishy,curated,1
 615-58-7,en,marine,marine,curated,2
 615-58-7,en,phenolic,smoky,curated,0
 616-25-1,en,butter,creamy,flavornet,0
 616-25-1,en,pungent,pungent,flavornet,1
+616-91-1,en,acetic,sour,pubchem_odor,0
 617-05-0,en,flower,floral,flavornet,0
 617-05-0,en,fruit,fruity,flavornet,1
 617-05-0,en,sweet,sweet,flavornet,2
@@ -1676,6 +1860,9 @@
 619-01-2,en,spice,spicy,flavornet,1
 619-62-5,en,herb,herbal,flavornet,0
 62-53-3,en,pungent,pungent,pubchem_odor,0
+62-55-5,en,mercaptan,sulfurous,pubchem_odor,0
+62-55-5,en,mercaptans,sulfurous,pubchem_odor,1
+62-73-7,en,aromatic,aromatic,pubchem_odor,0
 620-02-0,en,almond,nutty,flavornet,0
 620-02-0,en,burnt sugar,caramel,flavornet,2
 620-02-0,en,caramel,caramel,flavornet,1
@@ -1690,6 +1877,7 @@
 623-42-7,en,sweet,sweet,flavornet,2
 623-42-7,en,apple,fruity,pubchem_odor,0
 624-41-9,en,fruit,fruity,flavornet,0
+624-64-6,en,aromatic,aromatic,pubchem_odor,0
 624-83-9,en,sharp,pungent,pubchem_odor,0
 624-89-5,en,garlic,garlic,flavornet,1
 624-89-5,en,sulfur,sulfurous,flavornet,0
@@ -1708,7 +1896,9 @@
 628-63-7,en,banana,fruity,pubchem_odor,0
 628-97-7,en,wax,waxy,flavornet,0
 628-99-9,en,cucumber,vegetal,flavornet,0
+629-14-1,en,sweetish,sweet,pubchem_odor,0
 629-50-5,en,alkane,alkane,flavornet,0
+629-50-5,en,hydrocarbon,alkane,pubchem_odor,0
 629-59-4,en,alkane,alkane,flavornet,0
 629-62-9,en,alkane,alkane,flavornet,0
 629-78-7,en,alkane,alkane,flavornet,0
@@ -1733,6 +1923,7 @@
 63918-89-8,en,garlic,garlic,pubchem_odor,0
 64-04-0,en,fishy,fishy,pubchem_odor,0
 64-17-5,en,sweet,sweet,flavornet,0
+64-18-6,en,penetrating,pungent,pubchem_odor,1
 64-18-6,en,pungent,pungent,pubchem_odor,0
 64-19-7,en,sour,sour,flavornet,0
 64-19-7,en,pungent,pungent,pubchem_odor,0
@@ -1750,6 +1941,7 @@
 65733-18-8,en,waxy,waxy,pubchem_odor,0
 65767-22-8,en,geranium,floral,flavornet,0
 65767-22-8,en,metal,metallic,flavornet,1
+6581-06-2,en,benzene,aromatic,pubchem_odor,0
 65909-91-3,en,seaweed,marine,flavornet,0
 66-25-1,en,fat,fatty,flavornet,2
 66-25-1,en,grass,green,flavornet,0
@@ -1758,6 +1950,7 @@
 6627-88-9,en,flower,floral,flavornet,1
 6627-88-9,en,sweet,sweet,flavornet,0
 67-47-0,en,cardboard,cardboard,flavornet,0
+67-47-0,en,flower,floral,pubchem_odor,0
 67-56-1,en,alcoholic,alcoholic,pubchem_odor,0
 67-56-1,en,pungent,pungent,pubchem_odor,1
 67-62-9,en,amine,fishy,pubchem_odor,1
@@ -1791,7 +1984,9 @@
 67952-60-7,en,fat,fatty,flavornet,1
 67952-60-7,en,smoke,smoky,flavornet,0
 68-12-2,en,fishy,fishy,pubchem_odor,0
+680-31-9,en,aromatic,aromatic,pubchem_odor,0
 68039-26-9,en,apple,fruity,flavornet,0
+68359-37-5,en,aromatic,aromatic,pubchem_odor,0
 68359-37-5,en,solvent,ethereal,pubchem_odor,0
 684-16-2,en,acidic,sour,pubchem_odor,2
 684-16-2,en,acrid,pungent,pubchem_odor,1
@@ -1800,6 +1995,7 @@
 6909-30-4,en,green,green,flavornet,0
 69134-53-8,en,cotton candy,caramel,flavornet,0
 6923-22-4,en,ester,fruity,pubchem_odor,0
+693-07-2,en,sulfide,sulfurous,pubchem_odor,0
 693-95-8,en,roasted meat,meaty,flavornet,0
 693-95-8,en,green,green,pubchem_odor,0
 693-95-8,en,nutty,nutty,pubchem_odor,1
@@ -1808,6 +2004,7 @@
 698-10-2,en,spice,spicy,flavornet,0
 698-76-0,en,peach,peach,flavornet,0
 70286-20-3,en,spice,spicy,flavornet,0
+70356-09-1,en,aromatic,aromatic,pubchem_odor,0
 705-86-2,en,coconut,coconut,flavornet,0
 706-14-9,en,fat,fatty,flavornet,1
 706-14-9,en,peach,peach,flavornet,0
@@ -1818,6 +2015,8 @@
 71-36-3,en,medicine,medicinal,flavornet,0
 71-36-3,en,banana,fruity,pubchem_odor,0
 71-41-0,en,balsamic,balsamic,flavornet,0
+71-43-2,en,aromatic,aromatic,pubchem_odor,0
+71-55-6,en,chloroform,ethereal,pubchem_odor,0
 710-04-3,en,peach,peach,flavornet,0
 7101-31-7,en,alliaceous,garlic,curated,2
 7101-31-7,en,garlic,garlic,curated,0
@@ -1872,10 +2071,13 @@
 75-01-4,en,ethereal,ethereal,pubchem_odor,0
 75-02-5,en,ethereal,ethereal,pubchem_odor,0
 75-04-7,en,ammonia,pungent,pubchem_odor,0
+75-05-8,en,aromatic,aromatic,pubchem_odor,0
 75-07-0,en,ether,ethereal,flavornet,1
 75-07-0,en,pungent,pungent,flavornet,0
 75-07-0,en,fruity,fruity,pubchem_odor,1
 75-07-0,en,pungent,pungent,pubchem_odor,0
+75-08-1,en,leek,garlic,pubchem_odor,0
+75-09-2,en,chloroform,ethereal,pubchem_odor,1
 75-09-2,en,sweet,sweet,pubchem_odor,0
 75-12-7,en,ammonia,pungent,pubchem_odor,0
 75-15-0,en,ethereal,ethereal,pubchem_odor,1
@@ -1890,9 +2092,12 @@
 75-25-2,en,ethereal,ethereal,curated,0
 75-25-2,en,marine,marine,curated,1
 75-25-2,en,sweet,sweet,curated,2
+75-25-2,en,chloroform,ethereal,pubchem_odor,0
 75-28-5,en,gasoline,gasoline,pubchem_odor,0
 75-31-0,en,ammonia,pungent,pubchem_odor,0
+75-34-3,en,aromatic,aromatic,pubchem_odor,0
 75-34-3,en,ethereal,ethereal,pubchem_odor,0
+75-35-4,en,chloroform,ethereal,pubchem_odor,1
 75-35-4,en,sweet,sweet,pubchem_odor,0
 75-36-5,en,pungent,pungent,pubchem_odor,0
 75-43-4,en,ether,ethereal,pubchem_odor,0
@@ -1907,9 +2112,12 @@
 75-50-3,en,fishy,fishy,pubchem_odor,1
 75-50-3,en,pungent,pungent,pubchem_odor,0
 75-54-7,en,acrid,pungent,pubchem_odor,0
+75-55-8,en,amine,fishy,pubchem_odor,0
 75-56-9,en,alcoholic,alcoholic,pubchem_odor,1
+75-56-9,en,benzene,aromatic,pubchem_odor,3
 75-56-9,en,ether,ethereal,pubchem_odor,2
 75-56-9,en,sweet,sweet,pubchem_odor,0
+75-62-7,en,chloroform,ethereal,pubchem_odor,0
 75-64-9,en,amine,fishy,pubchem_odor,0
 75-65-0,en,camphor,camphor,pubchem_odor,0
 75-66-1,en,skunk,sulfurous,pubchem_odor,0
@@ -1937,18 +2145,23 @@
 7540-53-6,en,rose,floral,flavornet,3
 7540-53-6,en,warm,warm,flavornet,0
 7550-45-0,en,acid,sour,pubchem_odor,0
+7550-45-0,en,penetrating,pungent,pubchem_odor,0
 7553-56-2,en,iodine,medicinal,curated,2
 7553-56-2,en,medicinal,medicinal,curated,1
 7553-56-2,en,pungent,pungent,curated,0
 7553-56-2,en,sharp,pungent,pubchem_odor,0
 7554-12-3,en,brown sugar,caramel,flavornet,0
 7554-12-3,en,sweet,sweet,flavornet,1
+7572-29-4,en,sweetish,sweet,pubchem_odor,0
 75832-79-0,en,black currant,fruity,flavornet,0
 75853-49-5,en,cooked meat,meaty,flavornet,0
 75853-49-5,en,fat,fatty,flavornet,2
 75853-49-5,en,meat broth,meaty,flavornet,3
 75853-49-5,en,sweat,animal,flavornet,4
 75853-49-5,en,tallow,fatty,flavornet,1
+759-94-4,en,aromatic,aromatic,pubchem_odor,0
+76-01-7,en,chloroform,ethereal,pubchem_odor,0
+76-05-1,en,biting,pungent,pubchem_odor,1
 76-05-1,en,sharp,pungent,pubchem_odor,0
 76-06-2,en,irritating,pungent,pubchem_odor,0
 76-08-4,en,camphor,camphor,pubchem_odor,0
@@ -1956,6 +2169,7 @@
 76-12-0,en,camphor,camphor,pubchem_odor,0
 76-14-2,en,ether,ethereal,pubchem_odor,0
 76-22-2,en,camphor,camphor,flavornet,0
+76-22-2,en,penetrating,pungent,pubchem_odor,0
 76-38-0,en,fruity,fruity,pubchem_odor,0
 76-44-8,en,camphor,camphor,pubchem_odor,0
 76-50-6,en,earth,earthy,flavornet,1
@@ -1976,6 +2190,7 @@
 766-51-8,en,musty,moldy,curated,0
 7664-39-3,en,irritating,pungent,pubchem_odor,0
 7664-41-7,en,sharp,pungent,pubchem_odor,0
+768-52-5,en,aromatic,aromatic,pubchem_odor,1
 768-52-5,en,sweet,sweet,pubchem_odor,0
 76963-41-2,en,sulfur,sulfurous,pubchem_odor,0
 7697-37-2,en,choking,pungent,pubchem_odor,0
@@ -1986,6 +2201,7 @@
 77-73-6,en,camphor,camphor,pubchem_odor,0
 77-81-6,en,fish,fishy,pubchem_odor,1
 77-81-6,en,fruit,fruity,pubchem_odor,0
+77-81-6,en,sweetish,sweet,pubchem_odor,0
 77-83-8,en,fruity,fruity,pubchem_odor,0
 77-90-7,en,herbaceous,herbal,pubchem_odor,1
 77-90-7,en,sweet,sweet,pubchem_odor,0
@@ -1998,10 +2214,13 @@
 7722-84-1,en,sharp,pungent,pubchem_odor,0
 7726-95-6,en,suffocating,pungent,pubchem_odor,0
 7774-73-4,en,cooked meat,meaty,flavornet,0
+7782-41-4,en,penetrating,pungent,pubchem_odor,1
 7782-41-4,en,sharp,pungent,pubchem_odor,0
 7782-50-5,en,suffocating,pungent,pubchem_odor,0
 7782-65-2,en,pungent,pungent,pubchem_odor,0
 7783-06-4,en,rotten,putrid,pubchem_odor,0
+7783-06-4,en,rotten egg,sulfurous,pubchem_odor,1
+7783-06-4,en,sulfide,sulfurous,pubchem_odor,2
 7783-07-5,en,decayed,putrid,pubchem_odor,0
 7783-07-5,en,horseradish,mustard,pubchem_odor,1
 7783-54-2,en,moldy,moldy,pubchem_odor,0
@@ -2014,7 +2233,9 @@
 7786-44-9,en,cucumber,vegetal,flavornet,0
 7786-61-0,en,clove,spicy,flavornet,0
 7786-61-0,en,curry,spicy,flavornet,1
+7789-60-8,en,penetrating,pungent,pubchem_odor,0
 7790-94-5,en,pungent,pungent,pubchem_odor,0
+7791-21-1,en,penetrating,pungent,pubchem_odor,0
 7791-23-3,en,pungent,pungent,pubchem_odor,0
 7791-25-5,en,pungent,pungent,pubchem_odor,0
 78-00-2,en,musty,moldy,pubchem_odor,0
@@ -2024,6 +2245,7 @@
 78-36-4,en,sweet,sweet,flavornet,1
 78-38-6,en,sweet,sweet,pubchem_odor,0
 78-48-8,en,mercaptan,sulfurous,pubchem_odor,0
+78-51-3,en,sweetish,sweet,pubchem_odor,0
 78-59-1,en,peppermint,minty,pubchem_odor,0
 78-70-6,en,flower,floral,flavornet,0
 78-70-6,en,lavender,herbal,flavornet,1
@@ -2046,6 +2268,7 @@
 78-88-6,en,pungent,pungent,pubchem_odor,0
 78-92-2,en,wine,alcoholic,flavornet,0
 78-93-3,en,ether,ethereal,flavornet,0
+78-93-3,en,acetone,ethereal,pubchem_odor,0
 78-94-4,en,pungent,pungent,pubchem_odor,0
 78-95-5,en,pungent,pungent,pubchem_odor,0
 78-96-6,en,ammonia,pungent,pubchem_odor,0
@@ -2057,6 +2280,7 @@
 7803-51-2,en,garlic,garlic,pubchem_odor,0
 786-19-6,en,mercaptan,sulfurous,pubchem_odor,0
 79-01-6,en,ethereal,ethereal,pubchem_odor,0
+79-02-7,en,penetrating,pungent,pubchem_odor,0
 79-02-7,en,pungent,pungent,pubchem_odor,0
 79-03-8,en,pungent,pungent,pubchem_odor,0
 79-04-9,en,irritating,pungent,pubchem_odor,2
@@ -2078,7 +2302,10 @@
 79-31-2,en,rancid,putrid,flavornet,0
 79-31-2,en,acid,sour,pubchem_odor,1
 79-31-2,en,pungent,pungent,pubchem_odor,0
+79-34-5,en,chloroform,ethereal,pubchem_odor,2
 79-34-5,en,suffocating,pungent,pubchem_odor,0
+79-34-5,en,sweetish,sweet,pubchem_odor,0
+79-36-7,en,penetrating,pungent,pubchem_odor,0
 79-41-4,en,acrid,pungent,pubchem_odor,0
 79-43-6,en,pungent,pungent,pubchem_odor,0
 79-46-9,en,fruity,fruity,pubchem_odor,0
@@ -2093,8 +2320,10 @@
 79-92-5,en,camphoraceous,camphor,pubchem_odor,0
 79-92-5,en,citrus,citrus,pubchem_odor,3
 79-92-5,en,cooling,minty,pubchem_odor,1
+79-92-5,en,piney,resinous,pubchem_odor,2
 79-92-5,en,wood,woody,pubchem_odor,2
 79622-59-6,en,pungent,pungent,pubchem_odor,0
+80-00-2,en,aromatic,aromatic,pubchem_odor,0
 80-05-7,en,phenolic,smoky,pubchem_odor,0
 80-10-4,en,acid,sour,pubchem_odor,1
 80-10-4,en,pungent,pungent,pubchem_odor,2
@@ -2103,9 +2332,11 @@
 80-56-8,en,pine,woody,flavornet,0
 80-56-8,en,turpentine,resinous,flavornet,1
 80-56-8,en,pine,woody,pubchem_odor,0
+80-59-1,en,spicey,spicy,pubchem_odor,0
 80-62-6,en,sharp,pungent,pubchem_odor,2
 80-62-6,en,sulfur,sulfurous,pubchem_odor,0
 80-62-6,en,sweet,sweet,pubchem_odor,1
+8001-35-2,en,piney,resinous,pubchem_odor,0
 80041-00-5,en,coconut,coconut,flavornet,0
 80466-34-8,en,green,green,flavornet,0
 81-14-1,en,animal,animal,pubchem_odor,1
@@ -2115,6 +2346,7 @@
 81018-77-1,en,flower,floral,flavornet,0
 81018-77-1,en,green,green,flavornet,1
 811-97-2,en,ethereal,ethereal,pubchem_odor,0
+81334-34-1,en,ammonical,pungent,pubchem_odor,0
 81335-37-7,en,pungent,pungent,pubchem_odor,0
 818-49-5,en,sweat,animal,flavornet,0
 818-61-1,en,sweet,sweet,pubchem_odor,0
@@ -2124,6 +2356,7 @@
 821-55-6,en,soap,soapy,flavornet,1
 822-06-0,en,pungent,pungent,pubchem_odor,1
 822-06-0,en,sharp,pungent,pubchem_odor,0
+82558-50-7,en,aromatic,aromatic,pubchem_odor,0
 82657-04-3,en,sweet,sweet,pubchem_odor,0
 828-00-2,en,mustard,mustard,pubchem_odor,0
 83-34-1,en,fecal,animal,flavornet,1
@@ -2136,6 +2369,11 @@
 83-66-9,en,sweet,sweet,pubchem_odor,0
 83861-74-9,en,earth,earthy,flavornet,0
 83861-74-9,en,herb,herbal,flavornet,1
+84-61-7,en,aromatic,aromatic,pubchem_odor,0
+84-65-1,en,aromatic,aromatic,pubchem_odor,0
+84-74-2,en,aromatic,aromatic,pubchem_odor,0
+84-75-3,en,aromatic,aromatic,pubchem_odor,0
+85-01-8,en,aromatic,aromatic,pubchem_odor,0
 85-91-6,en,mandarin,citrus,pubchem_odor,1
 85-91-6,en,orange,citrus,pubchem_odor,0
 85213-22-5,en,nut,nutty,flavornet,0
@@ -2171,7 +2409,9 @@
 88-06-2,en,phenolic,smoky,curated,0
 88-06-2,en,phenolic,smoky,pubchem_odor,0
 88-15-3,en,sulfur,sulfurous,flavornet,0
+88-72-2,en,aromatic,aromatic,pubchem_odor,0
 88-74-4,en,musty,moldy,pubchem_odor,0
+88-75-5,en,aromatic,aromatic,pubchem_odor,0
 88-84-6,en,spice,spicy,flavornet,1
 88-84-6,en,wood,woody,flavornet,0
 88-85-7,en,pungent,pungent,pubchem_odor,0
@@ -2185,6 +2425,7 @@
 89-82-7,en,camphor,camphor,pubchem_odor,1
 89-82-7,en,peppermint,minty,pubchem_odor,0
 89-83-8,en,thyme,herbal,pubchem_odor,0
+89-98-5,en,penetrating,pungent,pubchem_odor,0
 90-00-6,en,phenol,smoky,pubchem_odor,0
 90-02-8,en,almond,nutty,pubchem_odor,2
 90-02-8,en,bitter,bitter,pubchem_odor,0
@@ -2193,26 +2434,34 @@
 90-05-1,en,medicine,medicinal,flavornet,2
 90-05-1,en,smoke,smoky,flavornet,0
 90-05-1,en,sweet,sweet,flavornet,1
+90-05-1,en,aromatic,aromatic,pubchem_odor,0
 90-15-3,en,phenolic,smoky,pubchem_odor,0
 90-30-2,en,amine,fishy,pubchem_odor,0
 9000-38-8,en,acrid,pungent,pubchem_odor,0
+9000-38-8,en,aromatic,aromatic,pubchem_odor,0
 91-08-7,en,pungent,pungent,pubchem_odor,0
 91-10-1,en,medicine,medicinal,flavornet,0
 91-10-1,en,phenol,smoky,flavornet,1
 91-10-1,en,smoke,smoky,flavornet,2
+91-15-6,en,aromatic,aromatic,pubchem_odor,0
 91-17-8,en,menthol,minty,pubchem_odor,0
 91-20-3,en,tar,smoky,flavornet,0
+91-20-3,en,aromatic,aromatic,pubchem_odor,0
+91-22-5,en,penetrating,pungent,pubchem_odor,0
+91-59-8,en,aromatic,aromatic,pubchem_odor,0
 91-64-5,en,green,green,flavornet,0
 91-64-5,en,sweet,sweet,flavornet,1
 91-64-5,en,vanilla,vanilla,pubchem_odor,0
 91-81-6,en,amine,fishy,pubchem_odor,0
 92-48-8,en,herbaceous,herbal,pubchem_odor,0
 92-67-1,en,floral,floral,pubchem_odor,0
+92-93-3,en,sweetish,sweet,pubchem_odor,0
 92356-06-4,en,citrus,citrus,flavornet,2
 92356-06-4,en,earth,earthy,flavornet,1
 92356-06-4,en,green,green,flavornet,0
 92760-25-3,en,lemon,citrus,flavornet,1
 92760-25-3,en,mint,minty,flavornet,0
+928-65-4,en,penetrating,pungent,pubchem_odor,1
 928-65-4,en,sharp,pungent,pubchem_odor,0
 928-94-9,en,fruit,fruity,flavornet,3
 928-94-9,en,green,green,flavornet,1
@@ -2246,13 +2495,17 @@
 931-57-7,en,spice,spicy,flavornet,1
 939-48-0,en,fruit,fruity,flavornet,1
 939-48-0,en,sweet,sweet,flavornet,0
+94-36-0,en,benzaldehyde,nutty,pubchem_odor,0
+94-58-6,en,sassafras,anise,pubchem_odor,0
 94-59-7,en,spice,spicy,flavornet,0
 94-59-7,en,sweet,sweet,flavornet,1
 94-59-7,en,warm,warm,flavornet,2
+94-59-7,en,sassafras,anise,pubchem_odor,0
 94-82-6,en,phenolic,smoky,pubchem_odor,0
 94087-83-9,en,black currant,fruity,flavornet,1
 94087-83-9,en,cat,animal,flavornet,0
 94268-57-2,en,turpentine,resinous,flavornet,0
+944-22-9,en,aromatic,aromatic,pubchem_odor,0
 946578-00-3,en,sharp,pungent,pubchem_odor,0
 95-16-9,en,gasoline,gasoline,flavornet,0
 95-16-9,en,rubber,chemical,flavornet,1
@@ -2260,17 +2513,23 @@
 95-47-6,en,sweet,sweet,pubchem_odor,0
 95-48-7,en,phenol,smoky,flavornet,0
 95-48-7,en,phenolic,smoky,pubchem_odor,0
+95-49-8,en,aromatic,aromatic,pubchem_odor,0
 95-50-1,en,chemical,chemical,curated,1
 95-50-1,en,mothball,camphor,curated,0
 95-50-1,en,pungent,pungent,curated,2
 95-51-2,en,sweet,sweet,pubchem_odor,0
+95-53-4,en,aniline,chemical,pubchem_odor,1
+95-53-4,en,aromatic,aromatic,pubchem_odor,0
 95-56-7,en,medicinal,medicinal,curated,2
 95-56-7,en,phenolic,smoky,curated,0
 95-56-7,en,smoky,smoky,curated,1
 95-57-8,en,chemical,chemical,curated,2
 95-57-8,en,medicinal,medicinal,curated,1
 95-57-8,en,phenolic,smoky,curated,0
+95-57-8,en,penetrating,pungent,pubchem_odor,0
 95-63-6,en,plastic,chemical,flavornet,0
+95-63-6,en,aromatic,aromatic,pubchem_odor,0
+95-92-1,en,aromatic,aromatic,pubchem_odor,0
 95-93-2,en,rancid,putrid,flavornet,0
 95-93-2,en,sweet,sweet,flavornet,1
 95-95-4,en,phenolic,smoky,pubchem_odor,0
@@ -2282,8 +2541,12 @@
 96-12-8,en,pungent,pungent,pubchem_odor,0
 96-17-3,en,almond,nutty,flavornet,1
 96-17-3,en,cocoa,cocoa,flavornet,0
+96-18-4,en,chloroform,ethereal,pubchem_odor,0
 96-22-0,en,ether,ethereal,flavornet,0
+96-22-0,en,acetone,ethereal,pubchem_odor,0
 96-23-1,en,ethereal,ethereal,pubchem_odor,0
+96-27-5,en,sulfidic,sulfurous,pubchem_odor,0
+96-32-2,en,penetrating,pungent,pubchem_odor,1
 96-32-2,en,sharp,pungent,pubchem_odor,0
 96-33-3,en,acrid,pungent,pubchem_odor,0
 96-34-4,en,pungent,pungent,pubchem_odor,1
@@ -2294,12 +2557,15 @@
 96-45-7,en,amine,fishy,pubchem_odor,0
 96-48-0,en,caramel,caramel,flavornet,0
 96-48-0,en,sweet,sweet,flavornet,1
+96-69-5,en,aromatic,aromatic,pubchem_odor,0
+96-83-3,en,aromatic,aromatic,pubchem_odor,0
 97-00-7,en,almond,nutty,pubchem_odor,0
 97-02-9,en,musty,moldy,pubchem_odor,0
 97-42-7,en,green,green,flavornet,0
 97-42-7,en,spearmint,minty,flavornet,1
 97-53-0,en,clove,spicy,flavornet,0
 97-53-0,en,honey,sweet,flavornet,1
+97-53-0,en,clove,spicy,pubchem_odor,0
 97-54-1,en,flower,floral,flavornet,0
 97-54-1,en,clove,spicy,pubchem_odor,1
 97-54-1,en,spice,spicy,pubchem_odor,0
@@ -2309,6 +2575,7 @@
 97-64-3,en,fruit,fruity,flavornet,0
 97-64-3,en,buttery,creamy,pubchem_odor,0
 97-85-8,en,fruity,fruity,pubchem_odor,0
+97-88-1,en,ester,fruity,pubchem_odor,0
 97-89-2,en,fruit,fruity,flavornet,0
 97-89-2,en,rose,floral,flavornet,1
 97886-45-8,en,sulfur,sulfurous,pubchem_odor,0
@@ -2316,15 +2583,21 @@
 98-01-1,en,almond,nutty,flavornet,1
 98-01-1,en,bread,bready,flavornet,0
 98-01-1,en,sweet,sweet,flavornet,2
+98-01-1,en,benzaldehyde,nutty,pubchem_odor,0
 98-02-2,en,coffee,coffee,flavornet,0
 98-02-2,en,roast,roasted,flavornet,1
 98-03-3,en,sulfur,sulfurous,flavornet,0
+98-07-7,en,penetrating,pungent,pubchem_odor,0
+98-08-8,en,aromatic,aromatic,pubchem_odor,0
 98-16-8,en,fish,fishy,pubchem_odor,0
+98-46-4,en,aromatic,aromatic,pubchem_odor,0
+98-51-1,en,aromatic,aromatic,pubchem_odor,0
 98-55-5,en,anise,anise,flavornet,1
 98-55-5,en,mint,minty,flavornet,2
 98-55-5,en,oil,fatty,flavornet,0
 98-55-5,en,floral,floral,pubchem_odor,0
 98-55-5,en,lilac,floral,pubchem_odor,1
+98-56-6,en,aromatic,aromatic,pubchem_odor,0
 98-82-8,en,gasoline,gasoline,pubchem_odor,0
 98-84-0,en,ammoniacal,pungent,pubchem_odor,0
 98-85-1,en,floral,floral,pubchem_odor,0
@@ -2334,8 +2607,10 @@
 98-86-2,en,pungent,pungent,pubchem_odor,1
 98-86-2,en,sweet,sweet,pubchem_odor,0
 98-87-3,en,pungent,pungent,pubchem_odor,0
+98-88-4,en,penetrating,pungent,pubchem_odor,0
 98-95-3,en,almond,nutty,pubchem_odor,1
 98-95-3,en,oil,fatty,pubchem_odor,0
+99-08-1,en,aromatic,aromatic,pubchem_odor,0
 99-09-2,en,sweet,sweet,pubchem_odor,0
 99-48-9,en,caraway,anise,flavornet,2
 99-48-9,en,fresh,fresh,flavornet,0
@@ -2352,6 +2627,9 @@
 99-87-6,en,citrus,citrus,flavornet,2
 99-87-6,en,gasoline,gasoline,flavornet,1
 99-87-6,en,solvent,ethereal,flavornet,0
+99-87-6,en,aromatic,aromatic,pubchem_odor,1
+99-87-6,en,sweetish,sweet,pubchem_odor,0
+99-97-8,en,aromatic,aromatic,pubchem_odor,0
 99-99-0,en,almond,nutty,pubchem_odor,2
 99-99-0,en,bitter,bitter,pubchem_odor,0
 99-99-0,en,bitter almond,nutty,pubchem_odor,1

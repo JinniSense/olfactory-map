@@ -50,8 +50,13 @@ COMPOUND_URL = "https://pubchem.ncbi.nlm.nih.gov/compound/{cid}"
 ODOR_HEADING = "Odor"
 
 # HSDB writes "ODORLESS", "practically odorless", "none"... These are not odours.
+# "No appreciable / noticeable / obvious / particular / characteristic odor" says the
+# same thing more politely -- ten pesticide entries sat in the pool on that wording --
+# while "no objectionable odor" means it does smell, just not badly, and stays.
 _ODORLESS = re.compile(
-    r"odorless|odourless|no odou?r|\bnone\b|without odou?r|almost no odou?r",
+    r"odou?rless|no odou?r|without odou?r|almost no odou?r|\bnone\b|"
+    r"no (?:appreciable|noticeable|obvious|particular|characteristic|"
+    r"detectable|discernible|distinct) odou?r",
     re.IGNORECASE,
 )
 _PROPERTY_BATCH = 150
@@ -327,9 +332,11 @@ def descriptor_terms(smell: str, *, limit: int = 4) -> tuple[str, ...]:
 
     HSDB writes prose ("Pungent, ether-like odor."), so the only honest way to get
     searchable terms is to look for words our own concept vocabulary knows.
-    "Ether-like" matches "ether" because punctuation becomes spaces. Text that
-    yields nothing ("MILD ODOR") produces no terms at all -- which is the signal
-    that the entry names no percept and should not be imported as an odour.
+    "Ether-like" matches "ether" because punctuation becomes spaces, and a plural
+    matches its singular ("amines", "esters", "mercaptans" -- the vocabulary stores
+    the word an odour chemist writes, not every inflection HSDB happens to use).
+    Text that yields nothing ("MILD ODOR") produces no terms at all -- which is the
+    signal that the entry names no percept.
     """
     if not smell:
         return ()
@@ -339,6 +346,8 @@ def descriptor_terms(smell: str, *, limit: int = 4) -> tuple[str, ...]:
         if len(normalized) < 3:
             continue
         position = words.find(f" {normalized} ")
+        if position < 0 and not normalized.endswith("s"):
+            position = words.find(f" {normalized}s ")
         if position >= 0:
             found.append((position, alias))
     found.sort()

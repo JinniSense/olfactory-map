@@ -5,7 +5,9 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 10034-85-2,Hydrogen iodide,acrid,HI,I,XMBWDFGMSWQBCA-UHFFFAOYSA-N,I,Acrid,24841,https://pubchem.ncbi.nlm.nih.gov/compound/24841
 7783-07-5,Hydrogen selenide,"decayed, horseradish",H2Se,[SeH2],SPVXKVOXSXTJOY-UHFFFAOYSA-N,Se,Odor resembling decayed horseradish,533,https://pubchem.ncbi.nlm.nih.gov/compound/533
 7553-56-2,Iodine,sharp,I2,II,PNDPGZBMCMUPRI-UHFFFAOYSA-N,I,Sharp characteristic odor.,807,https://pubchem.ncbi.nlm.nih.gov/compound/807
+96-83-3,Iopanoic Acid,aromatic,C11H12I3NO2,CCC(CC1=C(C(=C(C=C1I)I)N)I)C(=O)O,OIRFJRBSRORBCM-UHFFFAOYSA-N,C I N O,FAINTLY AROMATIC,3735,https://pubchem.ncbi.nlm.nih.gov/compound/3735
 1689-83-4,Ioxynil,phenolic,C7H3I2NO,C1=C(C=C(C(=C1I)O)I)C#N,NRXQIUSYPAHGNM-UHFFFAOYSA-N,C I N O,Faint phenolic /tech grade/,15530,https://pubchem.ncbi.nlm.nih.gov/compound/15530
 74-88-4,Methyl iodide,"pungent, ether",CH3I,CI,INQOMBQAUSQDDS-UHFFFAOYSA-N,C I,"Pungent, ether-like odor.",6328,https://pubchem.ncbi.nlm.nih.gov/compound/6328
 7446-08-4,Selenium Dioxide,"pungent, sour",O2Se,O=[Se]=O,JPJALAQPGMAKDF-UHFFFAOYSA-N,O Se,Vapor has a pungent sour smell,24007,https://pubchem.ncbi.nlm.nih.gov/compound/24007
 7791-23-3,Selenium oxychloride,pungent,Cl2OSe,O=[Se](Cl)Cl,LIRMPIXWGWLNND-UHFFFAOYSA-N,Cl O Se,Pungent odor,24647,https://pubchem.ncbi.nlm.nih.gov/compound/24647
+552-22-7,Thymol Iodide,aromatic,C20H24I2O2,CC1=CC(=C(C=C1C2=CC(=C(C=C2C)OI)C(C)C)C(C)C)OI,SHOKWSLXDAIZPP-UHFFFAOYSA-N,C I O,SLIGHT AROMATIC ODOR,11088,https://pubchem.ncbi.nlm.nih.gov/compound/11088

@@ -1,4 +1,30 @@
 ﻿cas,source,external_id,raw_name,raw_cas,match_method
+10025-85-1,curated,10025-85-1,Trichloramine,10025-85-1,cas
+106-41-2,curated,106-41-2,4-Bromophenol,106-41-2,cas
+106-46-7,curated,106-46-7,"1,4-Dichlorobenzene",106-46-7,cas
+106-48-9,curated,106-48-9,4-Chlorophenol,106-48-9,cas
+118-79-6,curated,118-79-6,"2,4,6-Tribromophenol",118-79-6,cas
+120-83-2,curated,120-83-2,"2,4-Dichlorophenol",120-83-2,cas
+16766-30-6,curated,16766-30-6,4-Chloroguaiacol,16766-30-6,cas
+593-79-3,curated,593-79-3,Dimethyl selenide,593-79-3,cas
+594-09-2,curated,594-09-2,Trimethylphosphine,594-09-2,cas
+607-99-8,curated,607-99-8,"2,4,6-Tribromoanisole",607-99-8,cas
+608-33-3,curated,608-33-3,"2,6-Dibromophenol",608-33-3,cas
+615-58-7,curated,615-58-7,"2,4-Dibromophenol",615-58-7,cas
+623-12-1,curated,623-12-1,4-Chloroanisole,623-12-1,cas
+67-66-3,curated,67-66-3,Chloroform,67-66-3,cas
+7101-31-7,curated,7101-31-7,Dimethyl diselenide,7101-31-7,cas
+75-25-2,curated,75-25-2,Bromoform,75-25-2,cas
+75-47-8,curated,75-47-8,Iodoform,75-47-8,cas
+7553-56-2,curated,7553-56-2,Iodine,7553-56-2,cas
+766-51-8,curated,766-51-8,2-Chloroanisole,766-51-8,cas
+7803-51-2,curated,7803-51-2,Phosphine,7803-51-2,cas
+87-40-1,curated,87-40-1,"2,4,6-Trichloroanisole",87-40-1,cas
+87-65-0,curated,87-65-0,"2,6-Dichlorophenol",87-65-0,cas
+88-06-2,curated,88-06-2,"2,4,6-Trichlorophenol",88-06-2,cas
+95-50-1,curated,95-50-1,"1,2-Dichlorobenzene",95-50-1,cas
+95-56-7,curated,95-56-7,2-Bromophenol,95-56-7,cas
+95-57-8,curated,95-57-8,2-Chlorophenol,95-57-8,cas
 100-42-5,flavornet,100-42-5,styrene,100-42-5,cas
 100-47-0,flavornet,100-47-0,phenyl cyanide,100-47-0,cas
 100-51-6,flavornet,100-51-6,benzyl alcohol,100-51-6,cas
@@ -732,32 +758,6 @@
 99-86-5,flavornet,99-86-5,α-terpinene,99-86-5,cas
 99-87-6,flavornet,99-87-6,p-cymene,99-87-6,cas
 999-10-0,flavornet,999-10-0,ethyl hydroxybutanoate,999-10-0,cas
-10025-85-1,curated,10025-85-1,Trichloramine,10025-85-1,cas
-106-41-2,curated,106-41-2,4-Bromophenol,106-41-2,cas
-106-46-7,curated,106-46-7,"1,4-Dichlorobenzene",106-46-7,cas
-106-48-9,curated,106-48-9,4-Chlorophenol,106-48-9,cas
-118-79-6,curated,118-79-6,"2,4,6-Tribromophenol",118-79-6,cas
-120-83-2,curated,120-83-2,"2,4-Dichlorophenol",120-83-2,cas
-16766-30-6,curated,16766-30-6,4-Chloroguaiacol,16766-30-6,cas
-593-79-3,curated,593-79-3,Dimethyl selenide,593-79-3,cas
-594-09-2,curated,594-09-2,Trimethylphosphine,594-09-2,cas
-607-99-8,curated,607-99-8,"2,4,6-Tribromoanisole",607-99-8,cas
-608-33-3,curated,608-33-3,"2,6-Dibromophenol",608-33-3,cas
-615-58-7,curated,615-58-7,"2,4-Dibromophenol",615-58-7,cas
-623-12-1,curated,623-12-1,4-Chloroanisole,623-12-1,cas
-67-66-3,curated,67-66-3,Chloroform,67-66-3,cas
-7101-31-7,curated,7101-31-7,Dimethyl diselenide,7101-31-7,cas
-75-25-2,curated,75-25-2,Bromoform,75-25-2,cas
-75-47-8,curated,75-47-8,Iodoform,75-47-8,cas
-7553-56-2,curated,7553-56-2,Iodine,7553-56-2,cas
-766-51-8,curated,766-51-8,2-Chloroanisole,766-51-8,cas
-7803-51-2,curated,7803-51-2,Phosphine,7803-51-2,cas
-87-40-1,curated,87-40-1,"2,4,6-Trichloroanisole",87-40-1,cas
-87-65-0,curated,87-65-0,"2,6-Dichlorophenol",87-65-0,cas
-88-06-2,curated,88-06-2,"2,4,6-Trichlorophenol",88-06-2,cas
-95-50-1,curated,95-50-1,"1,2-Dichlorobenzene",95-50-1,cas
-95-56-7,curated,95-56-7,2-Bromophenol,95-56-7,cas
-95-57-8,curated,95-57-8,2-Chlorophenol,95-57-8,cas
 64-04-0,pubchem_odor,cid1001,Phenethylamine,64-04-0,cas
 463-04-7,pubchem_odor,cid10026,Pentyl nitrite,463-04-7,cas
 463-51-4,pubchem_odor,cid10038,Ketene,463-51-4,cas
@@ -823,7 +823,6 @@
 552-22-7,pubchem_odor,cid11088,Thymol Iodide,552-22-7,cas
 554-12-1,pubchem_odor,cid11124,Methyl propionate,554-12-1,cas
 555-10-2,pubchem_odor,cid11142,Beta-Phellandrene,555-10-2,cas
-239110-15-7,pubchem_odor,cid11159021,Fluopicolide,239110-15-7,cas
 556-61-6,pubchem_odor,cid11167,Methyl isothiocyanate,556-61-6,cas
 556-64-9,pubchem_odor,cid11168,Methyl thiocyanate,556-64-9,cas
 7446-09-5,pubchem_odor,cid1119,Sulfur Dioxide,7446-09-5,cas
@@ -855,7 +854,6 @@
 593-79-3,pubchem_odor,cid11648,Dimethyl selenide,593-79-3,cas
 594-42-3,pubchem_odor,cid11666,Trichloromethanesulfenyl chloride,594-42-3,cas
 594-72-9,pubchem_odor,cid11674,"1,1-Dichloro-1-nitroethane",594-72-9,cas
-365400-11-9,pubchem_odor,cid11693711,Pyrasulfotole,365400-11-9,cas
 598-14-1,pubchem_odor,cid11711,Ethyldichloroarsine,598-14-1,cas
 598-31-2,pubchem_odor,cid11715,Bromoacetone,598-31-2,cas
 598-78-7,pubchem_odor,cid11734,2-Chloropropionic acid,598-78-7,cas
@@ -892,7 +890,6 @@
 627-13-4,pubchem_odor,cid12307,n-PROPYL NITRATE,627-13-4,cas
 309-00-2,pubchem_odor,cid12310947,Aldrin,309-00-2,cas
 628-63-7,pubchem_odor,cid12348,Amyl Acetate,628-63-7,cas
-129025-54-3,pubchem_odor,cid123627,Clofencet,129025-54-3,cas
 629-14-1,pubchem_odor,cid12375,Ethylene glycol diethyl ether,629-14-1,cas
 629-50-5,pubchem_odor,cid12388,Tridecane,629-50-5,cas
 629-78-7,pubchem_odor,cid12398,Heptadecane,629-78-7,cas
@@ -948,7 +945,6 @@
 944-22-9,pubchem_odor,cid13676,Fonofos,944-22-9,cas
 950-37-8,pubchem_odor,cid13709,Methidathion,950-37-8,cas
 953-17-3,pubchem_odor,cid13721,Methyl trithion,953-17-3,cas
-957-51-7,pubchem_odor,cid13728,Diphenamid,957-51-7,cas
 999-97-3,pubchem_odor,cid13838,Hexamethyldisilazane,999-97-3,cas
 1400-61-9,pubchem_odor,cid138403272,Nystatin,1400-61-9,cas
 1113-02-6,pubchem_odor,cid14210,Omethoate,1113-02-6,cas
@@ -1042,7 +1038,6 @@
 2807-30-9,pubchem_odor,cid17756,Glycol monopropyl ether,2807-30-9,cas
 1400-61-9,pubchem_odor,cid177746969,Nystatin,1400-61-9,cas
 1400-61-9,pubchem_odor,cid177833644,Nystatin,1400-61-9,cas
-148477-71-8,pubchem_odor,cid177863,Spirodiclofen,148477-71-8,cas
 2835-39-4,pubchem_odor,cid17816,Allyl isovalerate,2835-39-4,cas
 2855-13-2,pubchem_odor,cid17857,Isophorone diamine,2855-13-2,cas
 2867-47-2,pubchem_odor,cid17869,(Dimethylamino)ethyl methacrylate,2867-47-2,cas
@@ -1074,7 +1069,6 @@
 5915-41-3,pubchem_odor,cid22206,Terbuthylazine,5915-41-3,cas
 138-86-3,pubchem_odor,cid22311,1-Methyl-4-Prop-1-En-2-Ylcyclohexene,138-86-3,cas
 6581-06-2,pubchem_odor,cid23056,3-Quinuclidinyl benzilate,6581-06-2,cas
-1861-40-1,pubchem_odor,cid2319,Benfluralin,1861-40-1,cas
 96-08-2,pubchem_odor,cid232703,Limonene diepoxide,96-08-2,cas
 50-32-8,pubchem_odor,cid2336,Benzo[a]pyrene,50-32-8,cas
 91-33-8,pubchem_odor,cid2343,Benzthiazide,91-33-8,cas
@@ -1180,7 +1174,6 @@
 120-80-9,pubchem_odor,cid289,Catechol,120-80-9,cas
 18181-70-9,pubchem_odor,cid28935,Iodofenphos,18181-70-9,cas
 18854-01-8,pubchem_odor,cid29307,Isoxathion,18854-01-8,cas
-19044-88-3,pubchem_odor,cid29393,Oryzalin,19044-88-3,cas
 334-48-5,pubchem_odor,cid2969,Decanoic Acid,334-48-5,cas
 20020-02-4,pubchem_odor,cid29910,"1,2,3,4-Tetrachloronaphthalene",20020-02-4,cas
 79-11-8,pubchem_odor,cid300,Chloroacetic Acid,79-11-8,cas
@@ -1263,7 +1256,6 @@
 55-38-9,pubchem_odor,cid3346,Fenthion,55-38-9,cas
 51630-58-1,pubchem_odor,cid3347,Fenvalerate,51630-58-1,cas
 95-48-7,pubchem_odor,cid335,O-Cresol,95-48-7,cas
-26399-36-0,pubchem_odor,cid33500,Profluralin,26399-36-0,cas
 106-61-6,pubchem_odor,cid33510,Glyceryl Acetate,106-61-6,cas
 26530-20-1,pubchem_odor,cid33528,2-n-Octyl-4-isothiazolin-3-one,26530-20-1,cas
 26761-40-0,pubchem_odor,cid33599,Diisodecyl Phthalate,26761-40-0,cas
@@ -1334,7 +1326,6 @@
 1400-61-9,pubchem_odor,cid443663,Nystatin,1400-61-9,cas
 1400-61-9,pubchem_odor,cid44424838,Nystatin,1400-61-9,cas
 110-16-7,pubchem_odor,cid444266,Maleic Acid,110-16-7,cas
-63333-35-7,pubchem_odor,cid44465,Bromethalin,63333-35-7,cas
 302-79-4,pubchem_odor,cid444795,Retinoic Acid,302-79-4,cas
 4602-84-0,pubchem_odor,cid445070,Farnesol,4602-84-0,cas
 112-80-1,pubchem_odor,cid445639,Oleic Acid,112-80-1,cas
@@ -1412,7 +1403,6 @@
 75-25-2,pubchem_odor,cid5558,Bromoform,75-25-2,cas
 555-77-1,pubchem_odor,cid5561,Tris(2-chloroethyl)amine,555-77-1,cas
 3380-34-5,pubchem_odor,cid5564,Triclosan,3380-34-5,cas
-1582-09-8,pubchem_odor,cid5569,Trifluralin,1582-09-8,cas
 91-81-6,pubchem_odor,cid5587,Tripelennamine,91-81-6,cas
 132-64-9,pubchem_odor,cid568,Dibenzofuran,132-64-9,cas
 1400-61-9,pubchem_odor,cid5702099,Nystatin,1400-61-9,cas

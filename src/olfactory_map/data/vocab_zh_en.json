@@ -142,7 +142,44 @@
     "soy": "酱香",
     "cardboard": "纸板味",
     "animal": "动物味",
-    "leathery": "皮革味"
+    "leathery": "皮革味",
+    "sweetish": "微甜",
+    "penetrating": "穿透感",
+    "ammonical": "氨味",
+    "biting": "呛",
+    "irritant": "刺激性",
+    "nauseating": "令人作呕",
+    "chloroform": "氯仿味",
+    "acetone": "丙酮味",
+    "acetic": "醋酸味",
+    "acidulous": "微酸",
+    "terpene": "萜烯味",
+    "piney": "松木味",
+    "mousy": "鼠味",
+    "heliotrope": "天芥菜花香",
+    "disinfectant": "消毒水味",
+    "aniline": "苯胺味",
+    "acrylic": "丙烯酸味",
+    "bromine": "溴味",
+    "sulfidic": "硫化物味",
+    "mercaptans": "硫醇味",
+    "herring": "鲱鱼味",
+    "sassafras": "黄樟味",
+    "leek": "韭葱味",
+    "empyreumatic": "焦臭",
+    "moist": "潮湿",
+    "refreshing": "清爽",
+    "rancidity": "酸败",
+    "aromatic": "芳香族味",
+    "benzene": "苯味",
+    "toluene": "甲苯味",
+    "xylene": "二甲苯味",
+    "halogen": "卤素味",
+    "hydrocarbon": "烃味",
+    "sulfide": "硫化物味",
+    "spicey": "辛香",
+    "benzaldehyde": "苯甲醛味",
+    "thymol": "百里香酚味"
   },
   "concepts": [
     {
@@ -178,7 +215,8 @@
         "hawthorne",
         "muguet",
         "camomile",
-        "geranium"
+        "geranium",
+        "heliotrope"
       ]
     },
     {
@@ -307,7 +345,8 @@
         "lavender",
         "basil",
         "thyme",
-        "coriander"
+        "coriander",
+        "thymol"
       ]
     },
     {
@@ -342,7 +381,9 @@
         "resin",
         "pine resin",
         "turpentine",
-        "terpentine"
+        "terpentine",
+        "terpene",
+        "piney"
       ]
     },
     {
@@ -380,7 +421,8 @@
         "pepper",
         "curry",
         "nutmeg",
-        "weak spice"
+        "weak spice",
+        "spicey"
       ]
     },
     {
@@ -398,7 +440,8 @@
         "sugary",
         "honeyed",
         "honey",
-        "marshmallow"
+        "marshmallow",
+        "sweetish"
       ]
     },
     {
@@ -482,7 +525,8 @@
         "peanut butter",
         "almond shell",
         "bitter almond",
-        "roasted nut"
+        "roasted nut",
+        "benzaldehyde"
       ]
     },
     {
@@ -541,7 +585,8 @@
         "charred",
         "phenolic",
         "tar",
-        "phenol"
+        "phenol",
+        "empyreumatic"
       ]
     },
     {
@@ -620,7 +665,8 @@
         "cat",
         "crushed bug",
         "sweat",
-        "sweaty"
+        "sweaty",
+        "mousy"
       ]
     },
     {
@@ -706,7 +752,9 @@
       "en": [
         "ethereal",
         "ether",
-        "solvent"
+        "solvent",
+        "chloroform",
+        "acetone"
       ]
     },
     {
@@ -760,7 +808,10 @@
         "cabbage",
         "mercaptan",
         "skunk",
-        "skunky"
+        "skunky",
+        "sulfidic",
+        "mercaptans",
+        "sulfide"
       ]
     },
     {
@@ -775,7 +826,8 @@
       "en": [
         "garlic",
         "alliaceous",
-        "onion"
+        "onion",
+        "leek"
       ]
     },
     {
@@ -790,7 +842,8 @@
         "putrid",
         "rotten",
         "decayed",
-        "rancid"
+        "rancid",
+        "rancidity"
       ]
     },
     {
@@ -803,7 +856,8 @@
       "en": [
         "fishy",
         "fish",
-        "amine"
+        "amine",
+        "herring"
       ]
     },
     {
@@ -895,7 +949,11 @@
         "alkaline",
         "chlorine",
         "swimming pool",
-        "bleach"
+        "bleach",
+        "aniline",
+        "acrylic",
+        "bromine",
+        "halogen"
       ]
     },
     {
@@ -911,7 +969,9 @@
         "sour",
         "acidic",
         "acid",
-        "vinegar"
+        "vinegar",
+        "acetic",
+        "acidulous"
       ]
     },
     {
@@ -1003,7 +1063,12 @@
         "irritating",
         "ammoniacal",
         "pungency",
-        "ammonia"
+        "ammonia",
+        "penetrating",
+        "ammonical",
+        "biting",
+        "irritant",
+        "nauseating"
       ]
     },
     {
@@ -1014,12 +1079,14 @@
         "药水味",
         "消毒水",
         "碘味"
-      ],      "en": [
+      ],
+      "en": [
         "medicinal",
         "medicine",
         "pharmaceutical",
         "iodine",
-        "iodoform"
+        "iodoform",
+        "disinfectant"
       ]
     },
     {
@@ -1120,7 +1187,8 @@
       ],
       "en": [
         "fresh",
-        "freshness"
+        "freshness",
+        "refreshing"
       ]
     },
     {
@@ -1147,7 +1215,8 @@
         "alkane",
         "petroleum",
         "paraffin",
-        "mineral oil"
+        "mineral oil",
+        "hydrocarbon"
       ]
     },
     {
@@ -1165,7 +1234,8 @@
         "胡萝卜",
         "熟菜味",
         "水煮菜味"
-      ],      "en": [
+      ],
+      "en": [
         "vegetable",
         "vegetal",
         "cucumber",
@@ -1335,7 +1405,8 @@
         "liquorice",
         "dill",
         "caraway",
-        "anisic"
+        "anisic",
+        "sassafras"
       ]
     },
     {
@@ -1371,7 +1442,8 @@
         "must",
         "musty",
         "stale",
-        "wet cloth"
+        "wet cloth",
+        "moist"
       ]
     },
     {
@@ -1385,6 +1457,22 @@
         "cologne",
         "perfumy",
         "perfume"
+      ]
+    },
+    {
+      "slug": "aromatic",
+      "category": "化学",
+      "zh": [
+        "芳香族",
+        "苯系",
+        "苯样"
+      ],
+      "en": [
+        "aromatic",
+        "benzene",
+        "benzene-like",
+        "toluene",
+        "xylene"
       ]
     }
   ]

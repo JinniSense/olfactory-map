@@ -131,18 +131,30 @@ def test_prose_becomes_the_words_our_vocabulary_knows() -> None:
     # HSDB writes sentences; only words already in the concept vocabulary may come out.
     assert descriptor_terms("Pungent, ether-like odor.") == ("pungent", "ether")
     assert descriptor_terms("Odor resembling decayed horseradish") == ("decayed", "horseradish")
+    # "Aromatic odor" is the benzene-like note HSDB uses for 88 records.
+    assert descriptor_terms("SLIGHT AROMATIC ODOR") == ("aromatic",)
+
+
+def test_a_plural_finds_its_singular() -> None:
+    """HSDB writes "amines", "esters", "mercaptans"; the vocabulary writes the singular."""
+    assert descriptor_terms("Fishy, amine-like") == ("fishy", "amine")
+    assert descriptor_terms("Odor of amines and esters") == ("amine", "ester")
 
 
 def test_a_description_that_names_no_percept_yields_no_words() -> None:
     assert descriptor_terms("MILD ODOR") == ()
-    assert descriptor_terms("SLIGHT AROMATIC ODOR") == ()
+    assert descriptor_terms("PLEASANT CHARACTERISTIC ODOR") == ()
 
 
 def test_an_odorless_entry_is_dropped_rather_than_imported() -> None:
     assert is_odorless("ODORLESS")
     assert is_odorless("Practically odorless")
     assert is_odorless("none")
+    assert is_odorless("NO APPRECIABLE ODOR")
+    assert is_odorless("No characteristic odor")
     assert not is_odorless("Pungent odor")
+    # Having no *objectionable* odour still means it smells.
+    assert not is_odorless("No objectionable odor")
 
 
 def test_harvest_keeps_the_smelly_single_molecule_and_counts_the_rest() -> None:
