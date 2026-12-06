@@ -1356,10 +1356,10 @@
 60-23-1,Cysteamine,,,,C2H7NS,,C(CS)N,UFULAYFCSOUIOV-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 60-24-2,2-Mercaptoethanol,,,,C2H6OS,,C(CS)O,DGVVWUTYPXICAM-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 60-29-7,60-29-7,乙醚,Diethyl ether,ethoxyethane,C4H10O,74.12,CCOCC,RTZKZFJDLAIYFH-UHFFFAOYSA-N,,乙氧基乙烷,0,2,1,pubchem_odor
-60-34-4,Methylhydrazine,,,,CH6N2,,CNN,HDZGCSFEDULWCS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-60-51-5,Dimethoate,,,,C5H12NO3PS2,,CNC(=O)CSP(=S)(OC)OC,MCWXGJITAZMZEV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+60-34-4,Methylhydrazine,甲基肼,,,CH6N2,,CNN,HDZGCSFEDULWCS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+60-51-5,Dimethoate,乐果,,,C5H12NO3PS2,,CNC(=O)CSP(=S)(OC)OC,MCWXGJITAZMZEV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 60-56-0,Methimazole,,,,C4H6N2S,,CN1C=CNC1=S,PMRYVIKBURPHAH-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-60-57-1,Dieldrin,,,,C12H8Cl6O,,C1[C@@H]2[C@H]3[C@@H]([C@H]1[C@H]4[C@@H]2O4)[C@]5(C(=C([C@@]3(C5(Cl)Cl)Cl)Cl)Cl)Cl,DFBKLUNHFCTMDC-PICURKEMSA-N,,,0,1,0,pubchem_odor
+60-57-1,Dieldrin,狄氏剂,,,C12H8Cl6O,,C1[C@@H]2[C@H]3[C@@H]([C@H]1[C@H]4[C@@H]2O4)[C@]5(C(=C([C@@]3(C5(Cl)Cl)Cl)Cl)Cl)Cl,DFBKLUNHFCTMDC-PICURKEMSA-N,,,0,1,0,pubchem_odor
 600-14-6,"2,3-pentadione","2,3-戊二酮",,"pentane-2,3-dione",C5H8O2,100.12,CCC(=O)C(=O)C,TZMFJUDUGYTVRY-UHFFFAOYSA-N,,,0,6,0,flavornet;pubchem_odor
 600-25-9,1-Chloro-1-nitropropane,,,,C3H6ClNO2,,CCC([N+](=O)[O-])Cl,XEKUXTMJEFPWCG-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 60066-88-8,β-sinensal,"2,6-二甲基-10-亚甲基十二碳-2,6,11-三烯-1-醛",,"(2E,6E)-2,6-dimethyl-10-methylidenedodeca-2,6,11-trienal",C15H22O,218.33,C/C(=C\CCC(=C)C=C)/CC/C=C(\C)/C=O,NOPLRNXKHZRXHT-YFVJMOTDSA-N,,,0,1,0,flavornet
@@ -1373,47 +1373,47 @@
 608-93-5,Pentachlorobenzene,,,,C6HCl5,,C1=C(C(=C(C(=C1Cl)Cl)Cl)Cl)Cl,CEOCDNVZRAIOQZ-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 610-39-9,"3,4-Dinitrotoluene",,,,C7H6N2O4,,CC1=CC(=C(C=C1)[N+](=O)[O-])[N+](=O)[O-],INYDMNPNDHRJQJ-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 6125-24-2,nitro-phenylethane,β-硝基苯乙烷,,2-nitroethylbenzene,C8H9NO2,151.16,C1=CC=C(C=C1)CC[N+](=O)[O-],XAWCLWKTUKMCMO-UHFFFAOYSA-N,,1-硝基-2-苯基乙烷;硝基乙苯,0,2,0,flavornet
-614-45-9,tert-Butyl peroxybenzoate,,,,C11H14O3,,CC(C)(C)OOC(=O)C1=CC=CC=C1,GJBRNHKUVLOCEB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-615-53-2,N-Nitroso-N-methylurethane,,,,C4H8N2O3,,CCOC(=O)N(C)N=O,CAUBWLYZCDDYEF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+614-45-9,tert-Butyl peroxybenzoate,过氧化苯甲酸叔丁酯,,,C11H14O3,,CC(C)(C)OOC(=O)C1=CC=CC=C1,GJBRNHKUVLOCEB-UHFFFAOYSA-N,,TBPB,0,1,0,pubchem_odor
+615-53-2,N-Nitroso-N-methylurethane,N-亚硝基-N-甲基氨基甲酸乙酯,,,C4H8N2O3,,CCOC(=O)N(C)N=O,CAUBWLYZCDDYEF-UHFFFAOYSA-N,,NMU,0,1,0,pubchem_odor
 615-58-7,"2,4-Dibromophenol","2,4-二溴苯酚",,"2,4-dibromophenol",C6H4Br2O,251.9,C1=CC(=C(C=C1Br)Br)O,FAXWFCTVSHEODL-UHFFFAOYSA-N,,,0,3,0,curated
 616-25-1,pentenol,1-戊烯-3-醇,,pent-1-en-3-ol,C5H10O,86.13,CCC(C=C)O,VHVMXWZXFBOANQ-UHFFFAOYSA-N,,,0,2,0,flavornet
 616-38-6,Dimethyl Carbonate,,,,C3H6O3,,COC(=O)OC,IEJIGPNLZYLLBP-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-616-91-1,N-Acetyl-L-Cysteine,,,,C5H9NO3S,,CC(=O)N[C@@H](CS)C(=O)O,PWKSKIMOESPYIA-BYPYZUCNSA-N,,,0,1,0,pubchem_odor
+616-91-1,N-Acetyl-L-Cysteine,N-乙酰-L-半胱氨酸,,,C5H9NO3S,,CC(=O)N[C@@H](CS)C(=O)O,PWKSKIMOESPYIA-BYPYZUCNSA-N,,NAC,0,1,0,pubchem_odor
 617-05-0,ethyl vanillate,香草酸乙酯,,ethyl 4-hydroxy-3-methoxybenzoate,C10H12O4,196.2,CCOC(=O)C1=CC(=C(C=C1)O)OC,MWAYRGBWOVHDDZ-UHFFFAOYSA-N,,,0,4,0,flavornet
-617-79-8,2-Ethyl butylamine,,,,C6H15N,,CCC(CC)CN,MGWAGIQQTULHGU-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+617-79-8,2-Ethyl butylamine,2-乙基丁胺,,,C6H15N,,CCC(CC)CN,MGWAGIQQTULHGU-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 619-01-2,dihydrocarveol,二氢香芹醇,,2-methyl-5-prop-1-en-2-ylcyclohexan-1-ol,C10H18O,154.25,CC1CCC(CC1O)C(=C)C,KRCZYMFUWVJCLI-UHFFFAOYSA-N,,,0,2,0,flavornet
 619-62-5,p-2-menthen-1-ol,对-2-薄荷烯-1-醇,,1-methyl-4-propan-2-ylcyclohex-2-en-1-ol,C10H18O,154.25,CC(C)C1CCC(C=C1)(C)O,IZXYHAXVIZHGJV-UHFFFAOYSA-N,,,0,1,0,flavornet
 62-53-3,Aniline,苯胺,,,C6H7N,,C1=CC=C(C=C1)N,PAYRUJLWNCNPSJ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 62-55-5,Thioacetamide,硫代乙酰胺,,,C2H5NS,,CC(=S)N,YUKQRDCYNOVPGJ-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
-62-73-7,Dichlorvos,,,,C4H7Cl2O4P,,COP(=O)(OC)OC=C(Cl)Cl,OEBRKCOSUFCWJD-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+62-73-7,Dichlorvos,敌敌畏,,,C4H7Cl2O4P,,COP(=O)(OC)OC=C(Cl)Cl,OEBRKCOSUFCWJD-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 62-75-9,N-Nitrosodimethylamine,,,,C2H6N2O,,CN(C)N=O,UMFJAHHVKNCGLG-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 620-02-0,5-methylfurfural,5-甲基糠醛,,5-methylfuran-2-carbaldehyde,C6H6O2,110.11,CC1=CC=C(O1)C=O,OUDFNZMQXZILJD-UHFFFAOYSA-N,,,0,3,0,flavornet
 620-17-7,ethylphenol,3-乙基酚,,3-ethylphenol,C8H10O,122.16,CCC1=CC(=CC=C1)O,HMNKTRSOROOSPP-UHFFFAOYSA-N,,3-乙基苯酚,0,1,0,flavornet
-622-08-2,2-(Benzyloxy) ethanol,,,,C9H12O2,,C1=CC=C(C=C1)COCCO,CUZKCNWZBXLAJX-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+622-08-2,2-(Benzyloxy) ethanol,2-苄氧基乙醇,,,C9H12O2,,C1=CC=C(C=C1)COCCO,CUZKCNWZBXLAJX-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 622-44-6,Phenylimidocarbonyl chloride,,,,C7H5Cl2N,,C1=CC=C(C=C1)N=C(Cl)Cl,TTWWZVGVBRPHLE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 622-45-7,Cyclohexyl acetate,,,,C8H14O2,,CC(=O)OC1CCCCC1,YYLLIJHXUHJATK-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 623-12-1,4-Chloroanisole,4-氯苯甲醚,,1-chloro-4-methoxybenzene,C7H7ClO,142.58,COC1=CC=C(C=C1)Cl,YRGAYAGBVIXNAQ-UHFFFAOYSA-N,,,0,3,0,curated
 623-42-7,methyl butanoate,丁酸甲酯,,methyl butanoate,C5H10O2,102.13,CCCC(=O)OC,UUIQMZJEGPQKFD-UHFFFAOYSA-N,,,0,4,0,flavornet;pubchem_odor
 623-68-7,"2-Butenoic acid, 1,1'-anhydride",,,,C8H10O3,,CC=CC(=O)OC(=O)C=CC,VJDDQSBNUHLBTD-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 624-41-9,2-methylbutyl acetate,乙酸-2-甲基丁酯,,2-methylbutyl acetate,C7H14O2,130.18,CCC(C)COC(=O)C,XHIUFYZDQBSEMF-UHFFFAOYSA-N,,,0,1,0,flavornet
-624-64-6,trans-2-BUTENE,,,,C4H8,,C/C=C/C,IAQRGUVFOMOMEM-ONEGZZNKSA-N,,,0,1,0,pubchem_odor
-624-83-9,Methyl Isocyanate,,,,C2H3NO,,CN=C=O,HAMGRBXTJNITHG-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+624-64-6,trans-2-BUTENE,反-2-丁烯,,,C4H8,,C/C=C/C,IAQRGUVFOMOMEM-ONEGZZNKSA-N,,(E)-2-丁烯,0,1,0,pubchem_odor
+624-83-9,Methyl Isocyanate,异氰酸甲酯,,,C2H3NO,,CN=C=O,HAMGRBXTJNITHG-UHFFFAOYSA-N,,MIC,0,1,0,pubchem_odor
 624-89-5,methyl ethyl sulfide,甲基乙基硫醚,,methylsulfanylethane,C3H8S,76.16,CCSC,WXEHBUMAEPOYKP-UHFFFAOYSA-N,,甲乙硫醚;甲硫乙烷,0,2,0,flavornet
 624-92-0,Dimethyl Disulfide,二甲基二硫醚,,(methyldisulfanyl)methane,C2H6S2,94.2,CSSC,WQOXQRCZOLPYPM-UHFFFAOYSA-N,,,0,4,0,flavornet;pubchem_odor
 625-55-8,Isopropyl formate,,,,C4H8O2,,CC(C)OC=O,RMOUBSOVHSONPZ-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 625-58-1,Ethyl Nitrate,,,,C2H5NO3,,CCO[N+](=O)[O-],IDNUEBSJWINEMI-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-62571-86-2,Captopril,,,,C9H15NO3S,,C[C@H](CS)C(=O)N1CCC[C@H]1C(=O)O,FAKRSMQSSFJEIM-RQJHMYQMSA-N,,,0,1,0,pubchem_odor
+62571-86-2,Captopril,卡托普利,,,C9H15NO3S,,C[C@H](CS)C(=O)N1CCC[C@H]1C(=O)O,FAKRSMQSSFJEIM-RQJHMYQMSA-N,,,0,1,0,pubchem_odor
 6258-63-5,thenylthiol,2-噻吩甲基硫醇,,thiophen-2-ylmethanethiol,C5H6S2,130.2,C1=CSC(=C1)CS,GCZQHDFWKVMZOE-UHFFFAOYSA-N,,,0,1,0,flavornet
-626-17-5,Isophthalonitrile,,,,C8H4N2,,C1=CC(=CC(=C1)C#N)C#N,LAQPNDIUHRHNCV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+626-17-5,Isophthalonitrile,间苯二甲腈,,,C8H4N2,,C1=CC(=CC(=C1)C#N)C#N,LAQPNDIUHRHNCV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 626-38-0,2-Pentyl acetate,,,,C7H14O2,,CCCC(C)OC(=O)C,GQKZRWSUJHVIPE-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 626-77-7,propyl hexanoate,己酸丙酯,,propyl hexanoate,C9H18O2,158.24,CCCCCC(=O)OCCC,HTUIWRWYYVBCFT-UHFFFAOYSA-N,,,0,1,0,flavornet
 626-82-4,butyl hexanoate,己酸丁酯,,butyl hexanoate,C10H20O2,172.26,CCCCCC(=O)OCCCC,RPRPDTXKGSIXMD-UHFFFAOYSA-N,,,0,1,0,flavornet
-627-13-4,n-PROPYL NITRATE,,,,C3H7NO3,,CCCO[N+](=O)[O-],JNTOKFNBDFMTIV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+627-13-4,n-PROPYL NITRATE,硝酸丙酯,,,C3H7NO3,,CCCO[N+](=O)[O-],JNTOKFNBDFMTIV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 627-90-7,ethyl undecanoate,十一酸乙酯,,ethyl undecanoate,C13H26O2,214.34,CCCCCCCCCCC(=O)OCC,IAFQYUQIAOWKSB-UHFFFAOYSA-N,,十一烷酸乙酯,0,2,0,flavornet
 628-63-7,628-63-7,乙酸戊酯,Amyl acetate,pentyl acetate,C7H14O2,130.18,CCCCCOC(=O)C,PGMYKACGEOXYJE-UHFFFAOYSA-N,,,0,1,4,pubchem_odor
 628-97-7,ethyl hexadecanoate,十六酸乙酯,,ethyl hexadecanoate,C18H36O2,284.5,CCCCCCCCCCCCCCCC(=O)OCC,XIRNKXNNONJFQO-UHFFFAOYSA-N,,棕榈酸乙酯,0,1,0,flavornet
 628-99-9,2-nonanol,2-壬醇,,nonan-2-ol,C9H20O,144.25,CCCCCCCC(C)O,NGDNVOAEIVQRFH-UHFFFAOYSA-N,,2-壬基醇,0,1,2,flavornet
-629-14-1,Ethylene glycol diethyl ether,,,,C6H14O2,,CCOCCOCC,LZDKZFUFMNSQCJ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+629-14-1,Ethylene glycol diethyl ether,乙二醇二乙醚,,,C6H14O2,,CCOCCOCC,LZDKZFUFMNSQCJ-UHFFFAOYSA-N,,"1,2-二乙氧基乙烷",0,1,0,pubchem_odor
 629-33-4,629-33-4,甲酸己酯,Hexyl formate,hexyl formate,C7H14O2,130.18,CCCCCCOC=O,OUGPMNMLWKSBRI-UHFFFAOYSA-N,,,0,0,1,
 629-50-5,Tridecane,正十三烷,,tridecane,C13H28,184.36,CCCCCCCCCCCCC,IIYFAKIEWZDVMP-UHFFFAOYSA-N,,十三烷,0,2,0,flavornet;pubchem_odor
 629-59-4,tetradecane,正十四烷,,tetradecane,C14H30,198.39,CCCCCCCCCCCCCC,BGHCVCJVXZWKCC-UHFFFAOYSA-N,,十四烷,0,1,0,flavornet
@@ -1436,12 +1436,12 @@
 638-67-5,tricosane,正二十三烷,,tricosane,C23H48,324.6,CCCCCCCCCCCCCCCCCCCCCCC,FIGVVZUWCLSUEI-UHFFFAOYSA-N,,,0,1,0,flavornet
 6380-24-1,6380-24-1,顺式-甲基异丁香油酚,Isoeugenyl methyl ether,"1,2-dimethoxy-4-[(Z)-prop-1-enyl]benzene",C11H14O2,178.23,C/C=C\C1=CC(=C(C=C1)OC)OC,NNWHUJCUHAELCL-PLNGDYQASA-N,,,0,0,1,
 639-99-6,elemol,榄香醇,,"2-[(1R,3S,4S)-4-ethenyl-4-methyl-3-prop-1-en-2-ylcyclohexyl]propan-2-ol",C15H26O,222.37,CC(=C)[C@@H]1C[C@@H](CC[C@@]1(C)C=C)C(C)(C)O,GFJIQNADMLPFOW-VNHYZAJKSA-N,,,0,2,0,flavornet
-63918-89-8,O-Mustard,,,,C8H16Cl2OS2,,C(CSCCCl)OCCSCCCl,FWVCSXWHVOOTFJ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-64-04-0,Phenethylamine,,,,C8H11N,,C1=CC=C(C=C1)CCN,BHHGXPLMPWCGHP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+63918-89-8,O-Mustard,双(2-氯乙硫基乙基)醚,,,C8H16Cl2OS2,,C(CSCCCl)OCCSCCCl,FWVCSXWHVOOTFJ-UHFFFAOYSA-N,,O-芥子气,0,1,0,pubchem_odor
+64-04-0,Phenethylamine,苯乙胺,,,C8H11N,,C1=CC=C(C=C1)CCN,BHHGXPLMPWCGHP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 64-17-5,Ethanol,乙醇,,ethanol,C2H6O,46.07,CCO,LFQSCWFLJHTTHZ-UHFFFAOYSA-N,,,0,1,0,flavornet;pubchem_odor
 64-18-6,Formic Acid,甲酸,,,CH2O2,,C(=O)O,BDAGIHXWWSANSR-UHFFFAOYSA-N,,蚁酸,0,2,0,pubchem_odor
 64-19-7,Acetic Acid,乙酸,,acetic acid,C2H4O2,60.05,CC(=O)O,QTBSBXVTEAMEQO-UHFFFAOYSA-N,,,0,2,0,flavornet;pubchem_odor
-64-67-5,Diethyl Sulfate,,,,C4H10O4S,,CCOS(=O)(=O)OCC,DENRZWYUOJLTMF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+64-67-5,Diethyl Sulfate,硫酸二乙酯,,,C4H10O4S,,CCOS(=O)(=O)OCC,DENRZWYUOJLTMF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 640-15-3,Thiometon,,,,C6H15O2PS3,,CCSCCSP(=S)(OC)OC,OPASCBHCTNRLRM-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 64275-73-6,64275-73-6,顺式-5-辛烯-1-醇,cis-5-Octen-1-ol,(Z)-oct-5-en-1-ol,C8H16O,128.21,CC/C=C\CCCCO,VDHRTASWKDTLER-ARJAWSKDSA-N,,,0,0,1,
 644-30-4,α-curcumene,α-姜黄烯,,1-methyl-4-(6-methylhept-5-en-2-yl)benzene,C15H22,202.33,CC1=CC=C(C=C1)C(C)CCC=C(C)C,VMYXUZSZMNBRCN-UHFFFAOYSA-N,,,0,1,0,flavornet
@@ -1453,9 +1453,9 @@
 65405-70-1,65405-70-1,反式-4-癸烯醛,trans-4-Decen-1-al,(E)-dec-4-enal,C10H18O,154.25,CCCCC/C=C/CCC=O,CWRKZMLUDFBPAO-VOTSOKGWSA-N,,,0,0,1,
 65416-14-0,65416-14-0,异丁酸麦芽酚酯,Maltol isobutyrate,(2-methyl-4-oxopyran-3-yl) 2-methylpropanoate,C10H12O4,196.2,CC1=C(C(=O)C=CO1)OC(=O)C(C)C,VSBHYRPUJHEOBE-UHFFFAOYSA-N,,,0,0,3,
 65505-17-1,methyl-(methyldithio)furan,甲基(2-甲基-3-呋喃基)二硫,,2-methyl-3-(methyldisulfanyl)furan,C6H8OS2,160.3,CC1=C(C=CO1)SSC,SRUTWBWLFKSTIS-UHFFFAOYSA-N,,,0,2,0,flavornet
-65733-18-8,S-Hydroprene,,,,C17H30O2,,CCOC(=O)/C=C(\C)/C=C/C[C@@H](C)CCCC(C)C,FYQGBXGJFWXIPP-OJROSNHMSA-N,,,0,1,0,pubchem_odor
+65733-18-8,S-Hydroprene,烯虫乙酯,,,C17H30O2,,CCOC(=O)/C=C(\C)/C=C/C[C@@H](C)CCCC(C)C,FYQGBXGJFWXIPP-OJROSNHMSA-N,,,0,1,0,pubchem_odor
 65767-22-8,octadienone,"(5Z)-1,5-辛二烯-3-酮",,"(5Z)-octa-1,5-dien-3-one",C8H12O,124.18,CC/C=C\CC(=O)C=C,VWYBQOFZVSNDAW-WAYWQWQTSA-N,,,0,2,0,flavornet
-6581-06-2,3-Quinuclidinyl benzilate,,,,C21H23NO3,,C1CN2CCC1C(C2)OC(=O)C(C3=CC=CC=C3)(C4=CC=CC=C4)O,HGMITUYOCPPQLE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+6581-06-2,3-Quinuclidinyl benzilate,二苯羟乙酸-3-奎宁环酯,,,C21H23NO3,,C1CN2CCC1C(C2)OC(=O)C(C3=CC=CC=C3)(C4=CC=CC=C4)O,HGMITUYOCPPQLE-UHFFFAOYSA-N,,BZ 失能剂,0,1,0,pubchem_odor
 65909-91-3,"2,4-decadienal","(2Z,4Z)-2,4-癸二烯醛",,"(2Z,4Z)-deca-2,4-dienal",C10H16O,152.23,CCCCC/C=C\C=C/C=O,JZQKTMZYLHNFPL-JPDBVBESSA-N,,,0,1,0,flavornet
 66-25-1,Hexanal,己醛,,hexanal,C6H12O,100.16,CCCCCC=O,JARKCYVAAOWBJS-UHFFFAOYSA-N,,,0,4,6,flavornet;pubchem_odor
 66-76-2,Dicoumarol,,,,C19H12O6,,C1=CC=C2C(=C1)C(=C(C(=O)O2)CC3=C(C4=CC=CC=C4OC3=O)O)O,DOBMPNYZJYQDGZ-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
@@ -1469,22 +1469,22 @@
 67-66-3,Chloroform,三氯甲烷,,chloroform,CHCl3,119.37,C(Cl)(Cl)Cl,HEDRZPFGACZZDS-UHFFFAOYSA-N,,氯仿,0,3,0,curated;pubchem_odor
 67-68-5,syntexan,二甲基亚砜,,methylsulfinylmethane,C2H6OS,78.14,CS(=O)C,IAZDPXIOMUYVGZ-UHFFFAOYSA-N,,,0,2,0,flavornet;pubchem_odor
 67-71-0,dimethyl sulfone,二甲基砜,,methylsulfonylmethane,C2H6O2S,94.14,CS(=O)(=O)C,HHVIBTZHLRERCL-UHFFFAOYSA-N,,,0,2,0,flavornet
-67-72-1,Hexachloroethane,,,,C2Cl6,,C(C(Cl)(Cl)Cl)(Cl)(Cl)Cl,VHHHONWQHHHLTI-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+67-72-1,Hexachloroethane,六氯乙烷,,,C2Cl6,,C(C(Cl)(Cl)Cl)(Cl)(Cl)Cl,VHHHONWQHHHLTI-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 6728-31-0,4-heptenal,4-庚烯醛,,(Z)-hept-4-enal,C7H12O,112.17,CC/C=C\CCC=O,VVGOCOMZRGWHPI-ARJAWSKDSA-N,,顺式-4-庚烯醛,0,2,1,flavornet
-674-82-8,Diketene,,,,C4H4O2,,C=C1CC(=O)O1,WASQWSOJHCZDFK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+674-82-8,Diketene,双乙烯酮,,,C4H4O2,,C=C1CC(=O)O1,WASQWSOJHCZDFK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 67485-29-4,Hydramethylnon,氟蚁腙,,,C25H24F6N4,,CC1(CNC(=NC1)NN=C(C=CC2=CC=C(C=C2)C(F)(F)F)C=CC3=CC=C(C=C3)C(F)(F)F)C,IQVNEKKDSLOHHK-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 6750-03-4,"2,4-nonadienal","2,4-壬二烯醛",,"nona-2,4-dienal",C9H14O,138.21,CCCCC=CC=CC=O,ZHHYXNZJDGDGPJ-UHFFFAOYSA-N,,,0,1,0,flavornet
 6750-60-3,spathulenol,桉油烯醇,,"(1aR,4aR,7S,7aR,7bR)-1,1,7-trimethyl-4-methylidene-1a,2,3,4a,5,6,7a,7b-octahydrocyclopropa[h]azulen-7-ol",C15H24O,220.35,C[C@@]1(CC[C@@H]2[C@@H]1[C@H]3[C@H](C3(C)C)CCC2=C)O,FRMCCTDTYSRUBE-BGPZULBFSA-N,,,0,2,0,flavornet
 6753-98-6,α-humulene,α-葎草烯,,"(1E,4E,8E)-2,6,6,9-tetramethylcycloundeca-1,4,8-triene",C15H24,204.35,C/C/1=C\CC(/C=C/C/C(=C/CC1)/C)(C)C,FAMPSKZZVDUYOS-HRGUGZIWSA-N,,,0,1,0,flavornet
-676-97-1,Methyl phosphonic dichloride,,,,CH3Cl2OP,,CP(=O)(Cl)Cl,SCLFRABIDYGTAZ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+676-97-1,Methyl phosphonic dichloride,甲基膦酰二氯,,,CH3Cl2OP,,CP(=O)(Cl)Cl,SCLFRABIDYGTAZ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 676-99-3,Methylphosphonic difluoride,甲基膦酰二氟,,,CH3F2OP,,CP(=O)(F)F,PQIOSYKVBBWRRI-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 67633-97-0,3-mercapto-2-pentanone,3-巯基-2-戊酮,,3-sulfanylpentan-2-one,C5H10OS,118.2,CCC(C(=O)C)S,SZECUQRKLXRGSJ-UHFFFAOYSA-N,,,0,3,0,flavornet
 67634-15-5,67634-15-5,海风醛,"3-(4-ethylphenyl)-2,2-dimethylpropanal","3-(4-ethylphenyl)-2,2-dimethylpropanal",C13H18O,190.28,CCC1=CC=C(C=C1)CC(C)(C)C=O,JFTSYAALCNQOKO-UHFFFAOYSA-N,,"3-(4-乙基苯基)-2,2-二甲基丙醛;4-乙基-α,α-二甲基苯丙醛",0,0,3,
 6789-80-6,3-hexenal,3-己烯醛,,(Z)-hex-3-enal,C6H10O,98.14,CC/C=C\CC=O,GXANMBISFKBPEX-ARJAWSKDSA-N,,顺式-3-己烯醛,0,2,0,flavornet
 67952-60-7,2-methyl-2-(methyldithio)propanal,2-(甲基二硫)-异丁醛,,2-methyl-2-(methyldisulfanyl)propanal,C5H10OS2,150.3,CC(C)(C=O)SSC,VLBWEJJOETYCSE-UHFFFAOYSA-N,,,0,2,0,flavornet
 68-11-1,Thioglycolic Acid,,,,C2H4O2S,,C(C(=O)O)S,CWERGRDVMFNCDR-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-68-12-2,Dimethylformamide,,,,C3H7NO,,CN(C)C=O,ZMXDDKWLCZADIW-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-680-31-9,Hexamethylphosphoramide,,,,C6H18N3OP,,CN(C)P(=O)(N(C)C)N(C)C,GNOIPBMMFNIUFM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+68-12-2,Dimethylformamide,"N,N-二甲基甲酰胺",,,C3H7NO,,CN(C)C=O,ZMXDDKWLCZADIW-UHFFFAOYSA-N,,DMF,0,1,0,pubchem_odor
+680-31-9,Hexamethylphosphoramide,六甲基磷酰三胺,,,C6H18N3OP,,CN(C)P(=O)(N(C)C)N(C)C,GNOIPBMMFNIUFM-UHFFFAOYSA-N,,HMPA,0,1,0,pubchem_odor
 68039-26-9,pentyl methylbutyrate,2-甲基丁酸戊酯,,pentyl 2-methylbutanoate,C10H20O2,172.26,CCCCCOC(=O)C(C)CC,RHNBXPIJLXBHMF-UHFFFAOYSA-N,,,0,1,0,flavornet
 68039-47-4,68039-47-4,[2-(1-甲乙氧基)乙基]苯,(2-Isopropoxyethyl)benzene,2-propan-2-yloxyethylbenzene,C11H16O,164.24,CC(C)OCCC1=CC=CC=C1,FMPXLXBVYDFXIC-UHFFFAOYSA-N,,,0,0,1,
 68085-85-8,Cyhalothrin,,,,C23H19ClF3NO3,,CC1(C(C1C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3)/C=C(/C(F)(F)F)\Cl)C,ZXQYGBMAQZUVMI-UNOMPAQXSA-N,,,0,0,0,pubchem_odor
@@ -1498,8 +1498,8 @@
 6909-30-4,(+)-(E)-limonene oxide,柠檬烯环氧化物,,"(1S,4R,6R)-1-methyl-4-prop-1-en-2-yl-7-oxabicyclo[4.1.0]heptane",C10H16O,152.23,CC(=C)[C@@H]1CC[C@]2([C@@H](C1)O2)C,CCEFMUBVSUDRLG-BBBLOLIVSA-N,,,0,1,0,flavornet
 69134-53-8,Diethyl 2-hydroxyglutarate,2-羟基戊二酸二乙酯,,diethyl 2-hydroxypentanedioate,C9H16O5,204.22,CCOC(=O)CCC(C(=O)OCC)O,DYLHSDCNOUDICA-UHFFFAOYSA-N,,,0,1,0,flavornet
 6915-15-7,Malic Acid,,,,C4H6O5,,C(C(C(=O)O)O)C(=O)O,BJEPYKJPYRNKOW-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-6923-22-4,Monocrotophos,,,,C7H14NO5P,,C/C(=C\C(=O)NC)/OP(=O)(OC)OC,KRTSDMXIXPKRQR-AATRIKPKSA-N,,,0,1,0,pubchem_odor
-693-07-2,2-Chloroethyl ethyl sulfide,,,,C4H9ClS,,CCSCCCl,GBNVXYXIRHSYEG-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+6923-22-4,Monocrotophos,久效磷,,,C7H14NO5P,,C/C(=C\C(=O)NC)/OP(=O)(OC)OC,KRTSDMXIXPKRQR-AATRIKPKSA-N,,,0,1,0,pubchem_odor
+693-07-2,2-Chloroethyl ethyl sulfide,2-氯乙基乙基硫醚,,,C4H9ClS,,CCSCCCl,GBNVXYXIRHSYEG-UHFFFAOYSA-N,,半芥子气,0,1,0,pubchem_odor
 693-54-9,693-54-9,2-癸酮,2-Decanone,decan-2-one,C10H20O,156.26,CCCCCCCCC(=O)C,ZAJNGDIORYACQU-UHFFFAOYSA-N,,,0,0,2,
 693-95-8,4-Methylthiazole,4-甲基噻唑,,"4-methyl-1,3-thiazole",C4H5NS,99.16,CC1=CSC=N1,QMHIMXFNBOYPND-UHFFFAOYSA-N,,,0,3,0,flavornet;pubchem_odor
 69300-15-8,69300-15-8,2-甲基癸腈,2-Methyldecanenitrile,2-methyldecanenitrile,C11H21N,167.29,CCCCCCCCC(C)C#N,XPCSGXMQGQGBKU-UHFFFAOYSA-N,,果腈,0,0,1,
@@ -1508,20 +1508,20 @@
 698-76-0,5-octanolide,δ-辛内酯,,6-propyloxan-2-one,C8H14O2,142.2,CCCC1CCCC(=O)O1,FYTRVXSHONWYNE-UHFFFAOYSA-N,,丁位辛内酯,0,1,0,flavornet
 701-64-4,Phenyl phosphate,,,,C6H7O4P,,C1=CC=C(C=C1)OP(=O)(O)O,CMPQUABWPXYYSH-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 70286-20-3,acetylmethylcyclohexene,1-(4-甲基环己-3-烯-1-基)乙酮,,1-(4-methylcyclohex-3-en-1-yl)ethanone,C9H14O,138.21,CC1=CCC(CC1)C(=O)C,HOBBEYSRFFJETF-UHFFFAOYSA-N,,,0,1,0,flavornet
-70356-09-1,Avobenzone,,,,C20H22O3,,CC(C)(C)C1=CC=C(C=C1)C(=O)CC(=O)C2=CC=C(C=C2)OC,XNEFYCZVKIDDMS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+70356-09-1,Avobenzone,阿伏苯宗,,,C20H22O3,,CC(C)(C)C1=CC=C(C=C1)C(=O)CC(=O)C2=CC=C(C=C2)OC,XNEFYCZVKIDDMS-UHFFFAOYSA-N,,丁基甲氧基二苯甲酰基甲烷,0,1,0,pubchem_odor
 705-86-2,δ-decalactone,δ-癸内酯,,6-pentyloxan-2-one,C10H18O2,170.25,CCCCCC1CCCC(=O)O1,GHBSPIPJMLAMEP-UHFFFAOYSA-N,,,0,1,1,flavornet
 706-14-9,γ-decalactone,γ-癸内酯,,5-hexyloxolan-2-one,C10H18O2,170.25,CCCCCCC1CCC(=O)O1,IFYYFLINQYPWGJ-UHFFFAOYSA-N,,,0,2,2,flavornet
-7085-85-0,Ethyl cyanoacrylate,,,,C6H7NO2,,CCOC(=O)C(=C)C#N,FGBJXOREULPLGL-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7085-85-0,Ethyl cyanoacrylate,氰基丙烯酸乙酯,,,C6H7NO2,,CCOC(=O)C(=C)C#N,FGBJXOREULPLGL-UHFFFAOYSA-N,,502 胶主成分,0,1,0,pubchem_odor
 71-23-8,propanol,1-丙醇,,propan-1-ol,C3H8O,60.1,CCCO,BDERNNFJNOPAEC-UHFFFAOYSA-N,,正丙醇,0,2,0,flavornet;pubchem_odor
 71-36-3,1-Butanol,1-丁醇,,butan-1-ol,C4H10O,74.12,CCCCO,LRHPLDYGYMQRHN-UHFFFAOYSA-N,,正丁醇,0,3,0,flavornet;pubchem_odor
 71-41-0,1-Pentanol,1-戊醇,,pentan-1-ol,C5H12O,88.15,CCCCCO,AMQJEAYHLZJPGS-UHFFFAOYSA-N,,正戊醇,0,1,2,flavornet;pubchem_odor
 71-43-2,Benzene,苯,,,C6H6,,C1=CC=CC=C1,UHOVQNZJYSORNB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-71-55-6,"1,1,1-Trichloroethane",,,,C2H3Cl3,,CC(Cl)(Cl)Cl,UOCLXMDMGBRAIB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+71-55-6,"1,1,1-Trichloroethane","1,1,1-三氯乙烷",,,C2H3Cl3,,CC(Cl)(Cl)Cl,UOCLXMDMGBRAIB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 710-04-3,δ-undecalactone,δ-十一内酯,,6-hexyloxan-2-one,C11H20O2,184.27,CCCCCCC1CCCC(=O)O1,YZRXRLLRSPQHDK-UHFFFAOYSA-N,,丁位十一内酯,0,1,1,flavornet
 7101-31-7,Dimethyl diselenide,二甲基二硒醚,,(methyldiselanyl)methane,C2H6Se2,188.01,C[Se][Se]C,VLXBWPOEOIIREY-UHFFFAOYSA-N,,二甲基二硒,0,3,0,curated
 71159-90-5,p-menthenethiol,1-对孟烯-8-硫醇,,2-(4-methylcyclohex-3-en-1-yl)propane-2-thiol,C10H18S,170.32,CC1=CCC(CC1)C(C)(C)S,ZQPCOAKGRYBBMR-UHFFFAOYSA-N,,,0,1,0,flavornet
 713-95-1,δ-dodecalactone,δ-十二内酯,,6-heptyloxan-2-one,C12H22O2,198.3,CCCCCCCC1CCCC(=O)O1,QRPLZGZHJABGRS-UHFFFAOYSA-N,,丁位十二内酯,0,5,1,flavornet;pubchem_odor
-72-43-5,Methoxychlor,,,,C16H15Cl3O2,,COC1=CC=C(C=C1)C(C2=CC=C(C=C2)OC)C(Cl)(Cl)Cl,IAKOZHOLGAGEJT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+72-43-5,Methoxychlor,甲氧滴滴涕,,,C16H15Cl3O2,,COC1=CC=C(C=C1)C(C2=CC=C(C=C2)OC)C(Cl)(Cl)Cl,IAKOZHOLGAGEJT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 7212-40-0,(E)-p-mentha-2,反式-1-甲基-4-(1-甲基乙烯基)环己-2-烯-1-醇,,"(1R,4R)-1-methyl-4-prop-1-en-2-ylcyclohex-2-en-1-ol",C10H16O,152.23,CC(=C)[C@@H]1CC[C@@](C=C1)(C)O,MKPMHJQMNACGDI-UWVGGRQHSA-N,,,0,2,0,flavornet
 72203-97-5,cis-isocitral,"(3Z)-3,7-二甲基-3,6-辛二烯醛",,"(3Z)-3,7-dimethylocta-3,6-dienal",C10H16O,152.23,CC(=CC/C=C(/C)\CC=O)C,OJLMARCQPSGYNE-POHAHGRESA-N,,,0,1,0,flavornet
 72203-98-6,dimethyloctadienal,"(3E)-3,7-二甲基-3,6-辛二烯醛",,"(3E)-3,7-dimethylocta-3,6-dienal",C10H16O,152.23,CC(=CC/C=C(\C)/CC=O)C,OJLMARCQPSGYNE-UXBLZVDNSA-N,,,0,1,0,flavornet
@@ -1530,17 +1530,17 @@
 732-11-6,Phosmet,,,,C11H12NO4PS2,,COP(=S)(OC)SCN1C(=O)C2=CC=CC=C2C1=O,LMNZTLDVJIUSHT-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 7370-92-5,7370-92-5,δ-十三内酯,6-Octyltetrahydro-2H-pyran-2-one,6-octyloxan-2-one,C13H24O2,212.33,CCCCCCCCC1CCCC(=O)O1,RZZLMGATMUAJPX-UHFFFAOYSA-N,,丁位十三内酯;十三烷酸内酯,0,0,1,
 73744-93-1,sesquiphellandrene,倍半水芹烯,,3-(6-methylhept-5-en-2-yl)-6-methylidenecyclohexene,C15H24,204.35,CC(CCC=C(C)C)C1CCC(=C)C=C1,PHWISBHSBNDZDX-UHFFFAOYSA-N,,,0,3,0,flavornet
-74-85-1,Ethylene,,,,C2H4,,C=C,VGGSQFUCUMXWEO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+74-85-1,Ethylene,乙烯,,,C2H4,,C=C,VGGSQFUCUMXWEO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 74-86-2,Acetylene,,,,C2H2,,C#C,HSFWRNGVRCDJHI-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 74-87-3,Methyl Chloride,氯甲烷,,,CH3Cl,,CCl,NEHMKBQYUWJMIP-UHFFFAOYSA-N,,甲基氯,0,2,0,pubchem_odor
 74-88-4,Methyl iodide,碘甲烷,,iodomethane,CH3I,141.939,CI,INQOMBQAUSQDDS-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 74-89-5,Methylamine,甲胺,,,CH5N,,CN,BAVYZALUXZFZLV-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 74-90-8,Hydrogen Cyanide,氰化氢,,,CHN,,C#N,LELOWRISYMNNSU-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
 74-93-1,Methanethiol,甲硫醇,,methanethiol,CH4S,48.11,CS,LSDPWZHWYPCBBB-UHFFFAOYSA-N,,,0,5,1,flavornet;pubchem_odor
-74-96-4,Ethyl Bromide,,,,C2H5Br,,CCBr,RDHPKYGYEGBMSE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-74-97-5,Bromochloromethane,,,,CH2BrCl,,C(Cl)Br,JPOXNPPZZKNXOV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-74-99-7,Propyne,,,,C3H4,,CC#C,MWWATHDPGQKSAR-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-741-58-2,Bensulide,,,,C14H24NO4PS3,,CC(C)OP(=S)(OC(C)C)SCCNS(=O)(=O)C1=CC=CC=C1,RRNIZKPFKNDSRS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+74-96-4,Ethyl Bromide,溴乙烷,,,C2H5Br,,CCBr,RDHPKYGYEGBMSE-UHFFFAOYSA-N,,乙基溴,0,1,0,pubchem_odor
+74-97-5,Bromochloromethane,溴氯甲烷,,,CH2BrCl,,C(Cl)Br,JPOXNPPZZKNXOV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+74-99-7,Propyne,丙炔,,,C3H4,,CC#C,MWWATHDPGQKSAR-UHFFFAOYSA-N,,甲基乙炔,0,1,0,pubchem_odor
+741-58-2,Bensulide,地散磷,,,C14H24NO4PS3,,CC(C)OP(=S)(OC(C)C)SCCNS(=O)(=O)C1=CC=CC=C1,RRNIZKPFKNDSRS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 74223-64-6,Metsulfuron-methyl,甲磺隆,,,C14H15N5O6S,,CC1=NC(=NC(=N1)OC)NC(=O)NS(=O)(=O)C2=CC=CC=C2C(=O)OC,RSMUVYRMZCOLBH-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 74410-10-9,dill ether,莳萝醚,,"(3S,3aS,7aR)-3,6-dimethyl-2,3,3a,4,5,7a-hexahydro-1-benzofuran",C10H16O,152.23,C[C@@H]1CO[C@@H]2[C@H]1CCC(=C2)C,KBPPPUZMFQKLNP-UTLUCORTSA-N,,,0,1,0,flavornet
 7446-08-4,Selenium Dioxide,二氧化硒,,selenium dioxide,O2Se,110.97,O=[Se]=O,JPJALAQPGMAKDF-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
@@ -1551,209 +1551,209 @@
 7492-66-2,7492-66-2,"(2E)-1,1-二乙氧基-3,7-二甲基-2,6-辛二烯","1,1-Diethoxy-3,7-dimethylocta-2,6-diene","(2E)-1,1-diethoxy-3,7-dimethylocta-2,6-diene",C14H26O2,226.35,CCOC(/C=C(\C)/CCC=C(C)C)OCC,NTXGFKWLJFHGGJ-ACCUITESSA-N,,柠檬醛二乙缩醛,0,0,1,
 7492-67-3,7492-67-3,"(3,7-二甲基-6-辛烯基)氧基乙醛",Citronellyloxyacetaldehyde,"2-(3,7-dimethyloct-6-enoxy)acetaldehyde",C12H22O2,198.3,CC(CCC=C(C)C)CCOCC=O,LMETVDMCIJNNKH-UHFFFAOYSA-N,,,0,0,1,
 7492-70-8,7492-70-8,丁酰乳酸丁酯,Butyl butyryllactate,(1-butoxy-1-oxopropan-2-yl) butanoate,C11H20O4,216.27,CCCCOC(=O)C(C)OC(=O)CCC,NORZZKKLCYMBBF-UHFFFAOYSA-N,,,0,0,1,
-75-00-3,Chloroethane,,,,C2H5Cl,,CCCl,HRYZWHHZPQKTII-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-01-4,Vinyl Chloride,,,,C2H3Cl,,C=CCl,BZHJMEDXRYGGRV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-02-5,Vinyl Fluoride,,,,C2H3F,,C=CF,XUCNUKMRBVNAPB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-04-7,Ethylamine,,,,C2H7N,,CCN,QUSNBJAOOMFDIB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-05-8,Acetonitrile,,,,C2H3N,,CC#N,WEVYAHXRMPXWCK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-00-3,Chloroethane,氯乙烷,,,C2H5Cl,,CCCl,HRYZWHHZPQKTII-UHFFFAOYSA-N,,乙基氯,0,1,0,pubchem_odor
+75-01-4,Vinyl Chloride,氯乙烯,,,C2H3Cl,,C=CCl,BZHJMEDXRYGGRV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-02-5,Vinyl Fluoride,氟乙烯,,,C2H3F,,C=CF,XUCNUKMRBVNAPB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-04-7,Ethylamine,乙胺,,,C2H7N,,CCN,QUSNBJAOOMFDIB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-05-8,Acetonitrile,乙腈,,,C2H3N,,CC#N,WEVYAHXRMPXWCK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75-07-0,ethanal,乙醛,,acetaldehyde,C2H4O,44.05,CC=O,IKHGUXGNUITLKF-UHFFFAOYSA-N,,,0,4,2,flavornet;pubchem_odor
-75-08-1,Ethanethiol,,,,C2H6S,,CCS,DNJIEGIFACGWOD-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-08-1,Ethanethiol,乙硫醇,,,C2H6S,,CCS,DNJIEGIFACGWOD-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75-09-2,Dichloromethane,二氯甲烷,,,CH2Cl2,,C(Cl)Cl,YMWUJEATGCHHMB-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
-75-12-7,Formamide,,,,CH3NO,,C(=O)N,ZHNUHDYFZUAESO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-12-7,Formamide,甲酰胺,,,CH3NO,,C(=O)N,ZHNUHDYFZUAESO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75-15-0,Carbon Disulfide,二硫化碳,,,CS2,,C(=S)=S,QGJOPFRUJISHPQ-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 75-18-3,Dimethyl Sulfide,二甲基硫醚,,methylsulfanylmethane,C2H6S,62.14,CSC,QMMFVYPAHWMCMS-UHFFFAOYSA-N,,,0,4,0,flavornet;pubchem_odor
 75-19-4,Cyclopropane,环丙烷,,,C3H6,,C1CC1,LVZWSLJZHVFIQJ-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 75-21-8,Ethylene Oxide,环氧乙烷,,,C2H4O,,C1CO1,IAYPIBMASNFSPL-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75-25-2,Bromoform,三溴甲烷,,bromoform,CHBr3,252.73,C(Br)(Br)Br,DIKBFYAXUHHXCS-UHFFFAOYSA-N,,溴仿,0,4,0,curated;pubchem_odor
-75-28-5,Isobutane,,,,C4H10,,CC(C)C,NNPPMTNAJDCUHE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-31-0,Isopropylamine,,,,C3H9N,,CC(C)N,JJWLVOIRVHMVIS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-28-5,Isobutane,异丁烷,,,C4H10,,CC(C)C,NNPPMTNAJDCUHE-UHFFFAOYSA-N,,2-甲基丙烷,0,1,0,pubchem_odor
+75-31-0,Isopropylamine,异丙胺,,,C3H9N,,CC(C)N,JJWLVOIRVHMVIS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75-33-2,2-Propanethiol,,,,C3H8S,,CC(C)S,KJRCEJOSASVSRA-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 75-34-3,"1,1-Dichloroethane","1,1-二氯乙烷",,,C2H4Cl2,,CC(Cl)Cl,SCYULBFZEHDVBN-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 75-35-4,Vinylidene chloride,"1,1-二氯乙烯",,,C2H2Cl2,,C=C(Cl)Cl,LGXVIGDEPROXKC-UHFFFAOYSA-N,,偏二氯乙烯,0,2,0,pubchem_odor
-75-36-5,Acetyl chloride,,,,C2H3ClO,,CC(=O)Cl,WETWJCDKMRHUPV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-43-4,Dichlorofluoromethane,,,,CHCl2F,,C(F)(Cl)Cl,UMNKXPULIDJLSU-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-36-5,Acetyl chloride,乙酰氯,,,C2H3ClO,,CC(=O)Cl,WETWJCDKMRHUPV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-43-4,Dichlorofluoromethane,二氯一氟甲烷,,,CHCl2F,,C(F)(Cl)Cl,UMNKXPULIDJLSU-UHFFFAOYSA-N,,HCFC-21,0,1,0,pubchem_odor
 75-44-5,Phosgene,光气,,,CCl2O,,C(=O)(Cl)Cl,YGYAWVDWMABLBF-UHFFFAOYSA-N,,碳酰氯,0,3,0,pubchem_odor
 75-47-8,Iodoform,三碘甲烷,,iodoform,CHI3,393.732,C(I)(I)I,OKJPEAGHQZHRQV-UHFFFAOYSA-N,,碘仿,0,3,0,curated;pubchem_odor
 75-50-3,Trimethylamine,三甲胺,,"N,N-dimethylmethanamine",C3H9N,59.11,CN(C)C,GETQZCLCWQTVFV-UHFFFAOYSA-N,,N;N-二甲基甲胺,0,4,0,flavornet;pubchem_odor
 75-52-5,Nitromethane,,,,CH3NO2,,C[N+](=O)[O-],LYGJENNIWJXYER-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-75-54-7,Methyldichlorosilane,,,,CH4Cl2Si,,C[SiH](Cl)Cl,NWKBSEBOBPHMKL-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-55-8,2-Methylaziridine,,,,C3H7N,,CC1CN1,OZDGMOYKSFPLSE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-54-7,Methyldichlorosilane,甲基二氯硅烷,,,CH4Cl2Si,,C[SiH](Cl)Cl,NWKBSEBOBPHMKL-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-55-8,2-Methylaziridine,2-甲基氮丙啶,,,C3H7N,,CC1CN1,OZDGMOYKSFPLSE-UHFFFAOYSA-N,,丙烯亚胺,0,1,0,pubchem_odor
 75-56-9,Propylene Oxide,环氧丙烷,,,C3H6O,,CC1CO1,GOOHAUXETOMSMM-UHFFFAOYSA-N,,"1,2-环氧丙烷",0,4,0,pubchem_odor
 75-61-6,Dibromodifluoromethane,,,,CBr2F2,,C(F)(F)(Br)Br,AZSZCFSOHXEJQE-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-75-62-7,Bromotrichloromethane,,,,CBrCl3,,C(Cl)(Cl)(Cl)Br,XNNQFQFUQLJSQT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-64-9,Tert-Butylamine,,,,C4H11N,,CC(C)(C)N,YBRBMKDOPFTVDT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-65-0,tert-Butanol,,,,C4H10O,,CC(C)(C)O,DKGAVHZHDRPRBM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-66-1,tert-Butyl mercaptan,,,,C4H10S,,CC(C)(C)S,WMXCDAVJEZZYLT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-72-9,Chlorotrifluoromethane,,,,CClF3,,C(F)(F)(F)Cl,AFYPFACVUDMOHA-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-75-74-1,Tetramethyllead,,,,C4H12Pb,,C[Pb](C)(C)C,XOOGZRUBTYCLHG-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-62-7,Bromotrichloromethane,溴三氯甲烷,,,CBrCl3,,C(Cl)(Cl)(Cl)Br,XNNQFQFUQLJSQT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-64-9,Tert-Butylamine,叔丁胺,,,C4H11N,,CC(C)(C)N,YBRBMKDOPFTVDT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-65-0,tert-Butanol,叔丁醇,,,C4H10O,,CC(C)(C)O,DKGAVHZHDRPRBM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-66-1,tert-Butyl mercaptan,叔丁硫醇,,,C4H10S,,CC(C)(C)S,WMXCDAVJEZZYLT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-72-9,Chlorotrifluoromethane,一氟三氯甲烷,,,CClF3,,C(F)(F)(F)Cl,AFYPFACVUDMOHA-UHFFFAOYSA-N,,CFC-13,0,1,0,pubchem_odor
+75-74-1,Tetramethyllead,四甲基铅,,,C4H12Pb,,C[Pb](C)(C)C,XOOGZRUBTYCLHG-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75-77-4,Chlorotrimethylsilane,三甲基氯硅烷,,,C3H9ClSi,,C[Si](C)(C)Cl,IJOOHPMOJXWVHK-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
 75-78-5,Dichlorodimethylsilane,二甲基二氯硅烷,,,C2H6Cl2Si,,C[Si](C)(Cl)Cl,LIKFHECYJZWXFJ-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 75-79-6,Trichloromethylsilane,甲基三氯硅烷,,,CH3Cl3Si,,C[Si](Cl)(Cl)Cl,JLUFWMXJHAVVNN-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
-75-84-3,Neopentyl alcohol,,,,C5H12O,,CC(C)(C)CO,KPSSIOMAKSHJJG-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-84-3,Neopentyl alcohol,新戊醇,,,C5H12O,,CC(C)(C)CO,KPSSIOMAKSHJJG-UHFFFAOYSA-N,,"2,2-二甲基-1-丙醇",0,1,0,pubchem_odor
 75-85-4,2-Methyl-2-butanol,,,,C5H12O,,CCC(C)(C)O,MSXVEPNJUHWQHW-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 75-86-5,Acetone Cyanohydrin,,,,C4H7NO,,CC(C)(C#N)O,MWFMGBPGAXYFAR-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 75-87-6,Chloral,三氯乙醛,,,C2HCl3O,,C(=O)C(Cl)(Cl)Cl,HFFLGKNGCAIQMO-UHFFFAOYSA-N,,氯醛,0,2,0,pubchem_odor
 75-94-5,Vinyltrichlorosilane,乙烯基三氯硅烷,,,C2H3Cl3Si,,C=C[Si](Cl)(Cl)Cl,GQIUQDDJKHLHTB-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
 75-97-8,Pinacolone,频哪酮,,,C6H12O,,CC(=O)C(C)(C)C,PJGSXYOJTGTZAV-UHFFFAOYSA-N,,"3,3-二甲基-2-丁酮",0,2,0,pubchem_odor
-75-99-0,Dalapon,,,,C3H4Cl2O2,,CC(C(=O)O)(Cl)Cl,NDUPDOJHUQKPAG-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-99-0,Dalapon,茅草枯,,,C3H4Cl2O2,,CC(C(=O)O)(Cl)Cl,NDUPDOJHUQKPAG-UHFFFAOYSA-N,,"2,2-二氯丙酸",0,1,0,pubchem_odor
 7540-51-4,7540-51-4,"(3S)-3,7-二甲基-6-辛烯-1-醇",L-Citronellol,"(3S)-3,7-dimethyloct-6-en-1-ol",C10H20O,156.26,C[C@@H](CCC=C(C)C)CCO,QMVPMAAFGQKVCJ-JTQLQIEISA-N,,左旋香茅醇,0,0,5,
 7540-53-6,citronellyl valerate,戊酸香茅酯,,"3,7-dimethyloct-6-enyl pentanoate",C15H28O2,240.38,CCCCC(=O)OCCC(C)CCC=C(C)C,PFOJEJPZUVQHEH-UHFFFAOYSA-N,,"戊酸-3,7-二甲基-6-辛烯基酯",0,4,0,flavornet
 7549-37-3,7549-37-3,"1,1-二甲氧基-3,7-二甲基-2,6-辛二烯","3,7-Dimethyl-2,6-octadienyl dimethyl acetal","1,1-dimethoxy-3,7-dimethylocta-2,6-diene",C12H22O2,198.3,CC(=CCCC(=CC(OC)OC)C)C,ZSKAJFSSXURRGL-UHFFFAOYSA-N,,柠檬醛缩二甲醇,0,0,2,
 7550-45-0,Titanium Tetrachloride,四氯化钛,,,Cl4Ti,,Cl[Ti](Cl)(Cl)Cl,XJDNKRIXUMDJCW-UHFFFAOYSA-J,,,0,2,0,pubchem_odor
 7553-56-2,Iodine,碘,,molecular iodine,I2,253.8089,II,PNDPGZBMCMUPRI-UHFFFAOYSA-N,,碘单质,0,4,0,curated;pubchem_odor
 7554-12-3,diethyl malate,DL-苹果酸二乙酯,,diethyl 2-hydroxybutanedioate,C8H14O5,190.19,CCOC(=O)CC(C(=O)OCC)O,VKNUORWMCINMRB-UHFFFAOYSA-N,,,0,2,0,flavornet
-7572-29-4,Dichloroacetylene,,,,C2Cl2,,C(#CCl)Cl,ZMJOVJSTYLQINE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7572-29-4,Dichloroacetylene,二氯乙炔,,,C2Cl2,,C(#CCl)Cl,ZMJOVJSTYLQINE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75832-79-0,mercaptomethylpentanone,4-甲基-3-巯基-2-戊酮,,4-methyl-3-sulfanylpentan-2-one,C6H12OS,132.23,CC(C)C(C(=O)C)S,GVDXJPHOFKMDJV-UHFFFAOYSA-N,,,0,1,0,flavornet
 75853-49-5,12-methyltridecanal,12-甲基十三醛,,12-methyltridecanal,C14H28O,212.37,CC(C)CCCCCCCCCCC=O,OQWNKUAZQSLNSR-UHFFFAOYSA-N,,,0,5,0,flavornet
 759-94-4,Eptam,,,,C9H19NOS,,CCCN(CCC)C(=O)SCC,GUVLYNGULCJVDO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-76-01-7,Pentachloroethane,,,,C2HCl5,,C(C(Cl)(Cl)Cl)(Cl)Cl,BNIXVQGCZULYKV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+76-01-7,Pentachloroethane,五氯乙烷,,,C2HCl5,,C(C(Cl)(Cl)Cl)(Cl)Cl,BNIXVQGCZULYKV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 76-03-9,Trichloroacetic Acid,,,,C2HCl3O2,,C(=O)(C(Cl)(Cl)Cl)O,YNJBWRMUSHSURL-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 76-05-1,Trifluoroacetic acid,三氟乙酸,,,C2HF3O2,,C(=O)(C(F)(F)F)O,DTQVDTLACAAQTR-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
-76-06-2,Chloropicrin,,,,CCl3NO2,,C([N+](=O)[O-])(Cl)(Cl)Cl,LFHISGNCFUNFFM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-76-08-4,"1,1,1-Tribromo-2-methyl-2-propanol",,,,C4H7Br3O,,CC(C)(C(Br)(Br)Br)O,JUGRTVJQTFZHOM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-76-11-9,"1,1,1,2-Tetrachloro-2,2-difluoroethane",,,,C2Cl4F2,,C(C(Cl)(Cl)Cl)(F)(F)Cl,SLGOCMATMKJJCE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-76-12-0,"1,1,2,2-Tetrachloro-1,2-difluoroethane",,,,C2Cl4F2,,C(C(F)(Cl)Cl)(F)(Cl)Cl,UGCSPKPEHQEOSR-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-76-14-2,Cfc 114,,,,C2Cl2F4,,C(C(F)(F)Cl)(F)(F)Cl,DDMOUSALMHHKOS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+76-06-2,Chloropicrin,氯化苦,,,CCl3NO2,,C([N+](=O)[O-])(Cl)(Cl)Cl,LFHISGNCFUNFFM-UHFFFAOYSA-N,,三氯硝基甲烷,0,1,0,pubchem_odor
+76-08-4,"1,1,1-Tribromo-2-methyl-2-propanol","1,1,1-三溴-2-甲基-2-丙醇",,,C4H7Br3O,,CC(C)(C(Br)(Br)Br)O,JUGRTVJQTFZHOM-UHFFFAOYSA-N,,三溴叔丁醇,0,1,0,pubchem_odor
+76-11-9,"1,1,1,2-Tetrachloro-2,2-difluoroethane","1,1,1,2-四氯-2,2-二氟乙烷",,,C2Cl4F2,,C(C(Cl)(Cl)Cl)(F)(F)Cl,SLGOCMATMKJJCE-UHFFFAOYSA-N,,CFC-112a,0,1,0,pubchem_odor
+76-12-0,"1,1,2,2-Tetrachloro-1,2-difluoroethane","1,1,2,2-四氯-1,2-二氟乙烷",,,C2Cl4F2,,C(C(F)(Cl)Cl)(F)(Cl)Cl,UGCSPKPEHQEOSR-UHFFFAOYSA-N,,CFC-112,0,1,0,pubchem_odor
+76-14-2,Cfc 114,"1,2-二氯四氟乙烷",,,C2Cl2F4,,C(C(F)(F)Cl)(F)(F)Cl,DDMOUSALMHHKOS-UHFFFAOYSA-N,,CFC-114,0,1,0,pubchem_odor
 76-22-2,Camphor,樟脑,,"1,7,7-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,152.23,CC1(C2CCC1(C(=O)C2)C)C,DSSYKIVIOFKYAU-UHFFFAOYSA-N,,,0,2,1,flavornet;pubchem_odor
-76-38-0,Methoxyflurane,,,,C3H4Cl2F2O,,COC(C(Cl)Cl)(F)F,RFKMCNOHBTXSMU-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-76-44-8,Heptachlor,,,,C10H5Cl7,,C1=CC(C2C1C3(C(=C(C2(C3(Cl)Cl)Cl)Cl)Cl)Cl)Cl,FRCCEHPWNOQAEU-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+76-38-0,Methoxyflurane,甲氧氟烷,,,C3H4Cl2F2O,,COC(C(Cl)Cl)(F)F,RFKMCNOHBTXSMU-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+76-44-8,Heptachlor,七氯,,,C10H5Cl7,,C1=CC(C2C1C3(C(=C(C2(C3(Cl)Cl)Cl)Cl)Cl)Cl)Cl,FRCCEHPWNOQAEU-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 76-50-6,bornyl isovalerate,异戊酸龙脑酯,,"[(1S,2R,4S)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] 3-methylbutanoate",C15H26O2,238.37,CC(C)CC(=O)O[C@@H]1C[C@@H]2CC[C@]1(C2(C)C)C,MPYYVGIJHREDBO-YWPYICTPSA-N,,,0,3,0,flavornet
 76-93-7,Benzilic acid,,,,C14H12O3,,C1=CC=C(C=C1)C(C2=CC=CC=C2)(C(=O)O)O,UKXSKSHDVLQNKG-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 762-04-9,Diethyl hydrogen phosphite,,,,C4H10O3P+,,CCO[P+](=O)OCC,LXCYSACZTOKNNS-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-7632-51-1,Vanadium tetrachloride,,,,Cl4V,,Cl[V](Cl)(Cl)Cl,JTJFQBNJBPPZRI-UHFFFAOYSA-J,,,0,1,0,pubchem_odor
+7632-51-1,Vanadium tetrachloride,四氯化钒,,,Cl4V,,Cl[V](Cl)(Cl)Cl,JTJFQBNJBPPZRI-UHFFFAOYSA-J,,,0,1,0,pubchem_odor
 7637-07-2,Boron trifluoride,三氟化硼,,,BF3,,B(F)(F)F,WTEOIRVLGSZEPR-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 764-41-0,"1,4-Dichloro-2-butene","1,4-二氯-2-丁烯",,,C4H6Cl2,,C(C=CCCl)Cl,FQDIANVAWVHZIR-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
-7646-78-8,Tin tetrachloride,,,,Cl4Sn,,Cl[Sn](Cl)(Cl)Cl,HPGGPRDJHPYFRM-UHFFFAOYSA-J,,,0,1,0,pubchem_odor
+7646-78-8,Tin tetrachloride,四氯化锡,,,Cl4Sn,,Cl[Sn](Cl)(Cl)Cl,HPGGPRDJHPYFRM-UHFFFAOYSA-J,,,0,1,0,pubchem_odor
 7647-01-0,Hydrochloric Acid,氯化氢,,,ClH,,Cl,VEXZGXHMUGYJMC-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
-7647-18-9,Antimony pentachloride,,,,Cl5Sb,,Cl[Sb](Cl)(Cl)(Cl)Cl,VMPVEPPRYRXYNP-UHFFFAOYSA-I,,,0,1,0,pubchem_odor
+7647-18-9,Antimony pentachloride,五氯化锑,,,Cl5Sb,,Cl[Sb](Cl)(Cl)(Cl)Cl,VMPVEPPRYRXYNP-UHFFFAOYSA-I,,,0,1,0,pubchem_odor
 7647-19-0,Phosphorus pentafluoride,,,,F5P,,FP(F)(F)(F)F,OBCUTHMOOONNBS-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-765-34-4,Glycidaldehyde,,,,C3H4O2,,C1C(O1)C=O,IWYRWIUNAVNFPE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+765-34-4,Glycidaldehyde,缩水甘油醛,,,C3H4O2,,C1C(O1)C=O,IWYRWIUNAVNFPE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 766-51-8,2-Chloroanisole,2-氯苯甲醚,,1-chloro-2-methoxybenzene,C7H7ClO,142.58,COC1=CC=CC=C1Cl,QGRPVMLBTFGQDQ-UHFFFAOYSA-N,,,0,3,0,curated
 7664-39-3,Hydrofluoric Acid,氟化氢,,,FH,,F,KRHYYFGTRYWZRS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 7664-41-7,Ammonia,氨,,,H3N,,N,QGZKDVFQNNGYKY-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 768-52-5,N-Isopropylaniline,N-异丙基苯胺,,,C9H13N,,CC(C)NC1=CC=CC=C1,FRCFWPVMFJMNDP-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 7696-12-0,Tetramethrin,,,,C19H25NO4,,CC(=CC1C(C1(C)C)C(=O)OCN2C(=O)C3=C(C2=O)CCCC3)C,CXBMCYHAMVGWJQ-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-76963-41-2,Nizatidine,,,,C12H21N5O2S2,,CNC(=C[N+](=O)[O-])NCCSCC1=CSC(=N1)CN(C)C,SGXXNSQHWDMGGP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+76963-41-2,Nizatidine,尼扎替丁,,,C12H21N5O2S2,,CNC(=C[N+](=O)[O-])NCCSCC1=CSC(=N1)CN(C)C,SGXXNSQHWDMGGP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 7697-37-2,Nitric Acid,硝酸,,,HNO3,,[N+](=O)(O)[O-],GRYLNZFGIOXLOG-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-77-10-1,Phencyclidine,,,,C17H25N,,C1CCC(CC1)(C2=CC=CC=C2)N3CCCCC3,JTJMJGYZQZDUJJ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-77-47-4,Hexachlorocyclopentadiene,,,,C5Cl6,,C1(=C(C(C(=C1Cl)Cl)(Cl)Cl)Cl)Cl,VUNCWTMEJYMOOR-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+77-10-1,Phencyclidine,苯环利定,,,C17H25N,,C1CCC(CC1)(C2=CC=CC=C2)N3CCCCC3,JTJMJGYZQZDUJJ-UHFFFAOYSA-N,,PCP,0,1,0,pubchem_odor
+77-47-4,Hexachlorocyclopentadiene,六氯环戊二烯,,,C5Cl6,,C1(=C(C(C(=C1Cl)Cl)(Cl)Cl)Cl)Cl,VUNCWTMEJYMOOR-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 77-53-2,Cedrol,雪松醇,,,C15H26O,,C[C@@H]1CC[C@@H]2[C@]13CC[C@@]([C@H](C3)C2(C)C)(C)O,SVURIXNDRWRAFU-OGMFBOKVSA-N,,柏木醇,0,2,0,pubchem_odor
 77-67-8,Ethosuximide,,,,C7H11NO2,,CCC1(CC(=O)NC1=O)C,HAPOVYFOVVWLRS-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-77-73-6,Dicyclopentadiene,,,,C10H12,,C1C=CC2C1C3CC2C=C3,HECLRDQVFMWTQS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+77-73-6,Dicyclopentadiene,双环戊二烯,,,C10H12,,C1C=CC2C1C3CC2C=C3,HECLRDQVFMWTQS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 77-81-6,Tabun,塔崩,,,C5H11N2O2P,,CCOP(=O)(C#N)N(C)C,PJVJTCIRVMBVIA-UHFFFAOYSA-N,,二甲氨基氰磷酸乙酯,0,3,0,pubchem_odor
-77-83-8,Ethyl 3-methyl-3-phenylglycidate,,,,C12H14O3,,CCOC(=O)C1C(O1)(C)C2=CC=CC=C2,LQKRYVGRPXFFAV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+77-83-8,Ethyl 3-methyl-3-phenylglycidate,3-甲基-3-苯基缩水甘油酸乙酯,,,C12H14O3,,CCOC(=O)C1C(O1)(C)C2=CC=CC=C2,LQKRYVGRPXFFAV-UHFFFAOYSA-N,,草莓醛,0,1,0,pubchem_odor
 77-86-1,Tris(hydroxymethyl)aminomethane,,,,C4H11NO3,,C(C(CO)(CO)N)O,LENZDBCJOHFCAS-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 77-90-7,Acetyl Tributyl Citrate,乙酰柠檬酸三丁酯,,,C20H34O8,,CCCCOC(=O)CC(CC(=O)OCCCC)(C(=O)OCCCC)OC(=O)C,QZCLKYGREBVARF-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
-77-93-0,Triethyl Citrate,,,,C12H20O7,,CCOC(=O)CC(CC(=O)OCC)(C(=O)OCC)O,DOOTYTYQINUNNV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+77-93-0,Triethyl Citrate,柠檬酸三乙酯,,,C12H20O7,,CCOC(=O)CC(CC(=O)OCC)(C(=O)OCC)O,DOOTYTYQINUNNV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 770-35-4,1-Phenoxy-2-propanol,,,,C9H12O2,,CC(COC1=CC=CC=C1)O,IBLKWZIFZMJLFL-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-7700-17-6,Crotoxyphos,,,,C14H19O6P,,CC(C1=CC=CC=C1)OC(=O)/C=C(\C)/OP(=O)(OC)OC,XXXSILNSXNPGKG-ZHACJKMWSA-N,,,0,1,0,pubchem_odor
+7700-17-6,Crotoxyphos,巴毒磷,,,C14H19O6P,,CC(C1=CC=CC=C1)OC(=O)/C=C(\C)/OP(=O)(OC)OC,XXXSILNSXNPGKG-ZHACJKMWSA-N,,,0,1,0,pubchem_odor
 77026-83-6,2-hydroperoxy-1-methylidene-4-(prop-1-en-2-yl)cyclohexane,2-氢过氧基-1-亚甲基-4-异丙烯基环己烷,,2-hydroperoxy-1-methylidene-4-prop-1-en-2-ylcyclohexane,C10H16O2,168.23,CC(=C)C1CCC(=C)C(C1)OO,CSOZFPOODGAASP-UHFFFAOYSA-N,,,0,1,0,flavornet
 77026-84-7,"(2S,4S)-2-hydroperoxy-1-methylidene-4-(prop-1-en-2-yl)cyclohexane","(2S,4S)-2-氢过氧基-1-亚甲基-4-异丙烯基环己烷",,"trans-(2S,4S)-2-hydroperoxy-1-methylidene-4-prop-1-en-2-ylcyclohexane",C10H16O2,168.23,CC(=C)[C@H]1CCC(=C)[C@H](C1)OO,CSOZFPOODGAASP-UWVGGRQHSA-N,,,0,1,0,flavornet
-7719-09-7,Thionyl Chloride,,,,Cl2OS,,O=S(Cl)Cl,FYSNRJHAOHDILO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-7719-12-2,Phosphorus trichloride,,,,Cl3P,,P(Cl)(Cl)Cl,FAIAAWCVCHQXDN-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7719-09-7,Thionyl Chloride,氯化亚砜,,,Cl2OS,,O=S(Cl)Cl,FYSNRJHAOHDILO-UHFFFAOYSA-N,,亚硫酰氯,0,1,0,pubchem_odor
+7719-12-2,Phosphorus trichloride,三氯化磷,,,Cl3P,,P(Cl)(Cl)Cl,FAIAAWCVCHQXDN-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 7722-84-1,Hydrogen Peroxide,过氧化氢,,,H2O2,,OO,MHAJPDPJQMAIIY-UHFFFAOYSA-N,,双氧水,0,1,0,pubchem_odor
-7726-95-6,Bromine,,,,Br2,,BrBr,GDTBXPJZTBHREO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7726-95-6,Bromine,溴,,,Br2,,BrBr,GDTBXPJZTBHREO-UHFFFAOYSA-N,,溴素,0,1,0,pubchem_odor
 7756-96-9,7756-96-9,2-氨基苯甲酸丁酯,Butyl anthranilate,butyl 2-aminobenzoate,C11H15NO2,193.24,CCCCOC(=O)C1=CC=CC=C1N,HUIYGGQINIVDNW-UHFFFAOYSA-N,,邻氨基苯甲酸丁酯,0,0,2,
 7774-73-4,3-mercaptothiophene,3-巯基噻吩,,thiophene-3-thiol,C4H4S2,116.2,C1=CSC=C1S,VSGXHZUTTFLSBC-UHFFFAOYSA-N,,,0,1,0,flavornet
 7774-82-5,7774-82-5,反式-2-十三烯醛,2-Tridecenal,(E)-tridec-2-enal,C13H24O,196.33,CCCCCCCCCC/C=C/C=O,VMUNAKQXJLHODT-VAWYXSNFSA-N,,2-十三烯醛,0,0,1,
 7782-41-4,Fluorine,氟,,,F2,,FF,PXGOKWXKJXAPGV-UHFFFAOYSA-N,,氟气,0,2,0,pubchem_odor
 7782-50-5,Chlorine,氯,,,Cl2,,ClCl,KZBUYRJDOAKODT-UHFFFAOYSA-N,,氯气,0,1,0,pubchem_odor
-7782-65-2,Germanium tetrahydride,,,,GeH4,,[GeH4],QUZPNFFHZPRKJD-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7782-65-2,Germanium tetrahydride,锗烷,,,GeH4,,[GeH4],QUZPNFFHZPRKJD-UHFFFAOYSA-N,,甲锗烷,0,1,0,pubchem_odor
 7782-79-8,Hydrazoic acid,,,,HN3,,N=[N+]=[N-],JUINSXZKUKVTMD-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 7783-06-4,Hydrogen Sulfide,硫化氢,,,H2S,,S,RWSOTUBLDIXVET-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
 7783-07-5,Hydrogen selenide,硒化氢,,selane,H2Se,80.99,[SeH2],SPVXKVOXSXTJOY-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 7783-41-7,Oxygen difluoride,,,,F2O,,O(F)F,UJMWVICAENGCRF-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-7783-54-2,Nitrogen trifluoride,,,,F3N,,N(F)(F)F,GVGCUCJTUSOZKP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7783-54-2,Nitrogen trifluoride,三氟化氮,,,F3N,,N(F)(F)F,GVGCUCJTUSOZKP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 7783-60-0,Sulfur tetrafluoride,四氟化硫,,,F4S,,FS(F)(F)F,QHMQWEPBXSHHLH-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
-7783-61-1,Silicon tetrafluoride,,,,F4Si,,F[Si](F)(F)F,ABTOQLMXBSRXSM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-7783-70-2,Antimony pentafluoride,,,,F5Sb,,F[Sb](F)(F)(F)F,VBVBHWZYQGJZLR-UHFFFAOYSA-I,,,0,1,0,pubchem_odor
+7783-61-1,Silicon tetrafluoride,四氟化硅,,,F4Si,,F[Si](F)(F)F,ABTOQLMXBSRXSM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7783-70-2,Antimony pentafluoride,五氟化锑,,,F5Sb,,F[Sb](F)(F)(F)F,VBVBHWZYQGJZLR-UHFFFAOYSA-I,,,0,1,0,pubchem_odor
 7783-80-4,Tellurium hexafluoride,,,,F6Te,,F[Te](F)(F)(F)(F)F,NNCGPRGCYAWTAF-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-7784-34-1,Arsenic chloride (AsCl3),,,,AsCl3,,Cl[As](Cl)Cl,OEYOHULQRFXULB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7784-34-1,Arsenic chloride (AsCl3),三氯化砷,,,AsCl3,,Cl[As](Cl)Cl,OEYOHULQRFXULB-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 7784-42-1,Arsine,砷化氢,,,AsH3,,[AsH3],RBFQJDQYXXHULB-UHFFFAOYSA-N,,胂,0,1,0,pubchem_odor
 7786-34-7,Mevinphos,,,,C7H13O6P,,CC(=CC(=O)OC)OP(=O)(OC)OC,GEPDYQSQVLXLEU-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 7786-44-9,"2,6-nonadienol","2,6-壬二烯-1-醇",,"nona-2,6-dien-1-ol",C9H16O,140.22,CCC=CCCC=CCO,AMXYRHBJZOVHOL-UHFFFAOYSA-N,,,0,1,0,flavornet
 7786-58-5,7786-58-5,3-甲基丁酸辛酯,Octyl isovalerate,octyl 3-methylbutanoate,C13H26O2,214.34,CCCCCCCCOC(=O)CC(C)C,FUBGRVHGQADOJI-UHFFFAOYSA-N,,异戊酸正辛酯,0,0,1,
 7786-61-0,p-vinylguaiacol,4-乙烯基-2-甲氧基酚,,4-ethenyl-2-methoxyphenol,C9H10O2,150.17,COC1=C(C=CC(=C1)C=C)O,YOMSJEATGXXYPX-UHFFFAOYSA-N,,4-乙烯基愈创木酚,0,2,0,flavornet
 7787-20-4,7787-20-4,葑酮,(-)-Fenchone,"(1R,4S)-1,3,3-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,152.23,C[C@@]12CC[C@@H](C1)C(C2=O)(C)C,LHXDLQBQYFFVNW-OIBJUYFYSA-N,,,0,0,3,
-7789-60-8,Phosphorus tribromide,,,,Br3P,,P(Br)(Br)Br,IPNPIHIZVLFAFP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-7790-94-5,Chlorosulfonic acid,,,,ClHO3S,,OS(=O)(=O)Cl,XTHPWXDJESJLNJ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-7791-21-1,Chlorine monoxide,,,,Cl2O,,O(Cl)Cl,RCJVRSBWZCNNQT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7789-60-8,Phosphorus tribromide,三溴化磷,,,Br3P,,P(Br)(Br)Br,IPNPIHIZVLFAFP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7790-94-5,Chlorosulfonic acid,氯磺酸,,,ClHO3S,,OS(=O)(=O)Cl,XTHPWXDJESJLNJ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7791-21-1,Chlorine monoxide,一氧化二氯,,,Cl2O,,O(Cl)Cl,RCJVRSBWZCNNQT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 7791-23-3,Selenium oxychloride,二氯氧化硒,,,Cl2OSe,165.87,O=[Se](Cl)Cl,LIRMPIXWGWLNND-UHFFFAOYSA-N,,氧氯化硒,0,1,0,pubchem_odor
-7791-25-5,Sulfuryl chloride,,,,Cl2O2S,,O=S(=O)(Cl)Cl,YBBRCQOCSYXUOC-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-00-2,Tetraethyllead,,,,C8H20Pb,,CC[Pb](CC)(CC)CC,MRMOZBOQVYRSEM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+7791-25-5,Sulfuryl chloride,硫酰氯,,,Cl2O2S,,O=S(=O)(Cl)Cl,YBBRCQOCSYXUOC-UHFFFAOYSA-N,,氯化硫酰,0,1,0,pubchem_odor
+78-00-2,Tetraethyllead,四乙基铅,,,C8H20Pb,,CC[Pb](CC)(CC)CC,MRMOZBOQVYRSEM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 78-10-4,Tetraethoxysilane,正硅酸乙酯,,,C8H20O4Si,,CCO[Si](OCC)(OCC)OCC,BOTDANWDWHJENH-UHFFFAOYSA-N,,四乙氧基硅烷,0,2,0,pubchem_odor
 78-11-5,Pentaerythritol Tetranitrate,,,,C5H8N4O12,,C(C(CO[N+](=O)[O-])(CO[N+](=O)[O-])CO[N+](=O)[O-])O[N+](=O)[O-],TZRXHJWUDPFEEY-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 78-36-4,linalyl butyrate,丁酸芳樟酯,,"3,7-dimethylocta-1,6-dien-3-yl butanoate",C14H24O2,224.34,CCCC(=O)OC(C)(CCC=C(C)C)C=C,FHLGUOHLUFIAAA-UHFFFAOYSA-N,,,0,2,0,flavornet
-78-38-6,Diethyl ethylphosphonate,,,,C6H15O3P,,CCOP(=O)(CC)OCC,AATNZNJRDOVKDD-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-38-6,Diethyl ethylphosphonate,乙基膦酸二乙酯,,,C6H15O3P,,CCOP(=O)(CC)OCC,AATNZNJRDOVKDD-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 78-40-0,Triethyl Phosphate,,,,C6H15O4P,,CCOP(=O)(OCC)OCC,DQWPFSLDHJDLRL-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 78-46-6,Dibutyl butylphosphonate,,,,C12H27O3P,,CCCCOP(=O)(CCCC)OCCCC,JPGXOMADPRULAC-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-78-48-8,Tribufos,,,,C12H27OPS3,,CCCCSP(=O)(SCCCC)SCCCC,ZOKXUAHZSKEQSS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-51-3,Tris(2-butoxyethyl) phosphate,,,,C18H39O7P,,CCCCOCCOP(=O)(OCCOCCCC)OCCOCCCC,WTLBZVNBAKMVDP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-59-1,Isophorone,,,,C9H14O,,CC1=CC(=O)CC(C1)(C)C,HJOVHMDZYOCNQW-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-48-8,Tribufos,脱叶磷,,,C12H27OPS3,,CCCCSP(=O)(SCCCC)SCCCC,ZOKXUAHZSKEQSS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-51-3,Tris(2-butoxyethyl) phosphate,磷酸三(2-丁氧基乙)酯,,,C18H39O7P,,CCCCOCCOP(=O)(OCCOCCCC)OCCOCCCC,WTLBZVNBAKMVDP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-59-1,Isophorone,异佛尔酮,,,C9H14O,,CC1=CC(=O)CC(C1)(C)C,HJOVHMDZYOCNQW-UHFFFAOYSA-N,,"3,5,5-三甲基-2-环己烯-1-酮",0,1,0,pubchem_odor
 78-69-3,78-69-3,"3,7-二甲基-3-辛醇","3,7-Dimethyloctan-3-ol","3,7-dimethyloctan-3-ol",C10H22O,158.28,CCC(C)(CCCC(C)C)O,DLHQZZUEERVIGQ-UHFFFAOYSA-N,,四氢芳樟醇,0,0,1,
 78-70-6,Linalool,芳樟醇,,"3,7-dimethylocta-1,6-dien-3-ol",C10H18O,154.25,CC(=CCCC(C)(C=C)O)C,CDOSHBSSFJOMGT-UHFFFAOYSA-N,,,0,5,3,flavornet;pubchem_odor
 78-76-2,2-Bromobutane,,,,C4H9Br,,CCC(C)Br,UPSXAPQYNGXVBF-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 78-78-4,Isopentane,,,,C5H12,,CCC(C)C,QWTDNUCVQCZILF-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-78-79-5,Isoprene,,,,C5H8,,CC(=C)C=C,RRHGJUQNOFWUDK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-81-9,Isobutylamine,,,,C4H11N,,CC(C)CN,KDSNLYIMUZNERS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-82-0,Isobutyronitrile,,,,C4H7N,,CC(C)C#N,LRDFRRGEGBBSRN-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-79-5,Isoprene,异戊二烯,,,C5H8,,CC(=C)C=C,RRHGJUQNOFWUDK-UHFFFAOYSA-N,,"2-甲基-1,3-丁二烯",0,1,0,pubchem_odor
+78-81-9,Isobutylamine,异丁胺,,,C4H11N,,CC(C)CN,KDSNLYIMUZNERS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-82-0,Isobutyronitrile,异丁腈,,,C4H7N,,CC(C)C#N,LRDFRRGEGBBSRN-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 78-83-1,Isobutanol,2-甲基-1-丙醇,,2-methylpropan-1-ol,C4H10O,74.12,CC(C)CO,ZXEKIIBDNHEJCQ-UHFFFAOYSA-N,,异丁醇,0,5,0,flavornet;pubchem_odor
 78-84-2,Isobutyraldehyde,异丁醛,,2-methylpropanal,C4H8O,72.11,CC(C)C=O,AMIMRNSIRUDHCM-UHFFFAOYSA-N,,,0,4,1,flavornet;pubchem_odor
-78-87-5,"1,2-Dichloropropane",,,,C3H6Cl2,,CC(CCl)Cl,KNKRKFALVUDBJE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-88-6,"2,3-Dichloropropene",,,,C3H4Cl2,,C=C(CCl)Cl,FALCMQXTWHPRIH-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-87-5,"1,2-Dichloropropane","1,2-二氯丙烷",,,C3H6Cl2,,CC(CCl)Cl,KNKRKFALVUDBJE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-88-6,"2,3-Dichloropropene","2,3-二氯丙烯",,,C3H4Cl2,,C=C(CCl)Cl,FALCMQXTWHPRIH-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 78-89-7,Propylene Chlorohydrin,,,,C3H7ClO,,CC(CO)Cl,VZIQXGLTRZLBEX-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 78-92-2,2-butanol,2-丁醇,,butan-2-ol,C4H10O,74.12,CCC(C)O,BTANRVKWQNVYAZ-UHFFFAOYSA-N,,仲丁醇,0,1,0,flavornet;pubchem_odor
 78-93-3,Methyl Ethyl Ketone,2-丁酮,,butan-2-one,C4H8O,72.11,CCC(=O)C,ZWEHNKRNPOVVGH-UHFFFAOYSA-N,,,0,2,1,flavornet;pubchem_odor
-78-94-4,Methyl vinyl ketone,,,,C4H6O,,CC(=O)C=C,FUSUHKVFWTUUBE-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-95-5,Chloroacetone,,,,C3H5ClO,,CC(=O)CCl,BULLHNJGPPOUOX-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-96-6,1-Amino-2-propanol,,,,C3H9NO,,CC(CN)O,HXKKHQJGJAFBHI-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-98-8,Methylglyoxal,,,,C3H4O2,,CC(=O)C=O,AIJULSRZWUXGPQ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-78-99-9,"1,1-Dichloropropane",,,,C3H6Cl2,,CCC(Cl)Cl,WIHMGGWNMISDNJ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-94-4,Methyl vinyl ketone,甲基乙烯基酮,,,C4H6O,,CC(=O)C=C,FUSUHKVFWTUUBE-UHFFFAOYSA-N,,丁烯酮,0,1,0,pubchem_odor
+78-95-5,Chloroacetone,氯丙酮,,,C3H5ClO,,CC(=O)CCl,BULLHNJGPPOUOX-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+78-96-6,1-Amino-2-propanol,1-氨基-2-丙醇,,,C3H9NO,,CC(CN)O,HXKKHQJGJAFBHI-UHFFFAOYSA-N,,异丙醇胺,0,1,0,pubchem_odor
+78-98-8,Methylglyoxal,甲基乙二醛,,,C3H4O2,,CC(=O)C=O,AIJULSRZWUXGPQ-UHFFFAOYSA-N,,丙酮醛,0,1,0,pubchem_odor
+78-99-9,"1,1-Dichloropropane","1,1-二氯丙烷",,,C3H6Cl2,,CCC(Cl)Cl,WIHMGGWNMISDNJ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 7803-51-2,Phosphine,磷化氢,,phosphane,H3P,33.998,P,XYFCBTPGUUZFHI-UHFFFAOYSA-N,,膦,0,4,0,curated;pubchem_odor
 7803-52-3,Stibine,,,,H3Sb,,[SbH3],OUULRIDHGPHMNQ-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 7803-62-5,Silane,,,,H4Si,,[SiH4],BLRPTPMANUNPDV-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-786-19-6,Carbophenothion,,,,C11H16ClO2PS3,,CCOP(=S)(OCC)SCSC1=CC=C(C=C1)Cl,VEDTXTNSFWUXGQ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+786-19-6,Carbophenothion,三硫磷,,,C11H16ClO2PS3,,CCOP(=S)(OCC)SCSC1=CC=C(C=C1)Cl,VEDTXTNSFWUXGQ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 79-00-5,"1,1,2-Trichloroethane",,,,C2H3Cl3,,C(C(Cl)Cl)Cl,UBOXGVDOUJQMTN-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-79-01-6,Trichloroethylene,,,,C2HCl3,,C(=C(Cl)Cl)Cl,XSTXAVWGXDQKEL-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-01-6,Trichloroethylene,三氯乙烯,,,C2HCl3,,C(=C(Cl)Cl)Cl,XSTXAVWGXDQKEL-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 79-02-7,Dichloroacetaldehyde,二氯乙醛,,,C2H2Cl2O,,C(=O)C(Cl)Cl,NWQWQKUXRJYXFH-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
-79-03-8,Propionyl chloride,,,,C3H5ClO,,CCC(=O)Cl,RZWZRACFZGVKFM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-03-8,Propionyl chloride,丙酰氯,,,C3H5ClO,,CCC(=O)Cl,RZWZRACFZGVKFM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 79-04-9,Chloroacetyl chloride,氯乙酰氯,,,C2H2Cl2O,,C(C(=O)Cl)Cl,VGCXGMAHQTYDJK-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
 79-07-2,Chloroacetamide,,,,C2H4ClNO,,C(C(=O)N)Cl,VXIVSQZSERGHQP-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 79-09-4,propanoic acid,丙酸,,propanoic acid,C3H6O2,74.08,CCC(=O)O,XBDQKXXYIPTUBI-UHFFFAOYSA-N,,,0,5,2,flavornet;pubchem_odor
-79-10-7,Acrylic Acid,,,,C3H4O2,,C=CC(=O)O,NIXOWILDQLNWCW-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-79-11-8,Chloroacetic Acid,,,,C2H3ClO2,,C(C(=O)O)Cl,FOCAUTSVDIKZOP-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-10-7,Acrylic Acid,丙烯酸,,,C3H4O2,,C=CC(=O)O,NIXOWILDQLNWCW-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-11-8,Chloroacetic Acid,氯乙酸,,,C2H3ClO2,,C(C(=O)O)Cl,FOCAUTSVDIKZOP-UHFFFAOYSA-N,,一氯乙酸,0,1,0,pubchem_odor
 79-20-9,Methyl Acetate,,,,C3H6O2,,CC(=O)OC,KXKVLQRXCPHEJC-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
-79-21-0,Peracetic Acid,,,,C2H4O3,,CC(=O)OO,KFSLWBXXFJQRDL-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-79-22-1,Methyl chloroformate,,,,C2H3ClO2,,COC(=O)Cl,XMJHPCRAQCTCFT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-21-0,Peracetic Acid,过氧乙酸,,,C2H4O3,,CC(=O)OO,KFSLWBXXFJQRDL-UHFFFAOYSA-N,,过乙酸,0,1,0,pubchem_odor
+79-22-1,Methyl chloroformate,氯甲酸甲酯,,,C2H3ClO2,,COC(=O)Cl,XMJHPCRAQCTCFT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 79-24-3,Nitroethane,,,,C2H5NO2,,CC[N+](=O)[O-],MCSAJNNLRCFZED-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 79-27-6,"1,1,2,2-Tetrabromoethane","1,1,2,2-四溴乙烷",,,C2H2Br4,,C(C(Br)Br)(Br)Br,QXSZNDIIPUOQMB-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 79-31-2,Isobutyric Acid,2-甲基丙酸,,2-methylpropanoic acid,C4H8O2,88.11,CC(C)C(=O)O,KQNPFQTWMSNSAP-UHFFFAOYSA-N,,异丁酸,0,5,1,flavornet;pubchem_odor
 79-34-5,"1,1,2,2-Tetrachloroethane","1,1,2,2-四氯乙烷",,,C2H2Cl4,,C(C(Cl)Cl)(Cl)Cl,QPFMBZIOSGYJDE-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
-79-36-7,Dichloroacetyl chloride,,,,C2HCl3O,,C(C(=O)Cl)(Cl)Cl,FBCCMZVIWNDFMO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-79-38-9,Chlorotrifluoroethylene,,,,C2ClF3,,C(=C(F)Cl)(F)F,UUAGAQFQZIEFAH-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-79-41-4,Methacrylic Acid,,,,C4H6O2,,CC(=C)C(=O)O,CERQOIWHTDAKMF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-79-43-6,Dichloroacetic Acid,,,,C2H2Cl2O2,,C(C(=O)O)(Cl)Cl,JXTHNDFMNIQAHM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-79-46-9,2-Nitropropane,,,,C3H7NO2,,CC(C)[N+](=O)[O-],FGLBSLMDCBOPQK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-36-7,Dichloroacetyl chloride,二氯乙酰氯,,,C2HCl3O,,C(C(=O)Cl)(Cl)Cl,FBCCMZVIWNDFMO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-38-9,Chlorotrifluoroethylene,三氟氯乙烯,,,C2ClF3,,C(=C(F)Cl)(F)F,UUAGAQFQZIEFAH-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-41-4,Methacrylic Acid,甲基丙烯酸,,,C4H6O2,,CC(=C)C(=O)O,CERQOIWHTDAKMF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-43-6,Dichloroacetic Acid,二氯乙酸,,,C2H2Cl2O2,,C(C(=O)O)(Cl)Cl,JXTHNDFMNIQAHM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79-46-9,2-Nitropropane,2-硝基丙烷,,,C3H7NO2,,CC(C)[N+](=O)[O-],FGLBSLMDCBOPQK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 79-77-6,β-ionone,β-紫罗兰酮,,"(E)-4-(2,6,6-trimethylcyclohexen-1-yl)but-3-en-2-one",C13H20O,192.3,CC1=C(C(CCC1)(C)C)/C=C/C(=O)C,PSQYTAPXSHCGMF-BQYQJAHWSA-N,,紫罗酮;香堇酮,0,7,2,flavornet;pubchem_odor
 79-92-5,Camphene,莰烯,,"2,2-dimethyl-3-methylidenebicyclo[2.2.1]heptane",C10H16,136.23,CC1(C2CCC(C2)C1=C)C,CRPUJAZIXJMDBK-UHFFFAOYSA-N,,,0,6,0,flavornet;pubchem_odor
-79622-59-6,Fluazinam,,,,C13H4Cl2F6N4O4,,C1=C(C=NC(=C1Cl)NC2=C(C=C(C(=C2[N+](=O)[O-])Cl)C(F)(F)F)[N+](=O)[O-])C(F)(F)F,UZCGKGPEKUCDTF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-80-00-2,Sulphenone,,,,C12H9ClO2S,,C1=CC=C(C=C1)S(=O)(=O)C2=CC=C(C=C2)Cl,OFCFYWOKHPOXKF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-80-05-7,Bisphenol A,,,,C15H16O2,,CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O,IISBACLAFKSPIT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+79622-59-6,Fluazinam,氟啶胺,,,C13H4Cl2F6N4O4,,C1=C(C=NC(=C1Cl)NC2=C(C=C(C(=C2[N+](=O)[O-])Cl)C(F)(F)F)[N+](=O)[O-])C(F)(F)F,UZCGKGPEKUCDTF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+80-00-2,Sulphenone,杀螨砜,,,C12H9ClO2S,,C1=CC=C(C=C1)S(=O)(=O)C2=CC=C(C=C2)Cl,OFCFYWOKHPOXKF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+80-05-7,Bisphenol A,双酚 A,,,C15H16O2,,CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O,IISBACLAFKSPIT-UHFFFAOYSA-N,,"2,2-双(4-羟基苯基)丙烷",0,1,0,pubchem_odor
 80-10-4,Dichlorodiphenylsilane,二苯基二氯硅烷,,,C12H10Cl2Si,,C1=CC=C(C=C1)[Si](C2=CC=CC=C2)(Cl)Cl,OSXYHAQZDCICNX-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
 80-26-2,terpinyl acetate,乙酸松油酯,,2-(4-methylcyclohex-3-en-1-yl)propan-2-yl acetate,C12H20O2,196.29,CC1=CCC(CC1)C(C)(C)OC(=O)C,IGODOXYLBBXFDW-UHFFFAOYSA-N,,,0,1,1,flavornet
 80-54-6,80-54-6,3-(4-叔丁基苯基)-2-甲基丙醛,Lilial,3-(4-tert-butylphenyl)-2-methylpropanal,C14H20O,204.31,CC(CC1=CC=C(C=C1)C(C)(C)C)C=O,SDQFDHOLCGWZPU-UHFFFAOYSA-N,,百合醛;铃兰醛,0,0,7,
 80-56-8,α-pinene,α-蒎烯,,"2,6,6-trimethylbicyclo[3.1.1]hept-2-ene",C10H16,136.23,CC1=CCC2CC1C2(C)C,GRWFGVWFFZKLTI-UHFFFAOYSA-N,,,0,3,0,flavornet;pubchem_odor
-80-59-1,Tiglic acid,,,,C5H8O2,,C/C=C(\C)/C(=O)O,UIERETOOQGIECD-ONEGZZNKSA-N,,,0,1,0,pubchem_odor
+80-59-1,Tiglic acid,惕各酸,,,C5H8O2,,C/C=C(\C)/C(=O)O,UIERETOOQGIECD-ONEGZZNKSA-N,,2-甲基-2-丁烯酸,0,1,0,pubchem_odor
 80-62-6,Methyl Methacrylate,甲基丙烯酸甲酯,,,C5H8O2,,CC(=C)C(=O)OC,VVQNEPGJFQJSBK-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
-8001-35-2,Toxaphene,,,,C10H8Cl8,,C=C1C(C2(C(C(C1(C2(Cl)Cl)Cl)Cl)Cl)Cl)(CCl)CCl,OEJNXTAZZBRGDN-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+8001-35-2,Toxaphene,毒杀芬,,,C10H8Cl8,,C=C1C(C2(C(C(C1(C2(Cl)Cl)Cl)Cl)Cl)Cl)(CCl)CCl,OEJNXTAZZBRGDN-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 80041-00-5,(Z)-whiskey lactone,顺式威士忌内酯,,"(4S,5S)-5-butyl-4-methyloxolan-2-one",C9H16O2,156.22,CCCC[C@H]1[C@H](CC(=O)O1)C,WNVCMFHPRIBNCW-YUMQZZPRSA-N,,顺式-5-丁基-4-甲基二氢呋喃-2(3H)-酮,0,1,0,flavornet
 8007-80-5,8007-80-5,桂皮油,,,,,,,,,0,0,2,
 8022-96-6,8022-96-6,茉莉油,,,,,,,,,0,0,6,
 80466-34-8,"2,4-hexadienal","2,4-己二烯醛",,"(2E,4E)-hexa-2,4-dienal",C6H8O,96.13,C/C=C/C=C/C=O,BATOPAZDIZEVQF-MQQKCMAXSA-N,142-83-6,,0,1,1,flavornet
 81-14-1,Musk ketone,酮麝香,,,C14H18N2O5,,CC1=C(C(=C(C(=C1[N+](=O)[O-])C(C)(C)C)[N+](=O)[O-])C)C(=O)C,WXCMHFPAUCOJIG-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
-81-15-2,Musk Xylene,,,,C12H15N3O6,,CC1=C(C(=C(C(=C1[N+](=O)[O-])C(C)(C)C)[N+](=O)[O-])C)[N+](=O)[O-],XMWRWTSZNLOZFN-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+81-15-2,Musk Xylene,二甲苯麝香,,,C12H15N3O6,,CC1=C(C(=C(C(=C1[N+](=O)[O-])C(C)(C)C)[N+](=O)[O-])C)[N+](=O)[O-],XMWRWTSZNLOZFN-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 81018-77-1,"(Z)-4-(2,3,6-trimethylphenyl)but-3-en-2-one","(Z)-4-(2,3,6-三甲基苯基)丁-3-烯-2-酮",,"(Z)-4-(2,3,6-trimethylphenyl)but-3-en-2-one",C13H16O,188.26,CC1=C(C(=C(C=C1)C)/C=C\C(=O)C)C,AHHGVKNOSDJAQN-FPLPWBNLSA-N,,,0,2,0,flavornet
-811-97-2,"1,1,1,2-Tetrafluoroethane",,,,C2H2F4,,C(C(F)(F)F)F,LVGUZGTVOIAKKC-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+811-97-2,"1,1,1,2-Tetrafluoroethane","1,1,1,2-四氟乙烷",,,C2H2F4,,C(C(F)(F)F)F,LVGUZGTVOIAKKC-UHFFFAOYSA-N,,R-134a,0,1,0,pubchem_odor
 81334-34-1,Imazapyr,,,,C13H15N3O3,,CC(C)C1(C(=O)NC(=N1)C2=C(C=CC=N2)C(=O)O)C,CLQMBPJKHLGMQK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 81335-37-7,Imazaquin,,,,C17H17N3O3,,CC(C)C1(C(=O)NC(=N1)C2=NC3=CC=CC=C3C=C2C(=O)O)C,CABMTIJINOIHOD-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 814-78-8,Methyl isopropenyl ketone,,,,C5H8O,,CC(=C)C(=O)C,ZGHFDIIVVIFNPS-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
