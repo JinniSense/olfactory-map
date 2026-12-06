@@ -90,6 +90,7 @@ python -m venv .venv
 | `/receptors` · `/receptors/{symbol}` | 按受体浏览，`OR1G1` 这类受体点进去就是它响应的分子列表 |
 | `/vocabulary` | 中英词表与每个概念的覆盖分子数 |
 | `/contrasts` | 气味相投、结构不像：每个概念里共享一个描述词却最不相似的一对分子 |
+| `/sources` | 数据来源与许可：每个来源的贡献行数、对齐数、许可限制；已注册但尚未导入的适配器也列出来 |
 | `/status` | 索引规模、来源覆盖率、四项数据质量检查 |
 
 界面默认是 VS Code Dark+ 深色主题（`#1e1e1e` 背景、`#252526` 面板），顶栏按钮可切浅色，选择存在 `localStorage` 里、首屏不闪。样式表带 mtime 版本号，避免改样式后浏览器仍用缓存。Web 路由不进入 OpenAPI schema，`/docs` 仍是纯 API 文档。
@@ -248,10 +249,10 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=1053 conformers=879 size=39.0 MB
+# wrote site: pages=1054 conformers=879 size=39.1 MB
 ```
 
-一次产出：首页 + 894 个分子页 + 154 个受体页 + 受体列表 + 词表 + 反差页 + 状态页（共 1053 个 HTML）、879 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 894 个分子页 + 154 个受体页 + 受体列表 + 词表 + 反差页 + 来源页 + 状态页（共 1054 个 HTML）、879 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
@@ -265,7 +266,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 1. `pip install -e .`（装着 RDKit）
 2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
-3. `build-static --site-url <Pages 地址>` —— 渲染 1053 个页面 + 879 个构象 + 880 张预览图
+3. `build-static --site-url <Pages 地址>` —— 渲染 1054 个页面 + 879 个构象 + 880 张预览图
 4. 交给 `actions/deploy-pages` 发布
 
 所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
@@ -277,7 +278,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=1053 conformers=879 previews=880 size=39.0 MB
+# wrote site: pages=1054 conformers=879 previews=880 size=39.1 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。

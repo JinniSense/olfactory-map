@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}来源 · 嗅图{% endblock %}
+{% block content %}
+<h1>数据来源</h1>
+<p class="lede">这个索引不镜像上游：每一行都指向它原本所在的那个库。下面按贡献行数排序，
+写明每个来源的许可与限制——引用前请看最后那列。</p>
+
+<section class="panel">
+  <table class="table">
+    <thead><tr><th>来源</th><th>贡献行数</th><th>已对齐</th><th>许可与限制</th></tr></thead>
+    <tbody>
+    {% for source in sources %}
+      <tr>
+        <td>
+          {% if source.url %}<a href="{{ source.url }}" target="_blank" rel="noreferrer">{{ source.name }}</a>{% else %}{{ source.name }}{% endif %}
+          <span class="mono small">{{ source.slug }}</span>
+        </td>
+        <td>{{ source.records if source.records else '—' }}</td>
+        <td>{{ source.matched if source.records else '—' }}</td>
+        <td class="small">{{ source.license_note or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="meta small">
+    标 <strong>—</strong> 的是已注册但尚未导入的适配器：<code>olfactory-map ingest &lt;source&gt; &lt;file&gt;</code> 现在就能用。
+    原始行（<code>payload</code>）从不随索引发布，见 README「数据使用与免责」。
+  </p>
+</section>
+
+<section class="panel">
+  <h2>两层数据</h2>
+  <ul class="checks">
+    <li class="ok">香料层：<code>flavornet</code>、<code>olfactionbase</code> —— 天然食品风味与受体–配体对，气味词来自上游。</li>
+    <li class="ok">补录层：<code>curated</code>（本项目自建，CC BY 4.0）与 <code>pubchem_odor</code>（PubChem「Odor」注释，HSDB 公有领域），补上游没有的卤代／含硒／含磷气味物质。</li>
+  </ul>
+  <p class="meta small">同一个分子可以同时出现在多层：详情页「上游来源」表会逐行列出，首页可按来源筛选。</p>
+</section>
+{% endblock %}

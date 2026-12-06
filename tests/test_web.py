@@ -458,6 +458,18 @@ def test_status_page(seeded_client: TestClient) -> None:
     assert "未对齐记录" in response.text
 
 
+def test_the_sources_page_answers_where_the_data_comes_from(seeded_client: TestClient) -> None:
+    """A reader typing /sources wants the licences, including sources not yet ingested."""
+    response = seeded_client.get("/sources")
+
+    assert response.status_code == 200
+    for slug in ("flavornet", "tgsc", "curated", "pubchem_odor", "sensor_csv"):
+        assert slug in response.text
+    # The adapters nobody ran yet are listed as available, not silently omitted.
+    assert "尚未导入" in response.text
+    assert "公有领域" in response.text or "CC BY" in response.text
+
+
 def test_static_css_is_served(client: TestClient) -> None:
     response = client.get("/static/style.css")
 

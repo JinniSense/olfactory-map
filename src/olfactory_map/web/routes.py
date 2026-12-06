@@ -14,6 +14,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session, selectinload
 
 from ..api.deps import SessionDep
+from ..ingest.adapters import adapter_metadata
 from ..models import (
     Descriptor,
     DescriptorConcept,
@@ -767,6 +768,47 @@ def contrasts_page(request: Request, session: SessionDep) -> HTMLResponse:
                 "结构相似度用 Morgan 指纹与 Tanimoto 计算。"
             ),
             "page_meta": _page_meta(request, "/contrasts"),
+        },
+    )
+
+
+@router.get("/sources", response_class=HTMLResponse, name="sources_page")
+def sources_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """Where the data comes from, and on what terms.
+
+    ``GET /api/v1/sources`` answers the same question for programs; this is the page a
+    person reads before citing the index -- including the adapters that exist but were
+    never ingested, so "why is X not here" has an answer.
+    """
+    indexed = {source.slug: source for source in session.scalars(select(Source))}
+    counts = {entry.slug: entry for entry in collect_stats(session).sources}
+    rows = []
+    for meta in adapter_metadata():
+        source = indexed.get(str(meta["slug"]))
+        entry = counts.get(str(meta["slug"]))
+        rows.append(
+            {
+                "slug": meta["slug"],
+                "name": source.name if source else meta["name"],
+                "url": (source.url if source else meta["url"]) or "",
+                "license_note": (source.license_note if source else meta["license_note"]) or "",
+                "records": entry.records if entry else 0,
+                "matched": entry.matched if entry else 0,
+            }
+        )
+    rows.sort(key=lambda row: (-int(row["records"]), str(row["slug"])))
+    in_use = sum(1 for row in rows if row["records"])
+    return templates.TemplateResponse(
+        request,
+        "sources.html",
+        {
+            "sources": rows,
+            "in_use": in_use,
+            "description": (
+                f"数据来源与许可：{in_use} 个来源已入库，另有 {len(rows) - in_use} 个适配器可导入。"
+                "上游记录不随本索引再分发。"
+            ),
+            "page_meta": _page_meta(request, "/sources"),
         },
     )
 
