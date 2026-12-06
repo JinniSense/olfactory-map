@@ -1013,6 +1013,8 @@
 7540-53-6,"戊酸-3,7-二甲基-6-辛烯基酯",alias,review,
 7549-37-3,"1,1-二甲氧基-3,7-二甲基-2,6-辛二烯",preferred,review,上游没有给英文名（en 列就是 CAS）
 7549-37-3,柠檬醛缩二甲醇,alias,review,
+7553-56-2,碘,preferred,review,PubChem CID 807；分子式 I2，双原子单质分子，碘酒（碘的乙醇溶液）挥发出来的气味本体
+7553-56-2,碘单质,alias,review,
 7554-12-3,DL-苹果酸二乙酯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 75832-79-0,4-甲基-3-巯基-2-戊酮,preferred,review,英文名没有定位号，按 IUPAC 取名
 75853-49-5,12-甲基十三醛,preferred,review,

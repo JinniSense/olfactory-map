@@ -100,7 +100,7 @@ python -m venv .venv
 $env:OLFACTORY_MAP_ISSUE_URL = "https://github.com/<you>/<repo>/issues/new"
 ```
 
-**结构相近的分子**：每个分子页列出按结构最接近的 8 个（Morgan 指纹 r=2／2048 位，Tanimoto 相似度），并在 `data/molecules.json` 里以 `neighbours` 字段给出同样的列表，方便第三方复用。算法在 `services/similarity.py`，整张 871×871 矩阵算一次约 0.5 秒，按数据库状态缓存在内存里，不落库。
+**结构相近的分子**：每个分子页列出按结构最接近的 8 个（Morgan 指纹 r=2／2048 位，Tanimoto 相似度），并在 `data/molecules.json` 里以 `neighbours` 字段给出同样的列表，方便第三方复用。算法在 `services/similarity.py`，整张 872×872 矩阵算一次约 0.5 秒，按数据库状态缓存在内存里，不落库。
 
 **气味相投，结构不像**（`/contrasts`）：每个气味概念里，挑出**共享同一个描述词、结构却最不像**的一对分子并排画出来。要求「共享同一个词」而不是「同一个概念」，是因为要说明的正是「同一个词可以指向完全不同的化学」；相似度 0 的意思是两个指纹没有任何共同片段。57 个概念有可比较的一对，算法在 `services/contrast.py`（同样按输入缓存，不落库）。这一页是阅读清单而不是机理：受体认的是形状，气味却可以靠完全不同的化学达到。
 
@@ -139,7 +139,7 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 
 整套服务也能容器化：`docker compose --profile app up -d`（构建 `Dockerfile`，起 API/界面在 8000）。
 
-**JSON 导出/导入**用来搬库或备份 —— 重新抓取上游约需半小时（35 页 Flavornet + 约 885 次 PubChem），导出一次就能随时重建：
+**JSON 导出/导入**用来搬库或备份 —— 重新抓取上游约需半小时（35 页 Flavornet + 约 886 次 PubChem），导出一次就能随时重建：
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map export --out data\export\olfactory-map.json
@@ -174,8 +174,8 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset-import data\dataset
-# imported sources=2 molecules=885 cas_aliases=15 names=1177 en_names=137
-#          descriptor_links=1312 receptors=154 activities=862 records=758
+# imported sources=2 molecules=886 cas_aliases=15 names=1179 en_names=137
+#          descriptor_links=1315 receptors=154 activities=862 records=759
 ```
 
 （`sources=2` 是新建的来源数；`curated`／`flavornet`／`olfactionbase` 三家最后都在库里。）
@@ -248,15 +248,15 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=1044 conformers=870 size=38.8 MB
+# wrote site: pages=1045 conformers=871 size=38.8 MB
 ```
 
-一次产出：首页 + 885 个分子页 + 154 个受体页 + 受体列表 + 词表 + 反差页 + 状态页（共 1045 个 HTML）、870 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 886 个分子页 + 154 个受体页 + 受体列表 + 词表 + 反差页 + 状态页（共 1045 个 HTML）、871 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
 - **链接全部变成相对路径**。`url_for` 输出的是根绝对路径（`/molecules/...`），放到 `https://<user>.github.io/olfactory-map/` 下就全断了；每页按自己的深度重写成 `../../molecules/...`，于是同一份构建放在任意子路径、甚至 `file://` 下都能打开。
-- **搜索改在浏览器里做**。首页一次带出全部 885 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
+- **搜索改在浏览器里做**。首页一次带出全部 886 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
 - **3D 视图不再请求 API**。构象在构建时写成 `data/conformers/<cas>.sdf`，`data-conformer` 指向它。
 
 代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、英文名（本项目补的那部分）、别名、概念、气味词、来源、受体证据数、杂原子 `elements`、结构邻居 `neighbours`，外加详情页的相对地址，任何静态前端都能直接 fetch。
@@ -265,7 +265,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 1. `pip install -e .`（装着 RDKit）
 2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
-3. `build-static --site-url <Pages 地址>` —— 渲染 1044 个页面 + 870 个构象 + 871 张预览图
+3. `build-static --site-url <Pages 地址>` —— 渲染 1045 个页面 + 871 个构象 + 872 张预览图
 4. 交给 `actions/deploy-pages` 发布
 
 所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
@@ -277,7 +277,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=1044 conformers=870 previews=871 size=38.8 MB
+# wrote site: pages=1045 conformers=871 previews=872 size=38.8 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -340,7 +340,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 补充 enrich + merge         → 859 个分子，846 条属性完整（98%），16 个 CAS 别名
 补齐 IUPAC 名               → 846 条系统名（843 补全 + 3 已有，13 条 PubChem 无记录）
 撤销一组误合并（见下）       → 860 个分子，846 条属性完整（98%），15 个 CAS 别名
-补录卤代／含硒／含磷（curated）→ 885 个分子，871 条属性完整，杂原子徽章第一次真的出现 Cl/Br/I/Se/P
+补录卤代／含硒／含磷（curated）→ 886 个分子，872 条属性完整，杂原子徽章第一次真的出现 Cl/Br/I/Se/P
 ```
 
 这一轮暴露并修掉的四类真实问题：
@@ -375,7 +375,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 
 页面上的 3D 结构带**元素图例**（C 碳 / H 氢 / O 氧 …）。图例、可旋转的 3Dmol 视图与静态球棍图读同一张配色表 `structures._ATOM_COLORS`，所以色块和球永远是同一个颜色——3Dmol 的默认 Jmol 配色在这里被显式覆盖掉了。
 
-**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。885 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
+**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。886 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
 
 检索卡片、受体页的分子表、受体列表和词表的每个概念，都只标**杂原子**（N 氮 / S 硫 / O 氧 / P 磷 / F·Cl·Br·I 卤素 / Se 硒），不标 C 和 H。理由是闻起来像什么通常由杂原子决定：同一个碳骨架换成硫醇、醇或腈，气味可以毫不相干。纯碳氢的分子（如柠檬烯）因此一个徽章都没有——这本身就是信息。颜色依然取自 `_ATOM_COLORS`，`heteroatoms()` 负责挑出并排序（N→S→O→P→卤素→Se，其余按字母），词表和受体列表则按概念／受体把成员的杂原子并起来，一眼能看出差别：**meaty** 的 17 个分子里 11 个带 S、5 个带 N，而 **creamy** 的 13 个全部只含氧；152 个受体里只有 16 个有含硫配体，其余基本是「含氧受体」（OR1G1 的 57 个配体：51 个含 O、5 个含 N、3 个含 S）。`data/molecules.json` 的每条记录也带 `elements` 字段。
 
@@ -387,11 +387,12 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 等于没被真数据走过一遍。
 
 补法是不动上游，另开一个来源 `curated`（显示名「嗅图补录」，许可写 CC BY 4.0），数据放在仓库的
-[`data/curated_odorants.csv`](data/curated_odorants.csv)：25 个有据可查的分子，每条带 CAS、气味词、
+[`data/curated_odorants.csv`](data/curated_odorants.csv)：26 个有据可查的分子，每条带 CAS、气味词、
 所属元素类、公开条目链接和一句中文备注。
 
-- **卤代 21 个**：软木塞污染的三氯苯甲醚（TCA）与三溴苯甲醚、饮用水的氯代酚、海藻与甲壳类的
-  溴代酚、三卤甲烷（氯仿／溴仿／碘仿）、樟脑丸（1,2-／1,4-二氯苯）、游泳池「氯味」的三氯化氮
+- **卤代 22 个**：软木塞污染的三氯苯甲醚（TCA）与三溴苯甲醚、饮用水的氯代酚、海藻与甲壳类的
+  溴代酚、三卤甲烷（氯仿／溴仿／碘仿）、樟脑丸（1,2-／1,4-二氯苯）、游泳池「氯味」的三氯化氮，
+  以及碘单质 I₂ —— 碘酒挥发出来的那股味道就是它（碘仿 `CHI₃` 是医院里另一种「碘味」）
 - **含硒 2 个**：二甲基硒醚、二甲基二硒醚（富硒植物与微生物的挥发物，蒜味）
 - **含磷 2 个**：三甲基膦、磷化氢（熏蒸剂，蒜味／鱼腥）
 

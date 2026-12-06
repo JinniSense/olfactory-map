@@ -15,7 +15,8 @@ cas,name,descriptors,element_class,source_url,note
 766-51-8,2-Chloroanisole,"musty, anisic, earthy",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/12441,
 16766-30-6,4-Chloroguaiacol,"phenolic, smoky, spicy",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/27453,愈创木酚的氯代物
 75-25-2,Bromoform,"ethereal, marine, sweet",Br,https://pubchem.ncbi.nlm.nih.gov/compound/5558,海藻释放的挥发性卤代烃
-75-47-8,Iodoform,"medicinal, iodine, chemical",I,https://pubchem.ncbi.nlm.nih.gov/compound/6374,医院消毒水气味
+75-47-8,Iodoform,"medicinal, iodine, chemical",I,https://pubchem.ncbi.nlm.nih.gov/compound/6374,医院消毒水气味；碘酒与酮类作用后也会生成
+7553-56-2,Iodine,"pungent, medicinal, iodine",I,https://pubchem.ncbi.nlm.nih.gov/compound/807,碘酒（碘的乙醇溶液）挥发出来的气味本体
 67-66-3,Chloroform,"ethereal, sweet, solvent",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/6212,
 95-50-1,"1,2-Dichlorobenzene","mothball, chemical, pungent",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/7239,樟脑丸（防蛀剂）气味
 106-46-7,"1,4-Dichlorobenzene","mothball, musty, chemical",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/3120,樟脑丸（防蛀剂）气味

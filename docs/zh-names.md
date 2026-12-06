@@ -319,7 +319,7 @@ wrote docs\zh-names.csv: rows=860 suggested=504 …
 
 实现见 [services/zh_names.py](../src/olfactory_map/services/zh_names.py)，行为由 [tests/test_zh_names.py](../tests/test_zh_names.py) 固定。
 
-## 补录的 25 个卤代／含硒／含磷分子
+## 补录的 26 个卤代／含硒／含磷分子
 
 上游天然香料库没有这类物质，所以它们来自本项目自建的 [`data/curated_odorants.csv`](../data/curated_odorants.csv)（见 README「卤代 / 含硒 / 含磷」一节）。中文名同样走这张校对表，规则推导提不出名字的那 16 个（三卤甲烷、二氯苯、三氯化氮、二甲基硒醚、三甲基膦、磷化氢等）由系统命名直译：
 
@@ -328,6 +328,7 @@ wrote docs\zh-names.csv: rows=860 suggested=504 …
 | 67-66-3 | 三氯甲烷 | 氯仿 | 分子式 CHCl3，系统名即三氯甲烷 |
 | 75-25-2 | 三溴甲烷 | 溴仿 | 分子式 CHBr3 |
 | 75-47-8 | 三碘甲烷 | 碘仿 | 分子式 CHI3 |
+| 7553-56-2 | 碘 | 碘单质 | 分子式 I2，碘酒挥发出来的气味本体 |
 | 87-40-1 | 2,4,6-三氯苯甲醚 | — | 苯甲醚环上 2,4,6 位三氯取代 |
 | 607-99-8 | 2,4,6-三溴苯甲醚 | — | 同上，溴代 |
 | 10025-85-1 | 三氯化氮 | 三氯胺 | NCl3，给水处理文献多称「三氯胺」 |
