@@ -7,7 +7,7 @@ alkane,石油,en,alkane;mineral oil;paraffin;petroleum
 alkane,石油,zh,烷烃;石油;石蜡
 amber,琥珀,en,amber;ambery;labdanum
 amber,琥珀,zh,劳丹脂;琥珀;琥珀香
-animal,动物,en,animal;animalic;cat;crushed bug;faecal;fecal;sweat
+animal,动物,en,animal;animalic;cat;crushed bug;faecal;fecal;sweat;sweaty
 animal,动物,zh,动物;动物香;汗味;猫味;粪臭;虫臭
 anise,辛香,en,anise;aniseed;anisic;caraway;dill;fennel;licorice;liquorice
 anise,辛香,zh,八角;甘草;茴香;莳萝;葛缕子
@@ -22,7 +22,7 @@ camphor,清凉,zh,樟木;樟脑;樟脑丸
 caramel,焦糖,en,brown sugar;burnt sugar;butterscotch;caramel;cotton candy;maple;molasses;toffee
 caramel,焦糖,zh,太妃糖;枫糖;焦糖;糖蜜;红糖;黄油糖
 cardboard,纸板,en,cardboard;paper;papery
-cardboard,纸板,zh,硬纸板;纸;纸板;纸盒
+cardboard,纸板,zh,硬纸板;纸板;纸盒;纸箱味
 cheesy,发酵,en,cheese;cheesy
 cheesy,发酵,zh,奶酪;干酪;芝士
 chemical,化学,en,alkaline;bleach;chemical;chlorine;paint;pesticide;plastic;rubber;swimming pool;vinyl
@@ -36,9 +36,9 @@ coconut,果香,zh,椰子;椰香
 coffee,焙烤,en,coffee;coffeelike
 coffee,焙烤,zh,咖啡;咖啡香
 creamy,奶香,en,butter;buttery;cream;creamy;dairy;hot milk;lactone;milky
-creamy,奶香,zh,乳香;内酯;奶油;奶香;热牛奶;黄油
+creamy,奶香,zh,乳香;内酯香;奶油;奶香;热牛奶;黄油
 dusty,土质,en,chalky;dust;dusty
-dusty,土质,zh,尘土;灰尘
+dusty,土质,zh,尘土;灰尘;粉笔味
 earthy,土质,en,beet;earth;earthy;humus;soil
 earthy,土质,zh,土味;壤香;泥土;甜菜
 ethereal,醚香,en,ether;ethereal;solvent
@@ -83,8 +83,8 @@ metallic,金属,en,metal;metallic;rusty
 metallic,金属,zh,金属;铁锈
 minty,清凉,en,cooling;menthol;mint;minty;peppermint;spearmint;wintergreen
 minty,清凉,zh,冬青;清凉;绿薄荷;胡椒薄荷;薄荷
-moldy,霉味,en,mildew;mold;moldy;mould;mouldy;must;musty;wet cloth
-moldy,霉味,zh,发霉;潮湿;霉味
+moldy,霉味,en,mildew;mold;moldy;mould;mouldy;must;musty;stale;wet cloth
+moldy,霉味,zh,发霉;湿抹布味;潮湿;陈腐味;霉味
 mossy,土质,en,moss;mossy;oakmoss
 mossy,土质,zh,橡苔;苔藓;苔香
 mushroom,土质,en,fungal;mushroom;truffle
@@ -105,8 +105,8 @@ potato,土质,en,cooked potato;potato
 potato,土质,zh,土豆;马铃薯
 powdery,粉香,en,orris;powder;powdery
 powdery,粉香,zh,粉末感;粉香;鸢尾
-pungent,辛辣,en,acrid;ammoniacal;choking;irritating;pungent;sharp;suffocating
-pungent,辛辣,zh,冲鼻;刺鼻;呛鼻
+pungent,辛辣,en,acrid;ammonia;ammoniacal;choking;irritating;pungency;pungent;sharp;suffocating
+pungent,辛辣,zh,冲鼻;刺激;刺鼻;呛鼻;氨味;窒息感
 putrid,腐败,en,decayed;putrid;rancid;rotten
 putrid,腐败,zh,腐烂;腐臭;腐败
 resinous,树脂,en,pine resin;resin;resinous;terpentine;turpentine
@@ -118,9 +118,9 @@ smoky,烟熏,zh,烟味;烟熏;焦味;焦油;苯酚
 soapy,皂香,en,soap;soapy
 soapy,皂香,zh,皂香;肥皂
 sour,酸,en,acid;acidic;sour;vinegar
-sour,酸,zh,酸;酸味;醋酸
+sour,酸,zh,酸;酸味;醋味;醋酸
 soy,豆香,en,hummus;soy;soy sauce;soya
-soy,豆香,zh,大豆;豆香;酱油;鹰嘴豆泥
+soy,豆香,zh,大豆;豆香;酱油
 spicy,辛香,en,cinnamon;clove;curry;nutmeg;pepper;spice;spicy;weak spice
 spicy,辛香,zh,丁香;咖喱;微辛;肉桂;肉豆蔻;胡椒;辛辣;辛香
 sulfurous,硫味,en,cabbage;mercaptan;rotten egg;skunk;skunky;sulfur;sulfurous;sulphurous
@@ -138,7 +138,7 @@ urinous,动物,zh,尿味;尿骚
 vanilla,香草,en,vanilla;vanillin
 vanilla,香草,zh,云呢拿;香兰素;香草
 vegetal,蔬菜,en,boiled vegetable;broccoli;carrot;celery;cooked vegetable;cucumber;green bean;green pepper;lettuce;pea;vegetable;vegetal
-vegetal,蔬菜,zh,生菜;胡萝卜;芹菜;蔬菜;西兰花;豌豆;青椒;青豆;黄瓜
+vegetal,蔬菜,zh,水煮菜味;熟菜味;生菜;胡萝卜;芹菜;蔬菜;西兰花;豌豆;青椒;青豆;黄瓜
 violet,花香,en,violet
 violet,花香,zh,紫罗兰
 warm,温暖,en,warm;warming

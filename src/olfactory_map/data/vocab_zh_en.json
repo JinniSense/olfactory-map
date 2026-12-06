@@ -43,6 +43,7 @@
     "vanilla": "香草味",
     "mothball": "樟脑丸味",
     "camphor": "樟脑味",
+    "lactone": "内酯香",
     "green": "青草味",
     "floral": "花香",
     "rose": "玫瑰",
@@ -96,11 +97,10 @@
     "soapy": "皂香",
     "waxy": "蜡味",
     "metallic": "金属味",
-    "pungency": "刺鼻",
+    "pungency": "刺激感",
     "resinous": "树脂味",
     "herbal": "药草味",
     "meaty": "肉味",
-    "savory": "咸鲜",
     "yeasty": "酵母味",
     "fermented": "发酵味",
     "must": "霉味",
@@ -108,10 +108,9 @@
     "ammonia": "氨味",
     "sweaty": "汗味",
     "urinous": "尿味",
-    "stale": "陈腐",
+    "stale": "陈腐味",
     "dusty": "灰尘味",
     "chalky": "粉笔味",
-    "sandy": "沙质感",
     "cooling": "清凉",
     "fresh": "清新",
     "bready": "面包味",
@@ -442,7 +441,7 @@
         "乳香",
         "黄油",
         "热牛奶",
-        "内酯"
+        "内酯香"
       ],
       "en": [
         "creamy",
@@ -616,7 +615,8 @@
         "faecal",
         "cat",
         "crushed bug",
-        "sweat"
+        "sweat",
+        "sweaty"
       ]
     },
     {
@@ -900,7 +900,8 @@
       "zh": [
         "酸",
         "酸味",
-        "醋酸"
+        "醋酸",
+        "醋味"
       ],
       "en": [
         "sour",
@@ -984,7 +985,10 @@
       "zh": [
         "刺鼻",
         "呛鼻",
-        "冲鼻"
+        "冲鼻",
+        "刺激",
+        "窒息感",
+        "氨味"
       ],
       "en": [
         "pungent",
@@ -993,7 +997,9 @@
         "suffocating",
         "choking",
         "irritating",
-        "ammoniacal"
+        "ammoniacal",
+        "pungency",
+        "ammonia"
       ]
     },
     {
@@ -1045,7 +1051,7 @@
         "纸板",
         "纸盒",
         "硬纸板",
-        "纸"
+        "纸箱味"
       ],
       "en": [
         "cardboard",
@@ -1071,14 +1077,12 @@
       "zh": [
         "大豆",
         "豆香",
-        "酱油",
-        "鹰嘴豆泥"
+        "酱油"
       ],
       "en": [
         "soy",
         "soya",
-        "soy sauce",
-        "hummus"
+        "soy sauce"
       ]
     },
     {
@@ -1154,9 +1158,10 @@
         "西兰花",
         "豌豆",
         "青椒",
-        "胡萝卜"
-      ],
-      "en": [
+        "胡萝卜",
+        "熟菜味",
+        "水煮菜味"
+      ],      "en": [
         "vegetable",
         "vegetal",
         "cucumber",
@@ -1320,7 +1325,8 @@
       "category": "土质",
       "zh": [
         "灰尘",
-        "尘土"
+        "尘土",
+        "粉笔味"
       ],
       "en": [
         "dust",
@@ -1334,7 +1340,9 @@
       "zh": [
         "霉味",
         "发霉",
-        "潮湿"
+        "潮湿",
+        "湿抹布味",
+        "陈腐味"
       ],
       "en": [
         "mold",
@@ -1344,6 +1352,7 @@
         "mildew",
         "must",
         "musty",
+        "stale",
         "wet cloth"
       ]
     },

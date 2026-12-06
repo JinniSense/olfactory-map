@@ -571,7 +571,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             resolutions = seed_resolutions(session)
             print(
                 f"vocabulary: concepts +{seeded.concepts_created}, "
-                f"descriptors +{seeded.descriptors_created}; "
+                f"descriptors +{seeded.descriptors_created} -{seeded.descriptors_removed}; "
                 f"name resolutions: +{resolutions.created}, ~{resolutions.updated}"
             )
         elif args.command == "ingest":

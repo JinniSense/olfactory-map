@@ -34,6 +34,7 @@ class VocabConcept:
 class SeedStats:
     concepts_created: int
     descriptors_created: int
+    descriptors_removed: int = 0
 
 
 def load_vocab() -> tuple[VocabConcept, ...]:
@@ -106,11 +107,26 @@ def build_term_index(
 
 
 def seed_vocabulary(session: Session, concepts: Sequence[VocabConcept] | None = None) -> SeedStats:
-    """Insert any missing concept/descriptor rows. Idempotent."""
+    """Insert any missing concept/descriptor rows, and drop aliases the file removed.
+
+    Idempotent. Deleting matters as much as inserting: when an alias is taken out of
+    the JSON (``hummus`` was not a smell), a row that stays behind keeps showing up on
+    the vocabulary page and keeps matching searches. An alias a molecule actually
+    links to is never deleted -- that would silently drop data.
+    """
     concepts_created = 0
     descriptors_created = 0
+    descriptors_removed = 0
+    vocabulary = concepts if concepts is not None else load_vocab()
+    wanted = {
+        (lang, normalize_term(alias))
+        for concept in vocabulary
+        for lang, aliases in concept.terms.items()
+        for alias in aliases
+        if normalize_term(alias)
+    }
 
-    for concept in concepts if concepts is not None else load_vocab():
+    for concept in vocabulary:
         concept_row = session.scalar(
             select(DescriptorConcept).where(DescriptorConcept.slug == concept.slug)
         )
@@ -146,7 +162,27 @@ def seed_vocabulary(session: Session, concepts: Sequence[VocabConcept] | None = 
                     existing.concept_id = concept_row.id
 
     session.flush()
-    return SeedStats(concepts_created=concepts_created, descriptors_created=descriptors_created)
+
+    linked = {
+        descriptor_id
+        for (descriptor_id,) in session.execute(
+            select(MoleculeDescriptor.descriptor_id).distinct()
+        )
+    }
+    for descriptor in session.scalars(select(Descriptor)):
+        if (descriptor.lang, descriptor.normalized) in wanted:
+            continue
+        if descriptor.id in linked:
+            continue
+        session.delete(descriptor)
+        descriptors_removed += 1
+    session.flush()
+
+    return SeedStats(
+        concepts_created=concepts_created,
+        descriptors_created=descriptors_created,
+        descriptors_removed=descriptors_removed,
+    )
 
 
 @dataclass(frozen=True, slots=True)

@@ -3,12 +3,14 @@ from __future__ import annotations
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from olfactory_map.models import Descriptor, DescriptorConcept
+from olfactory_map.models import Descriptor, DescriptorConcept, Molecule, MoleculeDescriptor
 from olfactory_map.services.vocabulary import (
+    build_term_index,
     find_near_duplicate_terms,
     seed_vocabulary,
     suggest_gap_concepts,
     term_zh,
+    term_zh_map,
 )
 
 
@@ -93,3 +95,44 @@ def test_a_term_gets_its_own_chinese_word_not_the_concept_name() -> None:
     assert term_zh("Pungent") == "刺鼻"
     assert term_zh("not-a-word-we-know") is None
     assert term_zh(None) is None
+
+
+def test_every_translated_term_is_a_word_some_concept_knows() -> None:
+    """A translation for a term no concept lists would never reach a page."""
+    index = build_term_index()
+    orphans = sorted(term for term in term_zh_map() if ("en", term) not in index)
+
+    assert orphans == []
+
+
+def test_seed_removes_an_alias_the_file_no_longer_lists(session: Session) -> None:
+    """The JSON is the source of truth: an alias dropped there must leave the index."""
+    seed_vocabulary(session)
+    concept = _concept_id(session, "chemical")
+    session.add(Descriptor(lang="en", text="bogus", normalized="bogus", concept_id=concept))
+    session.flush()
+
+    stats = seed_vocabulary(session)
+    session.flush()
+
+    assert stats.descriptors_removed == 1
+    assert session.scalar(select(Descriptor).where(Descriptor.normalized == "bogus")) is None
+
+
+def test_seed_keeps_an_alias_a_molecule_still_points_at(session: Session) -> None:
+    """Pruning a word some molecule is filed under would silently lose that link."""
+    seed_vocabulary(session)
+    concept = _concept_id(session, "chemical")
+    descriptor = Descriptor(lang="en", text="bogus", normalized="bogus", concept_id=concept)
+    molecule = Molecule(cas="71-43-2", preferred_name="Benzene")
+    session.add_all([descriptor, molecule])
+    session.flush()
+    session.add(
+        MoleculeDescriptor(molecule_id=molecule.id, descriptor_id=descriptor.id, source_id=None)
+    )
+    session.flush()
+
+    seed_vocabulary(session)
+    session.flush()
+
+    assert session.scalar(select(Descriptor).where(Descriptor.normalized == "bogus")) is not None
