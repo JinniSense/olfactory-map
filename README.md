@@ -508,15 +508,16 @@ elements in selection: I 6, O 4, Se 4, N 3, Cl 1
 
 - `data/industries.csv`：本项目整理，每个行业拆成工艺环节，每行写清「环节 → CAS → 一句为什么」，
   并给行业一级的依据（NIOSH Pocket Guide、OSHA 标准、国标等）
-- 载入后 `/industries` 列出 12 个行业，`/industries/<slug>` 按环节展开分子，分子页反过来显示它出现在哪些行业
+- 载入后 `/industries` 列出 12 个行业，`/industries/<slug>` 按环节展开分子，分子页反过来显示它出现在哪些行业；
+  每个环节都是「这个工艺为什么会挥发出它」的一句话，而不是一张分子清单
 - 气味词与气味原文仍来自上游（HSDB／Flavornet），这一层只回答「在哪里会闻到」
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map industries data\industries.csv
-# industries: rows=111 industries=12 links_created=111 links_updated=0 missing=0
+# industries: rows=300 industries=12 links_created=189 links_updated=111 missing=0
 ```
 
-覆盖（12 个行业、49 个工艺环节、111 条「分子 × 行业」关联）：矿业与冶金、化工与石化、机加工与
+覆盖（12 个行业、49 个工艺环节、300 条「分子 × 行业」关联、129 个分子，每个环节 3–8 个）：矿业与冶金、化工与石化、机加工与
 金属加工液、纺织与印染、PCB 与电子、涂装与印刷、造纸与制浆、污水处理、农药与农化、制药、食品
 加工、烟草与香精。举几个「同一个分子两种读法」的例子：
 
