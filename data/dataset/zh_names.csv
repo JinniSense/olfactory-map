@@ -207,14 +207,39 @@
 106-93-4,二溴乙烷,alias,review,
 106-94-5,1-溴丙烷,preferred,review,按系统命名
 106-94-5,正溴丙烷,alias,review,
+106-95-6,烯丙基溴,preferred,review,常用名
+106-95-6,3-溴丙烯,alias,review,
+106-96-7,炔丙基溴,preferred,review,常用名
+106-96-7,3-溴丙炔,alias,review,
+106-98-9,1-丁烯,preferred,review,按系统命名
+106-99-0,"1,3-丁二烯",preferred,review,按系统命名
 1067-33-0,二醋酸二丁基锡,preferred,review,常用名
 1067-33-0,二乙酸二丁基锡,alias,review,
 107-02-8,丙烯醛,preferred,review,常用名
+107-04-0,1-溴-2-氯乙烷,preferred,review,按系统命名
+107-05-1,烯丙基氯,preferred,review,常用名
+107-05-1,3-氯丙烯,alias,review,
+107-06-2,"1,2-二氯乙烷",preferred,review,按系统命名
+107-07-3,2-氯乙醇,preferred,review,按系统命名
+107-10-8,丙胺,preferred,review,按系统命名
+107-10-8,正丙胺,alias,review,
+107-11-9,烯丙胺,preferred,review,按系统命名
 107-12-0,丙腈,preferred,review,按系统命名
+107-14-2,氯乙腈,preferred,review,按系统命名
+107-15-3,乙二胺,preferred,review,常用名
 107-18-6,烯丙醇,preferred,review,常用名
 107-18-6,2-丙烯-1-醇,alias,review,
+107-19-7,炔丙醇,preferred,review,按系统命名
+107-19-7,2-丙炔-1-醇,alias,review,
 107-20-0,氯乙醛,preferred,review,按系统命名
+107-25-5,甲基乙烯基醚,preferred,review,按系统命名
+107-30-2,氯甲基甲醚,preferred,review,按系统命名
+107-30-2,氯甲醚,alias,review,
 107-37-9,三氯-2-丙烯基硅烷,preferred,review,按系统命名
+107-39-1,"2,4,4-三甲基-1-戊烯",preferred,review,按系统命名
+107-39-1,二异丁烯,alias,review,
+107-41-5,己二醇,preferred,review,常用名
+107-41-5,"2-甲基-2,4-戊二醇",alias,review,
 107-72-2,三氯戊基硅烷,preferred,review,按系统命名
 107-87-9,2-戊酮,preferred,review,
 107-92-6,丁酸,preferred,review,
@@ -222,6 +247,9 @@
 1072-83-9,2-乙酰基吡咯,preferred,review,
 1072-83-9,2-乙酰吡咯,alias,review,
 1073-26-3,2-丙酰吡咯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+108-01-0,2-二甲氨基乙醇,preferred,review,按系统命名
+108-01-0,N,alias,review,
+108-01-0,N-二甲基乙醇胺,alias,review,
 108-05-4,乙酸乙烯酯,preferred,review,常用名
 108-05-4,醋酸乙烯,alias,review,
 108-10-1,甲基异丁基酮,preferred,review,常见的工业化学品规范名
@@ -229,42 +257,89 @@
 108-18-9,二异丙胺,preferred,review,按系统命名
 108-20-3,二异丙醚,preferred,review,常用名
 108-20-3,二异丙基醚,alias,review,
+108-21-4,乙酸异丙酯,preferred,review,按系统命名
+108-23-6,氯甲酸异丙酯,preferred,review,按系统命名
+108-24-7,乙酸酐,preferred,review,常用名
+108-24-7,醋酐,alias,review,
+108-31-6,马来酸酐,preferred,review,常用名
+108-31-6,顺丁烯二酸酐,alias,review,
 108-38-3,间二甲苯,preferred,review,二甲苯的 meta 异构体
 108-38-3,"1,3-二甲苯",alias,review,
 108-39-4,3-甲基酚,preferred,review,
 108-39-4,3-甲酚,alias,review,
 108-39-4,间甲酚,alias,review,
+108-42-9,间氯苯胺,preferred,review,常用名
+108-42-9,3-氯苯胺,alias,review,
+108-43-0,间氯苯酚,preferred,review,按系统命名
+108-43-0,3-氯苯酚,alias,review,
 108-44-1,间甲苯胺,preferred,review,常用名
 108-44-1,3-甲基苯胺,alias,review,
+108-48-5,"2,6-二甲基吡啶",preferred,review,按系统命名
 108-50-9,"2,6-二甲基吡嗪",preferred,review,
+108-62-3,四聚乙醛,preferred,review,常用名
+108-62-3,蜗牛敌,alias,review,
+108-63-4,己二酸二异辛酯,preferred,review,按系统命名
 108-64-5,3-甲基丁酸乙酯,preferred,review,
 108-64-5,异戊酸乙酯,alias,review,
 108-65-6,丙二醇甲醚醋酸酯,preferred,review,常见的工业化学品规范名
 108-65-6,PMA,alias,review,
+108-75-8,"2,4,6-三甲基吡啶",preferred,review,按系统命名
+108-75-8,可力丁,alias,review,
+108-77-0,三聚氯氰,preferred,review,常用名
+108-77-0,"2,4,6-三氯-1,3,5-三嗪",alias,review,
+108-83-8,二异丁基酮,preferred,review,常用名
+108-83-8,"2,6-二甲基-4-庚酮",alias,review,
+108-84-9,乙酸-4-甲基-2-戊酯,preferred,review,按系统命名
+108-84-9,乙酸甲基戊酯,alias,review,
+108-86-1,溴苯,preferred,review,常用名
+108-87-2,甲基环己烷,preferred,review,按系统命名
 108-88-3,甲苯,preferred,review,
+108-89-4,4-甲基吡啶,preferred,review,按系统命名
 108-90-7,氯苯,preferred,review,常见的工业化学品规范名
 108-91-8,环己胺,preferred,review,常见的工业化学品规范名
+108-93-0,环己醇,preferred,review,常用名
 108-94-1,环己酮,preferred,review,常见的工业化学品规范名
 108-95-2,苯酚,preferred,review,
 108-95-2,石碳酸,alias,review,
 108-98-5,硫酚,preferred,review,常用名
 108-98-5,苯硫酚,alias,review,
+108-99-6,3-甲基吡啶,preferred,review,按系统命名
 109-06-8,2-甲基吡啶,preferred,review,
 109-08-0,2-甲基吡嗪,preferred,review,英文名没有定位号，按 IUPAC 取名
 109-20-6,3-甲基丁酸香叶酯,preferred,review,
 109-20-6,异戊酸香叶酯,alias,review,
 109-21-7,丁酸丁酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 109-52-4,戊酸,preferred,review,
+109-55-7,"N,N-二甲基-1,3-丙二胺",preferred,review,按系统命名
+109-59-1,2-异丙氧基乙醇,preferred,review,按系统命名（结构 CCOCC(C)C）
+109-59-1,乙二醇异丙醚,alias,review,
+109-64-8,"1,3-二溴丙烷",preferred,review,按系统命名
 109-66-0,正戊烷,preferred,review,
 109-66-0,戊烷油,alias,review,
+109-73-9,丁胺,preferred,review,按系统命名
+109-73-9,正丁胺,alias,review,
 109-74-0,丁腈,preferred,review,常用名
 109-74-0,丁基氰,alias,review,
+109-83-1,2-甲氨基乙醇,preferred,review,按系统命名
+109-83-1,N-甲基乙醇胺,alias,review,
+109-87-5,二甲氧基甲烷,preferred,review,按系统命名
+109-87-5,甲缩醛,alias,review,
 109-89-7,二乙胺,preferred,review,常见的工业化学品规范名
+109-90-0,异氰酸乙酯,preferred,review,按系统命名
 109-94-4,甲酸乙酯,preferred,review,
+109-95-5,亚硝酸乙酯,preferred,review,按系统命名
 109-97-7,吡咯,preferred,review,常用名
+109-99-9,四氢呋喃,preferred,review,常用名
+110-00-9,呋喃,preferred,review,常用名
 110-01-0,四氢噻吩,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 110-02-1,噻吩,preferred,review,
+110-12-3,5-甲基-2-己酮,preferred,review,按系统命名
+110-12-3,甲基异戊基酮,alias,review,
+110-16-7,马来酸,preferred,review,常用名
+110-16-7,顺丁烯二酸,alias,review,
+110-18-9,"N,N,N',N'-四甲基乙二胺",preferred,review,按系统命名
 110-19-0,乙酸异丁酯,preferred,review,
+110-22-5,过氧化二乙酰,preferred,review,按系统命名
 110-38-3,癸酸乙酯,preferred,review,
 110-39-4,丁酸辛酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 110-41-8,2-甲基十一醛,preferred,review,上游没有给英文名（en 列就是 CAS）
@@ -275,31 +350,54 @@
 110-46-3,亚硝酸异戊酯,preferred,review,常用名
 110-54-3,正己烷,preferred,review,
 110-62-3,正戊醛,preferred,review,
+110-66-7,1-戊硫醇,preferred,review,按系统命名
+110-66-7,正戊硫醇,alias,review,
 110-71-4,"1,2-二甲氧基乙烷",preferred,review,按系统命名
 110-71-4,乙二醇二甲醚,alias,review,
 110-80-5,乙二醇单乙醚,preferred,review,常用名
 110-80-5,2-乙氧基乙醇,alias,review,
 110-82-7,环己烷,preferred,review,常用名
+110-83-8,环己烯,preferred,review,常用名
+110-85-0,哌嗪,preferred,review,常用名
 110-86-1,吡啶,preferred,review,
+110-88-3,三聚甲醛,preferred,review,常用名
+110-88-3,"1,3,5-三氧六环",alias,review,
+110-89-4,哌啶,preferred,review,常用名
 110-91-8,吗啉,preferred,review,常见的工业化学品规范名
 110-93-0,甲基庚烯酮,preferred,review,
+110-96-3,二异丁胺,preferred,review,按系统命名
 11050-62-7,2-甲基-3-(2-戊烯基)-2-环戊烯酮,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 110516-60-4,2-乙基-4-(羟基甲基)呋喃-3-酮,preferred,review,
+11097-69-1,"2,2',3,3',4-五氯联苯",preferred,review,按系统命名
+11097-69-1,PCB-105,alias,review,
 111-11-5,辛酸甲酯,preferred,review,
 111-13-7,2-辛酮,preferred,review,
 111-14-8,庚酸,preferred,review,上游没有给英文名（en 列就是 CAS）
 111-15-9,乙二醇乙醚乙酸酯,preferred,review,常见的工业化学品规范名
 111-20-6,癸二酸,preferred,review,上游没有给英文名（en 列就是 CAS）
+111-26-2,己胺,preferred,review,按系统命名
+111-26-2,正己胺,alias,review,
 111-27-3,1-己醇,preferred,review,英文名没有定位号，按 IUPAC 取名
 111-27-3,正己醇,alias,review,
+111-30-8,戊二醛,preferred,review,常用名
 111-31-9,1-己硫醇,preferred,review,
 111-31-9,己硫醇,alias,review,
 111-35-3,3-乙氧基-1-丙醇,preferred,review,英文名没有定位号，按 IUPAC 取名
+111-40-0,二乙烯三胺,preferred,review,常用名
+111-41-1,N-(2-羟乙基)乙二胺,preferred,review,按系统命名
+111-42-2,二乙醇胺,preferred,review,常用名
+111-44-4,双(2-氯乙基)醚,preferred,review,按系统命名
+111-49-9,氮杂环庚烷,preferred,review,按系统命名
+111-49-9,六亚甲基亚胺,alias,review,
+111-60-4,单硬脂酸乙二醇酯,preferred,review,按系统命名
 111-65-9,辛烷,preferred,review,
 111-65-9,正辛烷,alias,review,
 111-66-0,1-辛烯,preferred,review,上游没有给英文名（en 列就是 CAS）
 111-70-6,1-庚醇,preferred,review,
 111-71-7,庚醛,preferred,review,
+111-76-2,2-丁氧基乙醇,preferred,review,按系统命名
+111-76-2,乙二醇单丁醚,alias,review,
+111-77-3,二乙二醇单甲醚,preferred,review,按系统命名
 111-82-0,十二酸甲酯,preferred,review,
 111-82-0,月桂酸甲酯,alias,review,
 111-84-2,壬烷,preferred,review,
@@ -308,6 +406,9 @@
 111-87-5,正辛醇,alias,review,
 111-88-6,1-辛硫醇,preferred,review,
 111-88-6,正辛硫醇,alias,review,
+111-92-2,二丁胺,preferred,review,按系统命名
+1113-02-6,氧乐果,preferred,review,农药通用名
+1114-71-2,克草丹,preferred,review,农药通用名
 11141-17-6,印楝素,preferred,review,常用名
 1115-11-3,2-甲基-2-丁烯醛,preferred,review,
 1115-11-3,顺芷醛,alias,review,
@@ -317,8 +418,12 @@
 1117-61-9,"(R)-3,7-二甲基辛-6-烯-1-醇",alias,review,
 1118-27-0,3-甲基丁酸芳樟酯,preferred,review,
 1118-27-0,异戊酸芳樟酯,alias,review,
+111991-09-4,烟嘧磺隆,preferred,review,农药通用名
 112-05-0,壬酸,preferred,review,
+112-07-2,乙二醇单丁醚乙酸酯,preferred,review,按系统命名
 112-12-9,2-十一酮,preferred,review,英文名没有定位号，按 IUPAC 取名
+112-15-2,二乙二醇单乙醚乙酸酯,preferred,review,按系统命名
+112-15-2,乙酸卡必醇酯,alias,review,
 112-17-4,乙酸癸酯,preferred,review,上游英文名写的是 decyl alcohol（癸醇），但该 CAS 的 IUPAC 是 decyl acetate；按结构取名，并把它当作上游命名错误
 112-23-2,甲酸庚酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 112-30-1,1-癸醇,preferred,review,英文名没有定位号，按 IUPAC 取名
@@ -335,6 +440,7 @@
 112-57-2,四乙烯五胺,preferred,review,按系统命名
 112-61-8,十八酸甲酯,preferred,review,英文名多写 eno（分子式 C19H38O2 是饱和的十八酸甲酯），按 IUPAC 取名；英文名与结构不一致，按 IUPAC 取名
 112-61-8,硬脂酸甲酯,alias,review,
+112-62-9,油酸甲酯,preferred,review,按系统命名
 112-70-9,1-十三醇,preferred,review,英文名没有定位号，按 IUPAC 取名
 112-70-9,1-十三烷醇,alias,review,
 112-72-1,1-十四醇,preferred,review,英文名没有定位号，按 IUPAC 取名
@@ -350,16 +456,30 @@
 1126-51-8,5-氧代四氢呋喃-2-羧酸乙酯,preferred,review,规则给不出名字，取自化源网的 CAS 页面（该页分子式与库内一致），待人工复核
 1128-08-1,二氢茉莉酮,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 113-18-8,乙氯维诺,preferred,review,药品通用名
+113-59-7,氯普噻吨,preferred,review,药品通用名
+1134-23-2,环草敌,preferred,review,农药通用名
 113486-29-6,"3-甲基-2,4-壬烷二酮",preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 1139-30-6,石竹素,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 114791-16-1,"3,8-二甲基-5-异丙基-2,4a,5,6,7,8-六氢萘-2-醇",preferred,review,上游英文名被截断（逗号切断），已改用 IUPAC 名取名；上游名 cadina-1 被截断，按 IUPAC 结构推导
+115-10-6,二甲醚,preferred,review,常用名
 115-18-4,2-甲基-3-丁烯-2-醇,preferred,review,英文名没有定位号，按 IUPAC 取名
+115-26-4,甲氟磷,preferred,review,农药通用名
+115-29-7,硫丹,preferred,review,农药通用名
+115-31-1,硫氰乙酸异龙脑酯,preferred,review,按系统命名
+115-44-6,他布比妥,preferred,review,药品通用名
+115-67-3,对甲双酮,preferred,review,药品通用名
 115-71-9,α-檀香醇,preferred,review,常用名
 115-95-7,乙酸芳樟酯,preferred,review,
 115-99-1,甲酸芳樟酯,preferred,review,
+116-06-3,涕灭威,preferred,review,农药通用名
+116-16-5,六氯丙酮,preferred,review,按系统命名
 116-26-7,藏红花醛,preferred,review,
 116-26-7,"2,6,6-三甲基环己-1,3-二烯-1-甲醛",alias,review,
 116-53-0,2-甲基丁酸,preferred,review,
+117718-60-2,噻草定,preferred,review,农药通用名
+118-52-5,"1,3-二氯-5,5-二甲基海因",preferred,review,常用名
+118-52-5,二氯二甲基乙内酰脲,alias,review,
+118-58-1,水杨酸苄酯,preferred,review,按系统命名
 118-61-6,水杨酸乙酯,preferred,review,
 118-65-0,(-)-异丁香烯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 118-71-8,麦芽酚,preferred,review,
@@ -367,12 +487,17 @@
 1189-09-9,香叶酸甲酯,preferred,review,
 1189-09-9,"(E)-3,7-二甲基-2,6-辛二烯酸甲酯",alias,review,
 119-36-8,水杨酸甲酯,preferred,review,
+119-53-9,安息香,preferred,review,常用名
+119-53-9,苯偶姻,alias,review,
 119-61-9,二苯甲酮,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 119-64-2,四氢萘,preferred,review,常用名
 119-64-2,"1,2,3,4-四氢萘",alias,review,
+119-84-6,二氢香豆素,preferred,review,按系统命名
 1191-16-8,乙酸异戊烯酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 1191-16-8,梨醇酯,alias,review,
+119168-77-3,吡螨胺,preferred,review,农药通用名
 1192-62-7,2-乙酰基呋喃,preferred,review,
+1194-65-6,敌草腈,preferred,review,农药通用名
 1195-32-0,1-甲基-4-(1-甲基乙烯基)苯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 1195-79-5,"1,3,3-三甲基-二环[2.2.1]庚-2-酮",preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 1195-92-2,(+)-氧化柠檬烯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
@@ -380,10 +505,13 @@
 1197-06-4,顺式-香芹醇,preferred,review,
 1197-07-5,反式-香芹醇,preferred,review,
 1197-15-5,"1,3-对薄荷二烯-7-醛",preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
+120-12-7,蒽,preferred,review,常用名
 120-51-4,苯甲酸苄酯,preferred,review,
 120-57-0,胡椒醛,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自化源网的 CAS 页面（该页分子式与库内一致），待人工复核
 120-58-1,异黄樟素,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自化源网的 CAS 页面（该页分子式与库内一致），待人工复核
+120-62-7,增效砜,preferred,review,农药增效剂通用名（结构为胡椒基丁醚亚砜）
 120-72-9,吲哚,preferred,review,
+120-82-1,"1,2,4-三氯苯",preferred,review,按系统命名
 120-83-2,"2,4-二氯苯酚",preferred,review,"PubChem CID 8449；苯酚环上 2,4 位二氯取代"
 120-92-3,环戊酮,preferred,review,常用名
 1200-67-5,甲酸异龙脑酯,preferred,review,
@@ -396,11 +524,22 @@
 121-33-5,香草醛,alias,review,
 121-34-6,香草酸,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 121-39-1,3-苯基环氧乙烷甲酸乙酯,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+121-44-8,三乙胺,preferred,review,常用名
 121-45-9,亚磷酸三甲酯,preferred,review,按系统命名
 121-60-8,对乙酰氨基苯磺酰氯,preferred,review,按系统命名
+121-69-7,"N,N-二甲基苯胺",preferred,review,按系统命名
+121-75-5,马拉硫磷,preferred,review,农药通用名
 1211-29-6,茉莉酸甲酯,preferred,review,
+12185-10-3,白磷,preferred,review,常用名（单质）
+12185-10-3,黄磷,alias,review,
 122-00-9,对甲基苯乙酮,preferred,review,
 122-03-2,4-异丙基苯甲醛,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+122-09-8,芬特明,preferred,review,药品通用名
+122-39-4,二苯胺,preferred,review,常用名
+122-40-7,α-戊基肉桂醛,preferred,review,常用名
+122-40-7,茉莉醛,alias,review,
+122-48-5,姜酮,preferred,review,常用名
+122-52-1,亚磷酸三乙酯,preferred,review,按系统命名
 122-63-4,丙酸苄酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 122-70-3,丙酸苯乙酯,preferred,review,按系统命名
 122-74-7,丙酸-3-苯丙酯,preferred,review,上游没有给英文名（en 列就是 CAS）
@@ -408,31 +547,42 @@
 122-78-1,苯乙醛,preferred,review,
 122-79-2,乙酸苯酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 122-97-4,3-苯丙醇,preferred,review,
+122-99-6,苯氧乙醇,preferred,review,常用名
 122008-85-9,氰氟草酯,preferred,review,农药通用名
+1222-05-5,佳乐麝香,preferred,review,香料商品名
+122836-35-5,甲磺草胺,preferred,review,农药通用名
+123-01-3,十二烷基苯,preferred,review,按系统命名
 123-07-9,4-乙基酚,preferred,review,
 123-07-9,4-乙基苯酚,alias,review,
 123-11-5,茴香醛,preferred,review,
 123-11-5,4-甲氧基苯甲醛,alias,review,
 123-11-5,大茴香醛,alias,review,
 123-11-5,对甲氧基苯甲醛,alias,review,
+123-15-9,2-甲基戊醛,preferred,review,按系统命名
 123-25-1,丁二酸二乙酯,preferred,review,
+123-28-4,硫代二丙酸二月桂酯,preferred,review,按系统命名
 123-32-0,"2,5-二甲基吡嗪",preferred,review,
 123-35-3,月桂烯,preferred,review,
 123-38-6,丙醛,preferred,review,
 123-51-3,3-甲基-1-丁醇,preferred,review,
 123-51-3,异戊醇,alias,review,
+123-62-6,丙酸酐,preferred,review,按系统命名
+123-63-7,三聚乙醛,preferred,review,常用名
 123-66-0,己酸乙酯,preferred,review,
 123-72-8,丁醛,preferred,review,
 123-73-9,巴豆醛,preferred,review,
 123-73-9,2-丁烯醛,alias,review,
 123-75-1,吡咯烷,preferred,review,
 123-75-1,四氢吡咯,alias,review,
+123-79-5,己二酸二辛酯,preferred,review,按系统命名
+123-79-5,DOA,alias,review,
 123-86-4,乙酸丁酯,preferred,review,
 123-92-2,乙酸异戊酯,preferred,review,
 123-96-6,仲辛醇,preferred,review,
 123-96-6,2-辛醇,alias,review,
 123123-38-6,7-表-α-桉叶醇,preferred,review,英文名 eudesmol 是全族通名（α/β/γ 各有 CAS），该 CAS 实为 7-表-α-桉叶醇，即 (−)-7-epi-α-eudesmol（PubChem CID 12304196）
 123123-38-6,桉叶醇,alias,review,
+124-02-7,二烯丙胺,preferred,review,按系统命名
 124-06-1,肉豆蔻酸乙酯,preferred,review,
 124-06-1,十四酸乙酯,alias,review,
 124-07-2,辛酸,preferred,review,
