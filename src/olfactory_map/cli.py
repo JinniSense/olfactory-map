@@ -25,6 +25,13 @@ from .ingest.olfactionbase_pairs import fetch_pairs
 from .ingest.pdb import collect, dictionary_path, download_dictionary, write_ligands
 from .ingest.pipeline import Ingestor, IngestStats
 from .ingest.pubchem import PubChemClient, enrich_molecules, fill_missing_names
+from .ingest.pubchem_odor import (
+    HarvestStats,
+    harvest,
+    select_elements,
+    summarize,
+    write_csv,
+)
 from .ingest.resolutions import seed_resolutions
 from .services.audit import AuditReport, NameConflict, audit
 from .services.dataset import DATASET_NAME, build_dataset
@@ -121,10 +128,19 @@ def _build_parser() -> argparse.ArgumentParser:
     sub.add_parser("stats", help="print index coverage")
 
     fetch = sub.add_parser("fetch", help="download a source that has no export format")
-    fetch.add_argument("source", choices=["flavornet", "olfactionbase"], help="source to download")
+    fetch.add_argument(
+        "source",
+        choices=["flavornet", "olfactionbase", "pubchem-odor"],
+        help="source to download",
+    )
     fetch.add_argument("--limit", type=int, default=None, help="stop after N odorants")
     fetch.add_argument("--max-pages", type=int, default=None, help="stop after N pair pages")
     fetch.add_argument("--delay", type=float, default=0.5, help="seconds between requests")
+    fetch.add_argument(
+        "--only",
+        default=None,
+        help="pubchem-odor: keep only compounds containing these elements (e.g. I,Se)",
+    )
     fetch.add_argument(
         "--out", type=Path, default=None, help="output file (a default per source is used)"
     )
@@ -445,6 +461,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 0
 
     if args.command == "fetch":
+        if args.source == "pubchem-odor":
+            print("harvesting PubChem odour annotations (HSDB) ...", flush=True)
+            harvest_stats = HarvestStats()
+            everything = harvest(max_pages=args.max_pages, stats=harvest_stats)
+            chosen = select_elements(everything, args.only.split(",")) if args.only else everything
+            out = args.out or Path("data/odor-candidates.csv")
+            write_csv(out, chosen)
+            print(
+                f"pubchem-odor: annotations={harvest_stats.annotations} "
+                f"compounds={harvest_stats.compounds} odorless={harvest_stats.odorless} "
+                f"salts={harvest_stats.multi_component} "
+                f"unparsable={harvest_stats.unparsable} "
+                f"no_cas={harvest_stats.no_cas}"
+            )
+            print(
+                f"candidates={len(everything)} with_words={harvest_stats.with_descriptors} "
+                f"selected={len(chosen)} -> {out}"
+            )
+            print("elements in selection: " + (summarize(chosen) or "none"))
+            return 0
+
         if args.source == "flavornet":
             print("downloading flavornet pages ...", flush=True)
             tsv, result = fetch_flavornet(limit=args.limit, delay=args.delay)

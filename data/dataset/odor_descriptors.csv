@@ -11,6 +11,7 @@
 10025-85-1,en,chlorine,chemical,curated,0
 10025-85-1,en,pungent,pungent,curated,1
 10032-15-2,en,strawberry,fruity,flavornet,0
+10034-85-2,en,acrid,pungent,pubchem_odor,0
 101-97-3,en,fruit,fruity,flavornet,0
 101-97-3,en,sweet,sweet,flavornet,1
 10208-80-7,en,wood,woody,flavornet,0
@@ -446,6 +447,7 @@
 16766-30-6,en,spicy,spicy,curated,2
 168564-54-3,en,dust,dusty,flavornet,1
 168564-54-3,en,must,moldy,flavornet,0
+1689-83-4,en,phenolic,smoky,pubchem_odor,0
 17042-24-9,en,roasted meat,meaty,flavornet,0
 17066-67-0,en,herb,herbal,flavornet,0
 1731-84-6,en,coconut,coconut,flavornet,0
@@ -808,6 +810,7 @@
 505-57-7,en,fat,fatty,flavornet,0
 505-57-7,en,green,green,flavornet,1
 505-57-7,en,rancid,putrid,flavornet,1
+506-78-5,en,pungent,pungent,pubchem_odor,0
 507-70-0,en,camphor,camphor,flavornet,0
 50746-10-6,en,cat,animal,flavornet,0
 50746-10-6,en,roast,roasted,flavornet,1
@@ -861,6 +864,8 @@
 552-02-3,en,sweet,sweet,flavornet,1
 554-14-3,en,sulfur,sulfurous,flavornet,0
 554-60-9,en,orange peel,citrus,flavornet,0
+55406-53-6,en,pungent,pungent,pubchem_odor,1
+55406-53-6,en,sharp,pungent,pubchem_odor,0
 555-10-2,en,mint,minty,flavornet,0
 555-10-2,en,terpentine,resinous,flavornet,1
 556-24-1,en,apple,fruity,flavornet,0
@@ -933,6 +938,7 @@
 593-79-3,en,garlic,garlic,curated,0
 593-79-3,en,horseradish,mustard,curated,1
 593-79-3,en,putrid,putrid,curated,2
+593-79-3,en,garlic,garlic,pubchem_odor,0
 59303-05-8,en,roast,roasted,flavornet,1
 59303-05-8,en,sulfur,sulfurous,flavornet,0
 594-09-2,en,fishy,fishy,curated,1
@@ -1092,10 +1098,14 @@
 73744-93-1,en,fruit,fruity,flavornet,1
 73744-93-1,en,herb,herbal,flavornet,2
 73744-93-1,en,sweet,sweet,flavornet,0
+74-88-4,en,ether,ethereal,pubchem_odor,1
+74-88-4,en,pungent,pungent,pubchem_odor,0
 74-93-1,en,garlic,garlic,flavornet,2
 74-93-1,en,gasoline,gasoline,flavornet,1
 74-93-1,en,sulfur,sulfurous,flavornet,0
 74410-10-9,en,dill,anise,flavornet,0
+7446-08-4,en,pungent,pungent,pubchem_odor,0
+7446-08-4,en,sour,sour,pubchem_odor,1
 7452-79-1,en,apple,fruity,flavornet,0
 7492-41-3,en,green,green,flavornet,0
 75-07-0,en,ether,ethereal,flavornet,1
@@ -1117,6 +1127,7 @@
 7553-56-2,en,iodine,medicinal,curated,2
 7553-56-2,en,medicinal,medicinal,curated,1
 7553-56-2,en,pungent,pungent,curated,0
+7553-56-2,en,sharp,pungent,pubchem_odor,0
 7554-12-3,en,brown sugar,caramel,flavornet,0
 7554-12-3,en,sweet,sweet,flavornet,1
 75832-79-0,en,black currant,fruity,flavornet,0
@@ -1135,9 +1146,12 @@
 77026-83-6,en,turpentine,resinous,flavornet,0
 77026-84-7,en,turpentine,resinous,flavornet,0
 7774-73-4,en,cooked meat,meaty,flavornet,0
+7783-07-5,en,decayed,putrid,pubchem_odor,0
+7783-07-5,en,horseradish,mustard,pubchem_odor,1
 7786-44-9,en,cucumber,vegetal,flavornet,0
 7786-61-0,en,clove,spicy,flavornet,0
 7786-61-0,en,curry,spicy,flavornet,1
+7791-23-3,en,pungent,pungent,pubchem_odor,0
 78-36-4,en,pear,fruity,flavornet,0
 78-36-4,en,sweet,sweet,flavornet,1
 78-70-6,en,flower,floral,flavornet,0

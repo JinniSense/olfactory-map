@@ -1,0 +1,11 @@
+cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
+55406-53-6,3-Iodo-2-propynyl butylcarbamate,"sharp, pungent",C8H12INO2,CCCCNC(=O)OCC#CI,WYVVKGNFXHOCQV-UHFFFAOYSA-N,C I N O,Sharp pungent odor,62097,https://pubchem.ncbi.nlm.nih.gov/compound/62097
+506-78-5,Cyanogen iodide,pungent,CIN,C(#N)I,WPBXOELOQKLBDF-UHFFFAOYSA-N,C I N,Very pungent odor,10478,https://pubchem.ncbi.nlm.nih.gov/compound/10478
+593-79-3,Dimethyl selenide,garlic,C2H6Se,C[Se]C,RVIXKDRPFPUUOO-UHFFFAOYSA-N,C Se,Garlic odor,11648,https://pubchem.ncbi.nlm.nih.gov/compound/11648
+10034-85-2,Hydrogen iodide,acrid,HI,I,XMBWDFGMSWQBCA-UHFFFAOYSA-N,I,Acrid,24841,https://pubchem.ncbi.nlm.nih.gov/compound/24841
+7783-07-5,Hydrogen selenide,"decayed, horseradish",H2Se,[SeH2],SPVXKVOXSXTJOY-UHFFFAOYSA-N,Se,Odor resembling decayed horseradish,533,https://pubchem.ncbi.nlm.nih.gov/compound/533
+7553-56-2,Iodine,sharp,I2,II,PNDPGZBMCMUPRI-UHFFFAOYSA-N,I,Sharp characteristic odor.,807,https://pubchem.ncbi.nlm.nih.gov/compound/807
+1689-83-4,Ioxynil,phenolic,C7H3I2NO,C1=C(C=C(C(=C1I)O)I)C#N,NRXQIUSYPAHGNM-UHFFFAOYSA-N,C I N O,Faint phenolic /tech grade/,15530,https://pubchem.ncbi.nlm.nih.gov/compound/15530
+74-88-4,Methyl iodide,"pungent, ether",CH3I,CI,INQOMBQAUSQDDS-UHFFFAOYSA-N,C I,"Pungent, ether-like odor.",6328,https://pubchem.ncbi.nlm.nih.gov/compound/6328
+7446-08-4,Selenium Dioxide,"pungent, sour",O2Se,O=[Se]=O,JPJALAQPGMAKDF-UHFFFAOYSA-N,O Se,Vapor has a pungent sour smell,24007,https://pubchem.ncbi.nlm.nih.gov/compound/24007
+7791-23-3,Selenium oxychloride,pungent,Cl2OSe,O=[Se](Cl)Cl,LIRMPIXWGWLNND-UHFFFAOYSA-N,Cl O Se,Pungent odor,24647,https://pubchem.ncbi.nlm.nih.gov/compound/24647

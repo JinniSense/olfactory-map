@@ -11,6 +11,7 @@
 10025-85-1,三氯胺,alias,review,
 10032-15-2,2-甲基丁酸己酯,preferred,review,
 10032-15-2,异戊酸己酯,alias,review,
+10034-85-2,碘化氢,preferred,review,PubChem CID 24841；HI，HSDB 记「Acrid」；水溶液即氢碘酸
 101-86-0,α-己基肉桂醛,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 101-97-3,苯乙酸乙酯,preferred,review,
 10208-80-7,α-木罗烯,preferred,review,
@@ -404,6 +405,8 @@
 16721-39-4,胡椒醇,preferred,review,
 16766-30-6,4-氯愈创木酚,preferred,review,PubChem CID 27453；愈创木酚（2-甲氧基苯酚）环上 4 位氯取代，IUPAC 4-chloro-2-methoxyphenol
 168564-54-3,蒎烯醇,preferred,review,
+1689-83-4,碘苯腈,preferred,review,PubChem CID 15530；除草剂 ioxynil，HSDB 记「Faint phenolic」；正名取中文通用名
+1689-83-4,"3,5-二碘-4-羟基苯甲腈",alias,review,
 17042-24-9,2-巯基-3-戊酮,preferred,review,
 17066-67-0,β-芹子烯,preferred,review,与 515-17-3（γ-芹子烯）统一用「芹子烯」，ChemicalBook 的「瑟林烯」留作别名
 17066-67-0,瑟林烯,alias,review,
@@ -738,6 +741,7 @@
 503-74-2,异戊酸,preferred,review,
 505-10-2,3-甲硫基丙醇,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 505-57-7,2-己烯醛,preferred,review,
+506-78-5,碘化氰,preferred,review,PubChem CID 10478；ICN，HSDB 记「Very pungent odor」
 507-70-0,龙脑,preferred,review,
 50746-10-6,甲酸-3-巯基-3-甲基丁酯,preferred,review,
 50862-12-9,2-甲基丁酸庚酯,preferred,review,
@@ -791,6 +795,8 @@
 552-02-3,绿花白千层醇,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 554-14-3,2-甲基噻吩,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 554-60-9,β-蒈烯,preferred,review,
+55406-53-6,3-碘-2-丙炔基丁基氨基甲酸酯,preferred,review,PubChem CID 62097；IPBC，防霉剂，HSDB 记「Sharp pungent odor」
+55406-53-6,碘代丙炔基丁基氨基甲酸酯,alias,review,
 55418-52-5,胡椒基丙酮,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 555-10-2,β-水芹烯,preferred,review,
 555-10-2,3-异丙基-6-亚甲基-1-环己烯,alias,review,
@@ -990,8 +996,10 @@
 7370-92-5,丁位十三内酯,alias,review,
 7370-92-5,十三烷酸内酯,alias,review,
 73744-93-1,倍半水芹烯,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
+74-88-4,碘甲烷,preferred,review,"PubChem CID 6328；CH3I，HSDB 记「Pungent, ether-like odor」"
 74-93-1,甲硫醇,preferred,review,
 74410-10-9,莳萝醚,preferred,review,
+7446-08-4,二氧化硒,preferred,review,PubChem CID 24007；SeO2，HSDB 记「pungent sour smell」
 7452-79-1,2-甲基丁酸乙酯,preferred,review,
 7492-41-3,甲酸龙脑酯,preferred,review,
 7492-66-2,"(2E)-1,1-二乙氧基-3,7-二甲基-2,6-辛二烯",preferred,review,上游没有给英文名（en 列就是 CAS）
@@ -1028,12 +1036,15 @@
 7774-73-4,3-巯基噻吩,preferred,review,
 7774-82-5,反式-2-十三烯醛,preferred,review,上游没有给英文名（en 列就是 CAS）
 7774-82-5,2-十三烯醛,alias,review,
+7783-07-5,硒化氢,preferred,review,PubChem CID 533；H2Se，HSDB 记「resembling decayed horseradish」
 7786-44-9,"2,6-壬二烯-1-醇",preferred,review,
 7786-58-5,3-甲基丁酸辛酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 7786-58-5,异戊酸正辛酯,alias,review,
 7786-61-0,4-乙烯基-2-甲氧基酚,preferred,review,
 7786-61-0,4-乙烯基愈创木酚,alias,review,
 7787-20-4,葑酮,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+7791-23-3,二氯氧化硒,preferred,review,PubChem CID 24647；SeOCl2
+7791-23-3,氧氯化硒,alias,review,
 78-36-4,丁酸芳樟酯,preferred,review,
 78-69-3,"3,7-二甲基-3-辛醇",preferred,review,上游没有给英文名（en 列就是 CAS）
 78-69-3,四氢芳樟醇,alias,review,

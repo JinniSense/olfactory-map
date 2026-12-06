@@ -234,6 +234,24 @@ class CuratedOdorAdapter(CsvOdorAdapter):
     license_note = "本项目自建清单，数据随仓库以 CC BY 4.0 发布；每条记录带公开条目链接。"
 
 
+class PubChemOdorAdapter(CsvOdorAdapter):
+    """Odorants PubChem documents an odour for, harvested by ``fetch pubchem-odor``.
+
+    The annotations come from HSDB and friends: US-government public-domain records,
+    unlike the flavour libraries whose terms restrict redistribution. Its own source
+    keeps industrial odours separable from food flavours -- the index page can filter
+    on the source, and a reader can tell which layer a molecule came from.
+    """
+
+    slug = "pubchem_odor"
+    name = "PubChem「Odor」注释（HSDB，公有领域）"
+    url = "https://pubchem.ncbi.nlm.nih.gov/"
+    license_note = (
+        "气味注释来自 HSDB（美国国家医学图书馆）等公有领域来源，经 PubChem 抓取；"
+        "逐行带化合物条目链接，不再分发上游原始记录。"
+    )
+
+
 _SENSOR_ALIASES: Mapping[str, tuple[str, ...]] = {
     "device": ("device", "instrument", "machine", "设备", "仪器"),
     "channel": ("channel", "sensor_channel", "port", "通道", "传感器"),
@@ -306,6 +324,7 @@ ADAPTERS: dict[str, SourceAdapter] = {
         OlfactionBaseAdapter(),
         ZhSupplementAdapter(),
         CuratedOdorAdapter(),
+        PubChemOdorAdapter(),
         CsvSensorAdapter(),
     )
 }

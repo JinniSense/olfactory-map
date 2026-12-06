@@ -2,3 +2,4 @@
 curated,嗅图补录（卤代 / 含硒 / 含磷气味物质，自建）,,本项目自建清单，随仓库以 Apache-2.0 发布；每条记录带公开条目链接。
 flavornet,Flavornet,https://www.flavornet.org,科研用途；下载与再分发前请确认站点现行条款，本项目不镜像其数据。
 olfactionbase,OlfactionBase,,仅通过 CAS 对齐索引；请遵守上游数据的使用条款。
+pubchem_odor,PubChem「Odor」注释（HSDB，公有领域）,https://pubchem.ncbi.nlm.nih.gov/,气味注释来自 HSDB（美国国家医学图书馆）等公有领域来源，经 PubChem 抓取；逐行带化合物条目链接，不再分发上游原始记录。
