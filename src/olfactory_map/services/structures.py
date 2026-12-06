@@ -45,6 +45,13 @@ def render_svg(smiles: str | None) -> str | None:
     molecule = _chem.MolFromSmiles(smiles)
     if molecule is None:
         return None
+    # Ammonia, water, methane, hydrogen iodide: one heavy atom, so there is no bond to
+    # lay out and RDKit falls back to printing "NH3" as a label. Drawing the hydrogens
+    # explicitly turns that label into a structure -- and matches the 3D view, which
+    # shows the same three hydrogens. Bigger molecules keep their implicit hydrogens,
+    # where drawing every H would be clutter.
+    if molecule.GetNumHeavyAtoms() <= 1:
+        molecule = _chem.AddHs(molecule)
     drawer = _draw.MolDraw2DSVG(_WIDTH, _HEIGHT)
     # Stereo is part of the structure: (E)-farnesol and (Z)-farnesol must not look
     # the same on the page.

@@ -31,6 +31,21 @@ def test_smiles_becomes_an_inline_svg() -> None:
     assert svg.rstrip().endswith("</svg>")
 
 
+def test_a_single_heavy_atom_is_drawn_with_its_hydrogens() -> None:
+    """Ammonia has one heavy atom and no bond to lay out, so RDKit prints "NH3"."""
+    svg = render_svg("N") or ""
+
+    assert svg.count("class='bond-") >= 3
+    assert svg.count("class='atom-") == 4  # the nitrogen and three explicit hydrogens
+
+
+def test_hydrogens_stay_implicit_when_there_is_a_skeleton() -> None:
+    """Drawing every H would bury the skeleton the reader is looking for."""
+    svg = render_svg("C(I)(I)I") or ""  # iodoform: carbon is a vertex, three I labels
+
+    assert svg.count("class='atom-") == 3
+
+
 def test_stereo_is_annotated_so_isomers_do_not_look_alike() -> None:
     """The drawing is a claim about the structure, so (E) must be visible."""
     svg = render_svg("CC(C)=CCC/C(C)=C/CO")
