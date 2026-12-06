@@ -220,6 +220,9 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 .zh-aliases { margin: 6px 0 0; color: var(--muted); font-size: 13px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 .chip.alias { background: var(--zh-bg); color: var(--zh-ink); border-radius: 3px; padding: 1px 8px; font-size: 12.5px; }
 .zh-note { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.65; max-width: 62ch; }
+/* The upstream sentence, verbatim: italic marks it as a quotation, not our words. */
+.source-smell { margin: 6px 0 0; font-size: 13px; line-height: 1.6; max-width: 62ch; font-style: italic;
+  border-left: 3px solid var(--line-soft); padding-left: 10px; color: var(--ink); }
 /* Structure drawings are generated locally with RDKit, never copied from a
    third-party site, so there is no image licence to carry. */
 .structure { margin-top: 10px; }

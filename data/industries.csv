@@ -1,0 +1,112 @@
+industry_slug,industry_zh,role,cas,name,note,industry_en,summary,reference
+mining,矿业与冶金,硫化矿采掘与坑道,7783-06-4,Hydrogen sulfide,硫化矿、缺氧坑道与酸性矿井水；臭鸡蛋味是天然报警器,mining and metallurgy,"井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂",NIOSH Pocket Guide：Hydrogen sulfide；OSHA 29 CFR 1910.1000 表 Z-1
+mining,矿业与冶金,硫化矿采掘与坑道,7446-09-5,Sulfur dioxide,硫化物氧化与冶炼烟气，刺鼻窒息,mining and metallurgy,"井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂",NIOSH Pocket Guide：Sulfur dioxide
+mining,矿业与冶金,爆破与柴油设备,10102-44-0,Nitrogen dioxide,炸药爆破与柴油尾气；黄棕色、刺激性,mining and metallurgy,"井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂",NIOSH Pocket Guide：Nitrogen dioxide
+mining,矿业与冶金,氰化浸金,74-90-8,Hydrogen cyanide,氰化钠浸出液中逸出的氢氰酸；苦杏仁味，闻得到就可能已超限,mining and metallurgy,"井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂",NIOSH Pocket Guide：Hydrogen cyanide
+mining,矿业与冶金,冶炼与金属烟尘,7784-42-1,Arsine,含砷矿酸洗或电解时生成；蒜味,mining and metallurgy,"井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂",NIOSH Pocket Guide：Arsine
+mining,矿业与冶金,冶炼与金属烟尘,7803-51-2,Phosphine,磷化物遇水（矿仓、电石渣）；蒜味／鱼腥,mining and metallurgy,"井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂",NIOSH Pocket Guide：Phosphine
+mining,矿业与冶金,选矿药剂,75-15-0,Carbon disulfide,黄药类捕收剂的合成与分解；醚样甜味,mining and metallurgy,"井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂",NIOSH Pocket Guide：Carbon disulfide
+chemical,化工与石化,芳烃与溶剂,71-43-2,Benzene,重整、裂解与芳烃抽提装置,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Benzene；OSHA 29 CFR 1910.1028
+chemical,化工与石化,芳烃与溶剂,108-88-3,Toluene,芳烃装置与储罐呼吸阀,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Toluene
+chemical,化工与石化,芳烃与溶剂,100-41-4,Ethylbenzene,苯乙烯装置的中间体,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Ethylbenzene
+chemical,化工与石化,芳烃与溶剂,106-42-3,P-Xylene,二甲苯溶剂的主要异构体之一,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Xylenes
+chemical,化工与石化,醛与酮,50-00-0,Formaldehyde,甲醇氧化制甲醛；刺鼻催泪,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Formaldehyde
+chemical,化工与石化,醛与酮,75-07-0,Acetaldehyde,乙醛装置与乙醇氧化,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Acetaldehyde
+chemical,化工与石化,醛与酮,67-64-1,Acetone,异丙苯法副产，装置区常见,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Acetone
+chemical,化工与石化,胺与氨,7664-41-7,Ammonia,合成氨与尿素装置,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Ammonia
+chemical,化工与石化,胺与氨,124-40-3,Dimethylamine,二甲胺；鱼腥氨味,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Dimethylamine
+chemical,化工与石化,胺与氨,75-50-3,Trimethylamine,三甲胺；鱼腥，低阈值,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Trimethylamine
+chemical,化工与石化,卤素与无机酸,7782-50-5,Chlorine,氯碱装置与事故性泄漏,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Chlorine
+chemical,化工与石化,卤素与无机酸,10049-04-4,Chlorine dioxide,二氧化氯制备与漂白工段,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Chlorine dioxide
+chemical,化工与石化,卤素与无机酸,7647-01-0,Hydrogen chloride,盐酸与氯代反应尾气,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Hydrogen chloride
+chemical,化工与石化,卤素与无机酸,7664-39-3,Hydrogen fluoride,氟化氢／氢氟酸装置,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Hydrogen fluoride
+chemical,化工与石化,环氧与单体,75-21-8,Ethylene oxide,环氧乙烷灭菌与乙二醇装置；醚样刺激,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Ethylene oxide
+chemical,化工与石化,环氧与单体,100-42-5,Styrene,苯乙烯单体与不饱和树脂,chemical and petrochemical,"化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味",NIOSH Pocket Guide：Styrene
+machining,机加工与金属加工液,切削液变质,107-92-6,Butyric acid,乳化液细菌腐败；馊味，夏天最明显,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH 金属加工液安全指南；OSHA 29 CFR 1910.1201
+machining,机加工与金属加工液,切削液变质,110-91-8,Morpholine,吗啉类 pH 调节剂；胺味,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH 金属加工液安全指南
+machining,机加工与金属加工液,切削液变质,141-43-5,Ethanolamine,乙醇胺防锈剂；氨味,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH 金属加工液安全指南
+machining,机加工与金属加工液,切削液变质,102-71-6,Triethanolamine,三乙醇胺；淡氨味,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH 金属加工液安全指南
+machining,机加工与金属加工液,防锈与杀菌剂,108-91-8,Cyclohexylamine,环己胺类缓蚀剂；鱼腥胺味,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH 金属加工液安全指南
+machining,机加工与金属加工液,防锈与杀菌剂,109-89-7,Diethylamine,二乙胺；鱼腥,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH 金属加工液安全指南
+machining,机加工与金属加工液,清洗与脱脂,75-09-2,Dichloromethane,二氯甲烷脱脂与清洗,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH Pocket Guide：Methylene chloride
+machining,机加工与金属加工液,淬火与油品氧化,100-52-7,Benzaldehyde,淬火油与切削油氧化产物；苦杏仁,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,油品氧化的一般规律（醛酮生成）
+machining,机加工与金属加工液,淬火与油品氧化,108-94-1,Cyclohexanone,环己酮；薄荷＋丙酮,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH Pocket Guide：Cyclohexanone
+textile,纺织与印染,树脂整理,50-00-0,Formaldehyde,免烫／防皱整理剂释放甲醛；新衣服的「仓库味」,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,GB 18401 纺织品基本安全规范（甲醛限量）；NIOSH Pocket Guide
+textile,纺织与印染,染整助剂,62-53-3,Aniline,苯胺类染料中间体,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,NIOSH Pocket Guide：Aniline
+textile,纺织与印染,染整助剂,110-86-1,Pyridine,吡啶类助剂与溶剂；呕臭,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,NIOSH Pocket Guide：Pyridine
+textile,纺织与印染,染整助剂,108-91-8,Cyclohexylamine,环己胺类柔软与固色助剂,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,NIOSH Pocket Guide：Cyclohexylamine
+textile,纺织与印染,印花与清洗,67-56-1,Methanol,印花浆料与清洗用甲醇,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,NIOSH Pocket Guide：Methanol
+textile,纺织与印染,印花与清洗,75-09-2,Dichloromethane,干洗与脱脂,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,NIOSH Pocket Guide：Methylene chloride
+textile,纺织与印染,漂白与还原,7782-50-5,Chlorine,氯漂工段,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,NIOSH Pocket Guide：Chlorine
+textile,纺织与印染,漂白与还原,64-18-6,Formic acid,甲酸中和与还原浴,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,NIOSH Pocket Guide：Formic acid
+pcb,PCB 与电子,光刻与显影,67-63-0,Isopropanol,异丙醇清洗板面与晶圆,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Isopropanol；IPC 工艺规范（清洗与蚀刻）
+pcb,PCB 与电子,光刻与显影,108-10-1,MIBK,甲基异丁基酮显影液,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：MIBK
+pcb,PCB 与电子,光刻与显影,108-88-3,Toluene,光刻胶溶剂,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Toluene
+pcb,PCB 与电子,蚀刻与清洗,7664-39-3,Hydrogen fluoride,氢氟酸蚀刻玻璃与硅,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Hydrogen fluoride
+pcb,PCB 与电子,蚀刻与清洗,7697-37-2,Nitric acid,硝酸蚀刻与退镀,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Nitric acid
+pcb,PCB 与电子,蚀刻与清洗,7647-01-0,Hydrogen chloride,盐酸蚀刻与清洗,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Hydrogen chloride
+pcb,PCB 与电子,表面处理与电镀,7722-84-1,Hydrogen peroxide,双氧水微蚀与废液,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Hydrogen peroxide
+pcb,PCB 与电子,焊接与助焊剂,7664-41-7,Ammonia,助焊剂受热分解出氨,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Ammonia
+pcb,PCB 与电子,层压与树脂,50-00-0,Formaldehyde,酚醛与环氧树脂的甲醛残留,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Formaldehyde
+pcb,PCB 与电子,气体与化学品,7803-62-5,Silane,硅烷 CVD；恶臭且自燃,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Silane
+coating,涂装与印刷,溶剂型涂料,108-88-3,Toluene,甲苯稀释剂,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：Toluene；GB 30981 涂料有害物质限量
+coating,涂装与印刷,溶剂型涂料,106-42-3,P-Xylene,二甲苯稀释剂的主要异构体,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：Xylenes
+coating,涂装与印刷,溶剂型涂料,100-41-4,Ethylbenzene,乙苯溶剂,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：Ethylbenzene
+coating,涂装与印刷,溶剂型涂料,123-86-4,Butyl acetate,乙酸丁酯；果香型溶剂,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：n-Butyl acetate
+coating,涂装与印刷,稀释与清洗,108-65-6,PMA,丙二醇甲醚醋酸酯，水性漆成膜助剂,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：1-Methoxy-2-propyl acetate
+coating,涂装与印刷,稀释与清洗,111-15-9,Cellosolve acetate,乙二醇乙醚乙酸酯,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：2-Ethoxyethyl acetate
+coating,涂装与印刷,稀释与清洗,78-93-3,MEK,丁酮，快干稀释剂,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：Methyl ethyl ketone
+coating,涂装与印刷,油墨与树脂,108-90-7,Chlorobenzene,氯苯类油墨溶剂,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：Chlorobenzene
+coating,涂装与印刷,油墨与树脂,141-78-6,Ethyl acetate,乙酸乙酯；油墨与胶粘剂,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：Ethyl acetate
+pulp,造纸与制浆,硫酸盐法蒸煮,7783-06-4,Hydrogen sulfide,蒸煮与黑液；臭鸡蛋,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：Hydrogen sulfide；造纸行业 TRS 恶臭标准
+pulp,造纸与制浆,硫酸盐法蒸煮,74-93-1,Methanethiol,甲硫醇；腐烂卷心菜,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：Methyl mercaptan
+pulp,造纸与制浆,硫酸盐法蒸煮,624-92-0,Dimethyl disulfide,二甲基二硫；蒜／腐烂,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：Dimethyl disulfide
+pulp,造纸与制浆,硫酸盐法蒸煮,75-18-3,Dimethyl sulfide,二甲基硫；海藻／白菜,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：Dimethyl sulfide
+pulp,造纸与制浆,漂白,7782-50-5,Chlorine,氯漂段,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：Chlorine
+pulp,造纸与制浆,漂白,10049-04-4,Chlorine dioxide,二氧化氯漂白（ECF）,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：Chlorine dioxide
+pulp,造纸与制浆,漂白,7722-84-1,Hydrogen peroxide,过氧化氢漂白（TCF）,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：Hydrogen peroxide
+pulp,造纸与制浆,木材抽提物,80-56-8,alpha-Pinene,松节油主成分；备料与削片车间,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：alpha-Pinene
+wastewater,污水处理,厌氧与腐败,7783-06-4,Hydrogen sulfide,厌氧段与污泥池；臭鸡蛋，也是中毒风险,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Hydrogen sulfide；CJJ 60 城镇污水处理厂运行标准
+wastewater,污水处理,厌氧与腐败,74-93-1,Methanethiol,甲硫醇,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Methyl mercaptan
+wastewater,污水处理,厌氧与腐败,75-18-3,Dimethyl sulfide,二甲基硫,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Dimethyl sulfide
+wastewater,污水处理,含氮与胺类,7664-41-7,Ammonia,氨氮逸出,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Ammonia
+wastewater,污水处理,含氮与胺类,75-50-3,Trimethylamine,三甲胺；鱼腥,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Trimethylamine
+wastewater,污水处理,含氮与胺类,120-72-9,Indole,吲哚；粪臭，极稀时呈花香,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Indole
+wastewater,污水处理,含氮与胺类,83-34-1,Skatole,粪臭素,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Skatole
+wastewater,污水处理,消毒,7782-50-5,Chlorine,加氯消毒；余氯与有机物生成氯代副产物,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Chlorine
+wastewater,污水处理,消毒,10049-04-4,Chlorine dioxide,二氧化氯消毒,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Chlorine dioxide
+wastewater,污水处理,消毒,10025-85-1,Trichloramine,氯与尿素生成的「泳池味」,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,三氯化氮（NCl3）与水处理文献
+wastewater,污水处理,酸化与发酵,107-92-6,Butyric acid,酸化段；馊味,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Butyric acid
+agrochemical,农药与农化,有机磷杀虫剂,56-38-2,Parathion,对硫磷；蒜样硫味,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,WHO/IPCS 农药评估报告；NIOSH Pocket Guide
+agrochemical,农药与农化,有机磷杀虫剂,121-75-5,Malathion,马拉硫磷；臭鼬／蒜味,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,WHO/IPCS 农药评估报告；NIOSH Pocket Guide
+agrochemical,农药与农化,有机磷杀虫剂,62-73-7,Dichlorvos,敌敌畏；芳香刺激,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,WHO/IPCS 农药评估报告；NIOSH Pocket Guide
+agrochemical,农药与农化,有机磷杀虫剂,2921-88-2,Chlorpyrifos,毒死蜱；硫醇味,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,WHO/IPCS 农药评估报告；NIOSH Pocket Guide
+agrochemical,农药与农化,二硫代氨基甲酸酯,137-26-8,Thiram,福美双；刺激硫味,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,NIOSH Pocket Guide：Thiram
+agrochemical,农药与农化,熏蒸,7803-51-2,Phosphine,磷化氢熏蒸粮仓与集装箱,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,NIOSH Pocket Guide：Phosphine
+agrochemical,农药与农化,化肥,7664-41-7,Ammonia,氨与铵态氮肥,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,NIOSH Pocket Guide：Ammonia
+agrochemical,农药与农化,硫与无机,7446-09-5,Sulfur dioxide,硫磺燃烧与石硫合剂,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,NIOSH Pocket Guide：Sulfur dioxide
+pharma,制药,发酵与提取,64-17-5,Ethanol,醇提与结晶,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Ethanol；GMP 清洁验证（残留溶剂）
+pharma,制药,发酵与提取,67-64-1,Acetone,丙酮提取与清洗,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Acetone
+pharma,制药,发酵与提取,141-78-6,Ethyl acetate,乙酸乙酯萃取,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Ethyl acetate
+pharma,制药,合成与中间体,110-86-1,Pyridine,吡啶类反应溶剂；呕臭,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Pyridine
+pharma,制药,合成与中间体,109-89-7,Diethylamine,二乙胺；鱼腥,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Diethylamine
+pharma,制药,合成与中间体,100-52-7,Benzaldehyde,苯甲醛中间体；苦杏仁,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Benzaldehyde
+pharma,制药,洁净与干燥,67-63-0,Isopropanol,异丙醇擦拭与清洗,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Isopropanol
+pharma,制药,洁净与干燥,75-09-2,Dichloromethane,二氯甲烷萃取,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Methylene chloride
+food,食品加工,发酵,64-17-5,Ethanol,酒精发酵；酒香, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,NIOSH Pocket Guide；GB 2760 食品添加剂使用标准
+food,食品加工,发酵,123-92-2,Isoamyl acetate,乙酸异戊酯；香蕉, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,Flavornet；GB 2760
+food,食品加工,发酵,64-19-7,Acetic acid,醋酸发酵；酸味, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,Flavornet
+food,食品加工,热加工与美拉德,121-33-5,Vanillin,香兰素；烘焙香草, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,Flavornet；GB 2760
+food,食品加工,热加工与美拉德,100-52-7,Benzaldehyde,苯甲醛；苦杏仁, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,Flavornet
+food,食品加工,油脂氧化,107-92-6,Butyric acid,丁酸；酸败，黄油变质, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,Flavornet
+food,食品加工,油脂氧化,124-19-6,Nonanal,壬醛；油脂氧化哈喇味, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,Flavornet
+food,食品加工,葱蒜与熟肉,624-92-0,Dimethyl disulfide,二甲基二硫；熟肉与葱蒜, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,Flavornet
+food,食品加工,葱蒜与熟肉,2179-57-9,Diallyl disulfide,二烯丙基二硫；大蒜, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,Flavornet
+tobacco,烟草与香精,烟叶调制与发酵,110-86-1,Pyridine,吡啶类；烟叶调制与发酵,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,GB 5606 卷烟；NIOSH Pocket Guide
+tobacco,烟草与香精,烟叶调制与发酵,91-64-5,Coumarin,香豆素；干草甜香,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,Flavornet；GB 2760
+tobacco,烟草与香精,烟气,50-00-0,Formaldehyde,燃烧烟气,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,GB 5606；NIOSH Pocket Guide
+tobacco,烟草与香精,烟气,75-07-0,Acetaldehyde,烟气乙醛,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,GB 5606
+tobacco,烟草与香精,烟气,108-95-2,Phenol,烟气酚类,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,GB 5606
+tobacco,烟草与香精,烟气,54-11-5,Nicotine,烟碱,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,NIOSH Pocket Guide：Nicotine
+tobacco,烟草与香精,调香,121-33-5,Vanillin,香兰素,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,Flavornet
+tobacco,烟草与香精,调香,123-92-2,Isoamyl acetate,乙酸异戊酯,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,Flavornet

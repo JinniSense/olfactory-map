@@ -45,6 +45,8 @@ def test_upgrade_builds_the_full_schema(tmp_path: Path) -> None:
         "sensors",
         "sensor_response_points",
         "sensor_response_curves",
+        "industries",
+        "molecule_industries",
     } <= tables
     assert current_revision(engine) == head_revision()
     engine.dispose()

@@ -13,13 +13,14 @@ import re
 import unicodedata
 from abc import ABC, abstractmethod
 from collections.abc import Mapping
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Any, ClassVar
 
-from ..services.cas import extract_cas
+from ..services.cas import extract_cas, is_provisional
 from ..services.descriptors import split_terms
 from .flavornet_html import FlavornetInfo, parse_odorant_index, parse_odorant_info
 from .olfactionbase_pairs import RawReceptorPair, parse_pairs_csv
+from .pubchem_odor import descriptor_terms
 
 
 @dataclass(frozen=True, slots=True)
@@ -122,9 +123,12 @@ class CsvOdorAdapter(SourceAdapter):
     def parse(self, text: str) -> list[RawRecord]:
         records: list[RawRecord] = []
         for index, row in enumerate(read_rows(text, self.delimiter), start=1):
-            cas = extract_cas(pick_field(row, self.field_aliases, "cas")) or extract_cas(
-                pick_field(row, self.field_aliases, "name")
-            )
+            raw_cas = pick_field(row, self.field_aliases, "cas").strip()
+            # A CSV may carry a provisional key ("cid<CID>") where the registry number
+            # is missing; that must survive, or the row loses its identity entirely.
+            cas = (
+                raw_cas.lower() if is_provisional(raw_cas) else extract_cas(raw_cas)
+            ) or extract_cas(pick_field(row, self.field_aliases, "name"))
             name = pick_field(row, self.field_aliases, "name") or cas or ""
             if not name and not cas:
                 continue
@@ -250,6 +254,19 @@ class PubChemOdorAdapter(CsvOdorAdapter):
         "气味注释来自 HSDB（美国国家医学图书馆）等公有领域来源，经 PubChem 抓取；"
         "逐行带化合物条目链接，不再分发上游原始记录。"
     )
+
+    def parse(self, text: str) -> list[RawRecord]:
+        """Re-derive the words from the quoted smell, not from the cached column.
+
+        The CSV carries a ``descriptors`` column so a human can see what was matched,
+        but the vocabulary keeps growing: reading the sentence again on every ingest
+        means a new alias (``suffocating`` -> pungent) applies without re-harvesting.
+        """
+        records = super().parse(text)
+        return [
+            replace(record, descriptors=descriptor_terms(str(record.payload.get("smell") or "")))
+            for record in records
+        ]
 
 
 _SENSOR_ALIASES: Mapping[str, tuple[str, ...]] = {

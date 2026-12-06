@@ -33,6 +33,7 @@ from typing import Any
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+from ..services.cas import is_provisional, provisional_key
 from ..services.descriptors import normalize_term
 from ..services.http import USER_AGENT
 from ..services.vocabulary import load_vocab
@@ -336,9 +337,27 @@ FIELDS = (
     "source_url",
 )
 
+# Provisional keys come from services.cas: the pipeline (which must accept them) and
+# the page (which must flag them) both use the same definition.
+PROVISIONAL_PREFIX = "cid"
+
+
+def provisional_cas(cid: int) -> str:
+    return provisional_key(cid)
+
+
+def is_provisional_cas(cas: str | None) -> bool:
+    """True when the identifier is a placeholder standing in for a missing CAS."""
+    return is_provisional(cas)
+
 
 def write_csv(path: Path, rows: Sequence[Odorant]) -> None:
-    """One row per candidate; ``descriptors`` is the column the ingest adapter reads."""
+    """One row per candidate; ``descriptors`` is the column the ingest adapter reads.
+
+    A compound PubChem gives no CAS number is keyed by ``cid<CID>`` instead of being
+    dropped: the record is real, only the registry number is missing, and the index
+    marks those pages "CAS 待补" so the correction link can fill it in later.
+    """
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.writer(handle)
@@ -346,7 +365,7 @@ def write_csv(path: Path, rows: Sequence[Odorant]) -> None:
         for row in rows:
             writer.writerow(
                 [
-                    row.cas or "",
+                    row.cas or provisional_cas(row.cid),
                     row.name,
                     ", ".join(row.descriptors),
                     row.formula,

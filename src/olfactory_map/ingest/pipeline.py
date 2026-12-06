@@ -24,7 +24,7 @@ from ..models import (
     Source,
     SourceRecord,
 )
-from ..services.cas import extract_cas
+from ..services.cas import extract_cas, is_provisional
 from ..services.curve import fit_power_law
 from ..services.descriptors import detect_lang, normalize_term
 from ..services.merge import resolve_cas
@@ -369,7 +369,10 @@ class Ingestor:
         that later sources and the Chinese supplement can enrich.
         """
         method = "cas"
-        cas = extract_cas(cas_raw)
+        raw_key = (cas_raw or "").strip()
+        # A provisional key means "the source knows the compound, not the registry
+        # number"; anything else goes through normal CAS extraction.
+        cas: str | None = raw_key.lower() if is_provisional(raw_key) else extract_cas(cas_raw)
         if cas is None and self.resolver is not None:
             resolved = self.resolver.cas_for(name or "", source_slug)
             if resolved is not None:

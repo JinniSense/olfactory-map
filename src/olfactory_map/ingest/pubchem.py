@@ -17,6 +17,7 @@ PubChem's usage policy (<= 5 requests/second) and work offline after the first p
 
 from __future__ import annotations
 
+import csv
 import json
 import re
 import time
@@ -440,6 +441,38 @@ def enrich_molecules(
             molecule.inchi_key = compound.inchi_key
         if compound.iupac_name:
             molecule.iupac_name = compound.iupac_name
+        stats.enriched += 1
+
+    session.flush()
+    return stats
+
+
+def fill_from_csv(session: Session, path: Path) -> EnrichStats:
+    """Fill missing structures from a harvested CSV instead of asking PubChem again.
+
+    The PubChem odour harvest already recorded formula/SMILES/InChIKey for every
+    compound it found; a thousand round-trips to fetch the same strings is a waste
+    (and PubChem throttles). Unknown CAS are counted, never invented.
+    """
+    stats = EnrichStats()
+    rows = list(csv.DictReader(path.open(encoding="utf-8-sig", newline="")))
+    by_cas = {(row.get("cas") or "").strip(): row for row in rows if (row.get("cas") or "").strip()}
+
+    for molecule in session.scalars(select(Molecule).order_by(Molecule.cas)):
+        if is_complete(molecule):
+            stats.already_complete += 1
+            continue
+        row = by_cas.get(molecule.cas)
+        if row is None:
+            stats.not_found += 1
+            continue
+        stats.requested += 1
+        if row.get("formula"):
+            molecule.formula = row["formula"]
+        if row.get("smiles"):
+            molecule.smiles = row["smiles"]
+        if row.get("inchi_key"):
+            molecule.inchi_key = row["inchi_key"]
         stats.enriched += 1
 
     session.flush()

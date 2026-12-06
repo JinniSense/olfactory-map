@@ -22,9 +22,11 @@ from sqlalchemy.orm import Session
 from ..models import (
     Descriptor,
     DescriptorConcept,
+    Industry,
     Molecule,
     MoleculeCas,
     MoleculeDescriptor,
+    MoleculeIndustry,
     MoleculeName,
     Receptor,
     ReceptorActivity,
@@ -33,6 +35,8 @@ from ..models import (
 )
 from .dataset import (
     CONCEPTS,
+    INDUSTRIES,
+    INDUSTRY_LINKS,
     MOLECULES,
     NAMES_ZH,
     ODOR,
@@ -56,6 +60,8 @@ class DatasetImportStats:
     receptors: int = 0
     activities: int = 0
     records: int = 0
+    industries: int = 0
+    industry_links: int = 0
 
     def describe(self) -> str:
         return " ".join(f"{key}={value}" for key, value in self.as_dict().items())
@@ -73,6 +79,8 @@ class DatasetImportStats:
             "receptors": self.receptors,
             "activities": self.activities,
             "records": self.records,
+            "industries": self.industries,
+            "industry_links": self.industry_links,
         }
 
 
@@ -88,8 +96,75 @@ def import_dataset(session: Session, folder: Path) -> DatasetImportStats:
     _descriptor_links(session, _rows(folder / ODOR), molecules, descriptors, sources, stats)
     _evidence(session, _rows(folder / RECEPTORS), molecules, sources, stats)
     _records(session, _rows(folder / RECORDS), molecules, sources, stats)
+    _industries(session, _optional_rows(folder / INDUSTRIES), stats)
+    _industry_links(session, _optional_rows(folder / INDUSTRY_LINKS), molecules, stats)
     session.flush()
     return stats
+
+
+def _optional_rows(path: Path) -> list[dict[str, str]]:
+    """Rows from a file an older package may not have (industries arrived last)."""
+    return _rows(path) if path.is_file() else []
+
+
+def _industries(
+    session: Session, rows: list[dict[str, str]], stats: DatasetImportStats
+) -> dict[str, Industry]:
+    known = {industry.slug: industry for industry in session.scalars(select(Industry))}
+    for row in rows:
+        slug = (row.get("slug") or "").strip()
+        if not slug:
+            continue
+        industry = known.get(slug)
+        if industry is None:
+            industry = Industry(
+                slug=slug,
+                name_zh=(row.get("name_zh") or slug).strip(),
+                name_en=(row.get("name_en") or "").strip() or None,
+                summary=(row.get("summary") or "").strip() or None,
+                reference=(row.get("reference") or "").strip() or None,
+            )
+            session.add(industry)
+            known[slug] = industry
+            stats.industries += 1
+        else:
+            industry.name_zh = (row.get("name_zh") or industry.name_zh).strip()
+            industry.name_en = (row.get("name_en") or "").strip() or industry.name_en
+            industry.summary = (row.get("summary") or "").strip() or industry.summary
+            industry.reference = (row.get("reference") or "").strip() or industry.reference
+    session.flush()
+    return known
+
+
+def _industry_links(
+    session: Session,
+    rows: list[dict[str, str]],
+    molecules: dict[str, Molecule],
+    stats: DatasetImportStats,
+) -> None:
+    industries = {industry.slug: industry for industry in session.scalars(select(Industry))}
+    existing = {
+        (link.molecule_id, link.industry_id, link.role)
+        for link in session.scalars(select(MoleculeIndustry))
+    }
+    for row in rows:
+        industry = industries.get((row.get("industry_slug") or "").strip())
+        molecule = molecules.get((row.get("cas") or "").strip())
+        if industry is None or molecule is None:
+            continue
+        role = (row.get("role") or "").strip()
+        if (molecule.id, industry.id, role) in existing:
+            continue
+        session.add(
+            MoleculeIndustry(
+                molecule_id=molecule.id,
+                industry_id=industry.id,
+                role=role,
+                note=(row.get("note") or "").strip() or None,
+                position=_int(row.get("position") or "0") or 0,
+            )
+        )
+        stats.industry_links += 1
 
 
 def _rows(path: Path) -> list[dict[str, str]]:

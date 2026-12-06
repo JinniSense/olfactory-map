@@ -29,8 +29,10 @@ from .. import __version__
 from ..models import (
     Descriptor,
     DescriptorConcept,
+    Industry,
     Molecule,
     MoleculeDescriptor,
+    MoleculeIndustry,
     ReceptorActivity,
     Source,
     SourceRecord,
@@ -48,6 +50,11 @@ CONCEPTS = "concepts.csv"
 RECEPTORS = "receptor_evidence.csv"
 SOURCES = "sources.csv"
 RECORDS = "source_records.csv"
+INDUSTRIES = "industries.csv"
+INDUSTRY_LINKS = "industry_links.csv"
+
+_INDUSTRY_COLUMNS = ("slug", "name_zh", "name_en", "summary", "reference")
+_INDUSTRY_LINK_COLUMNS = ("industry_slug", "cas", "role", "note", "position")
 
 _MOLECULE_COLUMNS = (
     "cas",
@@ -131,6 +138,10 @@ def build_dataset(
         # Without these the site cannot show which upstream rows a molecule came
         # from -- and a rebuild from the package would quietly lose the alignment.
         _write_csv(out_dir / RECORDS, _RECORD_COLUMNS, _record_rows(session)),
+        # The industry axis is the one layer that is not in any upstream database, so
+        # a rebuild without it would publish a site with no /industries pages at all.
+        _write_csv(out_dir / INDUSTRIES, _INDUSTRY_COLUMNS, _industry_rows(session)),
+        _write_csv(out_dir / INDUSTRY_LINKS, _INDUSTRY_LINK_COLUMNS, _industry_link_rows(session)),
     ]
 
     manifest = DatasetManifest(version=resolved, generated_at=stamp.isoformat(), path=out_dir)
@@ -230,6 +241,28 @@ def _odor_rows(molecules: Sequence[Molecule]) -> Iterable[Sequence[Any]]:
                 link.source.slug if link.source else "",
                 "" if link.rank is None else link.rank,
             )
+
+
+def _industry_rows(session: Session) -> Iterable[Sequence[Any]]:
+    for industry in session.scalars(select(Industry).order_by(Industry.slug)):
+        yield (
+            industry.slug,
+            industry.name_zh,
+            industry.name_en or "",
+            industry.summary or "",
+            industry.reference or "",
+        )
+
+
+def _industry_link_rows(session: Session) -> Iterable[Sequence[Any]]:
+    rows = session.execute(
+        select(MoleculeIndustry, Industry.slug, Molecule.cas)
+        .join(Industry, Industry.id == MoleculeIndustry.industry_id)
+        .join(Molecule, Molecule.id == MoleculeIndustry.molecule_id)
+        .order_by(Industry.slug, MoleculeIndustry.position, Molecule.cas)
+    ).all()
+    for link, slug, cas in rows:
+        yield (slug, cas, link.role, link.note or "", link.position)
 
 
 def _concept_rows(session: Session) -> Iterable[Sequence[Any]]:

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ industry.name_zh }} · 嗅图{% endblock %}
+{% block content %}
+<p class="crumbs"><a href="{{ url_for('industries_page') }}">← 返回行业</a></p>
+
+<header class="molecule-head">
+  <h1>{{ industry.name_zh }}{% if industry.name_en %} <span class="zh-name">{{ industry.name_en }}</span>{% endif %}</h1>
+  {% if industry.summary %}<p class="lede">{{ industry.summary }}</p>{% endif %}
+  {% if industry.reference %}<p class="meta small">依据：{{ industry.reference }}</p>{% endif %}
+</header>
+
+{% for step in steps %}
+<section class="panel">
+  <h2>{{ step.role }} <span class="count">{{ step.molecules|length }}</span></h2>
+  <table class="table">
+    <thead><tr><th>分子</th><th>气味词</th><th>上游原文</th><th>这一步为什么有它</th></tr></thead>
+    <tbody>
+    {% for molecule in step.molecules %}
+      <tr>
+        <td>
+          <a href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.zh_name or molecule.name }}</a>
+          {% if molecule.zh_name and molecule.zh_name != molecule.name %}<span class="mono small">{{ molecule.name }}</span>{% endif %}
+          <span class="mono small">{{ molecule.cas }}</span>
+          {% for element in molecule.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% endfor %}
+        </td>
+        <td>{% for term in molecule.descriptors %}<span class="chip en">{{ term }}</span>{% else %}<span class="empty">—</span>{% endfor %}</td>
+        <td class="small">{{ molecule.smell or '—' }}</td>
+        <td class="small">{{ molecule.note or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% else %}
+<p class="empty">这个行业还没有录入分子。</p>
+{% endfor %}
+{% endblock %}

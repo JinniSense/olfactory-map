@@ -8,7 +8,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 2216-51-5,(-)-Menthol,peppermint,C10H20O,C[C@@H]1CC[C@H]([C@@H](C1)O)C(C)C,NOOLISFMXDJSKH-KXUCPTDWSA-N,C O,Peppermint odor,16666,https://pubchem.ncbi.nlm.nih.gov/compound/16666
 1211-29-6,(-)-Methyl jasmonate,sharp,C13H20O3,CC/C=C\C[C@@H]1[C@H](CCC1=O)CC(=O)OC,GEWDNTWNSAZUDX-WQMVXFAESA-N,C O,Sharp persistent odor,5281929,https://pubchem.ncbi.nlm.nih.gov/compound/5281929
 90-43-7,"(1,1'-Biphenyl)-2-ol",,C12H10O,C1=CC=C(C=C1)C2=CC=CC=C2O,LLEMOWNGBBNAJR-UHFFFAOYSA-N,C O,Mild characteristic odor,7017,https://pubchem.ncbi.nlm.nih.gov/compound/7017
-,"(18S,19R,21S,35S)-3-[[(3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyl-2-oxanyl]oxy]-19,25,27,29,32,33,35,37-octahydroxy-18,20,21-trimethyl-23-oxo-22,39-dioxabicyclo[33.3.1]nonatriaconta-4,6,8,10,14,16-hexaene-38-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=CC=CC=CC(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H](C([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)OC3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-RYVWDIBKSA-N,C N O,Odor suggestive of cereals,6708468,https://pubchem.ncbi.nlm.nih.gov/compound/6708468
+cid6708468,"(18S,19R,21S,35S)-3-[[(3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyl-2-oxanyl]oxy]-19,25,27,29,32,33,35,37-octahydroxy-18,20,21-trimethyl-23-oxo-22,39-dioxabicyclo[33.3.1]nonatriaconta-4,6,8,10,14,16-hexaene-38-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=CC=CC=CC(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H](C([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)OC3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-RYVWDIBKSA-N,C N O,Odor suggestive of cereals,6708468,https://pubchem.ncbi.nlm.nih.gov/compound/6708468
 1400-61-9,"(19E,21E)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@@H]1[C@H]([C@@H]([C@@H]([C@@H](O1)OC2CC3C(C(CC(O3)(CC(C(CCC(CC(CC(CC(=O)OC(C(C(C(/C=C/C=C/CCC=CC=CC=CC=C2)C)O)C)C)O)O)O)O)O)O)O)C(=O)O)O)N)O,VQOXZBDYSJBXMA-ITVVHGMISA-N,C N O,Odor suggestive of cereals,162343947,https://pubchem.ncbi.nlm.nih.gov/compound/162343947
 1400-61-9,"(19E,21E,25E,27E,29E,31E)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@@H]1[C@H]([C@@H]([C@@H]([C@@H](O1)OC\2CC3C(C(CC(O3)(CC(C(CCC(CC(CC(CC(=O)OC(C(C(C(/C=C/C=C/CC/C=C/C=C/C=C/C=C2)C)O)C)C)O)O)O)O)O)O)O)C(=O)O)O)N)O,VQOXZBDYSJBXMA-WRDWGCENSA-N,C N O,Odor suggestive of cereals,5311331,https://pubchem.ncbi.nlm.nih.gov/compound/5311331
 1400-61-9,"(19E,21E,25E,27E,29E,31Z)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@@H]1[C@H]([C@@H]([C@@H]([C@@H](O1)OC/2CC3C(C(CC(O3)(CC(C(CCC(CC(CC(CC(=O)OC(C(C(C(/C=C/C=C/CC/C=C/C=C/C=C/C=C2)C)O)C)C)O)O)O)O)O)O)O)C(=O)O)O)N)O,VQOXZBDYSJBXMA-XPYSQSRWSA-N,C N O,Odor suggestive of cereals,118989704,https://pubchem.ncbi.nlm.nih.gov/compound/118989704
@@ -16,19 +16,19 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 1400-61-9,"(1R,15R,16S,17S,18R,19E,21Z,25E,27E,29E,31E)-33-[(2R,3R,4R,5R,6S)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@@H]1/C=C/C=C\CC/C=C/C=C/C=C/C=C/C(CC2C(C(C[C@@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@@H]([C@H]([C@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@@H]([C@@H]([C@H]([C@@H](O3)C)O)N)O,VQOXZBDYSJBXMA-CXNMXRRLSA-N,C N O,Odor suggestive of cereals,133124921,https://pubchem.ncbi.nlm.nih.gov/compound/133124921
 1400-61-9,"(1S)-33-(4-amino-3,5-dihydroxy-6-methyloxan-2-yl)oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,CC1C=CC=CCCC=CC=CC=CC=CC(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)OC(C(C1O)C)C)O)O)O)O)O)O)O)C(=O)O)OC3C(C(C(C(O3)C)O)N)O,VQOXZBDYSJBXMA-VSBJOVSVSA-N,C N O,Odor suggestive of cereals,146156144,https://pubchem.ncbi.nlm.nih.gov/compound/146156144
 1400-61-9,"(1S,15S,16R,17R,18S)-33-[(2S,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=CC=CC=CC(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-DZCKSEKHSA-N,C N O,Odor suggestive of cereals,14960,https://pubchem.ncbi.nlm.nih.gov/compound/14960
-,"(1S,15S,16R,17R,18S,19E,21E,25E,27E,29E,31Z)-33-[(2S,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C\C(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-LJEOKBHJSA-N,C N O,Odor suggestive of cereals,177746969,https://pubchem.ncbi.nlm.nih.gov/compound/177746969
+cid177746969,"(1S,15S,16R,17R,18S,19E,21E,25E,27E,29E,31Z)-33-[(2S,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C\C(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-LJEOKBHJSA-N,C N O,Odor suggestive of cereals,177746969,https://pubchem.ncbi.nlm.nih.gov/compound/177746969
 1400-61-9,"(1S,15S,16R,17R,18S,19E,21Z,25E,27E,29E,31E)-33-[(2S,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C\CC/C=C/C=C/C=C/C=C/C(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-LAOSQEDYSA-N,C N O,Odor suggestive of cereals,73952271,https://pubchem.ncbi.nlm.nih.gov/compound/73952271
-,"(1S,15S,17R,18S,19E,21E,25E,27E,29E,31E)-33-[(3S,4S,5S,6R)-4-Amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/C(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H](C([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)OC3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-VNGPISPUSA-N,C N O,Odor suggestive of cereals,5702099,https://pubchem.ncbi.nlm.nih.gov/compound/5702099
-,"(1S,3R,4R,7R,11R,15S,16S,17R,18S,19E,21E,25E,27E,29E,31E,33R,35S,36R,37S)-33-[(2R,3S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](CC(C[C@H](CC(=O)O[C@H]([C@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@H](C([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-OELABKPSSA-N,C N O,Odor suggestive of cereals,129627734,https://pubchem.ncbi.nlm.nih.gov/compound/129627734
+cid5702099,"(1S,15S,17R,18S,19E,21E,25E,27E,29E,31E)-33-[(3S,4S,5S,6R)-4-Amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/C(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H](C([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)OC3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-VNGPISPUSA-N,C N O,Odor suggestive of cereals,5702099,https://pubchem.ncbi.nlm.nih.gov/compound/5702099
+cid129627734,"(1S,3R,4R,7R,11R,15S,16S,17R,18S,19E,21E,25E,27E,29E,31E,33R,35S,36R,37S)-33-[(2R,3S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](CC(C[C@H](CC(=O)O[C@H]([C@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@H](C([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-OELABKPSSA-N,C N O,Odor suggestive of cereals,129627734,https://pubchem.ncbi.nlm.nih.gov/compound/129627734
 1400-61-9,"(1S,3R,4R,7R,9R,11R,15S,16R,17R,18S,19E,21E,25E,27E,29E,31E,33R,35S,36R,37S)-33-(((2S,3S,4S,5S,6S)-4-amino-3,5-dihydroxy-6-methyltetrahydro-2H-pyran-2-yl)oxy)-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@H]([C@H]([C@@H]([C@@H](O3)C)O)N)O,VQOXZBDYSJBXMA-PMVWXSCVSA-N,C N O,Odor suggestive of cereals,177833644,https://pubchem.ncbi.nlm.nih.gov/compound/177833644
-,"(1S,3R,4R,7R,9R,11R,15S,16R,17R,18S,19E,21E,25E,27E,29E,31E,33R,36R,37S)-33-[(2S,3R,4R,5R,6S)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/[C@@H](CC2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@@H]([C@@H]([C@H]([C@@H](O3)C)O)N)O,VQOXZBDYSJBXMA-APKAJEQISA-N,C N O,Odor suggestive of cereals,60196358,https://pubchem.ncbi.nlm.nih.gov/compound/60196358
+cid60196358,"(1S,3R,4R,7R,9R,11R,15S,16R,17R,18S,19E,21E,25E,27E,29E,31E,33R,36R,37S)-33-[(2S,3R,4R,5R,6S)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/[C@@H](CC2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@@H]([C@@H]([C@H]([C@@H](O3)C)O)N)O,VQOXZBDYSJBXMA-APKAJEQISA-N,C N O,Odor suggestive of cereals,60196358,https://pubchem.ncbi.nlm.nih.gov/compound/60196358
 1400-61-9,"(1S,3R,4R,7R,9R,11R,15S,16R,17R,18S,19E,21E,25E,27E,29E,33R,35S,36R,37S)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-PWRFTNNPSA-N,C N O,Odor suggestive of cereals,146679386,https://pubchem.ncbi.nlm.nih.gov/compound/146679386
 1400-61-9,"(1S,3R,4R,7R,9R,11R,15S,16R,17R,18S,33R,35S,36R,37S)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=CC=CC=C[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-KZHBHFBCSA-N,C N O,Odor suggestive of cereals,443663,https://pubchem.ncbi.nlm.nih.gov/compound/443663
-,"(1S,3R,4R,7R,9R,11R,15S,16R,17R,18S,33R,36R,37S)-33-[(2S,3R,4R,5R,6S)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=CC=CC=C[C@@H](CC2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@@H]([C@@H]([C@H]([C@@H](O3)C)O)N)O,VQOXZBDYSJBXMA-DIJMFWDCSA-N,C N O,Odor suggestive of cereals,138403272,https://pubchem.ncbi.nlm.nih.gov/compound/138403272
+cid138403272,"(1S,3R,4R,7R,9R,11R,15S,16R,17R,18S,33R,36R,37S)-33-[(2S,3R,4R,5R,6S)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=CC=CC=C[C@@H](CC2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@@H]([C@@H]([C@H]([C@@H](O3)C)O)N)O,VQOXZBDYSJBXMA-DIJMFWDCSA-N,C N O,Odor suggestive of cereals,138403272,https://pubchem.ncbi.nlm.nih.gov/compound/138403272
 1400-61-9,"(1S,3R,4R,7R,9R,11R,15S,16S,17R,18S,19E,21E,25E,27E,29E,31E,33R,36R,37S)-33-[(3S,5R,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/[C@@H](CC2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)OC3[C@H](C([C@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-KLYKBULVSA-N,C N O,Odor suggestive of cereals,53385488,https://pubchem.ncbi.nlm.nih.gov/compound/53385488
 1400-61-9,"(1S,3R,4R,7R,9R,11R,15S,16S,17R,18S,33R,35S,36R,37S)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=CC=CC=C[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-ISCGSDQNSA-N,C N O,Odor suggestive of cereals,71308475,https://pubchem.ncbi.nlm.nih.gov/compound/71308475
 1400-61-9,"(1S,3S,4R,7R,9R,11S,15S,16R,17R,18S,19E,21E,25Z,27E,29E,31E,33S,35S,36S,37S)-33-[(2S,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C\C=C\C=C\C=C\[C@H](C[C@H]2[C@H]([C@H](C[C@](O2)(C[C@@H]([C@@H](CC[C@H](C[C@H](C[C@@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-JKMCSYCMSA-N,C N O,Odor suggestive of cereals,154731068,https://pubchem.ncbi.nlm.nih.gov/compound/154731068
-,"(1S,3S,4R,7S,9S,11S,15S,16S,17R,18S,29Z,31Z,33R,35S,36R,37S)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=C/C=C\C=C/[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@@H]([C@@H](CC[C@@H](C[C@@H](C[C@@H](CC(=O)O[C@H]([C@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-IARQTZDHSA-N,C N O,Odor suggestive of cereals,168315377,https://pubchem.ncbi.nlm.nih.gov/compound/168315377
+cid168315377,"(1S,3S,4R,7S,9S,11S,15S,16S,17R,18S,29Z,31Z,33R,35S,36R,37S)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1C=CC=CCCC=CC=C/C=C\C=C/[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@@H]([C@@H](CC[C@@H](C[C@@H](C[C@@H](CC(=O)O[C@H]([C@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-IARQTZDHSA-N,C N O,Odor suggestive of cereals,168315377,https://pubchem.ncbi.nlm.nih.gov/compound/168315377
 1400-61-9,"(1S,3S,4S,7S,9S,11S,15S,16R,17R,18S,19E,21E,25E,27E,29E,31E,35S,36R)-33-[(2R,3S,4S,5S,6R)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/C(C[C@H]2[C@@H](C(C[C@](O2)(C[C@@H]([C@H](CC[C@@H](C[C@@H](C[C@@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@H]3[C@H]([C@H]([C@@H]([C@H](O3)C)O)N)O,VQOXZBDYSJBXMA-JVZZLTPDSA-N,C N O,Odor suggestive of cereals,155859161,https://pubchem.ncbi.nlm.nih.gov/compound/155859161
 1400-61-9,"(3R,4R,7R,9R,11R,15S,16R,17R,18S,19E,21E,25E,27E,29E,31E,33R,35S,36R,37S)-33-[(3R,4R,5R,6S)-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy-15,16,18-trimethyl-13-oxo-14,39-dioxabicyclo[33.3.1]nonatriaconta-19,21,25,27,29,31-hexaene-36-carboxylic acid",,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/[C@@H](C[C@H]2[C@@H]([C@H](CC(O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)OC3[C@@H]([C@@H]([C@H]([C@@H](O3)C)O)N)O,VQOXZBDYSJBXMA-QVAIYGMRSA-N,C N O,Odor suggestive of cereals,49867935,https://pubchem.ncbi.nlm.nih.gov/compound/49867935
 2867-47-2,(Dimethylamino)ethyl methacrylate,amine,C8H15NO2,CC(=C)C(=O)OCCN(C)C,JKNCOURZONDCGV-UHFFFAOYSA-N,C N O,Amine-like,17869,https://pubchem.ncbi.nlm.nih.gov/compound/17869
@@ -42,7 +42,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 71-55-6,"1,1,1-Trichloroethane",,C2H3Cl3,CC(Cl)(Cl)Cl,UOCLXMDMGBRAIB-UHFFFAOYSA-N,C Cl,... Mild chloroform-like odor,6278,https://pubchem.ncbi.nlm.nih.gov/compound/6278
 79-27-6,"1,1,2,2-Tetrabromoethane","camphor, iodoform",C2H2Br4,C(C(Br)Br)(Br)Br,QXSZNDIIPUOQMB-UHFFFAOYSA-N,Br C,Odor of camphor and iodoform,6588,https://pubchem.ncbi.nlm.nih.gov/compound/6588
 76-12-0,"1,1,2,2-Tetrachloro-1,2-difluoroethane",camphor,C2Cl4F2,C(C(F)(Cl)Cl)(F)(Cl)Cl,UGCSPKPEHQEOSR-UHFFFAOYSA-N,C Cl F,Slight camphor-like odor when concentrated,6427,https://pubchem.ncbi.nlm.nih.gov/compound/6427
-79-34-5,"1,1,2,2-Tetrachloroethane",,C2H2Cl4,C(C(Cl)Cl)(Cl)Cl,QPFMBZIOSGYJDE-UHFFFAOYSA-N,C Cl,Sweetish suffocating chloroform-like odor,6591,https://pubchem.ncbi.nlm.nih.gov/compound/6591
+79-34-5,"1,1,2,2-Tetrachloroethane",suffocating,C2H2Cl4,C(C(Cl)Cl)(Cl)Cl,QPFMBZIOSGYJDE-UHFFFAOYSA-N,C Cl,Sweetish suffocating chloroform-like odor,6591,https://pubchem.ncbi.nlm.nih.gov/compound/6591
 79-00-5,"1,1,2-Trichloroethane",,C2H3Cl3,C(C(Cl)Cl)Cl,UBOXGVDOUJQMTN-UHFFFAOYSA-N,C Cl,Pleasant odor,6574,https://pubchem.ncbi.nlm.nih.gov/compound/6574
 1717-00-6,"1,1-Dichloro-1-fluoroethane",ethereal,C2H3Cl2F,CC(F)(Cl)Cl,FRCHKSNAZZFGCA-UHFFFAOYSA-N,C Cl F,Weak ethereal odor,15586,https://pubchem.ncbi.nlm.nih.gov/compound/15586
 594-72-9,"1,1-Dichloro-1-nitroethane",,C2H3Cl2NO2,CC([N+](=O)[O-])(Cl)Cl,OQOGEOLRYAOSKO-UHFFFAOYSA-N,C Cl N O,Unpleasant odor.,11674,https://pubchem.ncbi.nlm.nih.gov/compound/11674
@@ -118,7 +118,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 110-66-7,1-Pentanethiol,,C5H12S,CCCCCS,ZRKMQKLGEQPLNS-UHFFFAOYSA-N,C S,"Penetrating, unpleasant odor",8067,https://pubchem.ncbi.nlm.nih.gov/compound/8067
 71-41-0,1-Pentanol,,C5H12O,CCCCCO,AMQJEAYHLZJPGS-UHFFFAOYSA-N,C O,CHARACTERISTIC FUSEL-LIKE ODOR,6276,https://pubchem.ncbi.nlm.nih.gov/compound/6276
 109-67-1,1-Pentene,,C5H10,CCCC=C,YWAKXRMUMFPDSH-UHFFFAOYSA-N,C,HIGHLY DISAGREEABLE,8004,https://pubchem.ncbi.nlm.nih.gov/compound/8004
-98-84-0,1-Phenethylamine,,C8H11N,CC(C1=CC=CC=C1)N,RQEUFEKYXDPUSK-UHFFFAOYSA-N,C N,MILD AMMONIACAL ODOR,7408,https://pubchem.ncbi.nlm.nih.gov/compound/7408
+98-84-0,1-Phenethylamine,ammoniacal,C8H11N,CC(C1=CC=CC=C1)N,RQEUFEKYXDPUSK-UHFFFAOYSA-N,C N,MILD AMMONIACAL ODOR,7408,https://pubchem.ncbi.nlm.nih.gov/compound/7408
 770-35-4,1-Phenoxy-2-propanol,,C9H12O2,CC(COC1=CC=CC=C1)O,IBLKWZIFZMJLFL-UHFFFAOYSA-N,C O,Mild odor,92839,https://pubchem.ncbi.nlm.nih.gov/compound/92839
 93-55-0,1-Phenyl-1-propanone,flowery,C9H10O,CCC(=O)C1=CC=CC=C1,KRIOVPPHQSLHCZ-UHFFFAOYSA-N,C O,"STRONG, PERSISTENT, AGREEABLE, FLOWERY ODOR",7148,https://pubchem.ncbi.nlm.nih.gov/compound/7148
 98-85-1,1-Phenylethanol,floral,C8H10O,CC(C1=CC=CC=C1)O,WAPNOHKVXSQRPX-UHFFFAOYSA-N,C O,MILD FLORAL ODOR,7409,https://pubchem.ncbi.nlm.nih.gov/compound/7409
@@ -175,7 +175,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 598-78-7,2-Chloropropionic acid,pungent,C3H5ClO2,CC(C(=O)O)Cl,GAWAYYRQGQZKCR-UHFFFAOYSA-N,C Cl O,Pungent,11734,https://pubchem.ncbi.nlm.nih.gov/compound/11734
 95-49-8,2-Chlorotoluene,,C7H7Cl,CC1=CC=CC=C1Cl,IBSQPLPBRSHTTG-UHFFFAOYSA-N,C Cl,Aromatic odor.,7238,https://pubchem.ncbi.nlm.nih.gov/compound/7238
 617-79-8,2-Ethyl butylamine,amine,C6H15N,CCC(CC)CN,MGWAGIQQTULHGU-UHFFFAOYSA-N,C N,Amine odor,12049,https://pubchem.ncbi.nlm.nih.gov/compound/12049
-645-62-5,2-Ethyl-3-propylacrolein,sharp,C8H14O,CCC/C=C(\CC)/C=O,PYLMCYQHBRSDND-SOFGYWHQSA-N,C O,"SHARP, POWERFUL IRRITATING ODOR",5354264,https://pubchem.ncbi.nlm.nih.gov/compound/5354264
+645-62-5,2-Ethyl-3-propylacrolein,"sharp, irritating",C8H14O,CCC/C=C(\CC)/C=O,PYLMCYQHBRSDND-SOFGYWHQSA-N,C O,"SHARP, POWERFUL IRRITATING ODOR",5354264,https://pubchem.ncbi.nlm.nih.gov/compound/5354264
 123-05-7,2-Ethylhexanal,,C8H16O,CCCCC(CC)C=O,LGYNIFWIKSEESD-UHFFFAOYSA-N,C O,Mild odor,31241,https://pubchem.ncbi.nlm.nih.gov/compound/31241
 149-57-5,2-Ethylhexanoic Acid,,C8H16O2,CCCCC(CC)C(=O)O,OBETXYAYXDNJHR-UHFFFAOYSA-N,C O,Mild odor,8697,https://pubchem.ncbi.nlm.nih.gov/compound/8697
 104-76-7,2-Ethylhexanol,"oily, sweet, floral, rose",C8H18O,CCCCC(CC)CO,YIWUKEYIRIRTPP-UHFFFAOYSA-N,C O,"Mild, oily, sweet, slightly floral odor reminiscent of rose",7720,https://pubchem.ncbi.nlm.nih.gov/compound/7720
@@ -258,7 +258,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 108-84-9,4-Methyl-2-pentyl acetate,fruity,C8H16O2,CC(C)CC(C)OC(=O)C,CPIVYSAVIPTCCX-UHFFFAOYSA-N,C O,"Mild, pleasant, fruity odor.",7959,https://pubchem.ncbi.nlm.nih.gov/compound/7959
 104-93-8,4-Methylanisole,floral,C8H10O,CC1=CC=C(C=C1)OC,CHLICZRVGGXEOD-UHFFFAOYSA-N,C O,STRONG FLORAL ODOR,7731,https://pubchem.ncbi.nlm.nih.gov/compound/7731
 104-87-0,4-Methylbenzaldehyde,floral,C8H8O,CC1=CC=C(C=C1)C=O,FXLOVSHXALFLKQ-UHFFFAOYSA-N,C O,Floral odor,7725,https://pubchem.ncbi.nlm.nih.gov/compound/7725
-104-82-5,4-Methylbenzyl chloride,,C8H9Cl,CC1=CC=C(C=C1)CCl,DMHZDOTYAVHSEH-UHFFFAOYSA-N,C Cl,IRRITATING ODOR,7722,https://pubchem.ncbi.nlm.nih.gov/compound/7722
+104-82-5,4-Methylbenzyl chloride,irritating,C8H9Cl,CC1=CC=C(C=C1)CCl,DMHZDOTYAVHSEH-UHFFFAOYSA-N,C Cl,IRRITATING ODOR,7722,https://pubchem.ncbi.nlm.nih.gov/compound/7722
 108-89-4,4-Methylpyridine,,C6H7N,CC1=CC=NC=C1,FKNQCJSGGFJEIZ-UHFFFAOYSA-N,C N,"Obnoxious, sweetish odor",7963,https://pubchem.ncbi.nlm.nih.gov/compound/7963
 491-35-0,4-Methylquinoline,,C10H9N,CC1=CC=NC2=CC=CC=C12,MUDSDYNRBDKLGK-UHFFFAOYSA-N,C N,Quinoline odor,10285,https://pubchem.ncbi.nlm.nih.gov/compound/10285
 693-95-8,4-Methylthiazole,"green, nutty",C4H5NS,CC1=CSC=N1,QMHIMXFNBOYPND-UHFFFAOYSA-N,C N S,"GREEN, NUTTY ODOR",12748,https://pubchem.ncbi.nlm.nih.gov/compound/12748
@@ -305,7 +305,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 106-92-3,Allyl glycidyl ether,,C6H10O2,C=CCOCC1CO1,LSWYGACWGAICNM-UHFFFAOYSA-N,C O,"CHARACTERISTIC, NOT UNPLEASANT ODOR",7838,https://pubchem.ncbi.nlm.nih.gov/compound/7838
 57-06-7,Allyl Isothiocyanate,pungent,C4H5NS,C=CCN=C=S,ZOJBYZNEUISWFT-UHFFFAOYSA-N,C N S,Very pungent,5971,https://pubchem.ncbi.nlm.nih.gov/compound/5971
 2835-39-4,Allyl isovalerate,fruit,C8H14O2,CC(C)CC(=O)OCC=C,HOMAGVUCNZNWBC-UHFFFAOYSA-N,C O,PLEASANT OVER-RIPE FRUIT ODOR,17816,https://pubchem.ncbi.nlm.nih.gov/compound/17816
-2179-59-1,Allyl propyl disulfide,pungent,C6H12S2,CCCSSCC=C,FCSSPCOFDUKHPV-UHFFFAOYSA-N,C S,"Pungent, irritating odor",16591,https://pubchem.ncbi.nlm.nih.gov/compound/16591
+2179-59-1,Allyl propyl disulfide,"pungent, irritating",C6H12S2,CCCSSCC=C,FCSSPCOFDUKHPV-UHFFFAOYSA-N,C S,"Pungent, irritating odor",16591,https://pubchem.ncbi.nlm.nih.gov/compound/16591
 107-11-9,Allylamine,,C3H7N,C=CCN,VVJKKWFAADXIJK-UHFFFAOYSA-N,C N,Strong ammonia odor causing sneezing and tears,7853,https://pubchem.ncbi.nlm.nih.gov/compound/7853
 127-41-3,Alpha-Ionone,"warm, woody, floral, balsamic",C13H20O,CC1=CCCC(C1/C=C/C(=O)C)(C)C,UZFLPKAIBPNNCA-BQYQJAHWSA-N,C O,"It has a warm, woody, floral odor with balsamic and sweet tones and is strongly reminiscent of violet flowers.",5282108,https://pubchem.ncbi.nlm.nih.gov/compound/5282108
 98-83-9,Alpha-Methylstyrene,,C9H10,CC(=C)C1=CC=CC=C1,XYLMUPLGERFSHI-UHFFFAOYSA-N,C,... Characteristic odor.,7407,https://pubchem.ncbi.nlm.nih.gov/compound/7407
@@ -356,7 +356,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 100-51-6,Benzyl Alcohol,,C7H8O,C1=CC=C(C=C1)CO,WVDDGKGOMKODPV-UHFFFAOYSA-N,C O,Faint aromatic odor,244,https://pubchem.ncbi.nlm.nih.gov/compound/244
 120-51-4,Benzyl Benzoate,"balsamic, almond",C14H12O2,C1=CC=C(C=C1)COC(=O)C2=CC=CC=C2,SESFRYSPDFLNCH-UHFFFAOYSA-N,C O,"Light, balsamic odor reminiscent of almond",2345,https://pubchem.ncbi.nlm.nih.gov/compound/2345
 100-39-0,Benzyl Bromide,"sharp, pungent",C7H7Br,C1=CC=C(C=C1)CBr,AGEZXYOZHKGVCM-UHFFFAOYSA-N,Br C,Very sharp; pungent; like tear gas,7498,https://pubchem.ncbi.nlm.nih.gov/compound/7498
-100-44-7,Benzyl Chloride,,C7H7Cl,C1=CC=C(C=C1)CCl,KCXMKQUNVWSEMD-UHFFFAOYSA-N,C Cl,"Rather unpleasant, irritating odor",7503,https://pubchem.ncbi.nlm.nih.gov/compound/7503
+100-44-7,Benzyl Chloride,irritating,C7H7Cl,C1=CC=C(C=C1)CCl,KCXMKQUNVWSEMD-UHFFFAOYSA-N,C Cl,"Rather unpleasant, irritating odor",7503,https://pubchem.ncbi.nlm.nih.gov/compound/7503
 501-53-1,Benzyl chloroformate,acrid,C8H7ClO2,C1=CC=C(C=C1)COC(=O)Cl,HSDAJNMJOMSNEV-UHFFFAOYSA-N,C Cl O,ACRID ODOR,10387,https://pubchem.ncbi.nlm.nih.gov/compound/10387
 103-41-3,Benzyl Cinnamate,sweet,C16H14O2,C1=CC=C(C=C1)COC(=O)/C=C/C2=CC=CC=C2,NGHOLYJTSCBCGC-VAWYXSNFSA-N,C O,Sweet odor of balsam,5273469,https://pubchem.ncbi.nlm.nih.gov/compound/5273469
 100-53-8,Benzyl mercaptan,garlic,C7H8S,C1=CC=C(C=C1)CS,UENWRTRMUIOCKN-UHFFFAOYSA-N,C S,"Repulsive, garlic-like odor",7509,https://pubchem.ncbi.nlm.nih.gov/compound/7509
@@ -375,16 +375,16 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 538-07-8,Bis(2-chloroethyl)ethylamine,"fishy, amine",C6H13Cl2N,CCN(CCCl)CCCl,UQZPGHOJMQTOHB-UHFFFAOYSA-N,C Cl N,"Faint fishy, amine odor",10848,https://pubchem.ncbi.nlm.nih.gov/compound/10848
 103-23-1,Bis(2-ethylhexyl) adipate,,C22H42O4,CCCCC(CC)COC(=O)CCCCC(=O)OCC(CC)CCCC,SAOKZLXYCUGLFA-UHFFFAOYSA-N,C O,SLIGHT AROMATIC SMELL,7641,https://pubchem.ncbi.nlm.nih.gov/compound/7641
 3658-48-8,Bis(2-ethylhexyl) hydrogen phosphite,,C16H34O3P+,CCCCC(CC)CO[P+](=O)OCC(CC)CCCC,ZLMKQJQJURXYLC-UHFFFAOYSA-N,C O P,Mild odor,6327514,https://pubchem.ncbi.nlm.nih.gov/compound/6327514
-542-88-1,Bis(Chloromethyl) Ether,,C2H4Cl2O,C(OCCl)Cl,HRQGCQVOJVTVLU-UHFFFAOYSA-N,C Cl O,Suffocating odor,10967,https://pubchem.ncbi.nlm.nih.gov/compound/10967
+542-88-1,Bis(Chloromethyl) Ether,suffocating,C2H4Cl2O,C(OCCl)Cl,HRQGCQVOJVTVLU-UHFFFAOYSA-N,C Cl O,Suffocating odor,10967,https://pubchem.ncbi.nlm.nih.gov/compound/10967
 56-35-9,Bis(tributyltin) oxide,,C24H54OSn2,CCCC[Sn](CCCC)(CCCC)O[Sn](CCCC)(CCCC)CCCC,APQHKWPGGHMYKJ-UHFFFAOYSA-N,C O Sn,Weak odor,16682746,https://pubchem.ncbi.nlm.nih.gov/compound/16682746
 3064-70-8,Bis(TRICHLOROMETHYL) SULFONE,pungent,C2Cl6O2S,C(S(=O)(=O)C(Cl)(Cl)Cl)(Cl)(Cl)Cl,YBNLWIZAWPBUKQ-UHFFFAOYSA-N,C Cl O S,Pungent aromatic,62478,https://pubchem.ncbi.nlm.nih.gov/compound/62478
 80-05-7,Bisphenol A,phenolic,C15H16O2,CC(C)(C1=CC=C(C=C1)O)C2=CC=C(C=C2)O,IISBACLAFKSPIT-UHFFFAOYSA-N,C O,Mild phenolic odor,6623,https://pubchem.ncbi.nlm.nih.gov/compound/6623
 507-70-0,Borneol,camphor,C10H18O,CC1(C2CCC1(C(C2)O)C)C,DTGKSKDOIYIVQL-UHFFFAOYSA-N,C O,"Piney, camphor-like odor",64685,https://pubchem.ncbi.nlm.nih.gov/compound/64685
-10294-33-4,Boron tribromide,sharp,BBr3,B(Br)(Br)Br,ILAHWRKJUDSMFH-UHFFFAOYSA-N,B Br,"Sharp, irritating odor",25134,https://pubchem.ncbi.nlm.nih.gov/compound/25134
-10294-34-5,Boron Trichloride,pungent,BCl3,B(Cl)(Cl)Cl,FAQYAMRNWDIXMY-UHFFFAOYSA-N,B Cl,"Pungent, irritating odor",25135,https://pubchem.ncbi.nlm.nih.gov/compound/25135
-7637-07-2,Boron trifluoride,pungent,BF3,B(F)(F)F,WTEOIRVLGSZEPR-UHFFFAOYSA-N,B F,"Pungent, suffocating odor",6356,https://pubchem.ncbi.nlm.nih.gov/compound/6356
+10294-33-4,Boron tribromide,"sharp, irritating",BBr3,B(Br)(Br)Br,ILAHWRKJUDSMFH-UHFFFAOYSA-N,B Br,"Sharp, irritating odor",25134,https://pubchem.ncbi.nlm.nih.gov/compound/25134
+10294-34-5,Boron Trichloride,"pungent, irritating",BCl3,B(Cl)(Cl)Cl,FAQYAMRNWDIXMY-UHFFFAOYSA-N,B Cl,"Pungent, irritating odor",25135,https://pubchem.ncbi.nlm.nih.gov/compound/25135
+7637-07-2,Boron trifluoride,"pungent, suffocating",BF3,B(F)(F)F,WTEOIRVLGSZEPR-UHFFFAOYSA-N,B F,"Pungent, suffocating odor",6356,https://pubchem.ncbi.nlm.nih.gov/compound/6356
 63333-35-7,Bromethalin,,C14H7Br3F3N3O4,CN(C1=C(C=C(C=C1[N+](=O)[O-])[N+](=O)[O-])C(F)(F)F)C2=C(C=C(C=C2Br)Br)Br,USMZPYXTVKAYST-UHFFFAOYSA-N,Br C F N O,No noticeable odor,44465,https://pubchem.ncbi.nlm.nih.gov/compound/44465
-7726-95-6,Bromine,,Br2,BrBr,GDTBXPJZTBHREO-UHFFFAOYSA-N,Br,Suffocating odor,24408,https://pubchem.ncbi.nlm.nih.gov/compound/24408
+7726-95-6,Bromine,suffocating,Br2,BrBr,GDTBXPJZTBHREO-UHFFFAOYSA-N,Br,Suffocating odor,24408,https://pubchem.ncbi.nlm.nih.gov/compound/24408
 598-31-2,Bromoacetone,pungent,C3H5BrO,CC(=O)CBr,VQFAIAKCILWQPZ-UHFFFAOYSA-N,Br C O,PUNGENT ODOR,11715,https://pubchem.ncbi.nlm.nih.gov/compound/11715
 108-86-1,Bromobenzene,,C6H5Br,C1=CC=C(C=C1)Br,QARVLSVVCXYDNA-UHFFFAOYSA-N,Br C,AROMATIC ODOR,7961,https://pubchem.ncbi.nlm.nih.gov/compound/7961
 5798-79-8,Bromobenzyl Cyanide,fruit,C8H6BrN,C1=CC=C(C=C1)C(C#N)Br,XUHFBOUSHUEAQZ-UHFFFAOYSA-N,Br C N,ODOR OF SOURED FRUIT,22044,https://pubchem.ncbi.nlm.nih.gov/compound/22044
@@ -411,7 +411,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 109-69-3,Butyl Chloride,,C4H9Cl,CCCCCl,VFWCMGCRMGJXDK-UHFFFAOYSA-N,C Cl,Unpleasant,8005,https://pubchem.ncbi.nlm.nih.gov/compound/8005
 84-64-0,Butyl cyclohexyl phthalate,,C18H24O4,CCCCOC(=O)C1=CC=CC=C1C(=O)OC2CCCCC2,BHKLONWXRPJNAE-UHFFFAOYSA-N,C O,Very mild odor,6779,https://pubchem.ncbi.nlm.nih.gov/compound/6779
 142-96-1,Butyl ether,ethereal,C8H18O,CCCCOCCCC,DURPTKYDGMDSBL-UHFFFAOYSA-N,C O,"Mild, ethereal odor",8909,https://pubchem.ncbi.nlm.nih.gov/compound/8909
-2426-08-6,Butyl glycidyl ether,,C7H14O2,CCCCOCC1CO1,YSUQLAYJZDEMOT-UHFFFAOYSA-N,C O,Irritating odor,17049,https://pubchem.ncbi.nlm.nih.gov/compound/17049
+2426-08-6,Butyl glycidyl ether,irritating,C7H14O2,CCCCOCC1CO1,YSUQLAYJZDEMOT-UHFFFAOYSA-N,C O,Irritating odor,17049,https://pubchem.ncbi.nlm.nih.gov/compound/17049
 138-22-7,Butyl Lactate,,C7H14O3,CCCCOC(=O)C(C)O,MRABAEUHTLLEML-UHFFFAOYSA-N,C O,"Mild, transient odor",8738,https://pubchem.ncbi.nlm.nih.gov/compound/8738
 97-88-1,Butyl Methacrylate,,C8H14O2,CCCCOC(=O)C(=C)C,SOGAXMICEFXMKE-UHFFFAOYSA-N,C O,Faint characteristic odor of esters,7354,https://pubchem.ncbi.nlm.nih.gov/compound/7354
 142-77-8,Butyl Oleate,,C22H42O2,CCCCCCCC/C=C\CCCCCCCC(=O)OCCCC,WIBFFTLQMKKBLZ-SEYXRHQNSA-N,C O,MILD ODOR,5354342,https://pubchem.ncbi.nlm.nih.gov/compound/5354342
@@ -420,7 +420,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 25013-16-5,Butylated Hydroxyanisole,,C11H16O2,CC(C)(C)C1=C(C=CC(=C1)OC)O,MRBKEAMVRSLQPH-UHFFFAOYSA-N,C O,Faint characteristic odor,8456,https://pubchem.ncbi.nlm.nih.gov/compound/8456
 107-92-6,Butyric Acid,rancid,C4H8O2,CCCC(=O)O,FERIUCNNQQJTOY-UHFFFAOYSA-N,C O,"Unpleasant, rancid odor",264,https://pubchem.ncbi.nlm.nih.gov/compound/264
 106-31-0,Butyric anhydride,pungent,C8H14O3,CCCC(=O)OC(=O)CCC,YHASWHZGWUONAO-UHFFFAOYSA-N,C O,PUNGENT ODOR,7798,https://pubchem.ncbi.nlm.nih.gov/compound/7798
-109-74-0,Butyronitrile,sharp,C4H7N,CCCC#N,KVNRLNFWIYMESJ-UHFFFAOYSA-N,C N,"Sharp, suffocating odor.",8008,https://pubchem.ncbi.nlm.nih.gov/compound/8008
+109-74-0,Butyronitrile,"sharp, suffocating",C4H7N,CCCC#N,KVNRLNFWIYMESJ-UHFFFAOYSA-N,C N,"Sharp, suffocating odor.",8008,https://pubchem.ncbi.nlm.nih.gov/compound/8008
 141-75-3,Butyryl chloride,"pungent, acid",C4H7ClO,CCCC(=O)Cl,DVECBJCOGJRVPX-UHFFFAOYSA-N,C Cl O,Pungent acid chloride odor,8855,https://pubchem.ncbi.nlm.nih.gov/compound/8855
 462-94-2,Cadaverine,,C5H14N2,C(CCN)CCN,VHRGRCVQAFMJIZ-UHFFFAOYSA-N,C N,Characeteristic odor,273,https://pubchem.ncbi.nlm.nih.gov/compound/273
 95465-99-9,Cadusafos,musty,C10H23O2PS2,CCC(C)SP(=O)(OCC)SC(C)CC,KXRPCFINVWWFHQ-UHFFFAOYSA-N,C O P S,Flat musty-like (typical of organophosphates),91752,https://pubchem.ncbi.nlm.nih.gov/compound/91752
@@ -435,8 +435,8 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 558-13-4,Carbon tetrabromide,,CBr4,C(Br)(Br)(Br)Br,HJUGFYREWKUQJT-UHFFFAOYSA-N,Br C,Slight odor.,11205,https://pubchem.ncbi.nlm.nih.gov/compound/11205
 56-23-5,Carbon Tetrachloride,sweet,CCl4,C(Cl)(Cl)(Cl)Cl,VZGDMQKNWNREIO-UHFFFAOYSA-N,C Cl,Sweet,5943,https://pubchem.ncbi.nlm.nih.gov/compound/5943
 1794-86-1,"Carbonimidic dichloride, hydroxy-",,CHCl2NO,C(=NO)(Cl)Cl,JIRJHEXNDQBKRZ-UHFFFAOYSA-N,C Cl N O,"Disagreeable, penetrating odor",65582,https://pubchem.ncbi.nlm.nih.gov/compound/65582
-353-50-4,Carbonyl fluoride,,CF2O,C(=O)(F)F,IYRWEQXVUNLMAY-UHFFFAOYSA-N,C F O,Very irritating odor.,9623,https://pubchem.ncbi.nlm.nih.gov/compound/9623
-786-19-6,Carbophenothion,,C11H16ClO2PS3,CCOP(=S)(OCC)SCSC1=CC=C(C=C1)Cl,VEDTXTNSFWUXGQ-UHFFFAOYSA-N,C Cl O P S,MERCAPTAN-LIKE ODOR,13081,https://pubchem.ncbi.nlm.nih.gov/compound/13081
+353-50-4,Carbonyl fluoride,irritating,CF2O,C(=O)(F)F,IYRWEQXVUNLMAY-UHFFFAOYSA-N,C F O,Very irritating odor.,9623,https://pubchem.ncbi.nlm.nih.gov/compound/9623
+786-19-6,Carbophenothion,mercaptan,C11H16ClO2PS3,CCOP(=S)(OCC)SCSC1=CC=C(C=C1)Cl,VEDTXTNSFWUXGQ-UHFFFAOYSA-N,C Cl O P S,MERCAPTAN-LIKE ODOR,13081,https://pubchem.ncbi.nlm.nih.gov/compound/13081
 128639-02-1,Carfentrazone-ethyl,petroleum,C15H14Cl2F3N3O3,CCOC(=O)C(CC1=CC(=C(C=C1Cl)F)N2C(=O)N(C(=N2)C)C(F)F)Cl,MLKCGVHIFJBRCD-UHFFFAOYSA-N,C Cl F N O,Faint petroleum odor,86222,https://pubchem.ncbi.nlm.nih.gov/compound/86222
 499-75-2,Carvacrol,,C10H14O,CC1=C(C=C(C=C1)C(C)C)O,RECUKUPTGUEGMW-UHFFFAOYSA-N,C O,THYMOL ODOR,10364,https://pubchem.ncbi.nlm.nih.gov/compound/10364
 120-80-9,Catechol,,C6H6O2,C1=CC=C(C(=C1)O)O,YCIMNLLNPGFGHC-UHFFFAOYSA-N,C O,Faint characteristic odor,289,https://pubchem.ncbi.nlm.nih.gov/compound/289
@@ -444,14 +444,14 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 13171-00-1,Celestolide,"musky, sweet, animal",C17H24O,CC(=O)C1=C2CCC(C2=CC(=C1)C(C)(C)C)(C)C,IKTHMQYJOWTSJO-UHFFFAOYSA-N,C O,"Musky, sweet, animal odor",61585,https://pubchem.ncbi.nlm.nih.gov/compound/61585
 36653-82-4,Cetyl Alcohol,,C16H34O,CCCCCCCCCCCCCCCCO,BXWNKGSJHAJOGX-UHFFFAOYSA-N,C O,Faint odor,2682,https://pubchem.ncbi.nlm.nih.gov/compound/2682
 76-14-2,Cfc 114,ether,C2Cl2F4,C(C(F)(F)Cl)(F)(F)Cl,DDMOUSALMHHKOS-UHFFFAOYSA-N,C Cl F,"Faint, ether-like odor at high concentrations",6429,https://pubchem.ncbi.nlm.nih.gov/compound/6429
-75-87-6,Chloral,pungent,C2HCl3O,C(=O)C(Cl)(Cl)Cl,HFFLGKNGCAIQMO-UHFFFAOYSA-N,C Cl O,"Pungent, irritating odor",6407,https://pubchem.ncbi.nlm.nih.gov/compound/6407
+75-87-6,Chloral,"pungent, irritating",C2HCl3O,C(=O)C(Cl)(Cl)Cl,HFFLGKNGCAIQMO-UHFFFAOYSA-N,C Cl O,"Pungent, irritating odor",6407,https://pubchem.ncbi.nlm.nih.gov/compound/6407
 302-17-0,Chloral Hydrate,acrid,C2H3Cl3O2,C(C(Cl)(Cl)Cl)(O)O,RNFNDJAIBTYOQL-UHFFFAOYSA-N,C Cl O,"Aromatic, penetrating and slightly acrid odor",2707,https://pubchem.ncbi.nlm.nih.gov/compound/2707
 305-03-3,Chlorambucil,,C14H19Cl2NO2,C1=CC(=CC=C1CCCC(=O)O)N(CCCl)CCCl,JCKYGMPEJWAADB-UHFFFAOYSA-N,C Cl N O,Slight odor,2708,https://pubchem.ncbi.nlm.nih.gov/compound/2708
 13360-45-7,Chlorbromuron,,C9H10BrClN2O2,CN(C(=O)NC1=CC(=C(C=C1)Br)Cl)OC,NLYNUTMZTCLNOO-UHFFFAOYSA-N,Br C Cl N O,MILD ODOR,25912,https://pubchem.ncbi.nlm.nih.gov/compound/25912
 57-74-9,Chlordane,"pungent, chlorine",C10H6Cl8,C1C2C(C(C1Cl)Cl)[C@]3(C(=C([C@@]2(C3(Cl)Cl)Cl)Cl)Cl)Cl,BIWJNBZANLAXMG-YQELWRJZSA-N,C Cl,"PENETRATING; AROMATIC; SLIGHTLY PUNGENT, LIKE CHLORINE",11954021,https://pubchem.ncbi.nlm.nih.gov/compound/11954021
 122453-73-0,Chlorfenapyr,,C15H11BrClF3N2O,CCOCN1C(=C(C(=C1C(F)(F)F)Br)C#N)C2=CC=C(C=C2)Cl,CWFOCCVIPCEQCK-UHFFFAOYSA-N,Br C Cl F N O,Characteristic of halides and ketones,91778,https://pubchem.ncbi.nlm.nih.gov/compound/91778
 470-90-6,Chlorfenvinphos,,C12H14Cl3O4P,CCOP(=O)(OCC)OC(=CCl)C1=C(C=C(C=C1)Cl)Cl,FSAVDKDHPDSCTO-UHFFFAOYSA-N,C Cl O P,Mild odor,10107,https://pubchem.ncbi.nlm.nih.gov/compound/10107
-7782-50-5,Chlorine,,Cl2,ClCl,KZBUYRJDOAKODT-UHFFFAOYSA-N,Cl,Suffocating odor,24526,https://pubchem.ncbi.nlm.nih.gov/compound/24526
+7782-50-5,Chlorine,suffocating,Cl2,ClCl,KZBUYRJDOAKODT-UHFFFAOYSA-N,Cl,Suffocating odor,24526,https://pubchem.ncbi.nlm.nih.gov/compound/24526
 10049-04-4,Chlorine Dioxide,"chlorine, acid",ClO2,O=Cl[O],OSVXSBDYLRYLIG-UHFFFAOYSA-N,Cl O,... Unpleasant odor similar to chlorine and nitric acid.,24870,https://pubchem.ncbi.nlm.nih.gov/compound/24870
 7791-21-1,Chlorine monoxide,,Cl2O,O(Cl)Cl,RCJVRSBWZCNNQT-UHFFFAOYSA-N,Cl O,"Disagreeable, penetrating odor",24646,https://pubchem.ncbi.nlm.nih.gov/compound/24646
 107-20-0,Chloroacetaldehyde,acrid,C2H3ClO,C(C=O)Cl,QSKPIOLLBIHNAC-UHFFFAOYSA-N,C Cl O,"Acrid, penetrating odor",33,https://pubchem.ncbi.nlm.nih.gov/compound/33
@@ -460,16 +460,16 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 541-88-8,Chloroacetic anhydride,pungent,C4H4Cl2O3,C(C(=O)OC(=O)CCl)Cl,PNVPNXKRAUBJGW-UHFFFAOYSA-N,C Cl O,Pungent odor,10946,https://pubchem.ncbi.nlm.nih.gov/compound/10946
 78-95-5,Chloroacetone,pungent,C3H5ClO,CC(=O)CCl,BULLHNJGPPOUOX-UHFFFAOYSA-N,C Cl O,Pungent odor,6571,https://pubchem.ncbi.nlm.nih.gov/compound/6571
 107-14-2,Chloroacetonitrile,pungent,C2H2ClN,C(C#N)Cl,RENMDAKOXSCIGH-UHFFFAOYSA-N,C Cl N,Pungent odor,7856,https://pubchem.ncbi.nlm.nih.gov/compound/7856
-79-04-9,Chloroacetyl chloride,"sharp, pungent",C2H2Cl2O,C(C(=O)Cl)Cl,VGCXGMAHQTYDJK-UHFFFAOYSA-N,C Cl O,"Sharp, pungent, irritating",6577,https://pubchem.ncbi.nlm.nih.gov/compound/6577
+79-04-9,Chloroacetyl chloride,"sharp, pungent, irritating",C2H2Cl2O,C(C(=O)Cl)Cl,VGCXGMAHQTYDJK-UHFFFAOYSA-N,C Cl O,"Sharp, pungent, irritating",6577,https://pubchem.ncbi.nlm.nih.gov/compound/6577
 108-90-7,Chlorobenzene,,C6H5Cl,C1=CC=C(C=C1)Cl,MVPPADPHJFYWMZ-UHFFFAOYSA-N,C Cl,"Faint, not unpleasant odor",7964,https://pubchem.ncbi.nlm.nih.gov/compound/7964
 57-15-8,Chlorobutanol,camphor,C4H7Cl3O,CC(C)(C(Cl)(Cl)Cl)O,OSASVXMJTNOKOY-UHFFFAOYSA-N,C Cl O,Camphor odor,5977,https://pubchem.ncbi.nlm.nih.gov/compound/5977
-542-18-7,Chlorocyclohexane,,C6H11Cl,C1CCC(CC1)Cl,UNFUYWDGSFDHCW-UHFFFAOYSA-N,C Cl,SUFFOCATING ODOR,10952,https://pubchem.ncbi.nlm.nih.gov/compound/10952
+542-18-7,Chlorocyclohexane,suffocating,C6H11Cl,C1CCC(CC1)Cl,UNFUYWDGSFDHCW-UHFFFAOYSA-N,C Cl,SUFFOCATING ODOR,10952,https://pubchem.ncbi.nlm.nih.gov/compound/10952
 75-00-3,Chloroethane,ethereal,C2H5Cl,CCCl,HRYZWHHZPQKTII-UHFFFAOYSA-N,C Cl,Ethereal odor,6337,https://pubchem.ncbi.nlm.nih.gov/compound/6337
 67-66-3,Chloroform,,CHCl3,C(Cl)(Cl)Cl,HEDRZPFGACZZDS-UHFFFAOYSA-N,C Cl,"Pleasant, etheric, nonirritating",6212,https://pubchem.ncbi.nlm.nih.gov/compound/6212
-107-30-2,Chloromethyl Methyl Ether,,C2H5ClO,COCCl,XJUZRXYOEPSWMB-UHFFFAOYSA-N,C Cl O,Irritating odor,7864,https://pubchem.ncbi.nlm.nih.gov/compound/7864
+107-30-2,Chloromethyl Methyl Ether,irritating,C2H5ClO,COCCl,XJUZRXYOEPSWMB-UHFFFAOYSA-N,C Cl O,Irritating odor,7864,https://pubchem.ncbi.nlm.nih.gov/compound/7864
 2675-77-6,Chloroneb,musty,C8H8Cl2O2,COC1=CC(=C(C=C1Cl)OC)Cl,PFIADAMVCJPXSF-UHFFFAOYSA-N,C Cl O,Musty odor,17581,https://pubchem.ncbi.nlm.nih.gov/compound/17581
 120-32-1,Chlorophene,,C13H11ClO,C1=CC=C(C=C1)CC2=C(C=CC(=C2)Cl)O,NCKMMSIFQUPKCK-UHFFFAOYSA-N,C Cl O,White to light tan or pink flakes,8425,https://pubchem.ncbi.nlm.nih.gov/compound/8425
-76-06-2,Chloropicrin,,CCl3NO2,C([N+](=O)[O-])(Cl)(Cl)Cl,LFHISGNCFUNFFM-UHFFFAOYSA-N,C Cl N O,Intensely irritating tear gas odor,6423,https://pubchem.ncbi.nlm.nih.gov/compound/6423
+76-06-2,Chloropicrin,irritating,CCl3NO2,C([N+](=O)[O-])(Cl)(Cl)Cl,LFHISGNCFUNFFM-UHFFFAOYSA-N,C Cl N O,Intensely irritating tear gas odor,6423,https://pubchem.ncbi.nlm.nih.gov/compound/6423
 126-99-8,Chloroprene,"pungent, ether",C4H5Cl,C=CC(=C)Cl,YACLQRRMGMJLJV-UHFFFAOYSA-N,C Cl,"Pungent, ether-like odor",31369,https://pubchem.ncbi.nlm.nih.gov/compound/31369
 128-09-6,Chlorosuccinimide,chlorine,C4H4ClNO2,C1CC(=O)N(C1=O)Cl,JRNVZBWKYDBUCA-UHFFFAOYSA-N,C Cl N O,Slight chlorine odor,31398,https://pubchem.ncbi.nlm.nih.gov/compound/31398
 7790-94-5,Chlorosulfonic acid,pungent,ClHO3S,OS(=O)(=O)Cl,XTHPWXDJESJLNJ-UHFFFAOYSA-N,Cl O S,PUNGENT,24638,https://pubchem.ncbi.nlm.nih.gov/compound/24638
@@ -480,8 +480,8 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 94-20-2,Chlorpropamide,,C10H13ClN2O3S,CCCNC(=O)NS(=O)(=O)C1=CC=C(C=C1)Cl,RKWGIWYCVPQPMF-UHFFFAOYSA-N,C Cl N O S,SLIGHT ODOR,2727,https://pubchem.ncbi.nlm.nih.gov/compound/2727
 101-21-3,Chlorpropham,,C10H12ClNO2,CC(C)OC(=O)NC1=CC(=CC=C1)Cl,CWJSHJJYOPWUGX-UHFFFAOYSA-N,C Cl N O,Faint characteristic odor,2728,https://pubchem.ncbi.nlm.nih.gov/compound/2728
 113-59-7,Chlorprothixene,amine,C18H18ClNS,CN(C)CC/C=C\1/C2=CC=CC=C2SC3=C1C=C(C=C3)Cl,WSPOMRSOLSGNFJ-AUWJEWJLSA-N,C Cl N S,SLIGHT AMINE-LIKE ODOR,667467,https://pubchem.ncbi.nlm.nih.gov/compound/667467
-2921-88-2,Chlorpyrifos,,C9H11Cl3NO3PS,CCOP(=S)(OCC)OC1=NC(=C(C=C1Cl)Cl)Cl,SBPBAQFWLVIOKP-UHFFFAOYSA-N,C Cl N O P S,Mild mercaptan odor,2730,https://pubchem.ncbi.nlm.nih.gov/compound/2730
-5598-13-0,Chlorpyrifos-methyl,,C7H7Cl3NO3PS,COP(=S)(OC)OC1=NC(=C(C=C1Cl)Cl)Cl,HRBKVYFZANMGRE-UHFFFAOYSA-N,C Cl N O P S,Slight mercaptan,21803,https://pubchem.ncbi.nlm.nih.gov/compound/21803
+2921-88-2,Chlorpyrifos,mercaptan,C9H11Cl3NO3PS,CCOP(=S)(OCC)OC1=NC(=C(C=C1Cl)Cl)Cl,SBPBAQFWLVIOKP-UHFFFAOYSA-N,C Cl N O P S,Mild mercaptan odor,2730,https://pubchem.ncbi.nlm.nih.gov/compound/2730
+5598-13-0,Chlorpyrifos-methyl,mercaptan,C7H7Cl3NO3PS,COP(=S)(OC)OC1=NC(=C(C=C1Cl)Cl)Cl,HRBKVYFZANMGRE-UHFFFAOYSA-N,C Cl N O P S,Slight mercaptan,21803,https://pubchem.ncbi.nlm.nih.gov/compound/21803
 51481-61-9,Cimetidine,,C10H16N6S,CC1=C(N=CN1)CSCCNC(=NC)NC#N,AQIXAKUUQRKLND-UHFFFAOYSA-N,C N S,Unpleasant odor,2756,https://pubchem.ncbi.nlm.nih.gov/compound/2756
 104-55-2,Cinnamaldehyde,"pungent, spicy",C9H8O,C1=CC=C(C=C1)/C=C/C=O,KJPRLNWUNMBNBZ-QPJJXVBHSA-N,C O,"PUNGENT, SPICY NOTE",637511,https://pubchem.ncbi.nlm.nih.gov/compound/637511
 104-54-1,Cinnamyl Alcohol,hyacinth,C9H10O,C1=CC=C(C=C1)/C=C/CO,OOCCDEMITAIZTP-QPJJXVBHSA-N,C O,ODOR OF HYACINTH,5315892,https://pubchem.ncbi.nlm.nih.gov/compound/5315892
@@ -497,12 +497,12 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 147150-35-4,Cloransulam-Methyl,mint,C15H13ClFN5O5S,CCOC1=NC(=CC2=NC(=NN21)S(=O)(=O)NC3=C(C=CC=C3Cl)C(=O)OC)F,BIKACRYIQSLICJ-UHFFFAOYSA-N,C Cl F N O S,Slight mint,86453,https://pubchem.ncbi.nlm.nih.gov/compound/86453
 56-72-4,Coumaphos,sulfur,C14H16ClO5PS,CCOP(=S)(OCC)OC1=CC2=C(C=C1)C(=C(C(=O)O2)Cl)C,BXNANOICGRISHX-UHFFFAOYSA-N,C Cl O P S,Slight sulfur-like odor,2871,https://pubchem.ncbi.nlm.nih.gov/compound/2871
 91-64-5,Coumarin,vanilla,C9H6O2,C1=CC=C2C(=C1)C=CC(=O)O2,ZYGHJZDHTFUPRJ-UHFFFAOYSA-N,C O,"Pleasant, fragrant odor resembling that of vanilla beans.",323,https://pubchem.ncbi.nlm.nih.gov/compound/323
-4170-30-3,Crotonaldehyde,pungent,C4H6O,C/C=C/C=O,MLUCVPSAIODCQM-NSCUHMNNSA-N,C O,"Pungent, suffocating odor",447466,https://pubchem.ncbi.nlm.nih.gov/compound/447466
+4170-30-3,Crotonaldehyde,"pungent, suffocating",C4H6O,C/C=C/C=O,MLUCVPSAIODCQM-NSCUHMNNSA-N,C O,"Pungent, suffocating odor",447466,https://pubchem.ncbi.nlm.nih.gov/compound/447466
 7700-17-6,Crotoxyphos,ester,C14H19O6P,CC(C1=CC=CC=C1)OC(=O)/C=C(\C)/OP(=O)(OC)OC,XXXSILNSXNPGKG-ZHACJKMWSA-N,C O P,Mild ester,5371578,https://pubchem.ncbi.nlm.nih.gov/compound/5371578
 98-82-8,Cumene,gasoline,C9H12,CC(C)C1=CC=CC=C1,RWGFKTVRMDUZSP-UHFFFAOYSA-N,C,Gasoline-like odor,7406,https://pubchem.ncbi.nlm.nih.gov/compound/7406
 460-19-5,Cyanogen,"almond, acrid, pungent",C2N2,C(#N)C#N,JMANVNJQNLATNU-UHFFFAOYSA-N,C N,"Almond-like odor, which is acrid and pungent in lethal concentrations",9999,https://pubchem.ncbi.nlm.nih.gov/compound/9999
 506-68-3,Cyanogen Bromide,,CBrN,C(#N)Br,ATDGTVJJHBUTRL-UHFFFAOYSA-N,Br C N,Penetrating,10476,https://pubchem.ncbi.nlm.nih.gov/compound/10476
-506-77-4,Cyanogen Chloride,acrid,CClN,C(#N)Cl,QPJDMGCKMHUXFD-UHFFFAOYSA-N,C Cl N,"Acrid, choking odor",10477,https://pubchem.ncbi.nlm.nih.gov/compound/10477
+506-77-4,Cyanogen Chloride,"acrid, choking",CClN,C(#N)Cl,QPJDMGCKMHUXFD-UHFFFAOYSA-N,C Cl N,"Acrid, choking odor",10477,https://pubchem.ncbi.nlm.nih.gov/compound/10477
 506-78-5,Cyanogen iodide,pungent,CIN,C(#N)I,WPBXOELOQKLBDF-UHFFFAOYSA-N,C I N,Very pungent odor,10478,https://pubchem.ncbi.nlm.nih.gov/compound/10478
 2636-26-2,Cyanophos,,C9H10NO3PS,COP(=S)(OC)OC1=CC=C(C=C1)C#N,SCKHCCSZFPSHGR-UHFFFAOYSA-N,C N O P S,Faint characteristic odor,17522,https://pubchem.ncbi.nlm.nih.gov/compound/17522
 108-77-0,Cyanuric chloride,pungent,C3Cl3N3,C1(=NC(=NC(=N1)Cl)Cl)Cl,MGNCLNQXLYJVJD-UHFFFAOYSA-N,C Cl N,Pungent odor,7954,https://pubchem.ncbi.nlm.nih.gov/compound/7954
@@ -536,7 +536,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 110-29-2,Decyl octyl adipate,,C24H46O4,CCCCCCCCCCOC(=O)CCCCC(=O)OCCCCCCCC,NWSGBTCJMJADLE-UHFFFAOYSA-N,C O,Mild odor,8043,https://pubchem.ncbi.nlm.nih.gov/compound/8043
 2016-57-1,Decylamine,amine,C10H23N,CCCCCCCCCCN,MHZGKXUYDGKKIU-UHFFFAOYSA-N,C N,Amine odor,8916,https://pubchem.ncbi.nlm.nih.gov/compound/8916
 713-95-1,delta-Dodecalactone,"fresh, fruit, oily",C12H22O2,CCCCCCCC1CCCC(=O)O1,QRPLZGZHJABGRS-UHFFFAOYSA-N,C O,"POWERFUL, FRESH-FRUIT, OILY ODOR",12844,https://pubchem.ncbi.nlm.nih.gov/compound/12844
-126-75-0,Demeton-S,,C8H19O3PS2,CCOP(=O)(OCC)SCCSCC,GRPRVIYRYGLIJU-UHFFFAOYSA-N,C O P S,Technical grade demeton has a pronounced mercaptan-like odor.,24723,https://pubchem.ncbi.nlm.nih.gov/compound/24723
+126-75-0,Demeton-S,mercaptan,C8H19O3PS2,CCOP(=O)(OCC)SCCSCC,GRPRVIYRYGLIJU-UHFFFAOYSA-N,C O P S,Technical grade demeton has a pronounced mercaptan-like odor.,24723,https://pubchem.ncbi.nlm.nih.gov/compound/24723
 919-86-8,Demeton-S-methyl,,C6H15O3PS2,CCSCCSP(=O)(OC)OC,WEBQKRLKWNIYKK-UHFFFAOYSA-N,C O P S,Unpleasant odor,13526,https://pubchem.ncbi.nlm.nih.gov/compound/13526
 57041-67-5,Desflurane,pungent,C3H2F6O,C(C(F)(F)F)(OC(F)F)F,DPYMFVXJLLWWEU-UHFFFAOYSA-N,C F O,Slight non-pungent odor,42113,https://pubchem.ncbi.nlm.nih.gov/compound/42113
 117-81-7,Di(2-ethylhexyl) phthalate,,C24H38O4,CCCCC(CC)COC(=O)C1=CC=CC=C1C(=O)OCC(CC)CCCC,BJQHLKABXJIVAM-UHFFFAOYSA-N,C O,Slight odor,8343,https://pubchem.ncbi.nlm.nih.gov/compound/8343
@@ -595,9 +595,9 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 124-17-4,Diethylene glycol monobutyl ether acetate,,C10H20O4,CCCCOCCOCCOC(=O)C,VXQBJTKSVGFQOL-UHFFFAOYSA-N,C O,"MILD, NOT UNPLEASANT ODOR",31288,https://pubchem.ncbi.nlm.nih.gov/compound/31288
 111-90-0,Diethylene Glycol Monoethyl Ether,,C6H14O3,CCOCCOCCO,XXJWXESWEXIICW-UHFFFAOYSA-N,C O,"Mild, pleasant odor",8146,https://pubchem.ncbi.nlm.nih.gov/compound/8146
 111-77-3,Diethylene Glycol Monomethyl Ether,,C5H12O3,COCCOCCO,SBASXUCJHJRPEV-UHFFFAOYSA-N,C O,Slight or pleasant smell /Solvents/,8134,https://pubchem.ncbi.nlm.nih.gov/compound/8134
-111-40-0,Diethylenetriamine,,C4H13N3,C(CNCCN)N,RPNUMPOLZDHAAY-UHFFFAOYSA-N,C N,AMMONIACAL ODOR,8111,https://pubchem.ncbi.nlm.nih.gov/compound/8111
+111-40-0,Diethylenetriamine,ammoniacal,C4H13N3,C(CNCCN)N,RPNUMPOLZDHAAY-UHFFFAOYSA-N,C N,AMMONIACAL ODOR,8111,https://pubchem.ncbi.nlm.nih.gov/compound/8111
 100-37-8,Diethylethanolamine,,C6H15NO,CCN(CC)CCO,BFSVOASYOCHEOV-UHFFFAOYSA-N,C N O,NAUSEATING ODOR,7497,https://pubchem.ncbi.nlm.nih.gov/compound/7497
-2238-07-5,Diglycidyl ether,,C6H10O3,C1C(O1)COCC2CO2,GYZLOYUZLJXAJU-UHFFFAOYSA-N,C O,"Strong, irritating odor",16704,https://pubchem.ncbi.nlm.nih.gov/compound/16704
+2238-07-5,Diglycidyl ether,irritating,C6H10O3,C1C(O1)COCC2CO2,GYZLOYUZLJXAJU-UHFFFAOYSA-N,C O,"Strong, irritating odor",16704,https://pubchem.ncbi.nlm.nih.gov/compound/16704
 929-06-6,Diglycolamine,amine,C4H11NO2,C(COCCO)N,GIAFURWZWWWBQT-UHFFFAOYSA-N,C N O,MILD AMINE ODOR,13578,https://pubchem.ncbi.nlm.nih.gov/compound/13578
 111-96-6,Diglyme,,C6H14O3,COCCOCCOC,SBZXBUIDTXKZTM-UHFFFAOYSA-N,C O,Mild odor,8150,https://pubchem.ncbi.nlm.nih.gov/compound/8150
 84-75-3,Dihexyl phthalate,,C20H30O4,CCCCCCOC(=O)C1=CC=CC=C1C(=O)OCCCCCC,KCXZNSGUUQJJTR-UHFFFAOYSA-N,C O,Slightly aromatic,6786,https://pubchem.ncbi.nlm.nih.gov/compound/6786
@@ -659,7 +659,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 518-82-1,Emodin,orange,C15H10O5,CC1=CC2=C(C(=C1)O)C(=O)C3=C(C2=O)C=C(C=C3O)O,RHMXXJGYXNZAPX-UHFFFAOYSA-N,C O,Orange crystals,3220,https://pubchem.ncbi.nlm.nih.gov/compound/3220
 115-29-7,Endosulfan,,C9H6Cl6O3S,C1C2C(COS(=O)O1)C3(C(=C(C2(C3(Cl)Cl)Cl)Cl)Cl)Cl,RDYMFSUJUZBWLH-UHFFFAOYSA-N,C Cl O S,Similar to terpene.,3224,https://pubchem.ncbi.nlm.nih.gov/compound/3224
 13838-16-9,Enflurane,sweet,C3H2ClF5O,C(C(OC(F)F)(F)F)(F)Cl,JPGQOUSTVILISH-UHFFFAOYSA-N,C Cl F O,"Mild, sweet odor",3226,https://pubchem.ncbi.nlm.nih.gov/compound/3226
-106-89-8,Epichlorohydrin,"sweet, pungent",C3H5ClO,C1C(O1)CCl,BRLQWZUYTZBJKN-UHFFFAOYSA-N,C Cl O,"Odor is sweet, pungent or chloroform-like ... generally perceived as a slightly irritating chloroformlike odor",7835,https://pubchem.ncbi.nlm.nih.gov/compound/7835
+106-89-8,Epichlorohydrin,"sweet, pungent, irritating",C3H5ClO,C1C(O1)CCl,BRLQWZUYTZBJKN-UHFFFAOYSA-N,C Cl O,"Odor is sweet, pungent or chloroform-like ... generally perceived as a slightly irritating chloroformlike odor",7835,https://pubchem.ncbi.nlm.nih.gov/compound/7835
 759-94-4,Eptam,,C9H19NOS,CCCN(CCC)C(=O)SCC,GUVLYNGULCJVDO-UHFFFAOYSA-N,C N O S,Aromatic odor,12968,https://pubchem.ncbi.nlm.nih.gov/compound/12968
 140-67-0,Estragole,"anise, sweet",C10H12O,COC1=CC=C(C=C1)CC=C,ZFMSMUAANRJZFM-UHFFFAOYSA-N,C O,Odor reminiscent of anise with a corresponding sweet taste (differing from anethole),8815,https://pubchem.ncbi.nlm.nih.gov/compound/8815
 55283-68-6,Ethalfluralin,amine,C13H14F3N3O4,CCN(CC(=C)C)C1=C(C=C(C=C1[N+](=O)[O-])C(F)(F)F)[N+](=O)[O-],PTFJIKYUEPWBMS-UHFFFAOYSA-N,C F N O,Faint amine odor,41381,https://pubchem.ncbi.nlm.nih.gov/compound/41381
@@ -667,7 +667,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 64-17-5,Ethanol,,C2H6O,CCO,LFQSCWFLJHTTHZ-UHFFFAOYSA-N,C O,Pleasant,702,https://pubchem.ncbi.nlm.nih.gov/compound/702
 141-43-5,Ethanolamine,,C2H7NO,C(CO)N,HZAXFHJVJLSVMW-UHFFFAOYSA-N,C N O,"Unpleasant, ammonia-like",700,https://pubchem.ncbi.nlm.nih.gov/compound/700
 113-18-8,Ethchlorvynol,pungent,C7H9ClO,CCC(/C=C/Cl)(C#C)O,ZEHYJZXQEQOSON-AATRIKPKSA-N,C Cl O,PUNGENT AROMATIC ODOR,5281077,https://pubchem.ncbi.nlm.nih.gov/compound/5281077
-29973-13-5,Ethiofencarb,,C11H15NO2S,CCSCC1=CC=CC=C1OC(=O)NC,HEZNVIYQEUHLNI-UHFFFAOYSA-N,C N O S,Mercaptan-like odor.,34766,https://pubchem.ncbi.nlm.nih.gov/compound/34766
+29973-13-5,Ethiofencarb,mercaptan,C11H15NO2S,CCSCC1=CC=CC=C1OC(=O)NC,HEZNVIYQEUHLNI-UHFFFAOYSA-N,C N O S,Mercaptan-like odor.,34766,https://pubchem.ncbi.nlm.nih.gov/compound/34766
 536-33-4,Ethionamide,,C8H10N2S,CCC1=NC=CC(=C1)C(=S)N,AEOCXXJPGCBFJA-UHFFFAOYSA-N,C N S,Faint to moderate sulfide odor,2761171,https://pubchem.ncbi.nlm.nih.gov/compound/2761171
 116-01-8,Ethoate-methyl,,C6H14NO3PS2,CCNC(=O)CSP(=S)(OC)OC,DICRHEJCQXFJBY-UHFFFAOYSA-N,C N O P S,SLIGHTLY AROMATIC ODOR,8297,https://pubchem.ncbi.nlm.nih.gov/compound/8297
 26225-79-6,Ethofumesate,,C13H18O5S,CCOC1C(C2=C(O1)C=CC(=C2)OS(=O)(=O)C)(C)C,IRCMYGHHKLLGHV-UHFFFAOYSA-N,C O S,"Mild, aromatic odor",33360,https://pubchem.ncbi.nlm.nih.gov/compound/33360
@@ -712,7 +712,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 107-15-3,Ethylenediamine,,C2H8N2,C(CN)N,PIICEJLVQHRZGT-UHFFFAOYSA-N,C N,Ammonia-like,3301,https://pubchem.ncbi.nlm.nih.gov/compound/3301
 96-45-7,Ethylenethiourea,amine,C3H6N2S,C1CNC(=S)N1,PDQAZBWRQCGBEV-UHFFFAOYSA-N,C N S,"Faint, amine odor",2723650,https://pubchem.ncbi.nlm.nih.gov/compound/2723650
 16219-75-3,Ethylidenenorbornene,turpentine,C9H12,CC=C1CC2CC1C=C2,OJOWICOBYCXEKR-UHFFFAOYSA-N,C,TURPENTINE-LIKE,27756,https://pubchem.ncbi.nlm.nih.gov/compound/27756
-100-74-3,Ethylmorpholine,,C6H13NO,CCN1CCOCC1,HVCNXQOWACZAFN-UHFFFAOYSA-N,C N O,AMMONIACAL ODOR,7525,https://pubchem.ncbi.nlm.nih.gov/compound/7525
+100-74-3,Ethylmorpholine,ammoniacal,C6H13NO,CCN1CCOCC1,HVCNXQOWACZAFN-UHFFFAOYSA-N,C N O,AMMONIACAL ODOR,7525,https://pubchem.ncbi.nlm.nih.gov/compound/7525
 1125-27-5,Ethylphenyldichlorosilane,"sharp, acid",C8H10Cl2Si,CC[Si](C1=CC=CC=C1)(Cl)Cl,QFHGBZXWBRWAQV-UHFFFAOYSA-N,C Cl Si,SHARP ODOR LIKE HYDROCHLORIC ACID,14304,https://pubchem.ncbi.nlm.nih.gov/compound/14304
 121-32-4,Ethylvanillin,vanilla,C9H10O3,CCOC1=C(C=CC(=C1)C=O)O,CBOQJANXLMLOSS-UHFFFAOYSA-N,C O,Finer and more intense vanilla,8467,https://pubchem.ncbi.nlm.nih.gov/compound/8467
 153233-91-1,Etoxazole,musty,C21H23F2NO2,CCOC1=C(C=CC(=C1)C(C)(C)C)C2COC(=N2)C3=C(C=CC=C3F)F,IXSZQYVWNJNRAL-UHFFFAOYSA-N,C F N O,Musty odor,153974,https://pubchem.ncbi.nlm.nih.gov/compound/153974
@@ -722,24 +722,24 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 10031-96-6,Eugenyl formate,orris,C11H12O3,COC1=C(C=CC(=C1)CC=C)OC=O,JUTKIGGQRLHTJN-UHFFFAOYSA-N,C O,ODOR REMINISCENT OF ORRIS,24835,https://pubchem.ncbi.nlm.nih.gov/compound/24835
 4602-84-0,Farnesol,flowery,C15H26O,CC(=CCC/C(=C/CC/C(=C/CO)/C)/C)C,CRDAMVZIKSXKFV-YFVJMOTDSA-N,C O,Delicate flowery odor,445070,https://pubchem.ncbi.nlm.nih.gov/compound/445070
 13356-08-6,Fenbutatin oxide,,C60H78OSn2,CC(C)(C[Sn](CC(C)(C)C1=CC=CC=C1)(CC(C)(C)C2=CC=CC=C2)O[Sn](CC(C)(C)C3=CC=CC=C3)(CC(C)(C)C4=CC=CC=C4)CC(C)(C)C5=CC=CC=C5)C6=CC=CC=C6,HOXINJBQVZWYGZ-UHFFFAOYSA-N,C O Sn,Mild odor,16683004,https://pubchem.ncbi.nlm.nih.gov/compound/16683004
-299-84-3,Fenchlorphos,,C8H8Cl3O3PS,COP(=S)(OC)OC1=CC(=C(C=C1Cl)Cl)Cl,JHJOOSLFWRRSGU-UHFFFAOYSA-N,C Cl O P S,Mercaptan odor,9298,https://pubchem.ncbi.nlm.nih.gov/compound/9298
+299-84-3,Fenchlorphos,mercaptan,C8H8Cl3O3PS,COP(=S)(OC)OC1=CC(=C(C=C1Cl)Cl)Cl,JHJOOSLFWRRSGU-UHFFFAOYSA-N,C Cl O P S,Mercaptan odor,9298,https://pubchem.ncbi.nlm.nih.gov/compound/9298
 122-14-5,Fenitrothion,,C9H12NO5PS,CC1=C(C=CC(=C1)OP(=S)(OC)OC)[N+](=O)[O-],ZNOLGFHPUIJIMJ-UHFFFAOYSA-N,C N O P S,Faint characteristic odor,31200,https://pubchem.ncbi.nlm.nih.gov/compound/31200
 93-72-1,Fenoprop,phenolic,C9H7Cl3O3,CC(C(=O)O)OC1=CC(=C(C=C1Cl)Cl)Cl,ZLSWBLPERHFHIS-UHFFFAOYSA-N,C Cl O,LOW ODOR /SRP: MAY BE DUE TO PHENOLIC IMPURITIES/,7158,https://pubchem.ncbi.nlm.nih.gov/compound/7158
 55-38-9,Fenthion,garlic,C10H15O3PS2,CC1=C(C=CC(=C1)OP(=S)(OC)OC)SC,PNVJTZOFSHSLTO-UHFFFAOYSA-N,C O P S,Slight garlic odor,3346,https://pubchem.ncbi.nlm.nih.gov/compound/3346
 51630-58-1,Fenvalerate,,C25H22ClNO3,CC(C)C(C1=CC=C(C=C1)Cl)C(=O)OC(C#N)C2=CC(=CC=C2)OC3=CC=CC=C3,NYPJDWWKZLNGGM-UHFFFAOYSA-N,C Cl N O,Mild odor,3347,https://pubchem.ncbi.nlm.nih.gov/compound/3347
 79622-59-6,Fluazinam,pungent,C13H4Cl2F6N4O4,C1=C(C=NC(=C1Cl)NC2=C(C=C(C(=C2[N+](=O)[O-])Cl)C(F)(F)F)[N+](=O)[O-])C(F)(F)F,UZCGKGPEKUCDTF-UHFFFAOYSA-N,C Cl F N O,Pungent at 23 °C,91731,https://pubchem.ncbi.nlm.nih.gov/compound/91731
 33245-39-5,Fluchloralin,medicinal,C12H13ClF3N3O4,CCCN(CCCl)C1=C(C=C(C=C1[N+](=O)[O-])C(F)(F)F)[N+](=O)[O-],MNFMIVVPXOGUMX-UHFFFAOYSA-N,C Cl F N O,"FAINT, MEDICINAL ODOR",36392,https://pubchem.ncbi.nlm.nih.gov/compound/36392
-142459-58-3,Flufenacet,,C14H13F4N3O2S,CC(C)N(C1=CC=C(C=C1)F)C(=O)COC2=NN=C(S2)C(F)(F)F,IANUJLZYFUDJIH-UHFFFAOYSA-N,C F N O S,Mercaptan-like odor,86429,https://pubchem.ncbi.nlm.nih.gov/compound/86429
+142459-58-3,Flufenacet,mercaptan,C14H13F4N3O2S,CC(C)N(C1=CC=C(C=C1)F)C(=O)COC2=NN=C(S2)C(F)(F)F,IANUJLZYFUDJIH-UHFFFAOYSA-N,C F N O S,Mercaptan-like odor,86429,https://pubchem.ncbi.nlm.nih.gov/compound/86429
 103361-09-7,Flumioxazin,,C19H15FN2O4,C#CCN1C(=O)COC2=CC(=C(C=C21)N3C(=O)C4=C(C3=O)CCCC4)F,FOUWCSDKDDHKQP-UHFFFAOYSA-N,C F N O,Slight (end-use),92425,https://pubchem.ncbi.nlm.nih.gov/compound/92425
 239110-15-7,Fluopicolide,,C14H8Cl3F3N2O,C1=CC(=C(C(=C1)Cl)C(=O)NCC2=C(C=C(C=N2)C(F)(F)F)Cl)Cl,GBOYJIHYACSLGN-UHFFFAOYSA-N,C Cl F N O,No particular odor,11159021,https://pubchem.ncbi.nlm.nih.gov/compound/11159021
 7782-41-4,Fluorine,sharp,F2,FF,PXGOKWXKJXAPGV-UHFFFAOYSA-N,F,Sharp penetrating odor,24524,https://pubchem.ncbi.nlm.nih.gov/compound/24524
 361377-29-9,Fluoxastrobin,,C21H16ClFN4O5,CO/N=C(\C1=CC=CC=C1OC2=C(C(=NC=N2)OC3=CC=CC=C3Cl)F)/C4=NOCCO4,UFEODZBUAFNAEU-NLRVBDNBSA-N,C Cl F N O,Weak,11048796,https://pubchem.ncbi.nlm.nih.gov/compound/11048796
 944-22-9,Fonofos,,C10H15OPS2,CCOP(=S)(CC)SC1=CC=CC=C1,KVGLBTYUCJYMND-UHFFFAOYSA-N,C O P S,Aromatic,13676,https://pubchem.ncbi.nlm.nih.gov/compound/13676
 173159-57-4,Foramsulfuron,,C17H20N6O7S,CN(C)C(=O)C1=C(C=C(C=C1)NC=O)S(=O)(=O)NC(=O)NC2=NC(=CC(=N2)OC)OC,PXDNXJSDGQBLKS-UHFFFAOYSA-N,C N O S,Weak aromatic odor,11419598,https://pubchem.ncbi.nlm.nih.gov/compound/11419598
-50-00-0,Formaldehyde,pungent,CH2O,C=O,WSFSSNUMVMOOMR-UHFFFAOYSA-N,C O,"Pungent, suffocating odor",712,https://pubchem.ncbi.nlm.nih.gov/compound/712
+50-00-0,Formaldehyde,"pungent, suffocating",CH2O,C=O,WSFSSNUMVMOOMR-UHFFFAOYSA-N,C O,"Pungent, suffocating odor",712,https://pubchem.ncbi.nlm.nih.gov/compound/712
 75-12-7,Formamide,,CH3NO,C(=O)N,ZHNUHDYFZUAESO-UHFFFAOYSA-N,C N O,Faint ammonia odor,713,https://pubchem.ncbi.nlm.nih.gov/compound/713
 64-18-6,Formic Acid,pungent,CH2O2,C(=O)O,BDAGIHXWWSANSR-UHFFFAOYSA-N,C O,"Pungent, penetrating odor",284,https://pubchem.ncbi.nlm.nih.gov/compound/284
-21548-32-3,Fosthietan,,C6H12NO3PS2,CCOP(=O)(N=C1SCS1)OCC,RHJOIOVESMTJEK-UHFFFAOYSA-N,C N O P S,Mercaptan-like odor,30684,https://pubchem.ncbi.nlm.nih.gov/compound/30684
+21548-32-3,Fosthietan,mercaptan,C6H12NO3PS2,CCOP(=O)(N=C1SCS1)OCC,RHJOIOVESMTJEK-UHFFFAOYSA-N,C N O P S,Mercaptan-like odor,30684,https://pubchem.ncbi.nlm.nih.gov/compound/30684
 110-00-9,Furan,ethereal,C4H4O,C1=COC=C1,YLQBMQCUIZJEEH-UHFFFAOYSA-N,C O,Ethereal,8029,https://pubchem.ncbi.nlm.nih.gov/compound/8029
 3658-77-3,Furaneol,"pineapple, strawberry",C6H8O3,CC1C(=O)C(=C(O1)C)O,INAXVXBDKKUCGI-UHFFFAOYSA-N,C O,"Relatively weak, nonspecific odor; dilute solutions develop a pineapple, strawberry-like odor",19309,https://pubchem.ncbi.nlm.nih.gov/compound/19309
 98-01-1,Furfural,,C5H4O2,C1=COC(=C1)C=O,HYBBIBNJHNGZAN-UHFFFAOYSA-N,C O,"Peculiar odor, somewhat resembling the odor of benzaldehyde",7362,https://pubchem.ncbi.nlm.nih.gov/compound/7362
@@ -796,15 +796,15 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 67485-29-4,Hydramethylnon,"vegetable, oil",C25H24F6N4,CC1(CNC(=NC1)NN=C(C=CC2=CC=C(C=C2)C(F)(F)F)C=CC3=CC=C(C=C3)C(F)(F)F)C,IQVNEKKDSLOHHK-UHFFFAOYSA-N,C F N,Characteristic of vegetable oil,49901,https://pubchem.ncbi.nlm.nih.gov/compound/49901
 302-01-2,Hydrazine,,H4N2,NN,OAKJQQAXSVQMHS-UHFFFAOYSA-N,N,Penetrating odor resembling ammonia.,9321,https://pubchem.ncbi.nlm.nih.gov/compound/9321
 7782-79-8,Hydrazoic acid,,HN3,N=[N+]=[N-],JUINSXZKUKVTMD-UHFFFAOYSA-N,N,Obnoxious odor,24530,https://pubchem.ncbi.nlm.nih.gov/compound/24530
-7647-01-0,Hydrochloric Acid,pungent,ClH,Cl,VEXZGXHMUGYJMC-UHFFFAOYSA-N,Cl,"Pungent, irritating odor",313,https://pubchem.ncbi.nlm.nih.gov/compound/313
-7664-39-3,Hydrofluoric Acid,,FH,F,KRHYYFGTRYWZRS-UHFFFAOYSA-N,F,"... Strong, irritating odor ...",14917,https://pubchem.ncbi.nlm.nih.gov/compound/14917
-10035-10-6,Hydrogen Bromide,sharp,BrH,Br,CPELXLSAUQHCOX-UHFFFAOYSA-N,Br,"Sharp, irritating odor",260,https://pubchem.ncbi.nlm.nih.gov/compound/260
+7647-01-0,Hydrochloric Acid,"pungent, irritating",ClH,Cl,VEXZGXHMUGYJMC-UHFFFAOYSA-N,Cl,"Pungent, irritating odor",313,https://pubchem.ncbi.nlm.nih.gov/compound/313
+7664-39-3,Hydrofluoric Acid,irritating,FH,F,KRHYYFGTRYWZRS-UHFFFAOYSA-N,F,"... Strong, irritating odor ...",14917,https://pubchem.ncbi.nlm.nih.gov/compound/14917
+10035-10-6,Hydrogen Bromide,"sharp, irritating",BrH,Br,CPELXLSAUQHCOX-UHFFFAOYSA-N,Br,"Sharp, irritating odor",260,https://pubchem.ncbi.nlm.nih.gov/compound/260
 74-90-8,Hydrogen Cyanide,"bitter, bitter almond, almond",CHN,C#N,LELOWRISYMNNSU-UHFFFAOYSA-N,C N,Bitter almond odor,768,https://pubchem.ncbi.nlm.nih.gov/compound/768
 10034-85-2,Hydrogen iodide,acrid,HI,I,XMBWDFGMSWQBCA-UHFFFAOYSA-N,I,Acrid,24841,https://pubchem.ncbi.nlm.nih.gov/compound/24841
 7722-84-1,Hydrogen Peroxide,sharp,H2O2,OO,MHAJPDPJQMAIIY-UHFFFAOYSA-N,O,... Slightly sharp odor ...,784,https://pubchem.ncbi.nlm.nih.gov/compound/784
 7783-07-5,Hydrogen selenide,"decayed, horseradish",H2Se,[SeH2],SPVXKVOXSXTJOY-UHFFFAOYSA-N,Se,Odor resembling decayed horseradish,533,https://pubchem.ncbi.nlm.nih.gov/compound/533
 7783-06-4,Hydrogen Sulfide,rotten,H2S,S,RWSOTUBLDIXVET-UHFFFAOYSA-N,S,Strong odor of rotten eggs [Note: Sense of smell becomes rapidly fatigued & can NOT be relied upon to warn of the continuous presense of hydrogen sulfide].,402,https://pubchem.ncbi.nlm.nih.gov/compound/402
-5395-01-7,Hydroxyethyl carbamate,,C3H7NO3,C(COC(=O)N)O,BTDQXGUEVVTAMD-UHFFFAOYSA-N,C N O,Ammoniacal,21492,https://pubchem.ncbi.nlm.nih.gov/compound/21492
+5395-01-7,Hydroxyethyl carbamate,ammoniacal,C3H7NO3,C(COC(=O)N)O,BTDQXGUEVVTAMD-UHFFFAOYSA-N,C N O,Ammoniacal,21492,https://pubchem.ncbi.nlm.nih.gov/compound/21492
 27813-02-1,Hydroxypropyl Methacrylate,,C7H12O3,CC(CO)OC(=O)C(=C)C,ZMARGGQEAJXRFP-UHFFFAOYSA-N,C O,Slight acrylic odor,34023,https://pubchem.ncbi.nlm.nih.gov/compound/34023
 79-77-6,I2-Ionone,"warm, woody, fruity",C13H20O,CC1=C(C(CCC1)(C)C)/C=C/C(=O)C,PSQYTAPXSHCGMF-BQYQJAHWSA-N,C O,"Warm woody, dry, and fruity odor",638014,https://pubchem.ncbi.nlm.nih.gov/compound/638014
 58560-75-1,"Ibuprofen, (+-)-",,C13H18O2,CC(C)CC1=CC=C(C=C1)C(C)C(=O)O,HEFNNWSXXWATRW-UHFFFAOYSA-N,C O,Characteristic odor,3672,https://pubchem.ncbi.nlm.nih.gov/compound/3672
@@ -880,7 +880,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 92-06-8,M-Terphenyl,,C18H14,C1=CC=C(C=C1)C2=CC(=CC=C2)C3=CC=CC=C3,YJTKZCDBKVTVBY-UHFFFAOYSA-N,C,"Faint, pleasant odor /Commercial terphenyl mixtures/",7076,https://pubchem.ncbi.nlm.nih.gov/compound/7076
 108-44-1,m-Toluidine,amine,C7H9N,CC1=CC(=CC=C1)N,JJYPMNFTHPTTDI-UHFFFAOYSA-N,C N,"Aromatic, amine-like odor",7934,https://pubchem.ncbi.nlm.nih.gov/compound/7934
 108-38-3,M-Xylene,sweet,C8H10,CC1=CC(=CC=C1)C,IVSZLXZYQVIEFR-UHFFFAOYSA-N,C,Sweet odor,7929,https://pubchem.ncbi.nlm.nih.gov/compound/7929
-121-75-5,Malathion,,C10H19O6PS2,CCOC(=O)CC(C(=O)OCC)SP(=S)(OC)OC,JXSJBGJIGXNWCI-UHFFFAOYSA-N,C O P S,Skunk-like odor,4004,https://pubchem.ncbi.nlm.nih.gov/compound/4004
+121-75-5,Malathion,skunk,C10H19O6PS2,CCOC(=O)CC(C(=O)OCC)SP(=S)(OC)OC,JXSJBGJIGXNWCI-UHFFFAOYSA-N,C O P S,Skunk-like odor,4004,https://pubchem.ncbi.nlm.nih.gov/compound/4004
 110-16-7,Maleic Acid,,C4H4O4,C(=C\C(=O)O)\C(=O)O,VZCYOOQTPOCHFL-UPHRSURJSA-N,C O,Faint acidulous odor,444266,https://pubchem.ncbi.nlm.nih.gov/compound/444266
 108-31-6,Maleic Anhydride,pungent,C4H2O3,C1=CC(=O)OC1=O,FPYJFEHAWHCUMM-UHFFFAOYSA-N,C O,Pungent odor,7923,https://pubchem.ncbi.nlm.nih.gov/compound/7923
 6915-15-7,Malic Acid,,C4H6O5,C(C(C(=O)O)O)C(=O)O,BJEPYKJPYRNKOW-UHFFFAOYSA-N,C O,Characteristic,525,https://pubchem.ncbi.nlm.nih.gov/compound/525
@@ -901,7 +901,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 108-62-3,Metaldehyde,menthol,C8H16O4,CC1OC(OC(OC(O1)C)C)C,GKKDCARASOJPNG-UHFFFAOYSA-N,C O,Menthol odor,61021,https://pubchem.ncbi.nlm.nih.gov/compound/61021
 79-41-4,Methacrylic Acid,acrid,C4H6O2,CC(=C)C(=O)O,CERQOIWHTDAKMF-UHFFFAOYSA-N,C O,"Acrid, repulsive odor",4093,https://pubchem.ncbi.nlm.nih.gov/compound/4093
 126-98-7,Methacrylonitrile,bitter,C4H5N,CC(=C)C#N,GYCMBHHDWRMZGG-UHFFFAOYSA-N,C N,Odor-like bitter almonds.,31368,https://pubchem.ncbi.nlm.nih.gov/compound/31368
-10265-92-6,Methamidophos,,C2H8NO2PS,COP(=O)(N)SC,NNKVPIKMPCQWCG-UHFFFAOYSA-N,C N O P S,Mercaptan-like odor,4096,https://pubchem.ncbi.nlm.nih.gov/compound/4096
+10265-92-6,Methamidophos,mercaptan,C2H8NO2PS,COP(=O)(N)SC,NNKVPIKMPCQWCG-UHFFFAOYSA-N,C N O P S,Mercaptan-like odor,4096,https://pubchem.ncbi.nlm.nih.gov/compound/4096
 537-46-2,Methamphetamine,geranium,C10H15N,C[C@@H](CC1=CC=CC=C1)NC,MYWUZJCMWCOHBA-VIFPVBQESA-N,C N,Characteristic odor resembling geranium leaves,10836,https://pubchem.ncbi.nlm.nih.gov/compound/10836
 124-63-0,Methanesulfonyl chloride,,CH3ClO2S,CS(=O)(=O)Cl,QARBMVPHQWIHKH-UHFFFAOYSA-N,C Cl O S,Unpleasant odor,31297,https://pubchem.ncbi.nlm.nih.gov/compound/31297
 74-93-1,Methanethiol,"rotten, cabbage",CH4S,CS,LSDPWZHWYPCBBB-UHFFFAOYSA-N,C S,Odor of rotten cabbage,878,https://pubchem.ncbi.nlm.nih.gov/compound/878
@@ -946,7 +946,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 554-12-1,Methyl propionate,"sweet, fruity",C4H8O2,CCC(=O)OC,RJUFJBKOKNCXHH-UHFFFAOYSA-N,C O,"SWEET, FRUITY, RUM-LIKE ODOR",11124,https://pubchem.ncbi.nlm.nih.gov/compound/11124
 119-36-8,Methyl Salicylate,wintergreen,C8H8O3,COC(=O)C1=CC=CC=C1O,OSWPMRLSEDHDFF-UHFFFAOYSA-N,C O,LIQUID HAVING THE CHARACTERISTIC ODOR OF WINTERGREEN,4133,https://pubchem.ncbi.nlm.nih.gov/compound/4133
 556-64-9,Methyl thiocyanate,onion,C2H3NS,CSC#N,VYHVQEYOFIYNJP-UHFFFAOYSA-N,C N S,ONION ODOR,11168,https://pubchem.ncbi.nlm.nih.gov/compound/11168
-953-17-3,Methyl trithion,,C9H12ClO2PS3,COP(=S)(OC)SCSC1=CC=C(C=C1)Cl,OUCCVXVYGFBXSV-UHFFFAOYSA-N,C Cl O P S,MODERATE MERCAPTAN-LIKE ODOR,13721,https://pubchem.ncbi.nlm.nih.gov/compound/13721
+953-17-3,Methyl trithion,mercaptan,C9H12ClO2PS3,COP(=S)(OC)SCSC1=CC=C(C=C1)Cl,OUCCVXVYGFBXSV-UHFFFAOYSA-N,C Cl O P S,MODERATE MERCAPTAN-LIKE ODOR,13721,https://pubchem.ncbi.nlm.nih.gov/compound/13721
 107-25-5,Methyl vinyl ether,sweet,C3H6O,COC=C,XJRBAMWJDBPFIM-UHFFFAOYSA-N,C O,"Sweet, pleasant",7861,https://pubchem.ncbi.nlm.nih.gov/compound/7861
 78-94-4,Methyl vinyl ketone,pungent,C4H6O,CC(=O)C=C,FUSUHKVFWTUUBE-UHFFFAOYSA-N,C O,Pungent odor,6570,https://pubchem.ncbi.nlm.nih.gov/compound/6570
 74-89-5,Methylamine,fish,CH5N,CN,BAVYZALUXZFZLV-UHFFFAOYSA-N,C N,Fish or ammonia-like odor,6329,https://pubchem.ncbi.nlm.nih.gov/compound/6329
@@ -974,12 +974,12 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 541-91-3,Muskone,"sweet, animal, musk",C16H30O,CC1CCCCCCCCCCCCC(=O)C1,ALHUZKCOMYUFRB-UHFFFAOYSA-N,C O,"Powerful soft, sweet animal musk",10947,https://pubchem.ncbi.nlm.nih.gov/compound/10947
 123-35-3,Myrcene,,C10H16,CC(=CCCC(=C)C=C)C,UAHWPYUMFXYFJY-UHFFFAOYSA-N,C,Pleasant,31253,https://pubchem.ncbi.nlm.nih.gov/compound/31253
 544-63-8,Myristic Acid,,C14H28O2,CCCCCCCCCCCCCC(=O)O,TUNFSRHWOTWDNC-UHFFFAOYSA-N,C O,The odor should be faint with no rancidity.,11005,https://pubchem.ncbi.nlm.nih.gov/compound/11005
-110-18-9,"N,N,N',N'-Tetramethylethylenediamine",,C6H16N2,CN(C)CCN(C)C,KWYHDKDOAIKMQN-UHFFFAOYSA-N,C N,Slight ammoniacal odor,8037,https://pubchem.ncbi.nlm.nih.gov/compound/8037
+110-18-9,"N,N,N',N'-Tetramethylethylenediamine",ammoniacal,C6H16N2,CN(C)CCN(C)C,KWYHDKDOAIKMQN-UHFFFAOYSA-N,C N,Slight ammoniacal odor,8037,https://pubchem.ncbi.nlm.nih.gov/compound/8037
 134-62-3,"N,N-diethyl-m-toluamide",,C12H17NO,CCN(CC)C(=O)C1=CC=CC(=C1)C,MMOXZBCLCQITDF-UHFFFAOYSA-N,C N O,"Faint, characteristic odor",4284,https://pubchem.ncbi.nlm.nih.gov/compound/4284
 685-91-6,"N,N-Diethylacetamide",,C6H13NO,CCN(CC)C(=O)C,AJFDBNQQDYLMJN-UHFFFAOYSA-N,C N O,Faint odor,12703,https://pubchem.ncbi.nlm.nih.gov/compound/12703
-109-55-7,"N,N-Dimethyl-1,3-propanediamine",,C5H14N2,CN(C)CCCN,IUNMPGNGSSIWFP-UHFFFAOYSA-N,C N,Ammoniacal odor,7993,https://pubchem.ncbi.nlm.nih.gov/compound/7993
+109-55-7,"N,N-Dimethyl-1,3-propanediamine",ammoniacal,C5H14N2,CN(C)CCCN,IUNMPGNGSSIWFP-UHFFFAOYSA-N,C N,Ammoniacal odor,7993,https://pubchem.ncbi.nlm.nih.gov/compound/7993
 121-69-7,"N,N-Dimethylaniline",amine,C8H11N,CN(C)C1=CC=CC=C1,JLTDJTHDQAWBAV-UHFFFAOYSA-N,C N,Amine-like odor,949,https://pubchem.ncbi.nlm.nih.gov/compound/949
-111-41-1,N-(2-Hydroxyethyl)ethylenediamine,,C4H12N2O,C(CNCCO)N,LHIJANUOQQMGNT-UHFFFAOYSA-N,C N O,MILD AMMONIACAL ODOR,8112,https://pubchem.ncbi.nlm.nih.gov/compound/8112
+111-41-1,N-(2-Hydroxyethyl)ethylenediamine,ammoniacal,C4H12N2O,C(CNCCO)N,LHIJANUOQQMGNT-UHFFFAOYSA-N,C N O,MILD AMMONIACAL ODOR,8112,https://pubchem.ncbi.nlm.nih.gov/compound/8112
 616-91-1,N-Acetyl-L-Cysteine,,C5H9NO3S,CC(=O)N[C@@H](CS)C(=O)O,PWKSKIMOESPYIA-BYPYZUCNSA-N,C N O S,SLIGHT ACETIC ODOR,12035,https://pubchem.ncbi.nlm.nih.gov/compound/12035
 128-08-5,N-bromobutanimide,,C4H4BrNO2,C1CC(=O)N(C1=O)Br,PCLIMKBDDGJMGD-UHFFFAOYSA-N,Br C N O,Faint odor of bromine,67184,https://pubchem.ncbi.nlm.nih.gov/compound/67184
 103-69-5,N-Ethylaniline,,C8H11N,CCNC1=CC=CC=C1,OJGMBLNIHDZDGS-UHFFFAOYSA-N,C N,Aniline-like odor,7670,https://pubchem.ncbi.nlm.nih.gov/compound/7670
@@ -1000,15 +1000,15 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 111991-09-4,Nicosulfuron,phenolic,C15H18N6O6S,CN(C)C(=O)C1=C(N=CC=C1)S(=O)(=O)NC(=O)NC2=NC(=CC(=N2)OC)OC,RTCOGUMHFFWOJV-UHFFFAOYSA-N,C N O S,Phenolic,73281,https://pubchem.ncbi.nlm.nih.gov/compound/73281
 54-11-5,Nicotine,"fish, warm",C10H14N2,CN1CCC[C@H]1C2=CN=CC=C2,SNICXCGAKADSCV-JTQLQIEISA-N,C N,Fish-like odor when warm,89594,https://pubchem.ncbi.nlm.nih.gov/compound/89594
 4726-14-1,Nitralin,chemical,C13H19N3O6S,CCCN(CCC)C1=C(C=C(C=C1[N+](=O)[O-])S(=O)(=O)C)[N+](=O)[O-],UMKANAFDOQQUKE-UHFFFAOYSA-N,C N O S,MILD CHEMICAL ODOR,20848,https://pubchem.ncbi.nlm.nih.gov/compound/20848
-7697-37-2,Nitric Acid,,HNO3,[N+](=O)(O)[O-],GRYLNZFGIOXLOG-UHFFFAOYSA-N,N O,Characteristic choking odor,944,https://pubchem.ncbi.nlm.nih.gov/compound/944
+7697-37-2,Nitric Acid,choking,HNO3,[N+](=O)(O)[O-],GRYLNZFGIOXLOG-UHFFFAOYSA-N,N O,Characteristic choking odor,944,https://pubchem.ncbi.nlm.nih.gov/compound/944
 10102-43-9,Nitric Oxide,"sharp, sweet",NO,[N]=O,MWUXSHHQAYIFBG-UHFFFAOYSA-N,N O,"Sharp, sweet odor",145068,https://pubchem.ncbi.nlm.nih.gov/compound/145068
 98-95-3,Nitrobenzene,"oil, almond",C6H5NO2,C1=CC=C(C=C1)[N+](=O)[O-],LQNUZADURLCDLV-UHFFFAOYSA-N,C N O,Odor of volatile oil almond,7416,https://pubchem.ncbi.nlm.nih.gov/compound/7416
 79-24-3,Nitroethane,,C2H5NO2,CC[N+](=O)[O-],MCSAJNNLRCFZED-UHFFFAOYSA-N,C N O,Moderate to strong disagreeable odor,6587,https://pubchem.ncbi.nlm.nih.gov/compound/6587
-10102-44-0,Nitrogen Dioxide,,NO2,N(=O)[O],JCXJVPUVTGWSNB-UHFFFAOYSA-N,N O,Irritating odor,3032552,https://pubchem.ncbi.nlm.nih.gov/compound/3032552
+10102-44-0,Nitrogen Dioxide,irritating,NO2,N(=O)[O],JCXJVPUVTGWSNB-UHFFFAOYSA-N,N O,Irritating odor,3032552,https://pubchem.ncbi.nlm.nih.gov/compound/3032552
 10025-85-1,Nitrogen trichloride,pungent,Cl3N,N(Cl)(Cl)Cl,QEHKBHWEUPXBCW-UHFFFAOYSA-N,Cl N,Pungent,61437,https://pubchem.ncbi.nlm.nih.gov/compound/61437
 7783-54-2,Nitrogen trifluoride,moldy,F3N,N(F)(F)F,GVGCUCJTUSOZKP-UHFFFAOYSA-N,F N,Moldy odor,24553,https://pubchem.ncbi.nlm.nih.gov/compound/24553
 75-52-5,Nitromethane,,CH3NO2,C[N+](=O)[O-],LYGJENNIWJXYER-UHFFFAOYSA-N,C N O,"Moderately strong, somewhat disagreeable odor",6375,https://pubchem.ncbi.nlm.nih.gov/compound/6375
-2696-92-6,Nitrosyl chloride,,ClNO,N(=O)Cl,VPCDQGACGWYTMC-UHFFFAOYSA-N,Cl N O,CHOKING ODOR,17601,https://pubchem.ncbi.nlm.nih.gov/compound/17601
+2696-92-6,Nitrosyl chloride,choking,ClNO,N(=O)Cl,VPCDQGACGWYTMC-UHFFFAOYSA-N,Cl N O,CHOKING ODOR,17601,https://pubchem.ncbi.nlm.nih.gov/compound/17601
 10024-97-2,Nitrous Oxide,,N2O,[N-]=[N+]=O,GQPLMRYTRLFLPF-UHFFFAOYSA-N,N O,Slightly sweetish,948,https://pubchem.ncbi.nlm.nih.gov/compound/948
 76963-41-2,Nizatidine,sulfur,C12H21N5O2S2,CNC(=C[N+](=O)[O-])NCCSCC1=CSC(=N1)CN(C)C,SGXXNSQHWDMGGP-UHFFFAOYSA-N,C N O S,"Mild, sulfur-like odor",4513,https://pubchem.ncbi.nlm.nih.gov/compound/4513
 629-92-5,Nonadecane,fuel,C19H40,CCCCCCCCCCCCCCCCCCC,LQERIDTXQFOHKA-UHFFFAOYSA-N,C,Fuel-like,12401,https://pubchem.ncbi.nlm.nih.gov/compound/12401
@@ -1016,7 +1016,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 111-84-2,Nonane,gasoline,C9H20,CCCCCCCCC,BKIMMITUMNQMOS-UHFFFAOYSA-N,C,Gasoline-like odor,8141,https://pubchem.ncbi.nlm.nih.gov/compound/8141
 112-05-0,Nonanoic Acid,fatty,C9H18O2,CCCCCCCCC(=O)O,FBUKVWPVBMHYJY-UHFFFAOYSA-N,C O,FATTY ODOR,8158,https://pubchem.ncbi.nlm.nih.gov/compound/8158
 25154-52-3,Nonylphenol,phenolic,C15H24O,CCCCCCCCCC1=CC=CC=C1O,SNQQPOLDUKLAAF-UHFFFAOYSA-N,C O,Slight phenolic odor,67296,https://pubchem.ncbi.nlm.nih.gov/compound/67296
-5283-67-0,Nonyltrichlorosilane,pungent,C9H19Cl3Si,CCCCCCCCC[Si](Cl)(Cl)Cl,SSBOTKQTCWQWMG-UHFFFAOYSA-N,C Cl Si,Pungent irritating odor,21355,https://pubchem.ncbi.nlm.nih.gov/compound/21355
+5283-67-0,Nonyltrichlorosilane,"pungent, irritating",C9H19Cl3Si,CCCCCCCCC[Si](Cl)(Cl)Cl,SSBOTKQTCWQWMG-UHFFFAOYSA-N,C Cl Si,Pungent irritating odor,21355,https://pubchem.ncbi.nlm.nih.gov/compound/21355
 494-97-3,Nornicotine,"amine, pungent",C9H12N2,C1C[C@H](NC1)C2=CN=CC=C2,MYKUKUCHPMASKF-VIFPVBQESA-N,C N,"Develops a slight amine odor, less pungent than that of nicotine",91462,https://pubchem.ncbi.nlm.nih.gov/compound/91462
 1400-61-9,Nystatin,,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/C(CC2C(C(C[C@](O2)(CC(C(CCC(CC(CC(CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)OC3C(C(C(C(O3)C)O)N)O,VQOXZBDYSJBXMA-GLBPGAGLSA-N,C N O,Odor suggestive of cereals,6420032,https://pubchem.ncbi.nlm.nih.gov/compound/6420032
 1400-61-9,Nystatin (Fungicidin),,C47H75NO17,C[C@H]1/C=C/C=C/CC/C=C/C=C/C=C/C=C/[C@@H](C[C@H]2[C@@H]([C@H](C[C@](O2)(C[C@H]([C@@H](CC[C@H](C[C@H](C[C@H](CC(=O)O[C@H]([C@@H]([C@@H]1O)C)C)O)O)O)O)O)O)O)C(=O)O)O[C@@H]3[C@@H]([C@@H]([C@H]([C@@H](O3)C)O)N)O,VQOXZBDYSJBXMA-VHFLTRTASA-N,C N O,Odor suggestive of cereals,44424838,https://pubchem.ncbi.nlm.nih.gov/compound/44424838
@@ -1036,9 +1036,9 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 111-65-9,Octane,gasoline,C8H18,CCCCCCCC,TVMXDCGIABBOFY-UHFFFAOYSA-N,C,Gasoline-like,356,https://pubchem.ncbi.nlm.nih.gov/compound/356
 124-07-2,Octanoic Acid,"fruity, acid",C8H16O2,CCCCCCCC(=O)O,WWZKQHOCKIZLMA-UHFFFAOYSA-N,C O,"FAINT, FRUITY-ACID ODOR",379,https://pubchem.ncbi.nlm.nih.gov/compound/379
 119-07-3,Octyl decyl phthalate,,C26H42O4,CCCCCCCCCCOC(=O)C1=CC=CC=C1C(=O)OCCCCCCCC,LVAGMBHLXLZJKZ-UHFFFAOYSA-N,C O,Mild characteristic odor,8380,https://pubchem.ncbi.nlm.nih.gov/compound/8380
-5283-66-9,Octyltrichlorosilane,pungent,C8H17Cl3Si,CCCCCCCC[Si](Cl)(Cl)Cl,RCHUVCPBWWSUMC-UHFFFAOYSA-N,C Cl Si,"Pungent, irritating odor",21354,https://pubchem.ncbi.nlm.nih.gov/compound/21354
+5283-66-9,Octyltrichlorosilane,"pungent, irritating",C8H17Cl3Si,CCCCCCCC[Si](Cl)(Cl)Cl,RCHUVCPBWWSUMC-UHFFFAOYSA-N,C Cl Si,"Pungent, irritating odor",21354,https://pubchem.ncbi.nlm.nih.gov/compound/21354
 112-80-1,Oleic Acid,,C18H34O2,CCCCCCCC/C=C\CCCCCCCC(=O)O,ZQPPMHVWECSIRJ-KTKRTIGZSA-N,C O,PECULIAR LARD-LIKE ODOR,445639,https://pubchem.ncbi.nlm.nih.gov/compound/445639
-1113-02-6,Omethoate,,C5H12NO4PS,CNC(=O)CSP(=O)(OC)OC,PZXOQEXFMJCDPG-UHFFFAOYSA-N,C N O P S,Mercaptan-like odor,14210,https://pubchem.ncbi.nlm.nih.gov/compound/14210
+1113-02-6,Omethoate,mercaptan,C5H12NO4PS,CNC(=O)CSP(=O)(OC)OC,PZXOQEXFMJCDPG-UHFFFAOYSA-N,C N O P S,Mercaptan-like odor,14210,https://pubchem.ncbi.nlm.nih.gov/compound/14210
 19044-88-3,Oryzalin,,C12H18N4O6S,CCCN(CCC)C1=C(C=C(C=C1[N+](=O)[O-])S(=O)(=O)N)[N+](=O)[O-],UNAHYJYOSSSJHH-UHFFFAOYSA-N,C N O S,No appreciable odor,29393,https://pubchem.ncbi.nlm.nih.gov/compound/29393
 20816-12-0,Osmium Tetroxide,"acrid, chlorine",O4Os,O=[Os](=O)(=O)=O,VUVGYHUDAICLFK-UHFFFAOYSA-N,O Os,"Acrid, chlorine-like odor",30318,https://pubchem.ncbi.nlm.nih.gov/compound/30318
 23135-22-0,Oxamyl,sulfurous,C7H13N3O3S,CNC(=O)ON=C(C(=O)N(C)C)SC,KZAUOCCYDRDERY-UHFFFAOYSA-N,C N O S,Slight sulfurous odor,31657,https://pubchem.ncbi.nlm.nih.gov/compound/31657
@@ -1091,9 +1091,9 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 622-44-6,Phenylimidocarbonyl chloride,onion,C7H5Cl2N,C1=CC=C(C=C1)N=C(Cl)Cl,TTWWZVGVBRPHLE-UHFFFAOYSA-N,C Cl N,ONION-LIKE ODOR,12145,https://pubchem.ncbi.nlm.nih.gov/compound/12145
 638-21-1,Phenylphosphine,,C6H7P,C1=CC=C(C=C1)P,RPGWZZNNEUHDAQ-UHFFFAOYSA-N,C P,Foul odor,12519,https://pubchem.ncbi.nlm.nih.gov/compound/12519
 14838-15-4,Phenylpropanolamine,,C9H13NO,C[C@@H]([C@@H](C1=CC=CC=C1)O)N,DLNKOYKMWOXYQA-CBAPKCEASA-N,C N O,Slight aromatic odor,10297,https://pubchem.ncbi.nlm.nih.gov/compound/10297
-298-02-2,Phorate,,C7H17O2PS3,CCOP(=S)(OCC)SCSCC,BULVZWIRKLYCBC-UHFFFAOYSA-N,C O P S,Skunk-like odor,4790,https://pubchem.ncbi.nlm.nih.gov/compound/4790
+298-02-2,Phorate,skunk,C7H17O2PS3,CCOP(=S)(OCC)SCSCC,BULVZWIRKLYCBC-UHFFFAOYSA-N,C O P S,Skunk-like odor,4790,https://pubchem.ncbi.nlm.nih.gov/compound/4790
 2310-17-0,Phosalone,garlic,C12H15ClNO4PS2,CCOP(=S)(OCC)SCN1C2=C(C=C(C=C2)Cl)OC1=O,IOUNQDKNJZEDEP-UHFFFAOYSA-N,C Cl N O P S,Garlic,4793,https://pubchem.ncbi.nlm.nih.gov/compound/4793
-75-44-5,Phosgene,"moldy, hay",CCl2O,C(=O)(Cl)Cl,YGYAWVDWMABLBF-UHFFFAOYSA-N,C Cl O,Suffocating odor; when diluted with air there is an odor reminiscent of moldy hay,6371,https://pubchem.ncbi.nlm.nih.gov/compound/6371
+75-44-5,Phosgene,"suffocating, moldy, hay",CCl2O,C(=O)(Cl)Cl,YGYAWVDWMABLBF-UHFFFAOYSA-N,C Cl O,Suffocating odor; when diluted with air there is an odor reminiscent of moldy hay,6371,https://pubchem.ncbi.nlm.nih.gov/compound/6371
 732-11-6,Phosmet,,C11H12NO4PS2,COP(=S)(OC)SCN1C(=O)C2=CC=CC=C2C1=O,LMNZTLDVJIUSHT-UHFFFAOYSA-N,C N O P S,OFFENSIVE ODOR,12901,https://pubchem.ncbi.nlm.nih.gov/compound/12901
 13171-21-6,Phosphamidon,,C10H19ClNO5P,CCN(CC)C(=O)C(=C(C)OP(=O)(OC)OC)Cl,RGCLLPNLLBQHPF-UHFFFAOYSA-N,C Cl N O P,FAINT ODOR,25750,https://pubchem.ncbi.nlm.nih.gov/compound/25750
 7803-51-2,Phosphine,garlic,H3P,P,XYFCBTPGUUZFHI-UHFFFAOYSA-N,P,"Disagreeable, garlic-like odor.",24404,https://pubchem.ncbi.nlm.nih.gov/compound/24404
@@ -1116,12 +1116,12 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 491-04-3,Piperitol,"fresh, pungent",C20H20O6,COC1=C(C=CC(=C1)[C@@H]2[C@H]3CO[C@@H]([C@H]3CO2)C4=CC5=C(C=C4)OCO5)O,VBIRCRCPHNUJAS-AFHBHXEDSA-N,C O,FRESH PUNGENT ODOR,10247670,https://pubchem.ncbi.nlm.nih.gov/compound/10247670
 120-57-0,Piperonal,,C8H6O3,C1OC2=C(O1)C=C(C=C2)C=O,SATCULPHIDQDRE-UHFFFAOYSA-N,C O,Heliotrope odor,8438,https://pubchem.ncbi.nlm.nih.gov/compound/8438
 54-91-1,Pipobroman,"sharp, fruity",C10H16Br2N2O2,C1CN(CCN1C(=O)CCBr)C(=O)CCBr,NJBFOOCLYDNZJN-UHFFFAOYSA-N,Br C N O,"SLIGHTLY SHARP, FRUITY ODOR",4842,https://pubchem.ncbi.nlm.nih.gov/compound/4842
-23505-41-1,Pirimiphos-Ethyl,,C13H24N3O3PS,CCN(CC)C1=NC(=CC(=N1)OP(=S)(OCC)OCC)C,TZBPRYIIJAJUOY-UHFFFAOYSA-N,C N O P S,Technical grade has a mercaptan-like odor,31957,https://pubchem.ncbi.nlm.nih.gov/compound/31957
+23505-41-1,Pirimiphos-Ethyl,mercaptan,C13H24N3O3PS,CCN(CC)C1=NC(=CC(=N1)OP(=S)(OCC)OCC)C,TZBPRYIIJAJUOY-UHFFFAOYSA-N,C N O P S,Technical grade has a mercaptan-like odor,31957,https://pubchem.ncbi.nlm.nih.gov/compound/31957
 23031-36-9,Prallethrin,,C19H24O3,CC1=C(C(=O)CC1OC(=O)C2C(C2(C)C)C=C(C)C)CC#C,SMKRKQBMYOFFMU-UHFFFAOYSA-N,C O,Faint characteristic odor,9839306,https://pubchem.ncbi.nlm.nih.gov/compound/9839306
 41198-08-7,Profenofos,garlic,C11H15BrClO3PS,CCCSP(=O)(OCC)OC1=C(C=C(C=C1)Br)Cl,QYMMJNLHFKGANY-UHFFFAOYSA-N,Br C Cl O P S,Garlic-like,38779,https://pubchem.ncbi.nlm.nih.gov/compound/38779
 26399-36-0,Profluralin,,C14H16F3N3O4,CCCN(CC1CC1)C2=C(C=C(C=C2[N+](=O)[O-])C(F)(F)F)[N+](=O)[O-],ITVQAKZNYJEWKS-UHFFFAOYSA-N,C F N O,NO APPRECIABLE ODOR,33500,https://pubchem.ncbi.nlm.nih.gov/compound/33500
 58-40-2,Promazine,amine,C17H20N2S,CN(C)CCCN1C2=CC=CC=C2SC3=CC=CC=C31,ZGUGWUXLJSTTMA-UHFFFAOYSA-N,C N S,Amine odor,4926,https://pubchem.ncbi.nlm.nih.gov/compound/4926
-123-38-6,Propanal,fruity,C3H6O,CCC=O,NBBJYMSMWIIQGU-UHFFFAOYSA-N,C O,"SUFFOCATING, FRUITY",527,https://pubchem.ncbi.nlm.nih.gov/compound/527
+123-38-6,Propanal,"suffocating, fruity",C3H6O,CCC=O,NBBJYMSMWIIQGU-UHFFFAOYSA-N,C O,"SUFFOCATING, FRUITY",527,https://pubchem.ncbi.nlm.nih.gov/compound/527
 1120-71-4,Propane sultone,,C3H6O3S,C1COS(=O)(=O)C1,FSSPGSAQUIYDCN-UHFFFAOYSA-N,C O S,Foul odor above 31.11 °C.,14264,https://pubchem.ncbi.nlm.nih.gov/compound/14264
 123-28-4,"Propanoic acid, 3,3'-thiobis-, didodecyl ester",,C30H58O4S,CCCCCCCCCCCCOC(=O)CCSCCC(=O)OCCCCCCCCCCCC,GHKOFFNLGXMVNJ-UHFFFAOYSA-N,C O S,Sweetish odor,31250,https://pubchem.ncbi.nlm.nih.gov/compound/31250
 107-19-7,Propargyl alcohol,geranium,C3H4O,C#CCO,TVDSBUOJIPERQY-UHFFFAOYSA-N,C O,"Mild, geranium odor",7859,https://pubchem.ncbi.nlm.nih.gov/compound/7859
@@ -1144,7 +1144,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 365400-11-9,Pyrasulfotole,,C14H13F3N2O4S,CC1=C(C(=O)N(N1)C)C(=O)C2=C(C=C(C=C2)C(F)(F)F)S(=O)(=O)C,CZRVDACSCJKRFL-UHFFFAOYSA-N,C F N O S,No characteristic odor,11693711,https://pubchem.ncbi.nlm.nih.gov/compound/11693711
 110-86-1,Pyridine,sharp,C5H5N,C1=CC=NC=C1,JUJWROOIHBZHMG-UHFFFAOYSA-N,C N,"Sharp, nauseating",1049,https://pubchem.ncbi.nlm.nih.gov/compound/1049
 109-97-7,Pyrrole,,C4H5N,C1=CNC=C1,KAESVJOAVNADME-UHFFFAOYSA-N,C N,Agreeable empyreumatic odor resembling that of chloroform,8027,https://pubchem.ncbi.nlm.nih.gov/compound/8027
-123-75-1,Pyrrolidine,,C4H9N,C1CCNC1,RWRDLPDLKQPQOW-UHFFFAOYSA-N,C N,"Unpleasant, ammoniacal odor",31268,https://pubchem.ncbi.nlm.nih.gov/compound/31268
+123-75-1,Pyrrolidine,ammoniacal,C4H9N,C1CCNC1,RWRDLPDLKQPQOW-UHFFFAOYSA-N,C N,"Unpleasant, ammoniacal odor",31268,https://pubchem.ncbi.nlm.nih.gov/compound/31268
 91-22-5,Quinoline,,C9H7N,C1=CC=C2C(=C1)C=CC=N2,SMWDFEZZVXVKRB-UHFFFAOYSA-N,C N,"Penetrating odor, not as offensive as pyridine",7047,https://pubchem.ncbi.nlm.nih.gov/compound/7047
 106-51-4,Quinone,chlorine,C6H4O2,C1=CC(=O)C=CC1=O,AZQWKYJCGOJGHM-UHFFFAOYSA-N,C O,PENETRATING ODOR RESEMBLING THAT OF CHLORINE,4650,https://pubchem.ncbi.nlm.nih.gov/compound/4650
 82-68-8,Quintozene,musty,C6Cl5NO2,C1(=C(C(=C(C(=C1Cl)Cl)Cl)Cl)Cl)[N+](=O)[O-],LKPLKUMXSAEKID-UHFFFAOYSA-N,C Cl N O,Musty odor,6720,https://pubchem.ncbi.nlm.nih.gov/compound/6720
@@ -1166,13 +1166,13 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 7791-23-3,Selenium oxychloride,pungent,Cl2OSe,O=[Se](Cl)Cl,LIRMPIXWGWLNND-UHFFFAOYSA-N,Cl O Se,Pungent odor,24647,https://pubchem.ncbi.nlm.nih.gov/compound/24647
 3563-36-8,Sesquimustard,garlic,C6H12Cl2S2,C(CSCCCl)SCCCl,AMGNHZVUZWILSB-UHFFFAOYSA-N,C Cl S,Garlic-like odor,19092,https://pubchem.ncbi.nlm.nih.gov/compound/19092
 7803-62-5,Silane,,H4Si,[SiH4],BLRPTPMANUNPDV-UHFFFAOYSA-N,Si,Repulsive odor,23953,https://pubchem.ncbi.nlm.nih.gov/compound/23953
-10026-04-7,Silicon tetrachloride,,Cl4Si,[Si](Cl)(Cl)(Cl)Cl,FDNAPBUWERUEDA-UHFFFAOYSA-N,Cl Si,Suffocating odor,24816,https://pubchem.ncbi.nlm.nih.gov/compound/24816
+10026-04-7,Silicon tetrachloride,suffocating,Cl4Si,[Si](Cl)(Cl)(Cl)Cl,FDNAPBUWERUEDA-UHFFFAOYSA-N,Cl Si,Suffocating odor,24816,https://pubchem.ncbi.nlm.nih.gov/compound/24816
 7783-61-1,Silicon tetrafluoride,pungent,F4Si,F[Si](F)(F)F,ABTOQLMXBSRXSM-UHFFFAOYSA-N,F Si,VERY PUNGENT ODOR SIMILAR TO THAT OF HYDROGEN CHLORIDE,24556,https://pubchem.ncbi.nlm.nih.gov/compound/24556
 83-34-1,Skatole,"fecal, sweet, warm",C9H9N,CC1=CNC2=CC=CC=C12,ZFRKQXVRDFCRJG-UHFFFAOYSA-N,C N,"CHARACTERISTIC FECAL ODOR AT HIGH LEVELS, BECOMING PLEASANT, SWEET, AND WARM AT VERY LOW LEVELS",6736,https://pubchem.ncbi.nlm.nih.gov/compound/6736
 1338-41-6,Sorbitan monooctadecanoate,,C24H46O6,CCCCCCCCCCCCCCCCCC(=O)OC[C@H]([C@@H]1[C@@H]([C@H](CO1)O)O)O,HVUMOYIDDBPOLL-XWVZOOPGSA-N,C O,SLIGHT ODOR,16218600,https://pubchem.ncbi.nlm.nih.gov/compound/16218600
 131929-60-7,Spinosyn A,,C41H65NO10,CC[C@H]1CCC[C@@H]([C@H](C(=O)C2=C[C@H]3[C@@H]4C[C@@H](C[C@H]4C=C[C@H]3[C@@H]2CC(=O)O1)O[C@H]5[C@@H]([C@@H]([C@H]([C@@H](O5)C)OC)OC)OC)C)O[C@H]6CC[C@@H]([C@H](O6)C)N(C)C,SRJQTHAZUNRMPR-UYQKXTDMSA-N,C N O,Slightly stale water /Spinosad/,443059,https://pubchem.ncbi.nlm.nih.gov/compound/443059
 148477-71-8,Spirodiclofen,,C21H24Cl2O4,CCC(C)(C)C(=O)OC1=C(C(=O)OC12CCCCC2)C3=C(C=C(C=C3)Cl)Cl,DTDSAWVUFPGDMX-UHFFFAOYSA-N,C Cl O,No characteristic odor,177863,https://pubchem.ncbi.nlm.nih.gov/compound/177863
-52-01-7,Spironolactone,,C24H32O4S,CC(=O)S[C@@H]1CC2=CC(=O)CC[C@@]2([C@@H]3[C@@H]1[C@@H]4CC[C@]5([C@]4(CC3)C)CCC(=O)O5)C,LXMSZDCAJNLERA-ZHYRCANASA-N,C O S,Mild mercaptan-like odor,5833,https://pubchem.ncbi.nlm.nih.gov/compound/5833
+52-01-7,Spironolactone,mercaptan,C24H32O4S,CC(=O)S[C@@H]1CC2=CC(=O)CC[C@@]2([C@@H]3[C@@H]1[C@@H]4CC[C@]5([C@]4(CC3)C)CCC(=O)O5)C,LXMSZDCAJNLERA-ZHYRCANASA-N,C O S,Mild mercaptan-like odor,5833,https://pubchem.ncbi.nlm.nih.gov/compound/5833
 111-02-4,Squalene,,C30H50,CC(=CCC/C(=C/CC/C(=C/CC/C=C(/CC/C=C(/CCC=C(C)C)\C)\C)/C)/C)C,YYGNTYWPHWGJRM-AAJYLUCBSA-N,C,Faint agreeable odor,638072,https://pubchem.ncbi.nlm.nih.gov/compound/638072
 57-11-4,Stearic Acid,tallow,C18H36O2,CCCCCCCCCCCCCCCCCC(=O)O,QIQXTHQIDYTFRH-UHFFFAOYSA-N,C O,Slight odor suggesting tallow,5281,https://pubchem.ncbi.nlm.nih.gov/compound/5281
 112-92-5,Stearyl Alcohol,,C18H38O,CCCCCCCCCCCCCCCCCCO,GLDOVTGHNKAZLK-UHFFFAOYSA-N,C O,Faint,8221,https://pubchem.ncbi.nlm.nih.gov/compound/8221
@@ -1180,18 +1180,18 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 1314-96-1,Strontium sulfide,,SSr,S=[Sr],XXCMBPUMZXRBTN-UHFFFAOYSA-N,S Sr,HAS ODOR OF HYDROGEN SULFIDE IN MOIST AIR,14820,https://pubchem.ncbi.nlm.nih.gov/compound/14820
 100-42-5,Styrene,"sweet, balsamic, floral",C8H8,C=CC1=CC=CC=C1,PPBRXRYQALVLMV-UHFFFAOYSA-N,C,"Characteristic, sweet, balsamic, almost floral odor that is extremely penetrating",7501,https://pubchem.ncbi.nlm.nih.gov/compound/7501
 96-09-3,Styrene Oxide,sweet,C8H8O,C1C(O1)C2=CC=CC=C2,AWMVMTVKBNGEAK-UHFFFAOYSA-N,C O,"Sweet, pleasant",7276,https://pubchem.ncbi.nlm.nih.gov/compound/7276
-304-55-2,Succimer,,C4H6O4S2,[C@@H]([C@@H](C(=O)O)S)(C(=O)O)S,ACTRVOBWPAIOHC-XIXRPRMCSA-N,C O S,"Unpleasant, characteristic mercaptan odor",2724354,https://pubchem.ncbi.nlm.nih.gov/compound/2724354
+304-55-2,Succimer,mercaptan,C4H6O4S2,[C@@H]([C@@H](C(=O)O)S)(C(=O)O)S,ACTRVOBWPAIOHC-XIXRPRMCSA-N,C O S,"Unpleasant, characteristic mercaptan odor",2724354,https://pubchem.ncbi.nlm.nih.gov/compound/2724354
 57-50-1,Sucrose,caramel,C12H22O11,C([C@@H]1[C@H]([C@@H]([C@H]([C@H](O1)O[C@]2([C@H]([C@@H]([C@H](O2)CO)O)O)CO)O)O)O)O,CZMRCDWAGMRECN-UGDNZRGBSA-N,C O,Characteristic caramel,5988,https://pubchem.ncbi.nlm.nih.gov/compound/5988
 122836-35-5,Sulfentrazone,sulfur,C11H10Cl2F2N4O3S,CC1=NN(C(=O)N1C(F)F)C2=C(C=C(C(=C2)NS(=O)(=O)C)Cl)Cl,OORLZFUTLGXMEF-UHFFFAOYSA-N,C Cl F N O S,Faint sulfur-like,86369,https://pubchem.ncbi.nlm.nih.gov/compound/86369
 3689-24-5,Sulfotep,garlic,C8H20O5P2S2,CCOP(=S)(OCC)OP(=S)(OCC)OCC,XIUROWKZWPIAIB-UHFFFAOYSA-N,C O P S,Possesses a garlic odor,19395,https://pubchem.ncbi.nlm.nih.gov/compound/19395
 946578-00-3,Sulfoxaflor,sharp,C10H10F3N3OS,CC(C1=CN=C(C=C1)C(F)(F)F)S(=NC#N)(=O)C,ZVQOOHYFBIDMTQ-UHFFFAOYSA-N,C F N O S,Sharp,16723172,https://pubchem.ncbi.nlm.nih.gov/compound/16723172
 120-62-7,Sulfoxide,sweet,C18H28O3S,CCCCCCCCS(=O)C(C)CC1=CC2=C(C=C1)OCO2,ATTZFSUZZUNHBP-UHFFFAOYSA-N,C O S,SWEET-SMELLING,8442,https://pubchem.ncbi.nlm.nih.gov/compound/8442
 10545-99-0,Sulfur dichloride,"pungent, chlorine",Cl2S,S(Cl)Cl,FWMUJAIKEJWSSY-UHFFFAOYSA-N,Cl S,Pungent chlorine odor,25353,https://pubchem.ncbi.nlm.nih.gov/compound/25353
-7446-09-5,Sulfur Dioxide,,O2S,O=S=O,RAHZWNYVWXNFOC-UHFFFAOYSA-N,O S,Strong suffocating odor,1119,https://pubchem.ncbi.nlm.nih.gov/compound/1119
+7446-09-5,Sulfur Dioxide,suffocating,O2S,O=S=O,RAHZWNYVWXNFOC-UHFFFAOYSA-N,O S,Strong suffocating odor,1119,https://pubchem.ncbi.nlm.nih.gov/compound/1119
 5714-22-7,Sulfur fluoride (S2F10),sulfur,F10S2,FS(F)(F)(F)(F)S(F)(F)(F)(F)F,BPFZRKQDXVZTFD-UHFFFAOYSA-N,F S,Odor llike sulfur dioxide,62586,https://pubchem.ncbi.nlm.nih.gov/compound/62586
-10025-67-9,Sulfur monochloride,,Cl2S2,S(SCl)Cl,PXJJSXABGXMUSU-UHFFFAOYSA-N,Cl S,Suffocating odor,24807,https://pubchem.ncbi.nlm.nih.gov/compound/24807
+10025-67-9,Sulfur monochloride,suffocating,Cl2S2,S(SCl)Cl,PXJJSXABGXMUSU-UHFFFAOYSA-N,Cl S,Suffocating odor,24807,https://pubchem.ncbi.nlm.nih.gov/compound/24807
 505-60-2,Sulfur Mustard,sweet,C4H8Cl2S,C(CCl)SCCCl,QKSKPIVNLNLAAV-UHFFFAOYSA-N,C Cl S,"Weak, sweet, agreeable odor",10461,https://pubchem.ncbi.nlm.nih.gov/compound/10461
-7783-60-0,Sulfur tetrafluoride,sulfur,F4S,FS(F)(F)F,QHMQWEPBXSHHLH-UHFFFAOYSA-N,F S,Irritating odor that resembles sulfur dioxide,24555,https://pubchem.ncbi.nlm.nih.gov/compound/24555
+7783-60-0,Sulfur tetrafluoride,"irritating, sulfur",F4S,FS(F)(F)F,QHMQWEPBXSHHLH-UHFFFAOYSA-N,F S,Irritating odor that resembles sulfur dioxide,24555,https://pubchem.ncbi.nlm.nih.gov/compound/24555
 7791-25-5,Sulfuryl chloride,pungent,Cl2O2S,O=S(=O)(Cl)Cl,YBBRCQOCSYXUOC-UHFFFAOYSA-N,Cl O S,Very pungent odor,24648,https://pubchem.ncbi.nlm.nih.gov/compound/24648
 80-00-2,Sulphenone,,C12H9ClO2S,C1=CC=C(C=C1)S(=O)(=O)C2=CC=C(C=C2)Cl,OFCFYWOKHPOXKF-UHFFFAOYSA-N,C Cl O S,Slight aromatic odor,6621,https://pubchem.ncbi.nlm.nih.gov/compound/6621
 35400-43-2,Sulprofos,,C12H19O2PS3,CCCSP(=S)(OCC)OC1=CC=C(C=C1)SC,JXHJNEJVUNHLKO-UHFFFAOYSA-N,C O P S,Phosphorus odor,37125,https://pubchem.ncbi.nlm.nih.gov/compound/37125
@@ -1200,13 +1200,13 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 5424-20-4,Tannic Acid,,C76H52O46,C1=C(C=C(C(=C1O)O)O)C(=O)OC2=CC(=CC(=C2O)O)C(=O)OC[C@@H]3[C@H]([C@@H]([C@H]([C@@H](O3)OC(=O)C4=CC(=C(C(=C4)OC(=O)C5=CC(=C(C(=C5)O)O)O)O)O)OC(=O)C6=CC(=C(C(=C6)OC(=O)C7=CC(=C(C(=C7)O)O)O)O)O)OC(=O)C8=CC(=C(C(=C8)OC(=O)C9=CC(=C(C(=C9)O)O)O)O)O)OC(=O)C1=CC(=C(C(=C1)OC(=O)C1=CC(=C(C(=C1)O)O)O)O)O,LRBQNJMCXXYXIU-PPKXGCFTSA-N,C O,FAINT CHARACTERISTIC ODOR,16129778,https://pubchem.ncbi.nlm.nih.gov/compound/16129778
 119168-77-3,Tebufenpyrad,,C18H24ClN3O,CCC1=NN(C(=C1Cl)C(=O)NCC2=CC=C(C=C2)C(C)(C)C)C,ZZYSLNWGKKDOML-UHFFFAOYSA-N,C Cl N O,Slight aromatic odor,86354,https://pubchem.ncbi.nlm.nih.gov/compound/86354
 7783-80-4,Tellurium hexafluoride,,F6Te,F[Te](F)(F)(F)(F)F,NNCGPRGCYAWTAF-UHFFFAOYSA-N,F Te,Repulsive odor,24559,https://pubchem.ncbi.nlm.nih.gov/compound/24559
-13071-79-9,Terbufos,,C9H21O2PS3,CCOP(=S)(OCC)SCSC(C)(C)C,XLNZEKHULJKQBA-UHFFFAOYSA-N,C O P S,Mercaptan-like odor,25670,https://pubchem.ncbi.nlm.nih.gov/compound/25670
+13071-79-9,Terbufos,mercaptan,C9H21O2PS3,CCOP(=S)(OCC)SCSC(C)(C)C,XLNZEKHULJKQBA-UHFFFAOYSA-N,C O P S,Mercaptan-like odor,25670,https://pubchem.ncbi.nlm.nih.gov/compound/25670
 5915-41-3,Terbuthylazine,"rancid, putrid",C9H16ClN5,CCNC1=NC(=NC(=N1)Cl)NC(C)(C)C,FZXISNSWEXTPMF-UHFFFAOYSA-N,C Cl N,"Rancid, putrid",22206,https://pubchem.ncbi.nlm.nih.gov/compound/22206
 562-74-3,Terpinen-4-ol,pine,C10H18O,CC1=CCC(CC1)(C(C)C)O,WRYLYDPHFGVWKC-UHFFFAOYSA-N,C O,Pine,11230,https://pubchem.ncbi.nlm.nih.gov/compound/11230
 586-62-9,Terpinolene,"sweet, pine",C10H16,CC1=CCC(=C(C)C)CC1,MOYAFQVGZZPNRA-UHFFFAOYSA-N,C,"SWEET, PINE ODOR",11463,https://pubchem.ncbi.nlm.nih.gov/compound/11463
 75-65-0,tert-Butanol,camphor,C4H10O,CC(C)(C)O,DKGAVHZHDRPRBM-UHFFFAOYSA-N,C O,Camphor-like odor,6386,https://pubchem.ncbi.nlm.nih.gov/compound/6386
 540-88-5,tert-Butyl acetate,fruity,C6H12O2,CC(=O)OC(C)(C)C,WMOVHXAZOJBABW-UHFFFAOYSA-N,C O,Fruity odor,10908,https://pubchem.ncbi.nlm.nih.gov/compound/10908
-75-66-1,tert-Butyl mercaptan,,C4H10S,CC(C)(C)S,WMXCDAVJEZZYLT-UHFFFAOYSA-N,C S,Heavy skunk odor,6387,https://pubchem.ncbi.nlm.nih.gov/compound/6387
+75-66-1,tert-Butyl mercaptan,skunk,C4H10S,CC(C)(C)S,WMXCDAVJEZZYLT-UHFFFAOYSA-N,C S,Heavy skunk odor,6387,https://pubchem.ncbi.nlm.nih.gov/compound/6387
 1634-04-4,tert-Butyl methyl ether,,C5H12O,CC(C)(C)OC,BZLVMXJERCGZMT-UHFFFAOYSA-N,C O,Terpene-like odor,15413,https://pubchem.ncbi.nlm.nih.gov/compound/15413
 614-45-9,tert-Butyl peroxybenzoate,,C11H14O3,CC(C)(C)OOC(=O)C1=CC=CC=C1,GJBRNHKUVLOCEB-UHFFFAOYSA-N,C O,Mild aromatic odor,11966,https://pubchem.ncbi.nlm.nih.gov/compound/11966
 75-64-9,Tert-Butylamine,amine,C4H11N,CC(C)(C)N,YBRBMKDOPFTVDT-UHFFFAOYSA-N,C N,Strong amine odor,6385,https://pubchem.ncbi.nlm.nih.gov/compound/6385
@@ -1217,7 +1217,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 78-10-4,Tetraethoxysilane,"sharp, ester",C8H20O4Si,CCO[Si](OCC)(OCC)OCC,BOTDANWDWHJENH-UHFFFAOYSA-N,C O Si,"SHARP, ESTER-LIKE ODOR",6517,https://pubchem.ncbi.nlm.nih.gov/compound/6517
 107-49-3,Tetraethyl Pyrophosphate,,C8H20O7P2,CCOP(=O)(OCC)OP(=O)(OCC)OCC,IDCBOTIENDVCBQ-UHFFFAOYSA-N,C O P,Agreeable odor,7873,https://pubchem.ncbi.nlm.nih.gov/compound/7873
 112-60-7,Tetraethylene Glycol,,C8H18O5,C(COCCOCCOCCO)O,UWHCKJMYHZGTIT-UHFFFAOYSA-N,C O,Mild odor,8200,https://pubchem.ncbi.nlm.nih.gov/compound/8200
-112-57-2,Tetraethylenepentamine,,C8H23N5,C(CNCCNCCNCCN)N,FAGUFWYHJQFNRV-UHFFFAOYSA-N,C N,"AMMONIACAL; DIAGREEABLE, PENETRATING",8197,https://pubchem.ncbi.nlm.nih.gov/compound/8197
+112-57-2,Tetraethylenepentamine,ammoniacal,C8H23N5,C(CNCCNCCNCCN)N,FAGUFWYHJQFNRV-UHFFFAOYSA-N,C N,"AMMONIACAL; DIAGREEABLE, PENETRATING",8197,https://pubchem.ncbi.nlm.nih.gov/compound/8197
 78-00-2,Tetraethyllead,musty,C8H20Pb,CC[Pb](CC)(CC)CC,MRMOZBOQVYRSEM-UHFFFAOYSA-N,C Pb,Musty odor,6511,https://pubchem.ncbi.nlm.nih.gov/compound/6511
 109-99-9,Tetrahydrofuran,ether,C4H8O,C1CCOC1,WYURNTSHIVDZCO-UHFFFAOYSA-N,C O,Ether-like odor,8028,https://pubchem.ncbi.nlm.nih.gov/compound/8028
 97-99-4,Tetrahydrofurfuryl alcohol,,C5H10O2,C1CC(OC1)CO,BSYVTEYKTMYBMK-UHFFFAOYSA-N,C O,Mild odor,7360,https://pubchem.ncbi.nlm.nih.gov/compound/7360
@@ -1239,10 +1239,10 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 96-27-5,Thioglycerol,,C3H8O2S,C(C(CS)O)O,PJUIMOJAAPLTRJ-UHFFFAOYSA-N,C O S,SLIGHT SULFIDIC,7291,https://pubchem.ncbi.nlm.nih.gov/compound/7291
 68-11-1,Thioglycolic Acid,,C2H4O2S,C(C(=O)O)S,CWERGRDVMFNCDR-UHFFFAOYSA-N,C O S,"Strong, unpleasant odor",1133,https://pubchem.ncbi.nlm.nih.gov/compound/1133
 640-15-3,Thiometon,,C6H15O2PS3,CCSCCSP(=S)(OC)OC,OPASCBHCTNRLRM-UHFFFAOYSA-N,C O P S,Characteristic odor,12541,https://pubchem.ncbi.nlm.nih.gov/compound/12541
-7719-09-7,Thionyl Chloride,,Cl2OS,O=S(Cl)Cl,FYSNRJHAOHDILO-UHFFFAOYSA-N,Cl O S,Suffocating odor,24386,https://pubchem.ncbi.nlm.nih.gov/compound/24386
+7719-09-7,Thionyl Chloride,suffocating,Cl2OS,O=S(Cl)Cl,FYSNRJHAOHDILO-UHFFFAOYSA-N,Cl O S,Suffocating odor,24386,https://pubchem.ncbi.nlm.nih.gov/compound/24386
 110-02-1,Thiophene,,C4H4S,C1=CSC=C1,YTPLMLYBLZKORZ-UHFFFAOYSA-N,C S,SLIGHT AROMATIC ODOR RESEMBLING BENZENE,8030,https://pubchem.ncbi.nlm.nih.gov/compound/8030
 108-98-5,Thiophenol,garlic,C6H6S,C1=CC=C(C=C1)S,RMVRSNDYEFQCLF-UHFFFAOYSA-N,C S,"Repulsive, penetrating, garlic-like odor, especially when impure",7969,https://pubchem.ncbi.nlm.nih.gov/compound/7969
-463-71-8,Thiophosgene,sharp,CCl2S,C(=S)(Cl)Cl,ZWZVWGITAAIFPS-UHFFFAOYSA-N,C Cl S,Sharp choking odor,10040,https://pubchem.ncbi.nlm.nih.gov/compound/10040
+463-71-8,Thiophosgene,"sharp, choking",CCl2S,C(=S)(Cl)Cl,ZWZVWGITAAIFPS-UHFFFAOYSA-N,C Cl S,Sharp choking odor,10040,https://pubchem.ncbi.nlm.nih.gov/compound/10040
 3982-91-0,Thiophosphoryl chloride,pungent,Cl3PS,P(=S)(Cl)(Cl)Cl,WQYSXVGEZYESBR-UHFFFAOYSA-N,Cl P S,PUNGENT,19883,https://pubchem.ncbi.nlm.nih.gov/compound/19883
 50-52-2,Thioridazine,,C21H26N2S2,CN1CCCCC1CCN2C3=CC=CC=C3SC4=C2C=C(C=C4)SC,KLBQZWRITKRQQV-UHFFFAOYSA-N,C N S,Faint,5452,https://pubchem.ncbi.nlm.nih.gov/compound/5452
 52-24-4,Thiotepa,,C6H12N3PS,C1CN1P(=S)(N2CC2)N3CC3,FOCVUCIESVLUNU-UHFFFAOYSA-N,C N P S,Faint odor,5453,https://pubchem.ncbi.nlm.nih.gov/compound/5453
@@ -1266,12 +1266,12 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 55219-65-3,Triadimenol,,C14H18ClN3O2,CC(C)(C)C(C(N1C=NC=N1)OC2=CC=C(C=C2)Cl)O,BAZVSMNPJJMILC-UHFFFAOYSA-N,C Cl N O,Slight non-specific odor,41368,https://pubchem.ncbi.nlm.nih.gov/compound/41368
 102-70-5,Triallylamine,,C9H15N,C=CCN(CC=C)CC=C,VPYJNCGUESNPMV-UHFFFAOYSA-N,C N,Ammonia-like,7617,https://pubchem.ncbi.nlm.nih.gov/compound/7617
 101200-48-0,Tribenuron-methyl,pungent,C15H17N5O6S,CC1=NC(=NC(=N1)OC)N(C)C(=O)NS(=O)(=O)C2=CC=CC=C2C(=O)OC,VLCQZHSMCYCDJL-UHFFFAOYSA-N,C N O S,Slightly pungent odor,153909,https://pubchem.ncbi.nlm.nih.gov/compound/153909
-78-48-8,Tribufos,,C12H27OPS3,CCCCSP(=O)(SCCCC)SCCCC,ZOKXUAHZSKEQSS-UHFFFAOYSA-N,C O P S,Mercaptan-like odor,5125,https://pubchem.ncbi.nlm.nih.gov/compound/5125
+78-48-8,Tribufos,mercaptan,C12H27OPS3,CCCCSP(=O)(SCCCC)SCCCC,ZOKXUAHZSKEQSS-UHFFFAOYSA-N,C O P S,Mercaptan-like odor,5125,https://pubchem.ncbi.nlm.nih.gov/compound/5125
 688-74-4,Tributyl borate,,C12H27BO3,B(OCCCC)(OCCCC)OCCCC,LGQXXHMEBUOXRP-UHFFFAOYSA-N,B C O,Like n-butanol,12712,https://pubchem.ncbi.nlm.nih.gov/compound/12712
 102-82-9,Tributylamine,,C12H27N,CCCCN(CCCC)CCCC,IMFACGCPASFAPR-UHFFFAOYSA-N,C N,Odor of ammonia,7622,https://pubchem.ncbi.nlm.nih.gov/compound/7622
 60-01-5,Tributyrin,"fruity, buttery",C15H26O6,CCCC(=O)OCC(COC(=O)CCC)OC(=O)CCC,UYXTWWCETRIEDR-UHFFFAOYSA-N,C O,"FRUITY, BUTTERY",6050,https://pubchem.ncbi.nlm.nih.gov/compound/6050
 52-68-6,Trichlorfon,ether,C4H8Cl3O4P,COP(=O)(C(C(Cl)(Cl)Cl)O)OC,NFACJZMKEDPNKN-UHFFFAOYSA-N,C Cl O P,Ethyl ether-like,5853,https://pubchem.ncbi.nlm.nih.gov/compound/5853
-107-37-9,Trichloro-2-propen-1-ylsilane,pungent,C3H5Cl3Si,C=CC[Si](Cl)(Cl)Cl,HKFSBKQQYCMCKO-UHFFFAOYSA-N,C Cl Si,"Pungent, irritating odor",7867,https://pubchem.ncbi.nlm.nih.gov/compound/7867
+107-37-9,Trichloro-2-propen-1-ylsilane,"pungent, irritating",C3H5Cl3Si,C=CC[Si](Cl)(Cl)Cl,HKFSBKQQYCMCKO-UHFFFAOYSA-N,C Cl Si,"Pungent, irritating odor",7867,https://pubchem.ncbi.nlm.nih.gov/compound/7867
 76-03-9,Trichloroacetic Acid,,C2HCl3O2,C(=O)(C(Cl)(Cl)Cl)O,YNJBWRMUSHSURL-UHFFFAOYSA-N,C Cl O,Slight characteristic odor,6421,https://pubchem.ncbi.nlm.nih.gov/compound/6421
 79-01-6,Trichloroethylene,ethereal,C2HCl3,C(=C(Cl)Cl)Cl,XSTXAVWGXDQKEL-UHFFFAOYSA-N,C Cl,Ethereal odor,6575,https://pubchem.ncbi.nlm.nih.gov/compound/6575
 87-90-1,Trichloroisocyanuric Acid,chlorine,C3Cl3N3O3,C1(=O)N(C(=O)N(C(=O)N1Cl)Cl)Cl,YRIZYWQGELRKNT-UHFFFAOYSA-N,C Cl N O,Chlorine odor,6909,https://pubchem.ncbi.nlm.nih.gov/compound/6909
@@ -1287,7 +1287,7 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 77-93-0,Triethyl Citrate,fruity,C12H20O7,CCOC(=O)CC(CC(=O)OCC)(C(=O)OCC)O,DOOTYTYQINUNNV-UHFFFAOYSA-N,C O,Fruity odor,6506,https://pubchem.ncbi.nlm.nih.gov/compound/6506
 78-40-0,Triethyl Phosphate,,C6H15O4P,CCOP(=O)(OCC)OCC,DQWPFSLDHJDLRL-UHFFFAOYSA-N,C O P,Mild,6535,https://pubchem.ncbi.nlm.nih.gov/compound/6535
 122-52-1,Triethyl phosphite,pungent,C6H15O3P,CCOP(OCC)OCC,BDZBKCUKTQZUTL-UHFFFAOYSA-N,C O P,Pungent odor,31215,https://pubchem.ncbi.nlm.nih.gov/compound/31215
-121-44-8,Triethylamine,,C6H15N,CCN(CC)CC,ZMANZCXQSJIPKH-UHFFFAOYSA-N,C N,"Strong, ammoniacal ordor",8471,https://pubchem.ncbi.nlm.nih.gov/compound/8471
+121-44-8,Triethylamine,ammoniacal,C6H15N,CCN(CC)CC,ZMANZCXQSJIPKH-UHFFFAOYSA-N,C N,"Strong, ammoniacal ordor",8471,https://pubchem.ncbi.nlm.nih.gov/compound/8471
 143-22-6,Triethylene glycol monobutyl ether,,C10H22O4,CCCCOCCOCCOCCO,COBPKKZHLDDMTB-UHFFFAOYSA-N,C O,Mild smelling,8923,https://pubchem.ncbi.nlm.nih.gov/compound/8923
 76-05-1,Trifluoroacetic acid,sharp,C2HF3O2,C(=O)(C(F)(F)F)O,DTQVDTLACAAQTR-UHFFFAOYSA-N,C F O,Sharp biting odor,6422,https://pubchem.ncbi.nlm.nih.gov/compound/6422
 354-32-5,Trifluoroacetyl chloride,pungent,C2ClF3O,C(=O)(C(F)(F)F)Cl,PNQBEPDZQUOCNY-UHFFFAOYSA-N,C Cl F O,Pungent odor,61106,https://pubchem.ncbi.nlm.nih.gov/compound/61106
@@ -1295,8 +1295,8 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 116-17-6,Triisopropyl phosphite,,C9H21O3P,CC(C)OP(OC(C)C)OC(C)C,SJHCUXCOGGKFAI-UHFFFAOYSA-N,C O P,Characteristic odor,8304,https://pubchem.ncbi.nlm.nih.gov/compound/8304
 149-73-5,Trimethyl orthoformate,pungent,C4H10O3,COC(OC)OC,PYOKUURKVVELLB-UHFFFAOYSA-N,C O,PUNGENT ODOR,9005,https://pubchem.ncbi.nlm.nih.gov/compound/9005
 512-56-1,Trimethyl Phosphate,,C3H9O4P,COP(=O)(OC)OC,WVLBCYQITXONBZ-UHFFFAOYSA-N,C O P,Pleasant smelling,10541,https://pubchem.ncbi.nlm.nih.gov/compound/10541
-121-45-9,Trimethyl phosphite,"pungent, oily",C3H9O3P,COP(OC)OC,CYTQBVOFDCPGCX-UHFFFAOYSA-N,C O P,"Irritating, pungent, oily, pyridine-like odor",8472,https://pubchem.ncbi.nlm.nih.gov/compound/8472
-75-50-3,Trimethylamine,"pungent, fishy",C3H9N,CN(C)C,GETQZCLCWQTVFV-UHFFFAOYSA-N,C N,"Pungent, fishy, ammoniacal",1146,https://pubchem.ncbi.nlm.nih.gov/compound/1146
+121-45-9,Trimethyl phosphite,"irritating, pungent, oily",C3H9O3P,COP(OC)OC,CYTQBVOFDCPGCX-UHFFFAOYSA-N,C O P,"Irritating, pungent, oily, pyridine-like odor",8472,https://pubchem.ncbi.nlm.nih.gov/compound/8472
+75-50-3,Trimethylamine,"pungent, fishy, ammoniacal",C3H9N,CN(C)C,GETQZCLCWQTVFV-UHFFFAOYSA-N,C N,"Pungent, fishy, ammoniacal",1146,https://pubchem.ncbi.nlm.nih.gov/compound/1146
 15625-89-5,Trimethylolpropane triacrylate,pungent,C15H20O6,CCC(COC(=O)C=C)(COC(=O)C=C)COC(=O)C=C,DAKWPKUUDNSNPN-UHFFFAOYSA-N,C O,Acrylic or pungent odor,27423,https://pubchem.ncbi.nlm.nih.gov/compound/27423
 91-81-6,Tripelennamine,amine,C16H21N3,CN(C)CCN(CC1=CC=CC=C1)C2=CC=CC=N2,UFLGIAIHIAPJJC-UHFFFAOYSA-N,C N,AMINE ODOR,5587,https://pubchem.ncbi.nlm.nih.gov/compound/5587
 101-02-0,Triphenyl phosphite,,C18H15O3P,C1=CC=C(C=C1)OP(OC2=CC=CC=C2)OC3=CC=CC=C3,HVLLSGMXQDNUAL-UHFFFAOYSA-N,C O P,Pleasant odor,7540,https://pubchem.ncbi.nlm.nih.gov/compound/7540
@@ -1315,11 +1315,11 @@ cas,name,descriptors,formula,smiles,inchi_key,elements,smell,cid,source_url
 121-33-5,Vanillin,,C8H8O3,COC1=C(C=CC(=C1)C=O)O,MWOOGOJBHIARFG-UHFFFAOYSA-N,C O,Sweetish smell,1183,https://pubchem.ncbi.nlm.nih.gov/compound/1183
 1929-77-7,Vernolate,,C18H31O3-,CCCCCC1C(O1)C/C=C\CCCCCCCC(=O)[O-],CCPPLLJZDQAOHD-FLIBITNWSA-M,C O,Slight aromatic odor,25246088,https://pubchem.ncbi.nlm.nih.gov/compound/25246088
 50471-44-8,Vinclozolin,,C12H9Cl2NO3,CC1(C(=O)N(C(=O)O1)C2=CC(=CC(=C2)Cl)Cl)C=C,FSCWZHGZWWDELK-UHFFFAOYSA-N,C Cl N O,Slight aromatic odor,39676,https://pubchem.ncbi.nlm.nih.gov/compound/39676
-108-05-4,Vinyl Acetate,sharp,C4H6O2,CC(=O)OC=C,XTXRWKRVRITETP-UHFFFAOYSA-N,C O,"An initially pleasant odor which quickly becomes sharp and irritating ... Not unpleasant , sweetish smell in small quantities",7904,https://pubchem.ncbi.nlm.nih.gov/compound/7904
+108-05-4,Vinyl Acetate,"sharp, irritating",C4H6O2,CC(=O)OC=C,XTXRWKRVRITETP-UHFFFAOYSA-N,C O,"An initially pleasant odor which quickly becomes sharp and irritating ... Not unpleasant , sweetish smell in small quantities",7904,https://pubchem.ncbi.nlm.nih.gov/compound/7904
 689-97-4,Vinyl acetylene,,C4H4,C=CC#C,WFYPICNXBKQZGB-UHFFFAOYSA-N,C,acetylene-like odor,12720,https://pubchem.ncbi.nlm.nih.gov/compound/12720
 75-01-4,Vinyl Chloride,ethereal,C2H3Cl,C=CCl,BZHJMEDXRYGGRV-UHFFFAOYSA-N,C Cl,Ethereal odor,6338,https://pubchem.ncbi.nlm.nih.gov/compound/6338
 75-02-5,Vinyl Fluoride,ethereal,C2H3F,C=CF,XUCNUKMRBVNAPB-UHFFFAOYSA-N,C F,"Faint, ethereal odor.",6339,https://pubchem.ncbi.nlm.nih.gov/compound/6339
 75-35-4,Vinylidene chloride,sweet,C2H2Cl2,C=C(Cl)Cl,LGXVIGDEPROXKC-UHFFFAOYSA-N,C Cl,"Mild, sweet odor resembling that of chloroform",6366,https://pubchem.ncbi.nlm.nih.gov/compound/6366
-75-94-5,Vinyltrichlorosilane,"sharp, acid",C2H3Cl3Si,C=C[Si](Cl)(Cl)Cl,GQIUQDDJKHLHTB-UHFFFAOYSA-N,C Cl Si,"Sharp, choking; like hydrochloric acid",6413,https://pubchem.ncbi.nlm.nih.gov/compound/6413
+75-94-5,Vinyltrichlorosilane,"sharp, choking, acid",C2H3Cl3Si,C=C[Si](Cl)(Cl)Cl,GQIUQDDJKHLHTB-UHFFFAOYSA-N,C Cl Si,"Sharp, choking; like hydrochloric acid",6413,https://pubchem.ncbi.nlm.nih.gov/compound/6413
 122-48-5,Zingerone,pungent,C11H14O3,CC(=O)CCC1=CC(=C(C=C1)O)OC,OJYLAHXKWMRDGS-UHFFFAOYSA-N,C O,"STRONG, PUNGENT ODOR REMINISCENT OF GINGER",31211,https://pubchem.ncbi.nlm.nih.gov/compound/31211
 156052-68-5,Zoxamide,licorice,C14H16Cl3NO2,CCC(C)(C(=O)CCl)NC(=O)C1=CC(=C(C(=C1)Cl)C)Cl,SOUGWDPPRBKJEX-UHFFFAOYSA-N,C Cl N O,Licorice-like odor,122087,https://pubchem.ncbi.nlm.nih.gov/compound/122087

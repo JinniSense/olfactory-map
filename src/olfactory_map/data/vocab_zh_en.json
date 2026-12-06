@@ -613,7 +613,10 @@
         "sulphurous",
         "sulfur",
         "rotten egg",
-        "cabbage"
+        "cabbage",
+        "mercaptan",
+        "skunk",
+        "skunky"
       ]
     },
     {
@@ -846,7 +849,11 @@
       "en": [
         "pungent",
         "sharp",
-        "acrid"
+        "acrid",
+        "suffocating",
+        "choking",
+        "irritating",
+        "ammoniacal"
       ]
     },
     {
@@ -857,8 +864,7 @@
         "药水味",
         "消毒水",
         "碘味"
-      ],
-      "en": [
+      ],      "en": [
         "medicinal",
         "medicine",
         "pharmaceutical",

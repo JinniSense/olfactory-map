@@ -28,6 +28,7 @@ from sqlalchemy import (
     Index,
     Integer,
     String,
+    Text,
     UniqueConstraint,
     false,
     func,
@@ -86,6 +87,55 @@ class Molecule(TimestampMixin, Base):
     names: Mapped[list[MoleculeName]] = relationship(
         back_populates="molecule", cascade="all, delete-orphan"
     )
+    industry_links: Mapped[list[MoleculeIndustry]] = relationship(
+        back_populates="molecule", cascade="all, delete-orphan"
+    )
+
+
+class Industry(TimestampMixin, Base):
+    """An industry whose processes release characteristic odours.
+
+    Industries are an axis over molecules, not a source: HSDB says what a compound
+    smells like, this says where a person runs into it (mine shaft, plating line,
+    printing press). One molecule can belong to several industries and to several
+    process steps within one.
+    """
+
+    __tablename__ = "industries"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    slug: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    name_zh: Mapped[str] = mapped_column(String(128))
+    name_en: Mapped[str | None] = mapped_column(String(128))
+    summary: Mapped[str | None] = mapped_column(Text)
+    reference: Mapped[str | None] = mapped_column(Text)
+
+    molecule_links: Mapped[list[MoleculeIndustry]] = relationship(
+        back_populates="industry", cascade="all, delete-orphan"
+    )
+
+
+class MoleculeIndustry(TimestampMixin, Base):
+    """One molecule, in one industry, at one process step."""
+
+    __tablename__ = "molecule_industries"
+    __table_args__ = (
+        UniqueConstraint("molecule_id", "industry_id", "role", name="uq_molecule_industry_role"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    molecule_id: Mapped[int] = mapped_column(
+        ForeignKey("molecules.id", ondelete="CASCADE"), index=True
+    )
+    industry_id: Mapped[int] = mapped_column(
+        ForeignKey("industries.id", ondelete="CASCADE"), index=True
+    )
+    role: Mapped[str] = mapped_column(String(128), default="")
+    note: Mapped[str | None] = mapped_column(Text)
+    position: Mapped[int] = mapped_column(Integer, default=0)
+
+    molecule: Mapped[Molecule] = relationship(back_populates="industry_links")
+    industry: Mapped[Industry] = relationship(back_populates="molecule_links")
 
 
 class MoleculeCas(TimestampMixin, Base):

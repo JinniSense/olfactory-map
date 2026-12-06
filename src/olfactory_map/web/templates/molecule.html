@@ -7,16 +7,21 @@
   <h1>{{ molecule.display_name }}{% if molecule.zh_name and molecule.zh_name != molecule.display_name %} <span class="zh-name">{{ molecule.zh_name }}</span>{% endif %}</h1>
   <div class="head-meta">
     <code class="cas big">{{ molecule.cas }}</code>
+    {% if molecule.provisional_cas %}<span class="tag warn" title="上游（PubChem）没有给出 CAS 登记号，这里先用 CID 作临时标识；知道 CAS 的话点右侧「纠错」告诉我们就行">CAS 待补</span>{% endif %}
     {% for alias in molecule.cas_aliases %}<code class="cas alias" title="合并的重复登记">{{ alias }}</code>{% endfor %}
     {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
     {% if molecule.molecular_weight %}<span class="formula">{{ '%.2f'|format(molecule.molecular_weight) }} g/mol</span>{% endif %}
     {% if molecule.report_url %}<a class="report" href="{{ molecule.report_url }}" target="_blank" rel="noreferrer" title="在 GitHub 上提 issue，本页信息会自动带上">纠错</a>{% endif %}
   </div>
   {% if molecule.iupac_name %}<p class="iupac">{{ molecule.iupac_name }}</p>{% endif %}
+  {% if molecule.source_smell %}<p class="source-smell" title="上游（HSDB／PubChem「Odor」注释）的原话，本库未改写">上游原文：{{ molecule.source_smell }}</p>{% endif %}
   {% if molecule.zh_aliases %}
   <p class="zh-aliases">别名：{% for alias in molecule.zh_aliases %}<span class="chip alias">{{ alias }}</span>{% endfor %}</p>
   {% endif %}
   {% if molecule.zh_note %}<p class="zh-note">{{ molecule.zh_note }}</p>{% endif %}
+  {% if molecule.industries %}
+  <p class="zh-aliases">行业：{% for slug, name, role in molecule.industries %}<a class="chip" href="{{ url_for('industry_page', slug=slug) }}" title="{{ role }}">{{ name }}</a>{% endfor %}</p>
+  {% endif %}
   {% if molecule.structure_svg %}<div class="structure">{{ molecule.structure_svg|safe }}</div>{% endif %}
   {% if molecule.structure_3d_svg %}
   <figure class="structure-3d">
@@ -110,14 +115,15 @@
     <h2>上游来源</h2>
     {% if molecule.external_refs %}
     <table class="table">
-      <thead><tr><th>来源</th><th>外部 ID</th><th>对齐方式</th><th>原始行</th></tr></thead>
+      <thead><tr><th>来源</th><th>外部 ID</th><th>对齐方式</th><th>原始行</th><th>气味原文</th></tr></thead>
       <tbody>
       {% for ref in molecule.external_refs %}
         <tr>
           <td>{{ ref.source }}</td>
-          <td class="mono">{{ ref.external_id }}</td>
+          <td class="mono">{% if ref.url %}<a href="{{ ref.url }}" target="_blank" rel="noreferrer">{{ ref.external_id }}</a>{% else %}{{ ref.external_id }}{% endif %}</td>
           <td><span class="tag">{{ ref.match_method }}</span></td>
           <td>{{ ref.raw_name or '—' }}</td>
+          <td class="small">{{ ref.smell or '—' }}</td>
         </tr>
       {% endfor %}
       </tbody>

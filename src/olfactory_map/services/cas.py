@@ -60,3 +60,21 @@ def extract_all_cas(raw: str | None) -> list[str]:
         if cas not in found:
             found.append(cas)
     return found
+
+
+# A source that knows the compound but not its registry number gets a provisional
+# key instead of being dropped: "cid" + the PubChem CID. Deliberately shaped unlike
+# a CAS number, so a reader (and the correction link) can see it is a placeholder.
+_PROVISIONAL_RE = re.compile(r"cid\d{1,12}")
+
+
+def provisional_key(cid: int | str) -> str:
+    """The placeholder used as ``molecules.cas`` when no registry number exists."""
+    return f"cid{cid}"
+
+
+def is_provisional(value: str | None) -> bool:
+    """Whether the identifier is a placeholder standing in for a missing CAS."""
+    if not value:
+        return False
+    return _PROVISIONAL_RE.fullmatch(value.strip().lower()) is not None

@@ -13,9 +13,11 @@ from olfactory_map.db import create_db_engine, ensure_schema, session_scope
 from olfactory_map.models import (
     Descriptor,
     DescriptorConcept,
+    Industry,
     Molecule,
     MoleculeCas,
     MoleculeDescriptor,
+    MoleculeIndustry,
     MoleculeName,
     Receptor,
     ReceptorActivity,
@@ -44,6 +46,18 @@ def package(seeded: Session, tmp_path: Path) -> Path:
             is_preferred=True,
         )
     )
+    industry = Industry(slug="food", name_zh="食品加工", summary="发酵与热加工")
+    seeded.add(industry)
+    seeded.flush()
+    seeded.add(
+        MoleculeIndustry(
+            molecule_id=vanillin.id,
+            industry_id=industry.id,
+            role="热加工与美拉德",
+            note="香兰素，烘焙香草",
+            position=0,
+        )
+    )
     seeded.flush()
     out = tmp_path / "pkg"
     build_dataset(seeded, out, version="t")
@@ -64,6 +78,8 @@ def _counts(session: Session) -> dict[str, int]:
         "receptors": count(Receptor),
         "activities": count(ReceptorActivity),
         "records": count(SourceRecord),
+        "industries": count(Industry),
+        "industry_links": count(MoleculeIndustry),
     }
 
 

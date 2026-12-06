@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session, selectinload
 
 from ..api.deps import SessionDep
 from ..ingest.adapters import adapter_metadata
+from ..ingest.pubchem_odor import is_provisional_cas
 from ..models import (
     Descriptor,
     DescriptorConcept,
@@ -28,6 +29,9 @@ from ..services.audit import audit
 from ..services.contrast import contrasts
 from ..services.experimental import lookup as lookup_experimental
 from ..services.experimental import mol_block as experimental_mol_block
+from ..services.industries import detail as industry_detail
+from ..services.industries import industries_for
+from ..services.industries import overview as industry_overview
 from ..services.merge import resolve_cas
 from ..services.search import (
     MoleculeFilter,
@@ -485,6 +489,10 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                     None,
                 ),
                 "iupac_name": molecule.iupac_name,
+                # A record PubChem gave no CAS number for: the identifier on the page
+                # is a placeholder, and saying so is better than looking authoritative.
+                "provisional_cas": is_provisional_cas(molecule.cas),
+                "industries": industries_for(session, molecule.id),
                 "formula": molecule.formula,
                 "molecular_weight": molecule.molecular_weight,
                 "smiles": molecule.smiles,
@@ -494,6 +502,16 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                     f"/api/v1/molecules/{molecule.cas}/structure.sdf?v={ASSET_VERSION}"
                 ),
                 "measured": _measured_structure(request, molecule.cas),
+                # The upstream sentence ("Suffocating odor"), shown as written: a
+                # molecule the concept vocabulary cannot name still has a smell.
+                "source_smell": next(
+                    (
+                        str((record.payload or {}).get("smell") or "")
+                        for record in molecule.source_records
+                        if (record.payload or {}).get("smell")
+                    ),
+                    None,
+                ),
                 "structure_elements": [
                     {"symbol": symbol, "zh": zh, "color": color}
                     for symbol, zh, color in element_legend(molecule.smiles)
@@ -509,6 +527,10 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                         "external_id": record.external_id,
                         "match_method": record.match_method,
                         "raw_name": record.raw_name,
+                        # HSDB records what the substance smells like in words; that
+                        # sentence survives even when no concept word does.
+                        "smell": str((record.payload or {}).get("smell") or "") or None,
+                        "url": str((record.payload or {}).get("source_url") or "") or None,
                     }
                     for record in molecule.source_records
                 ],
@@ -768,6 +790,69 @@ def contrasts_page(request: Request, session: SessionDep) -> HTMLResponse:
                 "结构相似度用 Morgan 指纹与 Tanimoto 计算。"
             ),
             "page_meta": _page_meta(request, "/contrasts"),
+        },
+    )
+
+
+@router.get("/industries", response_class=HTMLResponse, name="industries_page")
+def industries_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """Where a smell meets a trade: every industry and what its process steps release."""
+    rows = industry_overview(session)
+    return templates.TemplateResponse(
+        request,
+        "industries.html",
+        {
+            "industries": rows,
+            "total_links": sum(row.molecules for row in rows),
+            "description": (
+                f"{len(rows)} 个行业、{sum(row.steps for row in rows)} 个工艺环节，"
+                "把同一批气味分子放回它们真正出现的地方。"
+            ),
+            "page_meta": _page_meta(request, "/industries"),
+        },
+    )
+
+
+@router.get("/industries/{slug}", response_class=HTMLResponse, name="industry_page")
+def industry_page(request: Request, session: SessionDep, slug: str) -> HTMLResponse:
+    found = industry_detail(session, slug)
+    if found is None:
+        raise HTTPException(status_code=404, detail=f"未知行业：{slug}")
+    industry, steps = found
+    return templates.TemplateResponse(
+        request,
+        "industry.html",
+        {
+            "industry": {
+                "slug": industry.slug,
+                "name_zh": industry.name_zh,
+                "name_en": industry.name_en,
+                "summary": industry.summary,
+                "reference": industry.reference,
+            },
+            "steps": [
+                {
+                    "role": step.role,
+                    "molecules": [
+                        {
+                            "cas": molecule.cas,
+                            "name": molecule.name,
+                            "zh_name": molecule.zh_name,
+                            "descriptors": molecule.descriptors,
+                            "smell": molecule.smell,
+                            "note": molecule.note,
+                            "elements": [_element_chip(symbol) for symbol in molecule.elements],
+                        }
+                        for molecule in step.molecules
+                    ],
+                }
+                for step in steps
+            ],
+            "description": (
+                f"{industry.name_zh}：{industry.summary or ''}".strip()
+                + f"（{sum(len(step.molecules) for step in steps)} 个气味分子）"
+            ),
+            "page_meta": _page_meta(request, f"/industries/{industry.slug}"),
         },
     )
 

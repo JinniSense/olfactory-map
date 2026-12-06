@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}行业 · 嗅图{% endblock %}
+{% block content %}
+<h1>按行业闻</h1>
+<p class="lede">同一个分子，在香料店里是「果香」，在喷漆房里是「油漆味」。这一层把索引里的分子
+放回它们真正出现的地方：每个行业拆成工艺环节，环节下面是这一步会挥发出的物质，以及上游写下的气味原文。</p>
+
+<section class="panel">
+  <table class="table">
+    <thead><tr><th>行业</th><th>分子</th><th>工艺环节</th><th>为什么是这个味道</th></tr></thead>
+    <tbody>
+    {% for industry in industries %}
+      <tr>
+        <td>
+          <a href="{{ url_for('industry_page', slug=industry.slug) }}">{{ industry.name_zh }}</a>
+          <span class="mono small">{{ industry.slug }}</span>
+        </td>
+        <td>{{ industry.molecules }}</td>
+        <td>{{ industry.steps }}</td>
+        <td class="small">{{ industry.summary or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="meta small">共 {{ industries|length }} 个行业、{{ total_links }} 条「分子 × 行业」关联。
+  映射表在仓库的 <code>data/industries.csv</code>，每行都写了工艺环节与依据；分子本身的气味词仍来自上游来源。</p>
+</section>
+{% endblock %}

@@ -24,7 +24,7 @@ from .ingest.fetch import fetch_flavornet
 from .ingest.olfactionbase_pairs import fetch_pairs
 from .ingest.pdb import collect, dictionary_path, download_dictionary, write_ligands
 from .ingest.pipeline import Ingestor, IngestStats
-from .ingest.pubchem import PubChemClient, enrich_molecules, fill_missing_names
+from .ingest.pubchem import PubChemClient, enrich_molecules, fill_from_csv, fill_missing_names
 from .ingest.pubchem_odor import (
     HarvestStats,
     harvest,
@@ -36,6 +36,8 @@ from .ingest.resolutions import seed_resolutions
 from .services.audit import AuditReport, NameConflict, audit
 from .services.dataset import DATASET_NAME, build_dataset
 from .services.dataset_import import import_dataset
+from .services.industries import load as load_industries
+from .services.industries import read_csv as read_industry_rows
 from .services.merge import (
     MergeResult,
     merge_all_duplicates,
@@ -125,6 +127,11 @@ def _build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("fit", help="refit every sensor response curve")
 
+    industries = sub.add_parser(
+        "industries", help="load the industry → process step → molecule map"
+    )
+    industries.add_argument("file", type=Path, help="CSV such as data/industries.csv")
+
     sub.add_parser("stats", help="print index coverage")
 
     fetch = sub.add_parser("fetch", help="download a source that has no export format")
@@ -149,6 +156,13 @@ def _build_parser() -> argparse.ArgumentParser:
     enrich.add_argument("--limit", type=int, default=None, help="only the first N molecules")
     enrich.add_argument("--cas", nargs="*", default=None, help="specific CAS numbers")
     enrich.add_argument("--delay", type=float, default=0.25, help="seconds between requests")
+    enrich.add_argument(
+        "--from",
+        dest="from_csv",
+        type=Path,
+        default=None,
+        help="read formula/SMILES/InChIKey from a harvested CSV instead of PubChem",
+    )
     enrich.add_argument("--cache-dir", type=Path, default=Path("data/cache/pubchem"))
     enrich.add_argument(
         "--refresh",
@@ -575,26 +589,49 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.command == "fit":
             fitted = Ingestor(session).refit_curves()
             print(f"sensor curves fitted: {fitted}")
-        elif args.command == "enrich":
-            client = PubChemClient(args.cache_dir, delay=args.delay)
-            stats = enrich_molecules(
-                session,
-                client,
-                cas_numbers=args.cas,
-                limit=args.limit,
-                refresh=args.refresh,
-            )
+        elif args.command == "industries":
+            rows = read_industry_rows(args.file)
+            mapped = load_industries(session, rows)
+            session.commit()
             print(
-                f"pubchem: requested={stats.requested} enriched={stats.enriched} "
-                f"already_complete={stats.already_complete} "
-                f"not_found={stats.not_found} failed={stats.failed}"
+                f"industries: rows={mapped.rows} industries={mapped.industries} "
+                f"links_created={mapped.links_created} links_updated={mapped.links_updated} "
+                f"missing={len(mapped.missing_molecules)}"
             )
-            if args.names:
-                named = fill_missing_names(session, client, cas_numbers=args.cas)
+            if mapped.missing_molecules:
                 print(
-                    f"names: requested={named.requested} named={named.named} "
-                    f"not_found={named.not_found} failed={named.failed}"
+                    "not in the index (add the molecule first): "
+                    + ", ".join(sorted(set(mapped.missing_molecules)))
                 )
+        elif args.command == "enrich":
+            if args.from_csv is not None:
+                filled = fill_from_csv(session, args.from_csv)
+                session.commit()
+                print(
+                    f"from {args.from_csv}: sourced={filled.enriched} "
+                    f"already_complete={filled.already_complete} "
+                    f"not_in_file={filled.not_found}"
+                )
+            else:
+                client = PubChemClient(args.cache_dir, delay=args.delay)
+                stats = enrich_molecules(
+                    session,
+                    client,
+                    cas_numbers=args.cas,
+                    limit=args.limit,
+                    refresh=args.refresh,
+                )
+                print(
+                    f"pubchem: requested={stats.requested} enriched={stats.enriched} "
+                    f"already_complete={stats.already_complete} "
+                    f"not_found={stats.not_found} failed={stats.failed}"
+                )
+                if args.names:
+                    named = fill_missing_names(session, client, cas_numbers=args.cas)
+                    print(
+                        f"names: requested={named.requested} named={named.named} "
+                        f"not_found={named.not_found} failed={named.failed}"
+                    )
         elif args.command == "export":
             count = write_export(session, args.out)
             print(f"exported {count} molecules -> {args.out}")

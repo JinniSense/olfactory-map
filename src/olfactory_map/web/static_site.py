@@ -38,6 +38,7 @@ from ..models import (
     SourceRecord,
 )
 from ..services import experimental
+from ..services.industries import overview as industry_overview
 from ..services.similarity import neighbour_map
 from ..services.structures import conformer_mol_block, heteroatoms, render_png
 from . import routes
@@ -130,6 +131,20 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     )
     _write_page(
         out_dir,
+        "industries",
+        _html(routes.industries_page(_request(app, "/industries"), session)),
+        site_url=site_url,
+    )
+    for slug in [row.slug for row in industry_overview(session)]:
+        _write_page(
+            out_dir,
+            f"industries/{slug}",
+            _html(routes.industry_page(_request(app, f"/industries/{slug}"), session, slug)),
+            site_url=site_url,
+        )
+        stats.pages += 1
+    _write_page(
+        out_dir,
         "sources",
         _html(routes.sources_page(_request(app, "/sources"), session)),
         site_url=site_url,
@@ -140,7 +155,7 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
         _html(routes.status_page(_request(app, "/status"), session)),
         site_url=site_url,
     )
-    stats.pages += 4
+    stats.pages += 5
 
     shutil.copytree(routes.STATIC_DIR, out_dir / "static")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -155,7 +170,8 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     paths += ["receptors"] + [
         f"receptors/{symbol}" for symbol in session.scalars(select(Receptor.symbol))
     ]
-    paths += ["vocabulary", "contrasts", "sources", "status"]
+    paths += ["vocabulary", "contrasts", "sources", "industries", "status"]
+    paths += [f"industries/{row.slug}" for row in industry_overview(session)]
     _write_crawler_files(out_dir, site_url=site_url, paths=paths)
     _write_pages_ignore(out_dir)
     return stats
