@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
@@ -27,6 +27,7 @@ from ..models import (
 )
 from ..services.audit import audit
 from ..services.contrast import contrasts
+from ..services.experimental import index as lookup_experimental_index
 from ..services.experimental import lookup as lookup_experimental
 from ..services.experimental import mol_block as experimental_mol_block
 from ..services.industries import detail as industry_detail
@@ -52,6 +53,8 @@ from ..services.structures import (
     render_3d_svg_from_block,
     render_svg,
 )
+from ..services.unworded import CATEGORIES as UNWORDED_CATEGORIES
+from ..services.unworded import collect as collect_unworded
 from ..services.vocabulary import term_zh
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
@@ -146,7 +149,11 @@ def _molecule_description(
     return " · ".join(parts)
 
 
-def _neighbour_rows(session: Session, near: Sequence[Neighbour]) -> list[dict[str, Any]]:
+def _neighbour_rows(
+    session: Session,
+    near: Sequence[Neighbour],
+    measured: Mapping[str, Any] | None = None,
+) -> list[dict[str, Any]]:
     """Neighbours with the names a reader can recognise, in rank order."""
     if not near:
         return []
@@ -170,6 +177,7 @@ def _neighbour_rows(session: Session, near: Sequence[Neighbour]) -> list[dict[st
                 "formula": molecule.formula,
                 "score": round(item.score, 3),
                 "percent": f"{item.score * 100:.0f}",
+                "measured_pdb": getattr((measured or {}).get(molecule.cas), "pdb_id", None),
             }
         )
     return output
@@ -250,6 +258,16 @@ def _measured_structure(request: Request, cas: str) -> dict[str, Any] | None:
     }
 
 
+def _measured_index(request: Request) -> dict[str, Any]:
+    """Every molecule with measured coordinates, keyed by CAS.
+
+    ``experimental.index`` caches on the index file's stamp, so a list of 2,000 cards
+    costs one dictionary and no file reads. The index is what the badge on a card
+    asks: is there a real, deposited structure behind this name?
+    """
+    return lookup_experimental_index(Path(request.app.state.settings.experimental_dir))
+
+
 def _element_chip(symbol: str) -> dict[str, str]:
     name, color = element_style(symbol)
     return {"symbol": symbol, "zh": name, "color": color, "ink": contrast_ink(color)}
@@ -276,7 +294,7 @@ def _card_keys(molecule: Molecule) -> str:
     return " ".join(part for part in parts if part).lower()
 
 
-def _card(molecule: Molecule) -> dict[str, Any]:
+def _card(molecule: Molecule, measured: Mapping[str, Any] | None = None) -> dict[str, Any]:
     zh = [
         link.descriptor.text for link in molecule.descriptor_links if link.descriptor.lang == "zh"
     ]
@@ -287,6 +305,7 @@ def _card(molecule: Molecule) -> dict[str, Any]:
     # one it is -- the English name alone does not settle it.
     zh_name = _preferred_name(molecule, "zh")
     en_name = _preferred_name(molecule, "en")
+    entry = (measured or {}).get(molecule.cas)
     return {
         "cas": molecule.cas,
         "preferred_name": molecule.preferred_name,
@@ -320,6 +339,10 @@ def _card(molecule: Molecule) -> dict[str, Any]:
         "descriptors_en": list(dict.fromkeys(en))[:6],
         "source_slugs": sorted({r.source.slug for r in molecule.source_records if r.source}),
         "receptor_count": len(molecule.receptor_activities),
+        # A deposited X-ray entry means the shape on the detail page is measured, not
+        # generated -- worth a badge wherever the molecule is listed, because it is the
+        # one distinction a reader cannot see from the name.
+        "measured_pdb": getattr(entry, "pdb_id", None),
     }
 
 
@@ -408,6 +431,7 @@ def search_page(
         offset=max(offset, 0),
     )
     molecules, total = search_molecules(session, flt)
+    measured = _measured_index(request)
 
     concepts = session.scalars(
         select(DescriptorConcept).order_by(DescriptorConcept.category, DescriptorConcept.slug)
@@ -416,7 +440,7 @@ def search_page(
         request,
         "index.html",
         {
-            "items": [_card(molecule) for molecule in molecules],
+            "items": [_card(molecule, measured) for molecule in molecules],
             "total": total,
             "description": _DESCRIPTION,
             "page_meta": _page_meta(request, "/"),
@@ -466,7 +490,9 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
         "molecule.html",
         {
             "description": _molecule_description(molecule, zh_name, en_name),
-            "neighbours": _neighbour_rows(session, neighbours(session, molecule.cas)),
+            "neighbours": _neighbour_rows(
+                session, neighbours(session, molecule.cas), _measured_index(request)
+            ),
             "page_meta": _page_meta(
                 request,
                 f"/molecules/{molecule.cas}",
@@ -646,6 +672,7 @@ def receptor_page(request: Request, symbol: str, session: SessionDep) -> HTMLRes
         .where(ReceptorActivity.receptor_id == receptor.id)
         .order_by(Molecule.preferred_name)
     ).all()
+    measured = _measured_index(request)
     molecules = [
         {
             "cas": molecule.cas,
@@ -654,6 +681,7 @@ def receptor_page(request: Request, symbol: str, session: SessionDep) -> HTMLRes
             "elements": _element_chips(molecule.smiles),
             "assay": activity.assay,
             "ec50_um": activity.ec50_um,
+            "measured_pdb": getattr(measured.get(molecule.cas), "pdb_id", None),
         }
         for activity, molecule in rows
     ]
@@ -828,6 +856,7 @@ def industry_page(request: Request, session: SessionDep, slug: str) -> HTMLRespo
     if found is None:
         raise HTTPException(status_code=404, detail=f"未知行业：{slug}")
     industry, steps = found
+    measured = _measured_index(request)
     return templates.TemplateResponse(
         request,
         "industry.html",
@@ -858,6 +887,7 @@ def industry_page(request: Request, session: SessionDep, slug: str) -> HTMLRespo
                             "smell": molecule.smell,
                             "note": molecule.note,
                             "elements": [_element_chip(symbol) for symbol in molecule.elements],
+                            "measured_pdb": getattr(measured.get(molecule.cas), "pdb_id", None),
                         }
                         for molecule in step.molecules
                     ],
@@ -910,6 +940,39 @@ def sources_page(request: Request, session: SessionDep) -> HTMLResponse:
                 "上游记录不随本索引再分发。"
             ),
             "page_meta": _page_meta(request, "/sources"),
+        },
+    )
+
+
+@router.get("/unworded", response_class=HTMLResponse, name="unworded_page")
+def unworded_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """The records whose upstream sentence describes an odour without naming one.
+
+    This page exists because a missing descriptor looks like missing work. It is not:
+    ``MILD ODOR`` and ``CHARACTERISTIC ODOR`` say nothing a vocabulary word could
+    honestly stand for, and the page shows exactly which sentences were involved so a
+    reader can check the claim instead of trusting it.
+    """
+    report = collect_unworded(session)
+    return templates.TemplateResponse(
+        request,
+        "unworded.html",
+        {
+            "report": report,
+            "categories": [
+                {
+                    "slug": slug,
+                    "name": name,
+                    "total": report.total(slug),
+                    "groups": report.of(slug),
+                }
+                for slug, name in UNWORDED_CATEGORIES
+            ],
+            "description": (
+                f"上游只给了评价、没给味道的 {report.molecules} 个分子："
+                "HSDB 写的是「淡」「有特征」「好闻」，不是知觉，所以本库不给它们编造气味词。"
+            ),
+            "page_meta": _page_meta(request, "/unworded"),
         },
     )
 

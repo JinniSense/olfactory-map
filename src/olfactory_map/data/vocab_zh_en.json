@@ -179,7 +179,9 @@
     "sulfide": "硫化物味",
     "spicey": "辛香",
     "benzaldehyde": "苯甲醛味",
-    "thymol": "百里香酚味"
+    "thymol": "百里香酚味",
+    "etheral": "溶剂感",
+    "lachrymatory": "催泪"
   },
   "concepts": [
     {
@@ -754,7 +756,8 @@
         "ether",
         "solvent",
         "chloroform",
-        "acetone"
+        "acetone",
+        "etheral"
       ]
     },
     {
@@ -1068,7 +1071,8 @@
         "ammonical",
         "biting",
         "irritant",
-        "nauseating"
+        "nauseating",
+        "lachrymatory"
       ]
     },
     {

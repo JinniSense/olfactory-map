@@ -555,7 +555,7 @@
 13071-79-9,Terbufos,,,,C9H21O2PS3,,CCOP(=S)(OCC)SCSC(C)(C)C,XLNZEKHULJKQBA-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 13074-65-2,13074-65-2,2-己基环戊酮,2-Hexylcyclopentanone,2-hexylcyclopentan-1-one,C11H20O,168.28,CCCCCCC1CCCC1=O,JTHVYOIHZNYRCC-UHFFFAOYSA-N,,,0,0,1,
 131-11-3,Dimethyl Phthalate,,,,C10H10O4,,COC(=O)C1=CC=CC=C1C(=O)OC,NIQCNGHVCWTJSM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-131-17-9,Diallyl phthalate,,,,C14H14O4,,C=CCOC(=O)C1=CC=CC=C1C(=O)OCC=C,QUDWYFHPNIMBFC-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
+131-17-9,Diallyl phthalate,,,,C14H14O4,,C=CCOC(=O)C1=CC=CC=C1C(=O)OCC=C,QUDWYFHPNIMBFC-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 131-57-7,2-Hydroxy-4-methoxybenzophenone,,,,C14H12O3,,COC1=CC(=C(C=C1)C(=O)C2=CC=CC=C2)O,DXGLGDHPHMLXJC-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 13109-70-1,bornyl butyrate,冰片基丁酸酯,,"[(1S,2R,4S)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] butanoate",C14H24O2,224.34,CCCC(=O)O[C@@H]1C[C@@H]2CC[C@]1(C2(C)C)C,VIPNQHBVIDJXJE-MISXGVKJSA-N,,,0,2,0,flavornet
 131092-10-9,dimethoxytoluene,二甲氧基甲苯,,,,,,,,,0,1,0,flavornet
@@ -1730,7 +1730,7 @@
 79-31-2,Isobutyric Acid,2-甲基丙酸,,2-methylpropanoic acid,C4H8O2,88.11,CC(C)C(=O)O,KQNPFQTWMSNSAP-UHFFFAOYSA-N,,异丁酸,0,5,1,flavornet;pubchem_odor
 79-34-5,"1,1,2,2-Tetrachloroethane",,,,C2H2Cl4,,C(C(Cl)Cl)(Cl)Cl,QPFMBZIOSGYJDE-UHFFFAOYSA-N,,,0,3,0,pubchem_odor
 79-36-7,Dichloroacetyl chloride,,,,C2HCl3O,,C(C(=O)Cl)(Cl)Cl,FBCCMZVIWNDFMO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-79-38-9,Chlorotrifluoroethylene,,,,C2ClF3,,C(=C(F)Cl)(F)F,UUAGAQFQZIEFAH-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
+79-38-9,Chlorotrifluoroethylene,,,,C2ClF3,,C(=C(F)Cl)(F)F,UUAGAQFQZIEFAH-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 79-41-4,Methacrylic Acid,,,,C4H6O2,,CC(=C)C(=O)O,CERQOIWHTDAKMF-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 79-43-6,Dichloroacetic Acid,,,,C2H2Cl2O2,,C(C(=O)O)(Cl)Cl,JXTHNDFMNIQAHM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 79-46-9,2-Nitropropane,,,,C3H7NO2,,CC(C)[N+](=O)[O-],FGLBSLMDCBOPQK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor

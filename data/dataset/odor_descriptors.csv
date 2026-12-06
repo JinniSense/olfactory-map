@@ -788,6 +788,7 @@
 1303-00-0,en,garlic,garlic,pubchem_odor,0
 13071-79-9,en,mercaptan,sulfurous,pubchem_odor,0
 131-11-3,en,aromatic,aromatic,pubchem_odor,0
+131-17-9,en,lachrymatory,pungent,pubchem_odor,0
 13109-70-1,en,herb,herbal,flavornet,0
 13109-70-1,en,wood,woody,flavornet,1
 131092-10-9,en,hummus,soy,flavornet,0
@@ -2306,6 +2307,7 @@
 79-34-5,en,suffocating,pungent,pubchem_odor,0
 79-34-5,en,sweetish,sweet,pubchem_odor,0
 79-36-7,en,penetrating,pungent,pubchem_odor,0
+79-38-9,en,etheral,ethereal,pubchem_odor,0
 79-41-4,en,acrid,pungent,pubchem_odor,0
 79-43-6,en,pungent,pungent,pubchem_odor,0
 79-46-9,en,fruity,fruity,pubchem_odor,0

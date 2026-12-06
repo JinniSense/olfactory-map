@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}上游只说"有味" · 嗅图{% endblock %}
+{% block content %}
+<h1>上游只说「有味」，没说什么味</h1>
+<p class="lede">
+  这个索引里 {{ report.molecules }} 个分子，页面引着上游原文，却一个气味词都没有。
+  不是漏了——原文自己没给出知觉：<code>MILD ODOR</code>（淡）、<code>CHARACTERISTIC ODOR</code>（有特征）、
+  <code>PLEASANT ODOR</code>（好闻）。这些话是<strong>评价</strong>，不是<strong>味道</strong>。
+  把它们翻成「甜香」或「刺鼻」，就是替上游说了它没说的话。
+</p>
+
+<section class="panel">
+  <h2>先说清楚这里的规矩</h2>
+  <p class="meta">
+    气味词只从上游原文里来：拿我们自己的概念词表去原文里找词，找到才算。
+    <code>Pungent, ether-like odor.</code> 能给出 <code>pungent</code> 与 <code>ether</code>；
+    <code>Characteristic odor</code> 一个都给不出。所以下表这些分子在索引里是完整的条目
+    （有 CAS、结构、受体证据、上游原文），只是没有气味词——这一页就是把这件事摊开给你看，
+    而不是留一个看起来像没做完的空格子。
+  </p>
+</section>
+
+<section class="panel">
+  <h2>四类说法 <span class="count">{{ report.molecules }}</span></h2>
+  <table class="table">
+    <thead><tr><th>说法</th><th>分子数</th><th>为什么不能变成气味词</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>只给了强弱</td>
+        <td>{{ report.total('intensity') }}</td>
+        <td class="small">「淡」「微弱」「强烈」说的是强度，不说是什么味。同一个「淡」可以配任何气味。</td>
+      </tr>
+      <tr>
+        <td>只给了好坏</td>
+        <td>{{ report.total('evaluation') }}</td>
+        <td class="small">「好闻」「难闻」「令人不快」是判断，不是知觉——玫瑰与香草都可以「好闻」。</td>
+      </tr>
+      <tr>
+        <td>说了「有味」，没说是什么味</td>
+        <td>{{ report.total('placeholder') }}</td>
+        <td class="small">「有特征的气味」是最常见的一种：它的意思是「这东西有它自己的味道」，信息量为零。</td>
+      </tr>
+      <tr>
+        <td>像某个具体化合物</td>
+        <td>{{ report.total('identity') }}</td>
+        <td class="small">「像吡啶」「像煤气味」指向一个化合物而不是一个知觉词；那个化合物的味道我们也没有独立记录，所以不猜。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="meta small">
+    原文一共 {{ report.records }} 条记录。同一个物质在不同记录里可能写法不同，这里按写法归了 {{ report.groups|length }} 组。
+  </p>
+</section>
+
+{% for category in categories %}
+{% if category.groups %}
+<section class="panel">
+  <h2>{{ category.name }} <span class="count">{{ category.total }}</span></h2>
+  {% if category.slug == 'identity' %}
+  {# One phrase per molecule here -- a table reads better than 37 one-chip groups. #}
+  <table class="table">
+    <thead><tr><th>分子</th><th>上游原文</th></tr></thead>
+    <tbody>
+    {% for group in category.groups %}{% for molecule in group.molecules %}
+      <tr>
+        <td><a href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.zh or molecule.name }}</a>
+          <span class="mono small">{{ molecule.cas }}</span></td>
+        <td class="small mono">{{ molecule.smell }}</td>
+      </tr>
+    {% endfor %}{% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  {% for group in category.groups %}
+  <div class="descriptor-group">
+    <div class="group-title">
+      <code class="mono">{{ group.label }}</code>
+      <span class="meta small">{{ group.count }} 个分子</span>
+    </div>
+    <div class="chips">
+      {% for molecule in group.molecules %}
+      <a class="chip" href="{{ url_for('molecule_page', cas=molecule.cas) }}" title="原文：{{ molecule.smell }}">{{ molecule.zh or molecule.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  {% endif %}
+</section>
+{% endif %}
+{% endfor %}
+
+<section class="panel">
+  <h2>那这些条目还有什么用</h2>
+  <ul class="checks">
+    <li class="ok">原文本身就是证据：<a href="{{ url_for('search_page') }}?source=pubchem_odor">按来源筛选 pubchem_odor</a> 能看到 HSDB 逐条写了什么，中文读者也能对着一句英文自己判断。</li>
+    <li class="ok">结构和受体证据照常可用：分子页的 2D／3D 结构、<a href="{{ url_for('receptors_page') }}">受体结合数据</a>、<a href="{{ url_for('industries_page') }}">行业环节</a>都不依赖气味词。</li>
+    <li class="ok">它们是下一轮补词表的名单：如果你知道其中某个物质的真实气味，并且有文献或可靠来源，在它页面右上角点「纠错」——原文加上你的说法，就能变成一个概念词。</li>
+  </ul>
+  <p class="meta small">
+    这一页是会变的：词表每加一个词（例如 <code>aromatic</code>、<code>chloroform</code>、<code>mousy</code>），
+    就有几条从这里消失。历史上的一轮补词把这里的分子从 451 降到 {{ report.molecules }}，
+    剩下的靠词表解决不了，只能靠上游说清楚。
+  </p>
+</section>
+{% endblock %}

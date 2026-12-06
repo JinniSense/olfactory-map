@@ -21,7 +21,8 @@
     <tbody>
     {% for molecule in molecules %}
       <tr>
-        <td><a href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.preferred_name }}</a></td>
+        <td><a href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.preferred_name }}</a>
+          {% if molecule.measured_pdb %}<a class="badge measured" href="{{ url_for('molecule_page', cas=molecule.cas) }}#measured" title="PDB {{ molecule.measured_pdb }} 里有实测（X 射线）坐标">实测 3D</a>{% endif %}</td>
         <td class="mono">{{ molecule.cas }}</td>
         <td>{{ molecule.formula or '—' }}</td>
         <td class="element-cell">

@@ -21,6 +21,7 @@
           <a href="{{ url_for('molecule_page', cas=molecule.cas) }}">{{ molecule.zh_name or molecule.name }}</a>
           {% if molecule.zh_name and molecule.zh_name != molecule.name %}<span class="mono small">{{ molecule.name }}</span>{% endif %}
           <span class="mono small">{{ molecule.cas }}</span>
+          {% if molecule.measured_pdb %}<a class="badge measured" href="{{ url_for('molecule_page', cas=molecule.cas) }}#measured" title="PDB {{ molecule.measured_pdb }} 里有实测（X 射线）坐标">实测 3D</a>{% endif %}
           {% for element in molecule.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% endfor %}
         </td>
         <td>{% for chip in molecule.descriptors %}<span class="chip" title="{{ chip.term }}{% if chip.concept %}（归在「{{ chip.concept }}」）{% endif %}">{% if chip.zh %}{{ chip.zh }} <span class="mono small">{{ chip.term }}</span>{% else %}{{ chip.term }}{% endif %}</span>{% else %}<span class="empty" title="上游原文里没有能归到概念词的说法，右侧引的是原文">—</span>{% endfor %}</td>

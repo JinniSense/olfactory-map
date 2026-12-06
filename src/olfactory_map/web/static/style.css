@@ -183,6 +183,15 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 }
 .tag.accent { color: var(--ok); border-color: var(--concept-bg); background: var(--concept-bg); }
 
+/* The one distinction a list cannot show by itself: this molecule has coordinates
+   somebody measured, not a conformer we generated. */
+.badge {
+  font-size: 11px; line-height: 16px; border-radius: 3px; padding: 0 6px;
+  border: 1px solid currentColor; white-space: nowrap;
+}
+.badge.measured { color: var(--ok); text-decoration: none; }
+.badge.measured:hover { background: var(--concept-bg); }
+
 .pager { display: flex; justify-content: space-between; align-items: center; margin: 18px 0; }
 .crumbs { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
 

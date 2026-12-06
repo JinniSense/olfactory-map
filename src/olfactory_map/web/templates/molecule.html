@@ -8,6 +8,7 @@
   <div class="head-meta">
     <code class="cas big">{{ molecule.cas }}</code>
     {% if molecule.provisional_cas %}<span class="tag warn" title="上游（PubChem）没有给出 CAS 登记号，这里先用 CID 作临时标识；知道 CAS 的话点右侧「纠错」告诉我们就行">CAS 待补</span>{% endif %}
+    {% if molecule.measured %}<a class="badge measured" href="#measured" title="PDB {{ molecule.measured.pdb_id }} 里有这个分子的实测坐标——下面可以直接拖动旋转">实测 3D</a>{% endif %}
     {% for alias in molecule.cas_aliases %}<code class="cas alias" title="合并的重复登记">{{ alias }}</code>{% endfor %}
     {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
     {% if molecule.molecular_weight %}<span class="formula">{{ '%.2f'|format(molecule.molecular_weight) }} g/mol</span>{% endif %}
@@ -48,7 +49,7 @@
   </figure>
   {% endif %}
   {% if molecule.measured and molecule.measured.svg %}
-  <figure class="structure-3d measured">
+  <figure class="structure-3d measured" id="measured">
     <div class="viewer-3d"
          data-model="{{ molecule.measured.url }}"
          data-colors='{{ molecule.structure_colors|tojson }}'
@@ -79,6 +80,7 @@
       {% if item.zh_name and item.zh_name != item.display_name %}<span class="zh-name">{{ item.zh_name }}</span>{% endif %}
       <code class="cas">{{ item.cas }}</code>
       {% if item.formula %}<span class="formula">{{ item.formula }}</span>{% endif %}
+      {% if item.measured_pdb %}<a class="badge measured" href="{{ url_for('molecule_page', cas=item.cas) }}#measured" title="PDB {{ item.measured_pdb }} 里有这个分子的实测（X 射线）坐标">实测 3D</a>{% endif %}
       <span class="score" title="Morgan 指纹（r=2, 2048 位）的 Tanimoto 相似度">{{ item.percent }}%</span>
     </li>
     {% endfor %}

@@ -45,7 +45,7 @@ dusty,土质,en,chalky;dust;dusty
 dusty,土质,zh,尘土;灰尘;粉笔味
 earthy,土质,en,beet;earth;earthy;humus;soil
 earthy,土质,zh,土味;壤香;泥土;甜菜
-ethereal,醚香,en,acetone;chloroform;ether;ethereal;solvent
+ethereal,醚香,en,acetone;chloroform;ether;etheral;ethereal;solvent
 ethereal,醚香,zh,溶剂感;醚香
 fatty,脂肪,en,fat;fatty;greasy;oil;oily;tallow
 fatty,脂肪,zh,油;油哈;油脂;牛羊脂;脂肪
@@ -109,7 +109,7 @@ potato,土质,en,cooked potato;potato
 potato,土质,zh,土豆;马铃薯
 powdery,粉香,en,orris;powder;powdery
 powdery,粉香,zh,粉末感;粉香;鸢尾
-pungent,辛辣,en,acrid;ammonia;ammoniacal;ammonical;biting;choking;irritant;irritating;nauseating;penetrating;pungency;pungent;sharp;suffocating
+pungent,辛辣,en,acrid;ammonia;ammoniacal;ammonical;biting;choking;irritant;irritating;lachrymatory;nauseating;penetrating;pungency;pungent;sharp;suffocating
 pungent,辛辣,zh,冲鼻;刺激;刺鼻;呛鼻;氨味;窒息感
 putrid,腐败,en,decayed;putrid;rancid;rancidity;rotten
 putrid,腐败,zh,腐烂;腐臭;腐败
