@@ -9,6 +9,7 @@
     <code class="cas big">{{ molecule.cas }}</code>
     {% if molecule.provisional_cas %}<span class="tag warn" title="上游（PubChem）没有给出 CAS 登记号，这里先用 CID 作临时标识；知道 CAS 的话点右侧「纠错」告诉我们就行">CAS 待补</span>{% endif %}
     {% if molecule.measured %}<a class="badge measured" href="#measured" title="PDB {{ molecule.measured.pdb_id }} 里有这个分子的实测坐标——下面可以直接拖动旋转">实测 3D</a>{% endif %}
+    {% if molecule.hazard %}<span class="badge hazard" title="无味，嗅觉给不出预警——电子鼻的用武之地就在这里">{{ molecule.hazard.label }}</span>{% endif %}
     {% for alias in molecule.cas_aliases %}<code class="cas alias" title="合并的重复登记">{{ alias }}</code>{% endfor %}
     {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
     {% if molecule.molecular_weight %}<span class="formula">{{ '%.2f'|format(molecule.molecular_weight) }} g/mol</span>{% endif %}
@@ -16,6 +17,11 @@
   </div>
   {% if molecule.iupac_name %}<p class="iupac">{{ molecule.iupac_name }}</p>{% endif %}
   {% if molecule.source_smell %}<p class="source-smell" title="上游（HSDB／PubChem「Odor」注释）的原话，本库未改写">上游原文：{{ molecule.source_smell }}</p>{% endif %}
+  {% if molecule.hazard %}
+  <p class="hazard-note" title="这一层收录的是「闻不到但会伤人」的气体，正是电子鼻存在的理由">
+    <strong>{{ molecule.hazard.label }}</strong>：{{ molecule.hazard.note }}
+  </p>
+  {% endif %}
   {% if molecule.zh_aliases %}
   <p class="zh-aliases">别名：{% for alias in molecule.zh_aliases %}<span class="chip alias">{{ alias }}</span>{% endfor %}</p>
   {% endif %}
@@ -112,7 +118,11 @@
     所以这里排在前面的常常是「结构只有 5%、却说着同一件事」的一对。右边两列并排看，就是这份索引想说明的事。
   </p>
   {% else %}
+  {% if molecule.hazard %}
+  <p class="empty">这一条记录为「无味」——没有气味可比，正是它需要电子鼻的理由。</p>
+  {% else %}
   <p class="empty">这个分子在上游没有可用的气味词，所以没有「气味相近」可比——按结构去猜它的味道，正是这份索引不肯做的事。</p>
+  {% endif %}
   {% endif %}
 </section>
 

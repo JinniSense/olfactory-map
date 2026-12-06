@@ -457,6 +457,14 @@ def _records(
         if (source.id, external_id) in existing:
             continue
         molecule = molecules.get(row["cas"].strip())
+        # The hazard is the one payload field the package carries: it is this project's
+        # own sentence (CC BY 4.0), not an upstream record, and a site rebuilt from the
+        # package would otherwise lose every badge on the odourless-gas layer.
+        payload: dict[str, str] = {}
+        if (row.get("hazard") or "").strip():
+            payload["hazard"] = row["hazard"].strip()
+        if (row.get("hazard_note") or "").strip():
+            payload["note"] = row["hazard_note"].strip()
         session.add(
             SourceRecord(
                 source_id=source.id,
@@ -465,7 +473,7 @@ def _records(
                 raw_cas=row["raw_cas"] or None,
                 molecule_id=molecule.id if molecule else None,
                 match_method=row["match_method"] or "unmatched",
-                payload={},
+                payload=payload,
             )
         )
         existing.add((source.id, external_id))

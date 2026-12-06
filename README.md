@@ -2,7 +2,7 @@
 
 **在线看：<https://jinnisense.github.io/olfactory-map/>** —— GitHub Pages 上的静态快照，由 `build-static` 生成，见[发布成静态站点](#发布成静态站点github-pages)。
 
-跨库气味索引与规范化层。**不重复收录分子**，而是通过 CAS 号对齐 TGSC、Flavornet、OlfactionBase 等上游数据库，补上中文描述词表和嗅觉传感器响应曲线，形成「分子—受体—传感器—中英描述」的四元可查索引。上游天然香料库覆盖不到的卤代／含硒／含磷气味物质，由本项目自己整理一小份补录（见[卤代 / 含硒 / 含磷](#卤代--含硒--含磷为什么要自己补一份)）。
+跨库气味索引与规范化层。**不重复收录分子**，而是通过 CAS 号对齐 TGSC、Flavornet、OlfactionBase 等上游数据库，补上中文描述词表和嗅觉传感器响应曲线，形成「分子—受体—传感器—中英描述」的四元可查索引。上游天然香料库覆盖不到的卤代／含硒／含磷气味物质，由本项目自己整理一小份补录（见[卤代 / 含硒 / 含磷](#卤代--含硒--含磷为什么要自己补一份)）；**闻不到但会伤人的气体**另有一层（见[无味危险气体](#闻不到的那一类无味危险气体)），因为电子鼻的一半用途就是替人闻这些。
 
 ```text
 TGSC ─┐
@@ -184,14 +184,14 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset-import data\dataset
-# imported sources=2 molecules=1981 cas_aliases=15 names=1241 en_names=137
-#          descriptor_links=2327 receptors=154 activities=862 records=2068
-#          industries=12 industry_links=111
+# imported sources=4 molecules=1978 cas_aliases=15 names=2643 en_names=137 concepts=0 descriptors=1
+#          descriptor_links=2666 receptors=154 activities=862 records=2087
+#          industries=12 industry_links=314
 ```
 
-（`sources=2` 是新建的来源数；`curated`／`flavornet`／`olfactionbase` 三家最后都在库里。）
+（`sources=4` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase` 几家最后都在库里。）
 
-`data/dataset/` 里就存着一份（~645 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
+`data/dataset/` 里就存着一份（~757 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
 的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
 
 几条刻意的规矩：
@@ -259,10 +259,10 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2154 conformers=1957 size=84.7 MB
+# wrote site: pages=2152 conformers=1961 size=91.7 MB
 ```
 
-一次产出：首页 + 1981 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 来源页 + 状态页（共 2154 个 HTML）、1957 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 1978 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 来源页 + 状态页（共 2152 个 HTML）、1961 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
@@ -288,7 +288,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2154 conformers=1957 previews=1960 size=84.7 MB
+# wrote site: pages=2152 conformers=1961 previews=1964 size=91.7 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -484,7 +484,7 @@ elements in selection: I 6, O 4, Se 4, N 3, Cl 1
   那一页，按四类说法分组：只给强弱 111、只给好坏 83、说了「有味」没说是什么味 45、
   像某个具体化合物 25
 
-结果：77 个概念、680 条中英别名，1,314 条记录里 1,020 条能挂上词（原来 792），
+结果：78 个概念、688 条中英别名，1,314 条记录里 1,020 条能挂上词（原来 792），
 挂不上的从 451 降到 264。
 
 **碘补齐了吗？** 按「有文字记录的气味物质」这个可核的标准，是；按「世界上所有含碘的气味物」，
@@ -514,10 +514,10 @@ elements in selection: I 6, O 4, Se 4, N 3, Cl 1
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map industries data\industries.csv
-# industries: rows=300 industries=12 links_created=189 links_updated=111 missing=0
+# industries: rows=314 industries=12 links_created=14 links_updated=300 missing=0
 ```
 
-覆盖（12 个行业、49 个工艺环节、300 条「分子 × 行业」关联、129 个分子，每个环节 3–8 个）：矿业与冶金、化工与石化、机加工与
+覆盖（12 个行业、50 个工艺环节、314 条「分子 × 行业」关联、139 个分子，每个环节 3–8 个）：矿业与冶金、化工与石化、机加工与
 金属加工液、纺织与印染、PCB 与电子、涂装与印刷、造纸与制浆、污水处理、农药与农化、制药、食品
 加工、烟草与香精。举几个「同一个分子两种读法」的例子：
 
@@ -567,6 +567,47 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 8. 只有描述词命中（如搜 `rose` 命中气味为玫瑰的分子）
 
 同一档内先看**被几个来源共同收录**（跨库一致的数据更可信），最后才按名称字母序。不带 `q` 的筛选（`concept=floral` 等）保持名称字母序，翻页稳定。
+
+### 闻不到的那一类：无味危险气体
+
+电子鼻的一半用途是替人闻**闻不到**的东西。但如果库只收「有气味词」的分子，一氧化碳、氮气、
+六氟化硫这些最需要监测的气体一个都进不来——HSDB 对它们的记录就是一句 `Odorless`，抓取管线按
+「无味不是气味」把整批丢掉（见上一节）。所以另开一层 `hazard_gas`（显示名「无味危险气体」），
+数据在 [`data/hazardous_gases.csv`](data/hazardous_gases.csv)：14 条，每条带 PubChem 条目链接、
+一句危害说明和职业限值。
+
+- **气味词固定写「无味」**：词表为此新增 `odorless` 概念（无味／无臭／无气味；`odorless` /
+  `odourless` / `no odor` / `inodorous`），并在 `term_zh` 里给出中文。描述词列同时写
+  `odorless, 无味`，因为库里所有分子都是中英两枚词条并列——只有英文那一枚会让中文读者以为漏了
+- **危险写在数据里，不是写在文案里**：CSV 多一列 `hazard`（有毒／剧毒／窒息／易燃·窒息／放射性），
+  载入后进 `source_records.payload`。检索卡片上是徽章，分子页标题栏也是，分子页正文再展开一整句
+  （「NIOSH REL TWA 25 ppm，IDLH 1200 ppm。电子鼻靠电化学或 NDIR 通道识别」这种）
+- **「无味」不参与气味相似计算**：`odour_similarity` 把 `odorless` 从余弦里排除。留着它，14 个
+  气体彼此就是「气味 100% 相同、结构 0%」——恰是它们最不该被比较的地方。它们的「气味相近」一栏
+  改写一句：这一条记录为「无味」，没有气味可比，正是它需要电子鼻的理由
+- **端上元素要有配色**：氦、氡是这套表里第一次出现的元素，`_ATOM_COLORS` / `_ELEMENT_NAMES_ZH`
+  各补一行（`HE` 氦、`RN` 氡），否则页面上是「未知元素」的灰球。`tests/test_structures.py` 现在
+  同时检查这两份 CSV 的每个 `element_class`
+- **没有重原子的分子也要能出坐标**：氢气是 `[HH]`，`conformer_mol_block()` 原来在找视图主轴时
+  除以零，整站构建会在这里停下
+
+收的 14 个：一氧化碳、硫化羰、溴甲烷、全氟异丁烯（无味剧毒，PTFE 过热分解产物）、二氧化碳、
+氮气、氦气、六氟化硫、四氟化碳、甲烷、乙烷、丙烷、氢气、氡。**不追求「所有无味气体」**，只收
+有公开危害记录与职业限值的；氡列进来是反例——它无味、致癌，但只能靠氡探测器测，常规气体传感器
+对它无能为力，写在这里是为了说明这一层的边界在哪。
+
+同时给它们接上行业轴（14 条关联）：一氧化碳进矿业「爆破与柴油设备」、化工新增的「合成气与羰基化」
+环节和烟草「烟叶调制与发酵」（烤房燃煤）；甲烷与二氧化碳进污水「厌氧与腐败」与食品「发酵」；
+六氟化硫、四氟化碳、氮气、全氟异丁烯进 PCB「气体与化学品」与「焊接与助焊剂」；溴甲烷进农药「熏蒸」；
+氡进矿业「硫化矿采掘与坑道」。
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map ingest hazard_gas data\hazardous_gases.csv
+.\.venv\Scripts\python.exe -m olfactory_map enrich --cas 630-08-0 74-82-8 ... --names
+```
+
+**每条都要写中文名**（走 `docs/zh-names-reviewed.csv` 同一套流程）：一氧化碳、二氧化碳、甲烷……这些
+名字本身没有争议，但没有中文名的分子在页面上只剩英文，行业页也就没法读。
 
 ## 数据模型
 

@@ -181,7 +181,10 @@
     "benzaldehyde": "苯甲醛味",
     "thymol": "百里香酚味",
     "etheral": "溶剂感",
-    "lachrymatory": "催泪"
+    "lachrymatory": "催泪",
+    "odorless": "无味",
+    "odourless": "无味",
+    "inodorous": "无气味"
   },
   "concepts": [
     {
@@ -1477,6 +1480,22 @@
         "benzene-like",
         "toluene",
         "xylene"
+      ]
+    },
+    {
+      "slug": "odorless",
+      "category": "无味",
+      "zh": [
+        "无味",
+        "无臭",
+        "无气味"
+      ],
+      "en": [
+        "odorless",
+        "odourless",
+        "no odor",
+        "no odour",
+        "inodorous"
       ]
     }
   ]

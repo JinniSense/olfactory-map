@@ -46,6 +46,8 @@
 10032-15-2,异戊酸己酯,alias,review,
 10034-85-2,碘化氢,preferred,review,PubChem CID 24841；HI，HSDB 记「Acrid」；水溶液即氢碘酸
 10035-10-6,溴化氢,preferred,review,常用名
+10043-92-2,氡,preferred,review,常用名；放射性惰性气体
+10043-92-2,氡气,alias,review,
 10049-04-4,二氧化氯,preferred,review,常见的工业化学品规范名
 10061-01-5,"(Z)-1,3-二氯丙烯",preferred,review,按系统命名
 10061-01-5,"顺-1,3-二氯丙烯",alias,review,
@@ -702,6 +704,8 @@
 124-22-1,十二胺,preferred,review,按系统命名
 124-22-1,正月桂胺,alias,review,
 124-25-4,正十四醛,preferred,review,
+124-38-9,二氧化碳,preferred,review,常用名；碳酸气为旧称
+124-38-9,碳酸气,alias,review,
 124-40-3,二甲胺,preferred,review,常见的工业化学品规范名
 124-63-0,甲磺酰氯,preferred,review,按系统命名
 124-76-5,异龙脑,preferred,review,
@@ -766,6 +770,8 @@
 1321-89-7,异癸醛,preferred,review,按系统命名（PubChem 同义词：8-methylnonanal）
 1321-89-7,8-甲基壬醛,alias,review,
 1330-61-6,丙烯酸异癸酯,preferred,review,按系统命名
+1333-74-0,氢气,preferred,review,常用名
+1333-74-0,氢,alias,review,
 133447-37-7,2-丙酰基-1-吡咯啉,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 13356-08-6,苯丁锡,preferred,review,农药通用名
 13360-45-7,氯溴隆,preferred,review,农药通用名
@@ -1155,6 +1161,8 @@
 25496-72-4,单油酸甘油酯,preferred,review,按系统命名
 2550-26-7,苄基丙酮,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 2550-40-5,二环己基二硫化物,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+2551-62-4,六氟化硫,preferred,review,常用名；工业上多直接用缩写 SF6
+2551-62-4,SF6,alias,review,
 25634-93-9,2-甲基-5-苯基戊醇,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 25639-42-3,甲基环己醇,preferred,review,按系统命名
 257-07-8,"二苯并[b,f][1,4]氧杂氮杂䓬",preferred,review,按系统命名
@@ -1365,6 +1373,8 @@
 3792-53-8,顺式-二氢香芹酮,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
 3796-70-1,香叶基丙酮,preferred,review,
 3796-70-1,"(E)-2,6-二甲基-2,6-十一碳二烯-10-酮",alias,review,
+382-21-8,全氟异丁烯,preferred,review,常用名；C4F8 的毒性与光气同量级，聚四氟乙烯过热分解产物
+382-21-8,八氟异丁烯,alias,review,
 38205-61-7,"5-乙基-2,4-二甲基-1,3-噻唑",preferred,review,英文名没有定位号，按 IUPAC 取名
 38205-61-7,"2,4-二甲基-5-乙基噻唑",alias,review,
 38284-27-4,"(3E,5E)-辛-3,5-二烯-2-酮",preferred,review,
@@ -1438,6 +1448,8 @@
 463-04-7,亚硝酸戊酯,preferred,review,按系统命名
 463-51-4,乙烯酮,preferred,review,常用名
 463-51-4,烯酮,alias,review,
+463-58-1,硫化羰,preferred,review,常用名；也写作氧硫化碳
+463-58-1,羰基硫,alias,review,
 463-71-8,硫光气,preferred,review,常用名
 463-71-8,硫代碳酰氯,alias,review,
 463-82-1,新戊烷,preferred,review,常用名
@@ -1885,6 +1897,8 @@
 63-68-3,L-蛋氨酸,preferred,review,常用名
 63-68-3,L-甲硫氨酸,alias,review,
 63-91-2,L-苯丙氨酸,preferred,review,常用名
+630-08-0,一氧化碳,preferred,review,常用名；工业与消防口语直接说 CO
+630-08-0,CO,alias,review,
 632-22-4,四甲基脲,preferred,review,按系统命名
 637-07-0,氯贝丁酯,preferred,review,药品通用名
 637-07-0,安妥明,alias,review,
@@ -2021,6 +2035,12 @@
 7370-92-5,丁位十三内酯,alias,review,
 7370-92-5,十三烷酸内酯,alias,review,
 73744-93-1,倍半水芹烯,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
+74-82-8,甲烷,preferred,review,常用名；沼气的主要成分但不是同一物质
+74-82-8,CH4,alias,review,
+74-83-9,溴甲烷,preferred,review,常用名；熏蒸剂旧称甲基溴
+74-83-9,甲基溴,alias,review,
+74-84-0,乙烷,preferred,review,常用名
+74-84-0,C2H6,alias,review,
 74-85-1,乙烯,preferred,review,常用名
 74-86-2,乙炔,preferred,review,常用名
 74-87-3,氯甲烷,preferred,review,常用名
@@ -2032,10 +2052,14 @@
 74-96-4,溴乙烷,preferred,review,常用名
 74-96-4,乙基溴,alias,review,
 74-97-5,溴氯甲烷,preferred,review,按系统命名
+74-98-6,丙烷,preferred,review,常用名
+74-98-6,C3H8,alias,review,
 74-99-7,丙炔,preferred,review,常用名
 74-99-7,甲基乙炔,alias,review,
 741-58-2,地散磷,preferred,review,农药通用名
 74223-64-6,甲磺隆,preferred,review,农药通用名
+7440-59-7,氦气,preferred,review,常用名
+7440-59-7,氦,alias,review,
 74410-10-9,莳萝醚,preferred,review,
 7446-08-4,二氧化硒,preferred,review,PubChem CID 24007；SeO2，HSDB 记「pungent sour smell」
 7446-09-5,二氧化硫,preferred,review,常见的工业化学品规范名
@@ -2095,6 +2119,8 @@
 75-66-1,叔丁硫醇,preferred,review,按系统命名
 75-72-9,一氟三氯甲烷,preferred,review,按系统命名
 75-72-9,CFC-13,alias,review,
+75-73-0,四氟化碳,preferred,review,常用名
+75-73-0,四氟甲烷,alias,review,
 75-74-1,四甲基铅,preferred,review,按系统命名
 75-77-4,三甲基氯硅烷,preferred,review,按系统命名
 75-78-5,二甲基二氯硅烷,preferred,review,按系统命名
@@ -2186,6 +2212,8 @@
 7722-84-1,双氧水,alias,review,
 7726-95-6,溴,preferred,review,常用名（单质）
 7726-95-6,溴素,alias,review,
+7727-37-9,氮气,preferred,review,常用名
+7727-37-9,氮,alias,review,
 7756-96-9,2-氨基苯甲酸丁酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 7756-96-9,邻氨基苯甲酸丁酯,alias,review,
 7774-73-4,3-巯基噻吩,preferred,review,

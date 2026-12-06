@@ -87,7 +87,18 @@ _RECEPTOR_COLUMNS = (
     "source",
 )
 _SOURCE_COLUMNS = ("slug", "name", "url", "license_note")
-_RECORD_COLUMNS = ("cas", "source", "external_id", "raw_name", "raw_cas", "match_method")
+_RECORD_COLUMNS = (
+    "cas",
+    "source",
+    "external_id",
+    "raw_name",
+    "raw_cas",
+    "match_method",
+    # Only the two fields this project writes itself travel with the package; the rest
+    # of the payload stays out (see the module docstring).
+    "hazard",
+    "hazard_note",
+)
 
 
 @dataclass(slots=True)
@@ -331,6 +342,8 @@ def _record_rows(session: Session) -> Iterable[Sequence[Any]]:
             record.raw_name or "",
             record.raw_cas or "",
             record.match_method,
+            str((record.payload or {}).get("hazard") or ""),
+            str((record.payload or {}).get("note") or ""),
         )
 
 
@@ -445,7 +458,10 @@ def _readme(manifest: DatasetManifest, *, author: str) -> str:
             (CONCEPTS, "概念词表：同一概念下的中英词条，`;` 分隔"),
             (RECEPTORS, "受体证据一行一条：受体、家族、物种、实验、EC50、效力"),
             (SOURCES, "上游来源清单，含各自的使用条款说明"),
-            (RECORDS, "每个分子是从上游哪一行对过来的（原始行的内容不随包发布）"),
+            (
+                RECORDS,
+                "每个分子是从上游哪一行对过来的（原始行不随包发布；只带本项目自写的 hazard 两列）",
+            ),
         )
     )
     return f"""# 嗅图 · Olfactory Map 数据集 v{manifest.version}

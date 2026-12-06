@@ -63,6 +63,17 @@ class SourceRefOut(BaseModel):
     raw_cas: str | None = None
 
 
+class HazardOut(BaseModel):
+    """What a record says about how this molecule hurts people, when it says anything.
+
+    Today only the odourless-gas layer carries it: a substance nobody can smell needs
+    the danger stated, because neither a nose nor a flavour library will mention it.
+    """
+
+    label: str = Field(examples=["有毒", "窒息", "易燃·窒息"])
+    note: str = Field(default="", examples=["NIOSH REL TWA 25 ppm，IDLH 1200 ppm"])
+
+
 class ReceptorActivityOut(BaseModel):
     receptor: str
     receptor_name: str | None = None
@@ -147,6 +158,10 @@ class MoleculeDetailOut(MoleculeSummaryOut):
     )
     descriptors: list[MoleculeDescriptorOut] = Field(default_factory=list)
     external_refs: list[SourceRefOut] = Field(default_factory=list)
+    hazard: HazardOut | None = Field(
+        default=None,
+        description="Recorded hazard (odourless but toxic, asphyxiating…), if any record states it",
+    )
     receptor_activities: list[ReceptorActivityOut] = Field(default_factory=list)
     sensor_curves: list[SensorCurveOut] = Field(default_factory=list)
 

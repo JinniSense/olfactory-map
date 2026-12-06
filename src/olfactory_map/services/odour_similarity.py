@@ -32,6 +32,11 @@ from ..models import (
 
 DEFAULT_LIMIT = 6
 
+# 「无味」records the absence of a smell, so it cannot make two molecules smell alike.
+# Left in the cosine, every odourless gas would score 100% against every other one --
+# the single comparison that is least true of them.
+_NOT_A_SMELL = frozenset({"odorless"})
+
 
 @dataclass(frozen=True, slots=True)
 class SharedConcept:
@@ -75,7 +80,9 @@ def _pairs(session: Session) -> tuple[tuple[str, str], ...]:
         .join(DescriptorConcept, DescriptorConcept.id == Descriptor.concept_id)
         .distinct()
     ).all()
-    return tuple(sorted((str(cas), str(slug)) for cas, slug in rows))
+    return tuple(
+        sorted((str(cas), str(slug)) for cas, slug in rows if str(slug) not in _NOT_A_SMELL)
+    )
 
 
 def _concepts(session: Session) -> tuple[tuple[str, str, str | None], ...]:

@@ -299,3 +299,17 @@ textile,纺织与印染,印花与清洗,110-19-0,"Isobutyl Acetate","印花浆�
 wastewater,污水处理,消毒,10028-15-6,"Ozone","臭氧消毒，尾气的臭氧味",wastewater treatment,"污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味","NIOSH Pocket Guide：Hydrogen sulfide；CJJ 60 城镇污水处理厂运行标准"
 pulp,造纸与制浆,硫酸盐法蒸煮,90-05-1,"Guaiacol","木质素分解的愈创木酚",pulp and paper,"纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里","NIOSH Pocket Guide：Hydrogen sulfide；造纸行业 TRS 恶臭标准"
 pharma,制药,发酵与提取,109-60-4,"Propyl Acetate","萃取与结晶的乙酸丙酯",pharmaceutical,"制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮","NIOSH Pocket Guide：Ethanol；GMP 清洁验证（残留溶剂）"
+chemical,化工与石化,合成气与羰基化,630-08-0,Carbon Monoxide,煤气化与天然气重整的主产物，也是羰基合成的原料；泄漏无味，只能靠 CO 报警器,chemical and petrochemical,化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味,NIOSH Pocket Guide：Carbon monoxide
+chemical,化工与石化,合成气与羰基化,1333-74-0,Hydrogen,合成气与加氢装置的氢气，泄漏点常靠超声波或氢敏传感器找,chemical and petrochemical,化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味,NIOSH Pocket Guide：Hydrogen
+mining,矿业与冶金,爆破与柴油设备,630-08-0,Carbon Monoxide,炸药爆破与柴油铲运机尾气里最主要的毒气，坑道内闻不到,mining and metallurgy,井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂,NIOSH Pocket Guide：Carbon monoxide；MSHA 30 CFR 57.5001
+mining,矿业与冶金,爆破与柴油设备,124-38-9,Carbon Dioxide,爆破与人员呼吸共同抬高的 CO2，通风不足时它比缺氧更早被监测到,mining and metallurgy,井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂,NIOSH Pocket Guide：Carbon dioxide
+mining,矿业与冶金,硫化矿采掘与坑道,10043-92-2,Radon,井下与地下采场的氡及其子体，只能用氡探测器测,mining and metallurgy,井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂,ICRP 第 65 号出版物；NIOSH 氡职业危害资料
+wastewater,污水处理,厌氧与腐败,74-82-8,Methane,厌氧段沼气的主成分，集水井与池边积聚既可燃又窒息,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Methane；CJJ 60 城镇污水处理厂运行标准
+wastewater,污水处理,厌氧与腐败,124-38-9,Carbon Dioxide,厌氧产气与硝化耗氧两头都牵动 CO2，检查井内与甲烷一起构成窒息风险,wastewater treatment,污水厂的两个气味源头：厌氧段产生的还原硫化物，以及含氮有机物分解释放的氨与胺；消毒段则带来氯味,NIOSH Pocket Guide：Carbon dioxide
+pcb,PCB 与电子,气体与化学品,2551-62-4,Sulfur Hexafluoride,GIS 高压开关的绝缘气，密度是空气五倍，泄漏后沉在电缆沟底部,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Sulfur hexafluoride
+pcb,PCB 与电子,气体与化学品,75-73-0,Carbon Tetrafluoride,等离子刻蚀气，也是含氟工艺的副产物,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Carbon tetrafluoride
+pcb,PCB 与电子,气体与化学品,7727-37-9,Nitrogen,回流焊、波峰焊的惰性气氛，泄漏时没有任何预警,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Nitrogen
+pcb,PCB 与电子,焊接与助焊剂,382-21-8,Perfluoroisobutene,PTFE 绝缘或含氟涂层过热分解产生，无味而剧毒，电气火灾现场最危险的一种,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Perfluoroisobutene；ACGIH TLV 0.01 ppm
+agrochemical,农药与农化,熏蒸,74-83-9,Methyl Bromide,土壤与仓储熏蒸剂，低浓度无味；《蒙特利尔议定书》下已限制使用,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,NIOSH Pocket Guide：Methyl bromide
+food,食品加工,发酵,124-38-9,Carbon Dioxide,发酵罐与储粮仓的 CO2 积聚，进罐作业最典型的窒息源, food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,NIOSH Pocket Guide：Carbon dioxide
+tobacco,烟草与香精,烟叶调制与发酵,630-08-0,Carbon Monoxide,烤房燃煤不完全燃烧产生的一氧化碳，历史上多起烤烟中毒事故,tobacco and flavour,烟草有两套气味：调制发酵期的吡啶与生物碱，以及燃烧烟气的醛、酚与烟碱；调香端则回到香兰素与香豆素,NIOSH Pocket Guide：Carbon monoxide

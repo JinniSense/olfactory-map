@@ -63,6 +63,30 @@ def test_a_molecule_without_words_has_no_odour_neighbours(session: Session) -> N
     assert odour_similarity.neighbours(session, "999-99-9") == []
 
 
+def test_molecules_that_only_share_the_word_odorless_are_not_neighbours(session: Session) -> None:
+    """「无味」is the absence of a smell, so it cannot make two gases smell alike."""
+    _seed(session)
+    for cas, name in (("630-08-0", "Carbon Monoxide"), ("7727-37-9", "Nitrogen")):
+        molecule = Molecule(cas=cas, preferred_name=name)
+        session.add(molecule)
+        session.flush()
+        descriptor = (
+            session.query(Descriptor)
+            .join(DescriptorConcept, DescriptorConcept.id == Descriptor.concept_id)
+            .filter(
+                DescriptorConcept.slug == "odorless",
+                Descriptor.lang == "en",
+                Descriptor.text == "odorless",
+            )
+            .one()
+        )
+        session.add(MoleculeDescriptor(molecule_id=molecule.id, descriptor_id=descriptor.id))
+    session.flush()
+    odour_similarity._cached_index.cache_clear()
+
+    assert odour_similarity.neighbours(session, "630-08-0") == []
+
+
 def test_the_api_returns_the_structure_number_beside_the_odour_score(
     client: TestClient, session: Session
 ) -> None:

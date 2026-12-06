@@ -30,6 +30,7 @@ from ..services.contrast import contrasts
 from ..services.experimental import index as lookup_experimental_index
 from ..services.experimental import lookup as lookup_experimental
 from ..services.experimental import mol_block as experimental_mol_block
+from ..services.hazard import recorded_hazard
 from ..services.industries import detail as industry_detail
 from ..services.industries import industries_for
 from ..services.industries import overview as industry_overview
@@ -386,6 +387,7 @@ def _card(molecule: Molecule, measured: Mapping[str, Any] | None = None) -> dict
         # generated -- worth a badge wherever the molecule is listed, because it is the
         # one distinction a reader cannot see from the name.
         "measured_pdb": getattr(entry, "pdb_id", None),
+        "hazard": recorded_hazard(molecule),
     }
 
 
@@ -581,6 +583,7 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                     f"/api/v1/molecules/{molecule.cas}/structure.sdf?v={ASSET_VERSION}"
                 ),
                 "measured": _measured_structure(request, molecule.cas),
+                "hazard": recorded_hazard(molecule),
                 # The upstream sentence ("Suffocating odor"), shown as written: a
                 # molecule the concept vocabulary cannot name still has a smell.
                 "source_smell": next(

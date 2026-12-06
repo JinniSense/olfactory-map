@@ -238,6 +238,23 @@ class CuratedOdorAdapter(CsvOdorAdapter):
     license_note = "本项目自建清单，数据随仓库以 CC BY 4.0 发布；每条记录带公开条目链接。"
 
 
+class HazardGasAdapter(CsvOdorAdapter):
+    """Colourless, odourless gases that nonetheless hurt or kill people.
+
+    A nose gives no warning about these, so an e-nose is the only cheap way to notice
+    them -- which is exactly why the index keeps them, as a layer of their own, with
+    the hazard and the occupational limit written next to the molecule. The rows live
+    in ``data/hazardous_gases.csv`` and always carry ``odorless`` as the descriptor.
+    """
+
+    slug = "hazard_gas"
+    name = "无味危险气体（电子鼻应监测，自建）"
+    license_note = (
+        "本项目自建清单，数据随仓库以 CC BY 4.0 发布；"
+        "每条记录带 PubChem 条目链接与危害说明，限值以 NIOSH/ACGIH 公开资料为准。"
+    )
+
+
 class PubChemOdorAdapter(CsvOdorAdapter):
     """Odorants PubChem documents an odour for, harvested by ``fetch pubchem-odor``.
 
@@ -350,6 +367,7 @@ ADAPTERS: dict[str, SourceAdapter] = {
         OlfactionBaseAdapter(),
         ZhSupplementAdapter(),
         CuratedOdorAdapter(),
+        HazardGasAdapter(),
         PubChemOdorAdapter(),
         CsvSensorAdapter(),
     )

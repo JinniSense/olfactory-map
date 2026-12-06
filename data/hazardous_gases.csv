@@ -1,0 +1,15 @@
+cas,name,descriptors,element_class,source_url,hazard,note
+630-08-0,Carbon Monoxide,"odorless, 无味",C,https://pubchem.ncbi.nlm.nih.gov/compound/281,有毒,完全无味，鼻子给不出任何预警；与血红蛋白结合成碳氧血红蛋白，阻断氧运输。NIOSH REL TWA 25 ppm，IDLH 1200 ppm。电子鼻靠电化学或 NDIR 通道识别。
+463-58-1,Carbonyl Sulfide,"odorless, 无味",S,https://pubchem.ncbi.nlm.nih.gov/compound/10039,有毒,化学纯时无味（工业品常带硫化物气味），毒理与硫化氢相近，抑制细胞色素氧化酶；职业限值在 ppm 级，而嗅觉阈值高于限值，闻不到的时候已经超限。
+74-83-9,Methyl Bromide,"odorless, 无味",Br,https://pubchem.ncbi.nlm.nih.gov/compound/6323,有毒,低浓度几乎无味、无刺激，只有高浓度才带氯仿样甜味；正因为不报警，历史上多次发生仓储熏蒸中毒。TLV-TWA 1 ppm（可经皮吸收），IDLH 250 ppm。
+382-21-8,Perfluoroisobutene,"odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/61109,剧毒,完全无味，是聚四氟乙烯等含氟聚合物过热分解的产物之一；TLV-TWA 0.01 ppm，急性吸入毒性约为光气的 10 倍（文献常引用的量级），含氟材料火灾现场最危险的一种气体。
+124-38-9,Carbon Dioxide,"odorless, 无味",C,https://pubchem.ncbi.nlm.nih.gov/compound/280,窒息,无味（极浓时略显呛），高浓度直接抑制呼吸中枢并挤走氧气；干冰、发酵、储粮与密闭舱室是常见场景。TLV-TWA 5000 ppm，IDLH 40000 ppm。
+7727-37-9,Nitrogen,"odorless, 无味",N,https://pubchem.ncbi.nlm.nih.gov/compound/947,窒息,无味窒息性气体；液氮操作、管道惰性置换、惰性气体灭火后的空间，氮气窒息事故往往没有任何可感知的前兆。
+7440-59-7,Helium,"odorless, 无味",He,https://pubchem.ncbi.nlm.nih.gov/compound/23987,窒息,无味，吸入后声带共振改变（所谓「氦气嗓音」）是唯一线索；真正风险是置换氧气，深潜混合气还会带来高压神经综合征。
+2551-62-4,Sulfur Hexafluoride,"odorless, 无味",S,https://pubchem.ncbi.nlm.nih.gov/compound/17358,窒息,无味，密度约为空气 5 倍，会沉在电缆沟、地下室底部把氧气顶走；也是 GWP 约 23500 的强温室气体。TLV-TWA 1000 ppm。
+75-73-0,Carbon Tetrafluoride,"odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/6393,窒息,无味，半导体刻蚀与铝电解的工艺气与副产物；化学性质极稳定，直接危害是窒息，同时是长寿命温室气体。
+74-82-8,Methane,"odorless, 无味",C,https://pubchem.ncbi.nlm.nih.gov/compound/297,易燃·窒息,完全无味，民用燃气靠外加臭味剂（四氢噻吩等）才被人察觉；爆炸下限约 5%（体积），积聚还会挤走氧气。TLV-TWA 1000 ppm。
+74-84-0,Ethane,"odorless, 无味",C,https://pubchem.ncbi.nlm.nih.gov/compound/6324,易燃·窒息,纯品无味，按窒息性气体与易燃气体双重管理；TLV-TWA 1000 ppm。
+74-98-6,Propane,"odorless, 无味",C,https://pubchem.ncbi.nlm.nih.gov/compound/6334,易燃·窒息,纯品无味，商品液化石油气人为加臭；比空气重，易在低洼处积聚，爆炸下限约 2.1%。
+1333-74-0,Hydrogen,"odorless, 无味",H,https://pubchem.ncbi.nlm.nih.gov/compound/783,易燃·窒息,无味，火焰在日光下几乎不可见；泄漏时听觉（嘶声）与氢敏传感器比嗅觉可靠，电子鼻需要钯基或金属氧化物氢敏通道。
+10043-92-2,Radon,"odorless, 无味",Rn,https://pubchem.ncbi.nlm.nih.gov/compound/24857,放射性,无味放射性惰性气体，来自土壤和建材中镭的衰变，室内积聚是肺癌的重要诱因（矿工限值以 WLM 计）；只能靠氡探测器（α 谱）测，常规气体传感器对它无能为力，列在这里是为了说明这一层的边界。

@@ -93,6 +93,10 @@ _ATOM_COLORS = {
     "BR": "#a5512a",
     "I": "#7b4fa8",
     "SE": "#7a8b2f",
+    # The two noble gases the odorless-hazard list carries; without a colour a helium
+    # or radon ball would come out in the unknown-element grey.
+    "HE": "#8fc4d4",
+    "RN": "#8a6a9e",
 }
 _ELEMENT_NAMES_ZH = {
     "H": "氢",
@@ -110,6 +114,8 @@ _ELEMENT_NAMES_ZH = {
     "SE": "硒",
     "NA": "钠",
     "K": "钾",
+    "HE": "氦",
+    "RN": "氡",
 }
 _ATOM_RADII = {"C": 0.30, "N": 0.32, "O": 0.32, "S": 0.36, "P": 0.36}
 _FALLBACK_COLOR = "#5b6672"
@@ -338,13 +344,15 @@ def conformer_mol_block(smiles: str | None) -> str | None:
         heavy = [atom for atom in molecule.GetAtoms() if atom.GetAtomicNum() > 1]
         conformer = molecule.GetConformer()
         heavy_coords = [tuple(conformer.GetAtomPosition(atom.GetIdx()))[:3] for atom in heavy]
-        basis = _basis(heavy_coords)
-        aligned = [_to_basis(point, basis) for point in heavy_coords]
-        yaw, theta = _view_angles(aligned, [flat[atom.GetIdx()] for atom in heavy])
-        for atom in molecule.GetAtoms():
-            point = conformer.GetAtomPosition(atom.GetIdx())
-            x, y, z = _turn(_to_basis((point.x, point.y, point.z), basis), yaw, theta)
-            conformer.SetAtomPosition(atom.GetIdx(), (x, y, z))
+        # H2 has no heavy atom to aim by; the embedded coordinates are already fine.
+        if heavy_coords:
+            basis = _basis(heavy_coords)
+            aligned = [_to_basis(point, basis) for point in heavy_coords]
+            yaw, theta = _view_angles(aligned, [flat[atom.GetIdx()] for atom in heavy])
+            for atom in molecule.GetAtoms():
+                point = conformer.GetAtomPosition(atom.GetIdx())
+                x, y, z = _turn(_to_basis((point.x, point.y, point.z), basis), yaw, theta)
+                conformer.SetAtomPosition(atom.GetIdx(), (x, y, z))
     return str(_chem.MolToMolBlock(molecule))
 
 

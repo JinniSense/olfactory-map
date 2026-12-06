@@ -49,6 +49,13 @@ def package(seeded: Session, tmp_path: Path) -> Path:
     industry = Industry(slug="food", name_zh="食品加工", summary="发酵与热加工")
     seeded.add(industry)
     seeded.flush()
+    # The hazard sentence is the one payload field the package carries, so the
+    # rebuilt site keeps its badges; give this molecule one to prove it survives.
+    record = seeded.scalars(
+        select(SourceRecord).where(SourceRecord.molecule_id == vanillin.id)
+    ).first()
+    assert record is not None
+    record.payload = {**(record.payload or {}), "hazard": "有毒", "note": "IDLH 1200 ppm"}
     seeded.add(
         MoleculeIndustry(
             molecule_id=vanillin.id,
@@ -108,6 +115,14 @@ def test_the_package_rebuilds_the_index_it_came_from(
             assert any(link.descriptor.concept for link in vanillin.descriptor_links), (
                 "terms must come back filed under their concept"
             )
+            # The odourless-gas layer leans on this: no hazard in the package, no
+            # badge on the site the deployment job rebuilds from it.
+            hazards = [
+                (record.payload or {}).get("hazard")
+                for record in vanillin.source_records
+                if record.payload
+            ]
+            assert "有毒" in hazards
     finally:
         engine.dispose()
 

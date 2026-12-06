@@ -191,6 +191,12 @@ h2 { font-size: 15px; margin: 0 0 12px; color: var(--ink-strong); }
 }
 .badge.measured { color: var(--ok); text-decoration: none; }
 .badge.measured:hover { background: var(--concept-bg); }
+/* The second distinction a list cannot show: this one is dangerous and nose-blind. */
+.badge.hazard { color: var(--warn); text-decoration: none; }
+a.badge.hazard:hover { background: var(--panel-hover); }
+.hazard-note { margin: 8px 0 0; font-size: 13px; line-height: 1.65; max-width: 62ch;
+  border-left: 3px solid var(--warn); padding-left: 10px; color: var(--ink); }
+.hazard-note strong { color: var(--warn); }
 
 .pager { display: flex; justify-content: space-between; align-items: center; margin: 18px 0; }
 .crumbs { margin: 0 0 12px; color: var(--muted); font-size: 14px; }

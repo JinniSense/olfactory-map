@@ -58,6 +58,7 @@
       <code class="cas">{{ molecule.cas }}</code>
       {% if molecule.formula %}<span class="formula">{{ molecule.formula }}</span>{% endif %}
       {% if molecule.measured_pdb %}<a class="badge measured" href="{{ url_for('molecule_page', cas=molecule.cas) }}#measured" title="PDB {{ molecule.measured_pdb }} 里有这个分子的实测（X 射线）坐标——详情页可以拖动旋转">实测 3D</a>{% endif %}
+      {% if molecule.hazard %}<a class="badge hazard" href="{{ url_for('molecule_page', cas=molecule.cas) }}" title="{{ molecule.hazard.label }}：{{ molecule.hazard.note }}">{{ molecule.hazard.label }}</a>{% endif %}
       {% for element in molecule.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% endfor %}
     </div>
     {% if molecule.descriptors_zh or molecule.descriptors_en %}

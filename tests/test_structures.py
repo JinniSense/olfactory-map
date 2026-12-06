@@ -127,6 +127,14 @@ def test_the_conformer_endpoint_returns_a_mol_block_with_hydrogens() -> None:
     assert atoms == 18  # anisaldehyde C8H8O2 with explicit hydrogens
 
 
+def test_a_molecule_without_a_heavy_atom_still_gets_a_selectable_conformer() -> None:
+    """H2 is all hydrogens, so there is no heavy atom to aim the view by."""
+    block = conformer_mol_block("[HH]")
+
+    assert block is not None
+    assert int(block.splitlines()[3].split()[0]) == 2
+
+
 def test_the_api_serves_the_conformer(client: TestClient, session) -> None:
     session.add(Molecule(cas="121-33-5", preferred_name="vanillin", smiles="COc1ccc(C=O)cc1"))
     session.commit()
@@ -197,13 +205,15 @@ def test_the_heteroatoms_come_in_the_order_a_reader_looks_for_them() -> None:
     ]
 
 
-def test_every_element_the_curated_list_adds_has_a_colour_and_a_name() -> None:
+def test_every_element_a_curated_list_adds_has_a_colour_and_a_name() -> None:
     """Selenium once fell through to the unknown-element grey and the Latin symbol."""
     repo = Path(__file__).resolve().parents[1]
-    with (repo / "data" / "curated_odorants.csv").open(encoding="utf-8", newline="") as handle:
-        symbols = {row["element_class"].upper() for row in csv.DictReader(handle)}
+    symbols: set[str] = set()
+    for name in ("curated_odorants.csv", "hazardous_gases.csv"):
+        with (repo / "data" / name).open(encoding="utf-8", newline="") as handle:
+            symbols |= {row["element_class"].upper() for row in csv.DictReader(handle)}
 
-    assert {"CL", "BR", "I", "SE", "P"} <= symbols
+    assert {"CL", "BR", "I", "SE", "P", "HE", "RN"} <= symbols
     for symbol in symbols:
         assert symbol in _ATOM_COLORS
         assert element_style(symbol)[0] != symbol

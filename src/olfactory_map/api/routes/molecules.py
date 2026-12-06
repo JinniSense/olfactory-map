@@ -12,10 +12,12 @@ from ...models import Molecule, MoleculeDescriptor
 from ...services import odour_similarity, similarity
 from ...services.cas import extract_cas
 from ...services.experimental import mol_block as experimental_mol_block
+from ...services.hazard import recorded_hazard
 from ...services.search import MoleculeFilter, find_molecule_by_cas, search_molecules
 from ...services.structures import conformer_mol_block, render_3d_svg, render_png, render_svg
 from ..deps import SessionDep
 from ..schemas import (
+    HazardOut,
     MoleculeDescriptorOut,
     MoleculeDetailOut,
     MoleculePageOut,
@@ -103,6 +105,14 @@ def _en_name(molecule: Molecule) -> str | None:
     )
 
 
+def _hazard_out(molecule: Molecule) -> HazardOut | None:
+    """The recorded hazard, if these records carry one."""
+    hazard = recorded_hazard(molecule)
+    if hazard is None:
+        return None
+    return HazardOut(label=hazard.label, note=hazard.note)
+
+
 def _detail(molecule: Molecule) -> MoleculeDetailOut:
     return MoleculeDetailOut(
         **_summary(molecule).model_dump(),
@@ -125,6 +135,7 @@ def _detail(molecule: Molecule) -> MoleculeDetailOut:
             for record in molecule.source_records
             if record.source is not None
         ],
+        hazard=_hazard_out(molecule),
         receptor_activities=[
             ReceptorActivityOut(
                 receptor=activity.receptor.symbol,
