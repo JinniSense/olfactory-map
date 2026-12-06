@@ -734,7 +734,9 @@
         "油漆",
         "乙烯基",
         "农药",
-        "碱味"
+        "碱味",
+        "氯味",
+        "漂白粉味"
       ],
       "en": [
         "chemical",
@@ -743,7 +745,10 @@
         "paint",
         "vinyl",
         "pesticide",
-        "alkaline"
+        "alkaline",
+        "chlorine",
+        "swimming pool",
+        "bleach"
       ]
     },
     {
@@ -850,12 +855,15 @@
       "zh": [
         "药味",
         "药水味",
-        "消毒水"
+        "消毒水",
+        "碘味"
       ],
       "en": [
         "medicinal",
         "medicine",
-        "pharmaceutical"
+        "pharmaceutical",
+        "iodine",
+        "iodoform"
       ]
     },
     {
@@ -1157,7 +1165,8 @@
         "licorice",
         "liquorice",
         "dill",
-        "caraway"
+        "caraway",
+        "anisic"
       ]
     },
     {
@@ -1184,6 +1193,8 @@
       "en": [
         "mold",
         "mould",
+        "moldy",
+        "mouldy",
         "mildew",
         "must",
         "musty",

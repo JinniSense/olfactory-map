@@ -221,6 +221,19 @@ class ZhSupplementAdapter(CsvOdorAdapter):
     license_note = "本项目自建词表，随仓库以 Apache-2.0 发布。"
 
 
+class CuratedOdorAdapter(CsvOdorAdapter):
+    """Project-curated odorants the natural-flavour sources never cover.
+
+    The data lives in the repository (``data/curated_odorants.csv``) so that every
+    descriptor stays traceable to the cited public record. Kept as its own source
+    so a curated row never overwrites an upstream record of the same CAS.
+    """
+
+    slug = "curated"
+    name = "嗅图补录（卤代 / 含硒 / 含磷气味物质，自建）"
+    license_note = "本项目自建清单，数据随仓库以 CC BY 4.0 发布；每条记录带公开条目链接。"
+
+
 _SENSOR_ALIASES: Mapping[str, tuple[str, ...]] = {
     "device": ("device", "instrument", "machine", "设备", "仪器"),
     "channel": ("channel", "sensor_channel", "port", "通道", "传感器"),
@@ -292,6 +305,7 @@ ADAPTERS: dict[str, SourceAdapter] = {
         TgscAdapter(),
         OlfactionBaseAdapter(),
         ZhSupplementAdapter(),
+        CuratedOdorAdapter(),
         CsvSensorAdapter(),
     )
 }

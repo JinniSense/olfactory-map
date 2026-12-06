@@ -1,0 +1,26 @@
+cas,name,descriptors,element_class,source_url,note
+87-40-1,"2,4,6-Trichloroanisole","musty, earthy, moldy",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/6934,软木塞污染（TCA）的典型气味，阈值极低
+607-99-8,"2,4,6-Tribromoanisole","musty, earthy, moldy",Br,https://pubchem.ncbi.nlm.nih.gov/compound/11839,TCA 的溴代同类物，包装材料的霉味来源
+88-06-2,"2,4,6-Trichlorophenol","phenolic, medicinal, musty",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/6914,TCA 的甲基化前体，饮用水嗅味物质
+118-79-6,"2,4,6-Tribromophenol","phenolic, marine, iodine",Br,https://pubchem.ncbi.nlm.nih.gov/compound/1483,海洋生物天然产生的溴代酚
+95-56-7,2-Bromophenol,"phenolic, smoky, medicinal",Br,https://pubchem.ncbi.nlm.nih.gov/compound/7226,
+106-41-2,4-Bromophenol,"phenolic, medicinal",Br,https://pubchem.ncbi.nlm.nih.gov/compound/7808,
+615-58-7,"2,4-Dibromophenol","phenolic, fishy, marine",Br,https://pubchem.ncbi.nlm.nih.gov/compound/12004,甲壳类腥味相关的卤代酚
+608-33-3,"2,6-Dibromophenol","phenolic, fishy, marine",Br,https://pubchem.ncbi.nlm.nih.gov/compound/11846,
+87-65-0,"2,6-Dichlorophenol","phenolic, medicinal",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/6899,
+95-57-8,2-Chlorophenol,"phenolic, medicinal, chemical",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/7249,
+120-83-2,"2,4-Dichlorophenol","phenolic, medicinal, musty",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/8449,饮用水氯化副产物
+106-48-9,4-Chlorophenol,"phenolic, medicinal",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/7812,
+623-12-1,4-Chloroanisole,"musty, sweet, anisic",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/12170,
+766-51-8,2-Chloroanisole,"musty, anisic, earthy",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/12441,
+16766-30-6,4-Chloroguaiacol,"phenolic, smoky, spicy",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/27453,愈创木酚的氯代物
+75-25-2,Bromoform,"ethereal, marine, sweet",Br,https://pubchem.ncbi.nlm.nih.gov/compound/5558,海藻释放的挥发性卤代烃
+75-47-8,Iodoform,"medicinal, iodine, chemical",I,https://pubchem.ncbi.nlm.nih.gov/compound/6374,医院消毒水气味
+67-66-3,Chloroform,"ethereal, sweet, solvent",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/6212,
+95-50-1,"1,2-Dichlorobenzene","mothball, chemical, pungent",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/7239,樟脑丸（防蛀剂）气味
+106-46-7,"1,4-Dichlorobenzene","mothball, musty, chemical",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/3120,樟脑丸（防蛀剂）气味
+10025-85-1,Trichloramine,"chlorine, pungent, chemical",Cl,https://pubchem.ncbi.nlm.nih.gov/compound/25123,游泳池「氯味」的主要来源，由尿素与余氯生成
+593-79-3,Dimethyl selenide,"garlic, horseradish, putrid",Se,https://pubchem.ncbi.nlm.nih.gov/compound/62245,富硒植物与微生物释放的挥发性硒化物
+7101-31-7,Dimethyl diselenide,"garlic, putrid, alliaceous",Se,https://pubchem.ncbi.nlm.nih.gov/compound/23426,
+594-09-2,Trimethylphosphine,"garlic, fishy, putrid",P,https://pubchem.ncbi.nlm.nih.gov/compound/11653,
+7803-51-2,Phosphine,"garlic, fishy, pungent",P,https://pubchem.ncbi.nlm.nih.gov/compound/24404,熏蒸剂；金属磷化物遇水释放

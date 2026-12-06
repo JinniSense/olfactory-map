@@ -7,6 +7,9 @@
 100-52-7,en,almond,nutty,flavornet,0
 100-52-7,en,burnt sugar,caramel,flavornet,1
 100-71-0,en,grass,green,flavornet,0
+10025-85-1,en,chemical,chemical,curated,2
+10025-85-1,en,chlorine,chemical,curated,0
+10025-85-1,en,pungent,pungent,curated,1
 10032-15-2,en,strawberry,fruity,flavornet,0
 101-97-3,en,fruit,fruity,flavornet,0
 101-97-3,en,sweet,sweet,flavornet,1
@@ -71,9 +74,16 @@
 106-32-1,en,fruit,fruity,flavornet,0
 106-33-2,en,leaf,green,flavornet,0
 106-36-5,en,pineapple,fruity,flavornet,0
+106-41-2,en,medicinal,medicinal,curated,1
+106-41-2,en,phenolic,smoky,curated,0
 106-44-5,en,medicine,medicinal,flavornet,0
 106-44-5,en,phenol,smoky,flavornet,1
 106-44-5,en,smoke,smoky,flavornet,2
+106-46-7,en,chemical,chemical,curated,2
+106-46-7,en,mothball,camphor,curated,0
+106-46-7,en,musty,moldy,curated,1
+106-48-9,en,medicinal,medicinal,curated,1
+106-48-9,en,phenolic,smoky,curated,0
 106-68-3,en,butter,creamy,flavornet,1
 106-68-3,en,herb,herbal,flavornet,0
 106-68-3,en,resin,resinous,flavornet,2
@@ -209,6 +219,9 @@
 118-61-6,en,wintergreen,minty,flavornet,0
 118-65-0,en,wood,woody,flavornet,0
 118-71-8,en,caramel,caramel,flavornet,0
+118-79-6,en,iodine,medicinal,curated,2
+118-79-6,en,marine,marine,curated,1
+118-79-6,en,phenolic,smoky,curated,0
 1189-09-9,en,flower,floral,flavornet,0
 1189-09-9,en,fruit,fruity,flavornet,2
 1189-09-9,en,green,green,flavornet,1
@@ -229,6 +242,9 @@
 120-51-4,en,oil,fatty,flavornet,1
 120-72-9,en,burnt,smoky,flavornet,1
 120-72-9,en,mothball,camphor,flavornet,0
+120-83-2,en,medicinal,medicinal,curated,1
+120-83-2,en,musty,moldy,curated,2
+120-83-2,en,phenolic,smoky,curated,0
 1200-67-5,en,camphor,camphor,flavornet,2
 1200-67-5,en,earth,earthy,flavornet,1
 1200-67-5,en,green,green,flavornet,0
@@ -425,6 +441,9 @@
 1669-44-9,en,crushed bug,animal,flavornet,1
 1669-44-9,en,nut,nutty,flavornet,0
 16721-39-4,en,herb,herbal,flavornet,0
+16766-30-6,en,phenolic,smoky,curated,0
+16766-30-6,en,smoky,smoky,curated,1
+16766-30-6,en,spicy,spicy,curated,2
 168564-54-3,en,dust,dusty,flavornet,1
 168564-54-3,en,must,moldy,flavornet,0
 17042-24-9,en,roasted meat,meaty,flavornet,0
@@ -911,8 +930,14 @@
 592-82-5,en,pungent,pungent,flavornet,1
 592-82-5,en,sulfur,sulfurous,flavornet,0
 593-45-3,en,alkane,alkane,flavornet,0
+593-79-3,en,garlic,garlic,curated,0
+593-79-3,en,horseradish,mustard,curated,1
+593-79-3,en,putrid,putrid,curated,2
 59303-05-8,en,roast,roasted,flavornet,1
 59303-05-8,en,sulfur,sulfurous,flavornet,0
+594-09-2,en,fishy,fishy,curated,1
+594-09-2,en,garlic,garlic,curated,0
+594-09-2,en,putrid,putrid,curated,2
 5944-20-7,en,rose,floral,flavornet,0
 5948-04-9,en,herb,herbal,flavornet,1
 5948-04-9,en,warm,warm,flavornet,0
@@ -931,11 +956,20 @@
 607-91-0,en,balsamic,balsamic,flavornet,2
 607-91-0,en,spice,spicy,flavornet,0
 607-91-0,en,warm,warm,flavornet,1
+607-99-8,en,earthy,earthy,curated,1
+607-99-8,en,moldy,moldy,curated,2
+607-99-8,en,musty,moldy,curated,0
 60784-31-8,en,cucumber,vegetal,flavornet,2
 60784-31-8,en,fat,fatty,flavornet,1
 60784-31-8,en,orris,powdery,flavornet,0
+608-33-3,en,fishy,fishy,curated,1
+608-33-3,en,marine,marine,curated,2
+608-33-3,en,phenolic,smoky,curated,0
 6125-24-2,en,flower,floral,flavornet,0
 6125-24-2,en,spice,spicy,flavornet,1
+615-58-7,en,fishy,fishy,curated,1
+615-58-7,en,marine,marine,curated,2
+615-58-7,en,phenolic,smoky,curated,0
 616-25-1,en,butter,creamy,flavornet,0
 616-25-1,en,pungent,pungent,flavornet,1
 617-05-0,en,flower,floral,flavornet,0
@@ -949,6 +983,9 @@
 620-02-0,en,burnt sugar,caramel,flavornet,2
 620-02-0,en,caramel,caramel,flavornet,1
 620-17-7,en,must,moldy,flavornet,0
+623-12-1,en,anisic,anise,curated,2
+623-12-1,en,musty,moldy,curated,0
+623-12-1,en,sweet,sweet,curated,1
 623-42-7,en,ether,ethereal,flavornet,0
 623-42-7,en,fruit,fruity,flavornet,1
 623-42-7,en,sweet,sweet,flavornet,2
@@ -999,6 +1036,9 @@
 6627-88-9,en,flower,floral,flavornet,1
 6627-88-9,en,sweet,sweet,flavornet,0
 67-47-0,en,cardboard,cardboard,flavornet,0
+67-66-3,en,ethereal,ethereal,curated,0
+67-66-3,en,solvent,ethereal,curated,2
+67-66-3,en,sweet,sweet,curated,1
 67-68-5,en,garlic,garlic,flavornet,0
 67-71-0,en,burnt,smoky,flavornet,1
 67-71-0,en,sulfur,sulfurous,flavornet,0
@@ -1034,6 +1074,9 @@
 71-36-3,en,medicine,medicinal,flavornet,0
 71-41-0,en,balsamic,balsamic,flavornet,0
 710-04-3,en,peach,peach,flavornet,0
+7101-31-7,en,alliaceous,garlic,curated,2
+7101-31-7,en,garlic,garlic,curated,0
+7101-31-7,en,putrid,putrid,curated,1
 71159-90-5,en,grapefruit,citrus,flavornet,0
 713-95-1,en,fruit,fruity,flavornet,0
 713-95-1,en,sweet,sweet,flavornet,1
@@ -1060,6 +1103,12 @@
 75-18-3,en,cabbage,sulfurous,flavornet,0
 75-18-3,en,gasoline,gasoline,flavornet,2
 75-18-3,en,sulfur,sulfurous,flavornet,1
+75-25-2,en,ethereal,ethereal,curated,0
+75-25-2,en,marine,marine,curated,1
+75-25-2,en,sweet,sweet,curated,2
+75-47-8,en,chemical,chemical,curated,2
+75-47-8,en,iodine,medicinal,curated,1
+75-47-8,en,medicinal,medicinal,curated,0
 75-50-3,en,fish,fishy,flavornet,0
 7540-53-6,en,herb,herbal,flavornet,2
 7540-53-6,en,honey,sweet,flavornet,1
@@ -1077,6 +1126,9 @@
 76-50-6,en,earth,earthy,flavornet,1
 76-50-6,en,green,green,flavornet,2
 76-50-6,en,herb,herbal,flavornet,0
+766-51-8,en,anisic,anise,curated,1
+766-51-8,en,earthy,earthy,curated,2
+766-51-8,en,musty,moldy,curated,0
 77026-83-6,en,turpentine,resinous,flavornet,0
 77026-84-7,en,turpentine,resinous,flavornet,0
 7774-73-4,en,cooked meat,meaty,flavornet,0
@@ -1095,6 +1147,9 @@
 78-84-2,en,pungent,pungent,flavornet,0
 78-92-2,en,wine,alcoholic,flavornet,0
 78-93-3,en,ether,ethereal,flavornet,0
+7803-51-2,en,fishy,fishy,curated,1
+7803-51-2,en,garlic,garlic,curated,0
+7803-51-2,en,pungent,pungent,curated,2
 79-09-4,en,pungent,pungent,flavornet,0
 79-09-4,en,rancid,putrid,flavornet,1
 79-09-4,en,soy,soy,flavornet,2
@@ -1126,12 +1181,20 @@
 85761-70-2,en,green,green,flavornet,0
 85761-70-2,en,leaf,green,flavornet,1
 868-57-5,en,apple,fruity,flavornet,0
+87-40-1,en,earthy,earthy,curated,1
+87-40-1,en,moldy,moldy,curated,2
+87-40-1,en,musty,moldy,curated,0
 87-44-5,en,spice,spicy,flavornet,1
 87-44-5,en,wood,woody,flavornet,0
+87-65-0,en,medicinal,medicinal,curated,1
+87-65-0,en,phenolic,smoky,curated,0
 87-91-2,en,earth,earthy,flavornet,0
 87-91-2,en,must,moldy,flavornet,1
 876-17-5,en,flower,floral,flavornet,1
 876-17-5,en,green,green,flavornet,0
+88-06-2,en,medicinal,medicinal,curated,1
+88-06-2,en,musty,moldy,curated,2
+88-06-2,en,phenolic,smoky,curated,0
 88-15-3,en,sulfur,sulfurous,flavornet,0
 88-84-6,en,spice,spicy,flavornet,1
 88-84-6,en,wood,woody,flavornet,0
@@ -1190,6 +1253,15 @@
 95-16-9,en,rubber,chemical,flavornet,1
 95-47-6,en,geranium,floral,flavornet,0
 95-48-7,en,phenol,smoky,flavornet,0
+95-50-1,en,chemical,chemical,curated,1
+95-50-1,en,mothball,camphor,curated,0
+95-50-1,en,pungent,pungent,curated,2
+95-56-7,en,medicinal,medicinal,curated,2
+95-56-7,en,phenolic,smoky,curated,0
+95-56-7,en,smoky,smoky,curated,1
+95-57-8,en,chemical,chemical,curated,2
+95-57-8,en,medicinal,medicinal,curated,1
+95-57-8,en,phenolic,smoky,curated,0
 95-63-6,en,plastic,chemical,flavornet,0
 95-93-2,en,rancid,putrid,flavornet,0
 95-93-2,en,sweet,sweet,flavornet,1

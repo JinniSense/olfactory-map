@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import csv
+from pathlib import Path
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -12,6 +15,7 @@ from olfactory_map.services.structures import (
     _layout,
     conformer_mol_block,
     element_legend,
+    element_style,
     heteroatoms,
     render_3d_svg,
     render_svg,
@@ -165,7 +169,7 @@ def test_the_heteroatoms_are_what_is_left_after_the_skeleton() -> None:
 
 def test_the_heteroatoms_come_in_the_order_a_reader_looks_for_them() -> None:
     # Nitrogen and sulfur first, the halogens together, then whatever else.
-    assert [entry[0] for entry in heteroatoms("FC(Cl)(Br)I.SCSPNCCO")] == [
+    assert [entry[0] for entry in heteroatoms("FC(Cl)(Br)I.SCSPNCCO[Se]C")] == [
         "N",
         "S",
         "O",
@@ -174,7 +178,20 @@ def test_the_heteroatoms_come_in_the_order_a_reader_looks_for_them() -> None:
         "Cl",
         "Br",
         "I",
+        "Se",
     ]
+
+
+def test_every_element_the_curated_list_adds_has_a_colour_and_a_name() -> None:
+    """Selenium once fell through to the unknown-element grey and the Latin symbol."""
+    repo = Path(__file__).resolve().parents[1]
+    with (repo / "data" / "curated_odorants.csv").open(encoding="utf-8", newline="") as handle:
+        symbols = {row["element_class"].upper() for row in csv.DictReader(handle)}
+
+    assert {"CL", "BR", "I", "SE", "P"} <= symbols
+    for symbol in symbols:
+        assert symbol in _ATOM_COLORS
+        assert element_style(symbol)[0] != symbol
 
 
 def test_the_detail_page_shows_the_element_legend(client: TestClient, session) -> None:

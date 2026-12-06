@@ -6,6 +6,7 @@
 100-52-7,benzaldehyde,苯甲醛,,benzaldehyde,C7H6O,106.12,C1=CC=C(C=C1)C=O,HUMNYLRZRPPJDN-UHFFFAOYSA-N,,,0,2,6,flavornet
 100-66-3,100-66-3,苯甲醚,Anisole,anisole,C7H8O,108.14,COC1=CC=CC=C1,RDOXTESZEPMUJZ-UHFFFAOYSA-N,,,0,0,1,
 100-71-0,2-ethylpyridine,2-乙基吡啶,,2-ethylpyridine,C7H9N,107.15,CCC1=CC=CC=N1,NRGGMCIBEHEAIL-UHFFFAOYSA-N,,,0,1,0,flavornet
+10025-85-1,Trichloramine,三氯化氮,,,Cl3N,120.36,N(Cl)(Cl)Cl,QEHKBHWEUPXBCW-UHFFFAOYSA-N,,三氯胺,0,3,0,curated
 10032-15-2,hexyl methylbutyrate,2-甲基丁酸己酯,,hexyl 2-methylbutanoate,C11H22O2,186.29,CCCCCCOC(=O)C(C)CC,YUECNVSODFDKOQ-UHFFFAOYSA-N,,异戊酸己酯,0,1,0,flavornet
 101-86-0,101-86-0,α-己基肉桂醛,alpha-Hexylcinnamaldehyde,(2E)-2-benzylideneoctanal,C15H20O,216.32,CCCCCC/C(=C\C1=CC=CC=C1)/C=O,GUUHFMWKWLOQMM-NTCAYCPXSA-N,,,0,0,1,
 101-97-3,ethyl phenylacetate,苯乙酸乙酯,,ethyl 2-phenylacetate,C10H12O2,164.2,CCOC(=O)CC1=CC=CC=C1,DULCUDSUACXJJC-UHFFFAOYSA-N,,,0,2,0,flavornet
@@ -61,7 +62,10 @@
 106-33-2,ethyl laurate,十二酸乙酯,,ethyl dodecanoate,C14H28O2,228.37,CCCCCCCCCCCC(=O)OCC,MMXKVMNBHPAILY-UHFFFAOYSA-N,,月桂酸乙酯,0,1,0,flavornet
 106-35-4,106-35-4,3-庚酮,3-Heptanone,heptan-3-one,C7H14O,114.19,CCCCC(=O)CC,NGAZZOYFWWSOGK-UHFFFAOYSA-N,,,0,0,6,
 106-36-5,propyl propanoate,丙酸丙酯,,propyl propanoate,C6H12O2,116.16,CCCOC(=O)CC,MCSINKKTEDDPNK-UHFFFAOYSA-N,,,0,1,0,flavornet
+106-41-2,4-Bromophenol,4-溴苯酚,,4-bromophenol,C6H5BrO,173.01,C1=CC(=CC=C1O)Br,GZFGOTFRPZRKDS-UHFFFAOYSA-N,,,0,2,0,curated
 106-44-5,p-cresol,对甲基苯酚,,4-methylphenol,C7H8O,108.14,CC1=CC=C(C=C1)O,IWDCLRJOBJJRNH-UHFFFAOYSA-N,,对甲酚,0,3,0,flavornet
+106-46-7,"1,4-Dichlorobenzene","1,4-二氯苯",,"1,4-dichlorobenzene",C6H4Cl2,147.0,C1=CC(=CC=C1Cl)Cl,OCJBOOLMMGQPQU-UHFFFAOYSA-N,,,0,3,0,curated
+106-48-9,4-Chlorophenol,4-氯苯酚,,4-chlorophenol,C6H5ClO,128.55,C1=CC(=CC=C1O)Cl,WXNZTHHGJRFXKQ-UHFFFAOYSA-N,,,0,2,0,curated
 106-68-3,3-octanone,3-辛酮,,octan-3-one,C8H16O,128.21,CCCCCC(=O)CC,RHLVCLIPMVJYKS-UHFFFAOYSA-N,,,0,3,6,flavornet
 106-70-7,methyl hexanoate,己酸甲酯,,methyl hexanoate,C7H14O2,130.18,CCCCCC(=O)OC,NUKZAGXMHTUAFE-UHFFFAOYSA-N,,,0,3,0,flavornet
 106-72-9,dimethylheptenal,"2,6-二甲基-5-庚烯醛",,"2,6-dimethylhept-5-enal",C9H16O,140.22,CC(CCC=C(C)C)C=O,YGFGZTXGYTUXBA-UHFFFAOYSA-N,,甜瓜醛;西瓜醛,0,3,1,flavornet
@@ -152,6 +156,7 @@
 118-61-6,ethyl salicylate,水杨酸乙酯,,ethyl 2-hydroxybenzoate,C9H10O3,166.17,CCOC(=O)C1=CC=CC=C1O,GYCKQBWUSACYIF-UHFFFAOYSA-N,,,0,2,0,flavornet
 118-65-0,isocaryophyllene,(-)-异丁香烯,,"(1R,4Z,9S)-4,11,11-trimethyl-8-methylidenebicyclo[7.2.0]undec-4-ene",C15H24,204.35,C/C/1=C/CCC(=C)[C@H]2CC([C@@H]2CC1)(C)C,NPNUFJAVOOONJE-FLFDDASRSA-N,,,0,1,0,flavornet
 118-71-8,maltol,麦芽酚,,3-hydroxy-2-methylpyran-4-one,C6H6O3,126.11,CC1=C(C(=O)C=CO1)O,XPCTZQVDEJYUGT-UHFFFAOYSA-N,,,0,1,1,flavornet
+118-79-6,"2,4,6-Tribromophenol","2,4,6-三溴苯酚",,"2,4,6-tribromophenol",C6H3Br3O,330.8,C1=C(C=C(C(=C1Br)O)Br)Br,BSWWXRFVMJHFBN-UHFFFAOYSA-N,,,0,3,0,curated
 1189-09-9,methyl geranate,香叶酸甲酯,,"methyl (2E)-3,7-dimethylocta-2,6-dienoate",C11H18O2,182.26,CC(=CCC/C(=C/C(=O)OC)/C)C,ACOBBFVLNKYODD-CSKARUKUSA-N,,"(E)-3,7-二甲基-2,6-辛二烯酸甲酯",0,3,0,flavornet
 119-36-8,methyl salicylate,水杨酸甲酯,,methyl 2-hydroxybenzoate,C8H8O3,152.15,COC(=O)C1=CC=CC=C1O,OSWPMRLSEDHDFF-UHFFFAOYSA-N,,,0,1,0,flavornet
 119-61-9,119-61-9,二苯甲酮,Benzophenone,diphenylmethanone,C13H10O,182.22,C1=CC=C(C=C1)C(=O)C2=CC=CC=C2,RWCCWEUUXYIKHB-UHFFFAOYSA-N,,,0,0,5,
@@ -168,6 +173,7 @@
 120-57-0,120-57-0,胡椒醛,Piperonal,"1,3-benzodioxole-5-carbaldehyde",C8H6O3,150.13,C1OC2=C(O1)C=C(C=C2)C=O,SATCULPHIDQDRE-UHFFFAOYSA-N,,,0,0,1,
 120-58-1,120-58-1,异黄樟素,Isosafrole,"5-[(E)-prop-1-enyl]-1,3-benzodioxole",C10H10O2,162.18,C/C=C/C1=CC2=C(C=C1)OCO2,VHVOLFRBFDOUSH-NSCUHMNNSA-N,,,0,0,1,
 120-72-9,indole,吲哚,,1H-indole,C8H7N,117.15,C1=CC=C2C(=C1)C=CN2,SIKJAQJRHWYJAI-UHFFFAOYSA-N,,,0,2,0,flavornet
+120-83-2,"2,4-Dichlorophenol","2,4-二氯苯酚",,"2,4-dichlorophenol",C6H4Cl2O,163.0,C1=CC(=C(C=C1Cl)Cl)O,HFZWRUODUSTPEG-UHFFFAOYSA-N,,,0,3,0,curated
 1200-67-5,isobornyl formate,甲酸异龙脑酯,,"[(1R,2R,4R)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] formate",C11H18O2,182.26,C[C@@]12CC[C@@H](C1(C)C)C[C@H]2OC=O,RDWUNORUTVEHJF-KKZNHRDASA-N,,甲酸异莰酯,0,3,0,flavornet
 120021-96-7,δ-muurolene,δ-木罗烯,,"(1R)-7-methyl-4-methylidene-1-propan-2-yl-2,3,4a,5,6,8a-hexahydro-1H-naphthalene",C15H24,204.35,CC1=CC2[C@H](CCC(=C)C2CC1)C(C)C,WRHGORWNJGOVQY-WLYUNCDWSA-N,,,0,1,0,flavornet
 1205-17-0,1205-17-0,胡椒基丙醛,Helional,"3-(1,3-benzodioxol-5-yl)-2-methylpropanal",C11H12O3,192.21,CC(CC1=CC2=C(C=C1)OCO2)C=O,BOPPSUHPZARXTH-UHFFFAOYSA-N,,,0,0,5,
@@ -296,6 +302,7 @@
 16630-66-3,methyl-2-(methylthio)acetate,甲基硫代乙酸甲酯,,methyl 2-methylsulfanylacetate,C4H8O2S,120.17,COC(=O)CSC,HZYCAKGEXXKCDM-UHFFFAOYSA-N,,,0,2,0,flavornet
 1669-44-9,3-octen-2-one,3-辛烯-2-酮,,(E)-oct-3-en-2-one,C8H14O,126.2,CCCC/C=C/C(=O)C,ZCFOBLITZWHNNC-VOTSOKGWSA-N,,,0,2,0,flavornet
 16721-39-4,piperitol,胡椒醇,,"(1R,6R)-3-methyl-6-propan-2-ylcyclohex-2-en-1-ol",C10H18O,154.25,CC1=C[C@@H]([C@H](CC1)C(C)C)O,HPOHAUWWDDPHRS-ZJUUUORDSA-N,,,0,1,0,flavornet
+16766-30-6,4-Chloroguaiacol,4-氯愈创木酚,,4-chloro-2-methoxyphenol,C7H7ClO2,158.58,COC1=C(C=CC(=C1)Cl)O,FVZQMMMRFNURSH-UHFFFAOYSA-N,,,0,3,0,curated
 168564-54-3,pinenol,蒎烯醇,,"4,6,6-trimethylbicyclo[3.1.1]hept-3-en-1-ol",C10H16O,152.23,CC1=CCC2(CC1C2(C)C)O,LKGUYHHEOJFHPV-UHFFFAOYSA-N,,,0,2,0,flavornet
 17042-24-9,2-mercapto-3-pentanone,2-巯基-3-戊酮,,2-sulfanylpentan-3-one,C5H10OS,118.2,CCC(=O)C(C)S,TWOGJUHCCNLYPC-UHFFFAOYSA-N,,,0,1,0,flavornet
 17066-67-0,β-selinene,β-芹子烯,,"(3R,4aS,8aR)-8a-methyl-5-methylidene-3-prop-1-en-2-yl-1,2,3,4,4a,6,7,8-octahydronaphthalene",C15H24,204.35,CC(=C)[C@@H]1CC[C@]2(CCCC(=C)[C@@H]2C1)C,YOVSPTNQHMDJAG-QLFBSQMISA-N,,瑟林烯;蛇床烯,0,1,0,flavornet
@@ -339,7 +346,7 @@
 20307-83-9,β-sesquiphellandrene,β-倍半水芹烯,,(3R)-3-[(2S)-6-methylhept-5-en-2-yl]-6-methylidenecyclohexene,C15H24,204.35,C[C@@H](CCC=C(C)C)[C@H]1CCC(=C)C=C1,PHWISBHSBNDZDX-LSDHHAIUSA-N,,,0,1,0,flavornet
 20307-84-0,δ-elemene,δ-榄香烯,,4-ethenyl-4-methyl-1-propan-2-yl-3-prop-1-en-2-ylcyclohexene,C15H24,204.35,CC(C)C1=CC(C(CC1)(C)C=C)C(=C)C,MXDMETWAEGIFOE-UHFFFAOYSA-N,,,0,1,0,flavornet
 20407-84-5,2-dodecenal,2-十二烯醛,,(E)-dodec-2-enal,C12H22O,182.3,CCCCCCCCC/C=C/C=O,SSNZFFBDIMUILS-ZHACJKMWSA-N,,红桔醛,0,3,0,flavornet
-2051-50-5,octyl acetate,乙酸-2-辛酯,,octan-2-yl acetate,C10H20O2,172.26,CCCCCCC(C)OC(=O)C,SJFUDWKNZGXSLV-UHFFFAOYSA-N,,乙酸仲辛酯,0,1,0,flavornet
+2051-50-5,octyl acetate,乙酸-2-辛酯,,octan-2-yl acetate,C10H20O2,172.26,CCCCCCC(C)OC(=O)C,SJFUDWKNZGXSLV-UHFFFAOYSA-N,,,0,1,0,flavornet
 20664-46-4,(Z)-2-octenal,(Z)-辛-2-烯醛,,(Z)-oct-2-enal,C8H14O,126.2,CCCCC/C=C\C=O,LVBXEMGDVWVTGY-SREVYHEPSA-N,,,0,2,0,flavornet
 20777-49-5,dihydrocarvyl acetate,乙酸二氢香芹酯,,(2-methyl-5-prop-1-en-2-ylcyclohexyl) acetate,C12H20O2,196.29,CC1CCC(CC1OC(=O)C)C(=C)C,TUSIZTVSUSBSQI-UHFFFAOYSA-N,,,0,3,0,flavornet
 2111-75-3,perilla aldehyde,紫苏醛,,4-prop-1-en-2-ylcyclohexene-1-carbaldehyde,C10H14O,150.22,CC(=C)C1CCC(=CC1)C=O,RUMOYJJNUMEFDD-UHFFFAOYSA-N,,,0,1,0,flavornet
@@ -405,7 +412,7 @@
 27300-27-2,2-acetyl-3,"2-乙酰基-3,4,5,6-四氢吡啶",,"1-(2,3,4,5-tetrahydropyridin-6-yl)ethanone",C7H11NO,125.17,CC(=O)C1=NCCCC1,GNZWXNKZMHJXNU-UHFFFAOYSA-N,,"1-(3,4,5,6-四氢-2-吡啶基)乙酮",0,1,0,flavornet
 27400-71-1,ocimene,罗勒烯,,"(3Z,5E)-3,7-dimethylocta-1,3,5-triene",C10H16,136.23,CC(C)/C=C/C=C(/C)\C=C,PMRMCTRIVCIICU-QDJLDCPTSA-N,,,0,1,0,flavornet
 27538-09-6,methyl furaneol,5-乙基-4-羟基-2-甲基-3(2H)-呋喃酮,,5-ethyl-4-hydroxy-2-methylfuran-3-one,C7H10O3,142.15,CCC1=C(C(=O)C(O1)C)O,QJYOEDXNPLUUAR-UHFFFAOYSA-N,,酱油酮,0,2,0,flavornet
-27538-10-9,homofuraneol,2-乙基-4-羟基-5-甲基-3(2H)-呋喃酮,,2-ethyl-4-hydroxy-5-methylfuran-3-one,C7H10O3,142.15,CCC1C(=O)C(=C(O1)C)O,GWCRPYGYVRXVLI-UHFFFAOYSA-N,,HEMF;酱油酮,0,1,0,flavornet
+27538-10-9,homofuraneol,2-乙基-4-羟基-5-甲基-3(2H)-呋喃酮,,2-ethyl-4-hydroxy-5-methylfuran-3-one,C7H10O3,142.15,CCC1C(=O)C(=C(O1)C)O,GWCRPYGYVRXVLI-UHFFFAOYSA-N,,,0,1,0,flavornet
 2756-56-1,isobornyl propionate,丙酸异龙脑酯,,"[(1R,2R,4R)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] propanoate",C13H22O2,210.31,CCC(=O)O[C@@H]1C[C@H]2CC[C@@]1(C2(C)C)C,FAFMZORPAAGQFV-BREBYQMCSA-N,,,0,2,0,flavornet
 27576-03-0,"p, a -dimethylstyrol","对,α-二甲基苯乙烯",,,,,,,,,0,1,0,flavornet
 2765-11-9,pentadecanal,十五醛,,pentadecanal,C15H30O,226.4,CCCCCCCCCCCCCCC=O,XGQJZNCFDLXSIJ-UHFFFAOYSA-N,,,0,1,0,flavornet
@@ -637,7 +644,9 @@
 592-82-5,butyl isothiocyanate,丁基异硫氰酸酯,,1-isothiocyanatobutane,C5H9NS,115.2,CCCCN=C=S,LIMQQADUEULBSO-UHFFFAOYSA-N,,,0,3,0,flavornet
 592-84-7,592-84-7,甲酸丁酯,Butyl formate,butyl formate,C5H10O2,102.13,CCCCOC=O,NMJJFJNHVMGPGM-UHFFFAOYSA-N,,,0,0,1,
 593-45-3,octadecane,正十八烷,,octadecane,C18H38,254.5,CCCCCCCCCCCCCCCCCC,RZJRJXONCZWCBN-UHFFFAOYSA-N,,十八烷,0,1,0,flavornet
+593-79-3,Dimethyl selenide,二甲基硒醚,,methylselanylmethane,C2H6Se,109.04,C[Se]C,RVIXKDRPFPUUOO-UHFFFAOYSA-N,,二甲基硒,0,3,0,curated
 59303-05-8,methylfurfurylthiol,5-甲基-2-呋喃甲硫醇,,(5-methylfuran-2-yl)methanethiol,C6H8OS,128.19,CC1=CC=C(O1)CS,MGLMZOFGBDYNMH-UHFFFAOYSA-N,,5-甲基糠硫醇,0,2,0,flavornet
+594-09-2,Trimethylphosphine,三甲基膦,,trimethylphosphane,C3H9P,76.08,CP(C)C,YWWDBCBWQNCYNR-UHFFFAOYSA-N,,,0,3,0,curated
 5944-20-7,isogeraniol,"(3Z)-3,7-二甲基-3,6-辛二烯-1-醇",,"(3Z)-3,7-dimethylocta-3,6-dien-1-ol",C10H18O,154.25,CC(=CC/C=C(/C)\CCO)C,DTHIOPUFUOMHAY-POHAHGRESA-N,16750-94-0,,0,1,0,flavornet
 5948-04-9,(E)-dihydrocarvone,2-甲基-5-(1-甲基乙烯基)环己酮,,"trans-(2R,5R)-2-methyl-5-prop-1-en-2-ylcyclohexan-1-one",C10H16O,152.23,C[C@@H]1CC[C@H](CC1=O)C(=C)C,AZOCECCLWFDTAP-RKDXNWHRSA-N,,,0,2,0,flavornet
 5988-91-0,5988-91-0,"3,7-二甲基-辛醛","3,7-Dimethyloctanal","3,7-dimethyloctanal",C10H20O,156.26,CC(C)CCCC(C)CC=O,UCSIFMPORANABL-UHFFFAOYSA-N,,,0,0,2,
@@ -650,14 +659,18 @@
 60066-88-8,β-sinensal,"2,6-二甲基-10-亚甲基十二碳-2,6,11-三烯-1-醛",,"(2E,6E)-2,6-dimethyl-10-methylidenedodeca-2,6,11-trienal",C15H22O,218.33,C/C(=C\CCC(=C)C=C)/CC/C=C(\C)/C=O,NOPLRNXKHZRXHT-YFVJMOTDSA-N,,,0,1,0,flavornet
 6032-29-7,2-pentanol,2-戊醇,,pentan-2-ol,C5H12O,88.15,CCCC(C)O,JYVLIDXNZAXMDK-UHFFFAOYSA-N,,仲戊醇,0,1,0,flavornet
 607-91-0,myristicin,肉豆蔻醚,,"4-methoxy-6-prop-2-enyl-1,3-benzodioxole",C11H12O3,192.21,COC1=CC(=CC2=C1OCO2)CC=C,BNWJOHGLIBDBOB-UHFFFAOYSA-N,,,0,3,0,flavornet
+607-99-8,"2,4,6-Tribromoanisole","2,4,6-三溴苯甲醚",,"1,3,5-tribromo-2-methoxybenzene",C7H5Br3O,344.83,COC1=C(C=C(C=C1Br)Br)Br,YXTRCOAFNXQTKL-UHFFFAOYSA-N,,,0,3,0,curated
 60784-31-8,(Z)-2-nonenal,(Z)-2-壬烯醛,,(Z)-non-2-enal,C9H16O,140.22,CCCCCC/C=C\C=O,BSAIUMLZVGUGKX-FPLPWBNLSA-N,,,0,3,0,flavornet
+608-33-3,"2,6-Dibromophenol","2,6-二溴苯酚",,"2,6-dibromophenol",C6H4Br2O,251.9,C1=CC(=C(C(=C1)Br)O)Br,SSIZLKDLDKIHEV-UHFFFAOYSA-N,,,0,3,0,curated
 6125-24-2,nitro-phenylethane,β-硝基苯乙烷,,2-nitroethylbenzene,C8H9NO2,151.16,C1=CC=C(C=C1)CC[N+](=O)[O-],XAWCLWKTUKMCMO-UHFFFAOYSA-N,,1-硝基-2-苯基乙烷;硝基乙苯,0,2,0,flavornet
+615-58-7,"2,4-Dibromophenol","2,4-二溴苯酚",,"2,4-dibromophenol",C6H4Br2O,251.9,C1=CC(=C(C=C1Br)Br)O,FAXWFCTVSHEODL-UHFFFAOYSA-N,,,0,3,0,curated
 616-25-1,pentenol,1-戊烯-3-醇,,pent-1-en-3-ol,C5H10O,86.13,CCC(C=C)O,VHVMXWZXFBOANQ-UHFFFAOYSA-N,,,0,2,0,flavornet
 617-05-0,ethyl vanillate,香草酸乙酯,,ethyl 4-hydroxy-3-methoxybenzoate,C10H12O4,196.2,CCOC(=O)C1=CC(=C(C=C1)O)OC,MWAYRGBWOVHDDZ-UHFFFAOYSA-N,,,0,4,0,flavornet
 619-01-2,dihydrocarveol,二氢香芹醇,,2-methyl-5-prop-1-en-2-ylcyclohexan-1-ol,C10H18O,154.25,CC1CCC(CC1O)C(=C)C,KRCZYMFUWVJCLI-UHFFFAOYSA-N,,,0,2,0,flavornet
 619-62-5,p-2-menthen-1-ol,对-2-薄荷烯-1-醇,,1-methyl-4-propan-2-ylcyclohex-2-en-1-ol,C10H18O,154.25,CC(C)C1CCC(C=C1)(C)O,IZXYHAXVIZHGJV-UHFFFAOYSA-N,,,0,1,0,flavornet
 620-02-0,5-methylfurfural,5-甲基糠醛,,5-methylfuran-2-carbaldehyde,C6H6O2,110.11,CC1=CC=C(O1)C=O,OUDFNZMQXZILJD-UHFFFAOYSA-N,,,0,3,0,flavornet
 620-17-7,ethylphenol,3-乙基酚,,3-ethylphenol,C8H10O,122.16,CCC1=CC(=CC=C1)O,HMNKTRSOROOSPP-UHFFFAOYSA-N,,3-乙基苯酚,0,1,0,flavornet
+623-12-1,4-Chloroanisole,4-氯苯甲醚,,1-chloro-4-methoxybenzene,C7H7ClO,142.58,COC1=CC=C(C=C1)Cl,YRGAYAGBVIXNAQ-UHFFFAOYSA-N,,,0,3,0,curated
 623-42-7,methyl butanoate,丁酸甲酯,,methyl butanoate,C5H10O2,102.13,CCCC(=O)OC,UUIQMZJEGPQKFD-UHFFFAOYSA-N,,,0,3,0,flavornet
 624-41-9,2-methylbutyl acetate,乙酸-2-甲基丁酯,,2-methylbutyl acetate,C7H14O2,130.18,CCC(C)COC(=O)C,XHIUFYZDQBSEMF-UHFFFAOYSA-N,,,0,1,0,flavornet
 624-89-5,methyl ethyl sulfide,甲基乙基硫醚,,methylsulfanylethane,C3H8S,76.16,CCSC,WXEHBUMAEPOYKP-UHFFFAOYSA-N,,甲乙硫醚;甲硫乙烷,0,2,0,flavornet
@@ -700,6 +713,7 @@
 66-25-1,hexanal,己醛,,hexanal,C6H12O,100.16,CCCCCC=O,JARKCYVAAOWBJS-UHFFFAOYSA-N,,,0,3,6,flavornet
 6627-88-9,6-Methoxyeugenol,"4-烯丙基-2,6-二甲氧基苯酚",,"2,6-dimethoxy-4-prop-2-enylphenol",C11H14O3,194.23,COC1=CC(=CC(=C1O)OC)CC=C,FWMPKHMKIJDEMJ-UHFFFAOYSA-N,,,0,2,0,flavornet
 67-47-0,5-oxymethylfurfurole,5-羟甲基糠醛,,5-(hydroxymethyl)furan-2-carbaldehyde,C6H6O3,126.11,C1=C(OC(=C1)C=O)CO,NOEGNKMFWQHSLB-UHFFFAOYSA-N,,,0,1,0,flavornet
+67-66-3,Chloroform,三氯甲烷,,chloroform,CHCl3,119.37,C(Cl)(Cl)Cl,HEDRZPFGACZZDS-UHFFFAOYSA-N,,氯仿,0,3,0,curated
 67-68-5,syntexan,二甲基亚砜,,methylsulfinylmethane,C2H6OS,78.14,CS(=O)C,IAZDPXIOMUYVGZ-UHFFFAOYSA-N,,,0,1,0,flavornet
 67-71-0,dimethyl sulfone,二甲基砜,,methylsulfonylmethane,C2H6O2S,94.14,CS(=O)(=O)C,HHVIBTZHLRERCL-UHFFFAOYSA-N,,,0,2,0,flavornet
 6728-31-0,4-heptenal,4-庚烯醛,,(Z)-hept-4-enal,C7H12O,112.17,CC/C=C\CCC=O,VVGOCOMZRGWHPI-ARJAWSKDSA-N,,顺式-4-庚烯醛,0,2,1,flavornet
@@ -728,6 +742,7 @@
 71-36-3,1-butanol,1-丁醇,,butan-1-ol,C4H10O,74.12,CCCCO,LRHPLDYGYMQRHN-UHFFFAOYSA-N,,正丁醇,0,2,0,flavornet
 71-41-0,1-pentanol,1-戊醇,,pentan-1-ol,C5H12O,88.15,CCCCCO,AMQJEAYHLZJPGS-UHFFFAOYSA-N,,正戊醇,0,1,2,flavornet
 710-04-3,δ-undecalactone,δ-十一内酯,,6-hexyloxan-2-one,C11H20O2,184.27,CCCCCCC1CCCC(=O)O1,YZRXRLLRSPQHDK-UHFFFAOYSA-N,,丁位十一内酯,0,1,1,flavornet
+7101-31-7,Dimethyl diselenide,二甲基二硒醚,,(methyldiselanyl)methane,C2H6Se2,188.01,C[Se][Se]C,VLXBWPOEOIIREY-UHFFFAOYSA-N,,二甲基二硒,0,3,0,curated
 71159-90-5,p-menthenethiol,1-对孟烯-8-硫醇,,2-(4-methylcyclohex-3-en-1-yl)propane-2-thiol,C10H18S,170.32,CC1=CCC(CC1)C(C)(C)S,ZQPCOAKGRYBBMR-UHFFFAOYSA-N,,,0,1,0,flavornet
 713-95-1,δ-dodecalactone,δ-十二内酯,,6-heptyloxan-2-one,C12H22O2,198.3,CCCCCCCC1CCCC(=O)O1,QRPLZGZHJABGRS-UHFFFAOYSA-N,,丁位十二内酯,0,2,1,flavornet
 7212-40-0,(E)-p-mentha-2,反式-1-甲基-4-(1-甲基乙烯基)环己-2-烯-1-醇,,"(1R,4R)-1-methyl-4-prop-1-en-2-ylcyclohex-2-en-1-ol",C10H16O,152.23,CC(=C)[C@@H]1CC[C@@](C=C1)(C)O,MKPMHJQMNACGDI-UWVGGRQHSA-N,,,0,2,0,flavornet
@@ -746,6 +761,8 @@
 7492-70-8,7492-70-8,丁酰乳酸丁酯,Butyl butyryllactate,(1-butoxy-1-oxopropan-2-yl) butanoate,C11H20O4,216.27,CCCCOC(=O)C(C)OC(=O)CCC,NORZZKKLCYMBBF-UHFFFAOYSA-N,,,0,0,1,
 75-07-0,ethanal,乙醛,,acetaldehyde,C2H4O,44.05,CC=O,IKHGUXGNUITLKF-UHFFFAOYSA-N,,,0,2,2,flavornet
 75-18-3,dimethyl sulfide,二甲基硫醚,,methylsulfanylmethane,C2H6S,62.14,CSC,QMMFVYPAHWMCMS-UHFFFAOYSA-N,,,0,3,0,flavornet
+75-25-2,Bromoform,三溴甲烷,,bromoform,CHBr3,252.73,C(Br)(Br)Br,DIKBFYAXUHHXCS-UHFFFAOYSA-N,,溴仿,0,3,0,curated
+75-47-8,Iodoform,三碘甲烷,,iodoform,CHI3,393.732,C(I)(I)I,OKJPEAGHQZHRQV-UHFFFAOYSA-N,,碘仿,0,3,0,curated
 75-50-3,trimethylamine,三甲胺,,"N,N-dimethylmethanamine",C3H9N,59.11,CN(C)C,GETQZCLCWQTVFV-UHFFFAOYSA-N,,N;N-二甲基甲胺,0,1,0,flavornet
 7540-51-4,7540-51-4,"(3S)-3,7-二甲基-6-辛烯-1-醇",L-Citronellol,"(3S)-3,7-dimethyloct-6-en-1-ol",C10H20O,156.26,C[C@@H](CCC=C(C)C)CCO,QMVPMAAFGQKVCJ-JTQLQIEISA-N,,左旋香茅醇,0,0,5,
 7540-53-6,citronellyl valerate,戊酸香茅酯,,"3,7-dimethyloct-6-enyl pentanoate",C15H28O2,240.38,CCCCC(=O)OCCC(C)CCC=C(C)C,PFOJEJPZUVQHEH-UHFFFAOYSA-N,,"戊酸-3,7-二甲基-6-辛烯基酯",0,4,0,flavornet
@@ -755,6 +772,7 @@
 75853-49-5,12-methyltridecanal,12-甲基十三醛,,12-methyltridecanal,C14H28O,212.37,CC(C)CCCCCCCCCCC=O,OQWNKUAZQSLNSR-UHFFFAOYSA-N,,,0,5,0,flavornet
 76-22-2,camphor,樟脑,,"1,7,7-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,152.23,CC1(C2CCC1(C(=O)C2)C)C,DSSYKIVIOFKYAU-UHFFFAOYSA-N,,,0,1,1,flavornet
 76-50-6,bornyl isovalerate,异戊酸龙脑酯,,"[(1S,2R,4S)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] 3-methylbutanoate",C15H26O2,238.37,CC(C)CC(=O)O[C@@H]1C[C@@H]2CC[C@]1(C2(C)C)C,MPYYVGIJHREDBO-YWPYICTPSA-N,,,0,3,0,flavornet
+766-51-8,2-Chloroanisole,2-氯苯甲醚,,1-chloro-2-methoxybenzene,C7H7ClO,142.58,COC1=CC=CC=C1Cl,QGRPVMLBTFGQDQ-UHFFFAOYSA-N,,,0,3,0,curated
 77026-83-6,2-hydroperoxy-1-methylidene-4-(prop-1-en-2-yl)cyclohexane,2-氢过氧基-1-亚甲基-4-异丙烯基环己烷,,2-hydroperoxy-1-methylidene-4-prop-1-en-2-ylcyclohexane,C10H16O2,168.23,CC(=C)C1CCC(=C)C(C1)OO,CSOZFPOODGAASP-UHFFFAOYSA-N,,,0,1,0,flavornet
 77026-84-7,"(2S,4S)-2-hydroperoxy-1-methylidene-4-(prop-1-en-2-yl)cyclohexane","(2S,4S)-2-氢过氧基-1-亚甲基-4-异丙烯基环己烷",,"trans-(2S,4S)-2-hydroperoxy-1-methylidene-4-prop-1-en-2-ylcyclohexane",C10H16O2,168.23,CC(=C)[C@H]1CCC(=C)[C@H](C1)OO,CSOZFPOODGAASP-UWVGGRQHSA-N,,,0,1,0,flavornet
 7756-96-9,7756-96-9,2-氨基苯甲酸丁酯,Butyl anthranilate,butyl 2-aminobenzoate,C11H15NO2,193.24,CCCCOC(=O)C1=CC=CC=C1N,HUIYGGQINIVDNW-UHFFFAOYSA-N,,邻氨基苯甲酸丁酯,0,0,2,
@@ -771,6 +789,7 @@
 78-84-2,isobutyraldehyde,异丁醛,,2-methylpropanal,C4H8O,72.11,CC(C)C=O,AMIMRNSIRUDHCM-UHFFFAOYSA-N,,,0,3,1,flavornet
 78-92-2,2-butanol,2-丁醇,,butan-2-ol,C4H10O,74.12,CCC(C)O,BTANRVKWQNVYAZ-UHFFFAOYSA-N,,仲丁醇,0,1,0,flavornet
 78-93-3,methyl ethyl ketone,2-丁酮,,butan-2-one,C4H8O,72.11,CCC(=O)C,ZWEHNKRNPOVVGH-UHFFFAOYSA-N,,,0,1,1,flavornet
+7803-51-2,Phosphine,磷化氢,,phosphane,H3P,33.998,P,XYFCBTPGUUZFHI-UHFFFAOYSA-N,,膦,0,3,0,curated
 79-09-4,propanoic acid,丙酸,,propanoic acid,C3H6O2,74.08,CCC(=O)O,XBDQKXXYIPTUBI-UHFFFAOYSA-N,,,0,3,2,flavornet
 79-31-2,isobutyric acid,2-甲基丙酸,,2-methylpropanoic acid,C4H8O2,88.11,CC(C)C(=O)O,KQNPFQTWMSNSAP-UHFFFAOYSA-N,,异丁酸,0,3,1,flavornet
 79-77-6,β-ionone,β-紫罗兰酮,,"(E)-4-(2,6,6-trimethylcyclohexen-1-yl)but-3-en-2-one",C13H20O,192.3,CC1=C(C(CCC1)(C)C)/C=C/C(=O)C,PSQYTAPXSHCGMF-BQYQJAHWSA-N,,紫罗酮;香堇酮,0,4,2,flavornet
@@ -791,9 +810,12 @@
 85213-22-5,acetylpyrroline,2-乙酰基-1-吡咯啉,,"1-(3,4-dihydro-2H-pyrrol-5-yl)ethanone",C6H9NO,111.14,CC(=O)C1=NCCC1,DQBQWWSFRPLIAX-UHFFFAOYSA-N,,2-乙酰-1-吡咯啉,0,2,0,flavornet
 85761-70-2,(E)-2-hexenal,反式-2-己烯醛,,hex-2-enal,C6H10O,98.14,CCCC=CC=O,MBDOYVRWFFCFHM-UHFFFAOYSA-N,,,0,2,0,flavornet
 868-57-5,methyl methylbutyrate,2-甲基丁酸甲酯,,methyl 2-methylbutanoate,C6H12O2,116.16,CCC(C)C(=O)OC,OCWLYWIFNDCWRZ-UHFFFAOYSA-N,,,0,1,0,flavornet
+87-40-1,"2,4,6-Trichloroanisole","2,4,6-三氯苯甲醚",,"1,3,5-trichloro-2-methoxybenzene",C7H5Cl3O,211.5,COC1=C(C=C(C=C1Cl)Cl)Cl,WCVOGSZTONGSQY-UHFFFAOYSA-N,,,0,3,0,curated
 87-44-5,β-caryophyllene,β-石竹烯,,"(1R,4E,9S)-4,11,11-trimethyl-8-methylidenebicyclo[7.2.0]undec-4-ene",C15H24,204.35,C/C/1=C\CCC(=C)[C@H]2CC([C@@H]2CC1)(C)C,NPNUFJAVOOONJE-GFUGXAQUSA-N,,,0,2,0,flavornet
+87-65-0,"2,6-Dichlorophenol","2,6-二氯苯酚",,"2,6-dichlorophenol",C6H4Cl2O,163.0,C1=CC(=C(C(=C1)Cl)O)Cl,HOLHYSJJBXSLMV-UHFFFAOYSA-N,,,0,2,0,curated
 87-91-2,diethyl tartrate,L-(+)-酒石酸二乙酯,,"diethyl (2R,3R)-2,3-dihydroxybutanedioate",C8H14O6,206.19,CCOC(=O)[C@@H]([C@H](C(=O)OCC)O)O,YSAVZVORKRDODB-PHDIDXHHSA-N,,,0,2,0,flavornet
 876-17-5,(+)-cis-rose oxide,(+)-顺式-玫瑰醚,,"(2R,4S)-4-methyl-2-(2-methylprop-1-enyl)oxane",C10H18O,154.25,C[C@H]1CCO[C@H](C1)C=C(C)C,CZCBTSFUTPZVKJ-UWVGGRQHSA-N,,,0,2,0,flavornet
+88-06-2,"2,4,6-Trichlorophenol","2,4,6-三氯苯酚",,"2,4,6-trichlorophenol",C6H3Cl3O,197.4,C1=C(C=C(C(=C1Cl)O)Cl)Cl,LINPIYWFGCPVIE-UHFFFAOYSA-N,,,0,3,0,curated
 88-15-3,acetylthiophene,2-乙酰基噻吩,,1-thiophen-2-ylethanone,C6H6OS,126.18,CC(=O)C1=CC=CS1,WYJOVVXUZNRJQY-UHFFFAOYSA-N,,2-乙酰噻吩,0,1,0,flavornet
 88-84-6,β-guaiene,β-愈创木烯,,"(1S,4S)-1,4-dimethyl-7-propan-2-ylidene-2,3,4,5,6,8-hexahydro-1H-azulene",C15H24,204.35,C[C@H]1CCC(=C(C)C)CC2=C1CC[C@@H]2C,GIBQERSGRNPMEH-RYUDHWBXSA-N,,愈创烯,0,2,0,flavornet
 89-43-0,89-43-0,"2-[(7-羟基-3,7-二甲基辛亚基)氨基]苯甲酸甲酯",Aurantiol,"methyl 2-[(7-hydroxy-3,7-dimethyloctylidene)amino]benzoate",C18H27NO3,305.4,CC(CCCC(C)(C)O)CC=NC1=CC=CC=C1C(=O)OC,BFBPISPWJZMWJN-UHFFFAOYSA-N,,,0,0,2,
@@ -833,6 +855,9 @@
 95-16-9,benzothiazole,苯并噻唑,,"1,3-benzothiazole",C7H5NS,135.19,C1=CC=C2C(=C1)N=CS2,IOJUPLGTWVMSFF-UHFFFAOYSA-N,,,0,2,2,flavornet
 95-47-6,o-xylene,"1,2-二甲苯",,"1,2-xylene",C8H10,106.16,CC1=CC=CC=C1C,CTQNGGLPUBDAKN-UHFFFAOYSA-N,,,0,1,0,flavornet
 95-48-7,o-cresol,2-甲基酚,,2-methylphenol,C7H8O,108.14,CC1=CC=CC=C1O,QWVGKYWNOKOFNN-UHFFFAOYSA-N,,2-甲酚;邻甲基苯酚;邻甲酚,0,1,0,flavornet
+95-50-1,"1,2-Dichlorobenzene","1,2-二氯苯",,"1,2-dichlorobenzene",C6H4Cl2,147.0,C1=CC=C(C(=C1)Cl)Cl,RFFLAFLAYFXFSW-UHFFFAOYSA-N,,,0,3,0,curated
+95-56-7,2-Bromophenol,2-溴苯酚,,2-bromophenol,C6H5BrO,173.01,C1=CC=C(C(=C1)O)Br,VADKRMSMGWJZCF-UHFFFAOYSA-N,,,0,3,0,curated
+95-57-8,2-Chlorophenol,2-氯苯酚,,2-chlorophenol,C6H5ClO,128.55,C1=CC=C(C(=C1)O)Cl,ISPYQTSUDJAMAB-UHFFFAOYSA-N,,,0,3,0,curated
 95-63-6,methyl-p-xylene,"1,2,4-三甲基苯",,"1,2,4-trimethylbenzene",C9H12,120.19,CC1=CC(=C(C=C1)C)C,GWHJZXXIDMPWGX-UHFFFAOYSA-N,,假枯烯;偏三甲苯,0,1,0,flavornet
 95-93-2,durene,"1,2,4,5-四甲基苯",,"1,2,4,5-tetramethylbenzene",C10H14,134.22,CC1=CC(=C(C=C1C)C)C,SQNZJJAZBFDUTD-UHFFFAOYSA-N,,"1,2,4,5-四甲苯;均四甲基苯",0,2,0,flavornet
 95722-42-2,methyl epijasmonate,表茉莉酮酸甲酯,,"methyl 2-[(1R,2S)-3-oxo-2-[(Z)-pent-2-enyl]cyclopentyl]acetate",C13H20O3,224.3,CC/C=C\C[C@H]1[C@H](CCC1=O)CC(=O)OC,GEWDNTWNSAZUDX-KWKBKKAHSA-N,,,0,1,0,flavornet

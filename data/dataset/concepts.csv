@@ -9,7 +9,7 @@ amber,琥珀,en,amber;ambery;labdanum
 amber,琥珀,zh,劳丹脂;琥珀;琥珀香
 animal,动物,en,animal;animalic;cat;crushed bug;faecal;fecal;sweat
 animal,动物,zh,动物;动物香;汗味;猫味;粪臭;虫臭
-anise,辛香,en,anise;aniseed;caraway;dill;fennel;licorice;liquorice
+anise,辛香,en,anise;aniseed;anisic;caraway;dill;fennel;licorice;liquorice
 anise,辛香,zh,八角;甘草;茴香;莳萝;葛缕子
 balsamic,香脂,en,balm;balsamic;benzoin
 balsamic,香脂,zh,安息香;香脂;香膏
@@ -25,8 +25,8 @@ cardboard,纸板,en,cardboard;paper;papery
 cardboard,纸板,zh,硬纸板;纸;纸板;纸盒
 cheesy,发酵,en,cheese;cheesy
 cheesy,发酵,zh,奶酪;干酪;芝士
-chemical,化学,en,alkaline;chemical;paint;pesticide;plastic;rubber;vinyl
-chemical,化学,zh,乙烯基;农药;化学;塑料;橡胶;油漆;碱味
+chemical,化学,en,alkaline;bleach;chemical;chlorine;paint;pesticide;plastic;rubber;swimming pool;vinyl
+chemical,化学,zh,乙烯基;农药;化学;塑料;橡胶;氯味;油漆;漂白粉味;碱味
 citrus,柑橘,en,bergamot;citrus;grapefruit;lemon;lime;mandarin;orange;orange peel;tart lime
 citrus,柑橘,zh,柑橘;柚子;柠檬;橘子;橙子;橙皮;青柠
 cocoa,焙烤,en,chocolate;cocoa
@@ -75,15 +75,15 @@ marine,海洋,en,marine;oceanic;sea;seaweed
 marine,海洋,zh,海水;海洋;海藻;海风
 meaty,肉香,en,broth;cooked meat;meat;meat broth;meaty;roast beef;roasted meat
 meaty,肉香,zh,炖肉;烤肉;牛肉;肉汤;肉香
-medicinal,药草,en,medicinal;medicine;pharmaceutical
-medicinal,药草,zh,消毒水;药味;药水味
+medicinal,药草,en,iodine;iodoform;medicinal;medicine;pharmaceutical
+medicinal,药草,zh,消毒水;碘味;药味;药水味
 melon,瓜香,en,melon;watermelon
 melon,瓜香,zh,瓜香;甜瓜;西瓜
 metallic,金属,en,metal;metallic;rusty
 metallic,金属,zh,金属;铁锈
 minty,清凉,en,cooling;menthol;mint;minty;peppermint;spearmint;wintergreen
 minty,清凉,zh,冬青;清凉;绿薄荷;胡椒薄荷;薄荷
-moldy,霉味,en,mildew;mold;mould;must;musty;wet cloth
+moldy,霉味,en,mildew;mold;moldy;mould;mouldy;must;musty;wet cloth
 moldy,霉味,zh,发霉;潮湿;霉味
 mossy,土质,en,moss;mossy;oakmoss
 mossy,土质,zh,橡苔;苔藓;苔香

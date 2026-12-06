@@ -85,6 +85,7 @@ _ATOM_COLORS = {
     "CL": "#2f9e44",
     "BR": "#a5512a",
     "I": "#7b4fa8",
+    "SE": "#7a8b2f",
 }
 _ELEMENT_NAMES_ZH = {
     "H": "氢",

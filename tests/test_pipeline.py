@@ -15,8 +15,9 @@ from olfactory_map.models import (
     SensorResponseCurve,
     SourceRecord,
 )
+from olfactory_map.services.descriptors import normalize_term
 from olfactory_map.services.stats import collect_stats
-from olfactory_map.services.vocabulary import seed_vocabulary
+from olfactory_map.services.vocabulary import build_term_index, seed_vocabulary
 
 
 def _read(data_dir: Path, name: str) -> str:
@@ -120,6 +121,38 @@ def test_zh_adapter_maps_chinese_headers(session: Session, data_dir: Path) -> No
     assert records[0].cas == "121-33-5"
     assert records[0].descriptors == ("香草", "甜香")
     assert records[0].source_slug == "zh_supplement"
+
+
+def _curated_csv() -> str:
+    repo = Path(__file__).resolve().parents[1]
+    return (repo / "data" / "curated_odorants.csv").read_text(encoding="utf-8")
+
+
+def test_the_curated_source_carries_the_odorants_the_flavour_libraries_never_had() -> None:
+    """Flavornet and OlfactionBase hold no halogen, selenium or phosphorus compound."""
+    records = get_adapter("curated").parse(_curated_csv())
+
+    assert len(records) == 25
+    assert {record.source_slug for record in records} == {"curated"}
+    # A row without a CAS would be keyed by its name and never line up with PubChem.
+    assert all(record.cas for record in records)
+    assert len({record.cas for record in records}) == len(records)
+    assert all(record.descriptors for record in records)
+
+
+def test_every_curated_descriptor_is_a_word_the_vocabulary_knows() -> None:
+    """An unclassified term still reaches the page, but no concept ever collects it."""
+    index = build_term_index()
+    unknown = sorted(
+        {
+            term
+            for record in get_adapter("curated").parse(_curated_csv())
+            for term in record.descriptors
+            if ("en", normalize_term(term)) not in index
+        }
+    )
+
+    assert unknown == []
 
 
 def test_sensor_points_fit_power_law_curve(session: Session, data_dir: Path) -> None:
