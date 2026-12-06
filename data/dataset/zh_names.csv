@@ -1669,11 +1669,19 @@
 55764-23-3,"2,5-二甲基-3-呋喃硫醇",alias,review,
 55764-23-3,"2,5-二甲基呋喃-3-硫醇",alias,review,
 55764-25-5,2-甲基-3-呋喃硫醇乙酸酯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+558-13-4,四溴化碳,preferred,review,按系统命名
 5598-13-0,甲基毒死蜱,preferred,review,农药通用名
 56-23-5,四氯化碳,preferred,review,常用名
+56-35-9,双三丁基氧化锡,preferred,review,按系统命名
+56-35-9,TBTO,alias,review,
+56-38-2,对硫磷,preferred,review,农药通用名
 56-72-4,蝇毒磷,preferred,review,农药通用名
+56-81-5,甘油,preferred,review,常用名
+56-81-5,丙三醇,alias,review,
 5616-51-3,"2-甲基-1,3-二硫戊环",preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 562-74-3,4-萜烯醇,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+563-45-1,3-甲基-1-丁烯,preferred,review,按系统命名
+563-46-2,2-甲基-1-丁烯,preferred,review,按系统命名
 563-47-3,3-氯-2-甲基-1-丙烯,preferred,review,按系统命名
 563-47-3,2-甲基-3-氯丙烯,alias,review,
 563-80-4,3-甲基-2-丁酮,preferred,review,英文名没有定位号，按 IUPAC 取名
@@ -1689,6 +1697,8 @@
 57-14-7,偏二甲基肼,alias,review,
 57-15-8,三氯叔丁醇,preferred,review,常用名
 57-50-1,蔗糖,preferred,review,常用名
+57-53-4,甲丙氨酯,preferred,review,药品通用名
+57-53-4,眠尔通,alias,review,
 57-57-8,β-丙内酯,preferred,review,常用名
 57-74-9,氯丹,preferred,review,农药通用名
 5704-20-1,2-羟基-3-戊酮,preferred,review,源站这一格串行了：「邻氨基苯乙酮」是 551-93-9（C8H9NO），异名「2-乙酰苯胺」是 103-84-4，两者都不是本 CAS；本 CAS 是 C5H10O2 的 2-羟基-3-戊酮（ChemicalBook 原文）
@@ -1709,6 +1719,7 @@
 58-27-5,甲萘醌,preferred,review,常用名
 58-27-5,维生素 K3,alias,review,
 58-40-2,丙嗪,preferred,review,药品通用名
+58-90-2,"2,3,4,6-四氯苯酚",preferred,review,按系统命名
 581-42-0,"2,6-二甲基萘",preferred,review,
 58181-76-3,β-金合欢醇,preferred,review,PubChem 无记录（可能是混合物或未登记物质）
 583-60-8,2-甲基环己酮,preferred,review,按系统命名
@@ -1716,6 +1727,8 @@
 584-02-1,3-戊醇,preferred,review,
 584-84-9,"甲苯-2,4-二异氰酸酯",preferred,review,常用名
 584-84-9,TDI,alias,review,
+585-88-6,麦芽糖醇,preferred,review,常用名
+58560-75-1,布洛芬,preferred,review,常用名（上游名带 (+-)，即消旋体）
 586-62-9,萜品油烯,preferred,review,"δ-松油烯即 terpinolene（1,4(8)-对孟二烯）。源站别名里的「松油烯醇」是 C10H18O 的醇（562-74-3 那类），「红樟油」是馏分名，两者都不是本 C10H16 的名字，故不收"
 586-62-9,"1,4-对孟二烯",alias,review,
 586-62-9,异松油烯,alias,review,
@@ -1729,6 +1742,8 @@
 589-98-0,3-辛醇,preferred,review,
 58985-18-5,乙酸二氢松油酯,preferred,review,
 58985-18-5,二氢松油醇醋酸酯,alias,review,
+59-43-8,硫胺素,preferred,review,常用名
+59-43-8,维生素 B1,alias,review,
 59-52-9,二巯丙醇,preferred,review,常用名（BAL）
 590-18-1,顺-2-丁烯,preferred,review,按系统命名
 590-18-1,(Z)-2-丁烯,alias,review,
@@ -1756,6 +1771,9 @@
 59303-05-8,5-甲基-2-呋喃甲硫醇,preferred,review,
 59303-05-8,5-甲基糠硫醇,alias,review,
 594-09-2,三甲基膦,preferred,review,PubChem CID 11653；结构 (CH3)3P，磷上三个甲基取代
+594-42-3,全氯甲硫醇,preferred,review,常用名
+594-42-3,三氯甲硫基氯,alias,review,
+594-72-9,"1,1-二氯-1-硝基乙烷",preferred,review,按系统命名
 5944-20-7,"(3Z)-3,7-二甲基-3,6-辛二烯-1-醇",preferred,review,
 5948-04-9,2-甲基-5-(1-甲基乙烯基)环己酮,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 59669-26-0,硫双威,preferred,review,农药通用名
@@ -1770,19 +1788,28 @@
 60-01-5,三丁酸甘油酯,preferred,review,常用名
 60-01-5,甘油三丁酸酯,alias,review,
 60-12-8,苯乙醇,preferred,review,
+60-23-1,半胱胺,preferred,review,常用名
+60-23-1,2-巯基乙胺,alias,review,
+60-24-2,2-巯基乙醇,preferred,review,按系统命名
 60-29-7,乙醚,preferred,review,
 60-29-7,乙氧基乙烷,alias,review,
 60-34-4,甲基肼,preferred,review,按系统命名
 60-51-5,乐果,preferred,review,农药通用名
+60-56-0,甲巯咪唑,preferred,review,药品通用名
 60-57-1,狄氏剂,preferred,review,农药通用名
 600-14-6,"2,3-戊二酮",preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+600-25-9,1-氯-1-硝基丙烷,preferred,review,按系统命名
 60066-88-8,"2,6-二甲基-10-亚甲基十二碳-2,6,11-三烯-1-醛",preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+602-01-7,"2,3-二硝基甲苯",preferred,review,按系统命名
 6032-29-7,2-戊醇,preferred,review,
 6032-29-7,仲戊醇,alias,review,
+606-20-2,"2,6-二硝基甲苯",preferred,review,按系统命名
 607-91-0,肉豆蔻醚,preferred,review,
 607-99-8,"2,4,6-三溴苯甲醚",preferred,review,"PubChem CID 11839；苯甲醚环上 2,4,6 位三溴取代"
 60784-31-8,(Z)-2-壬烯醛,preferred,review,
 608-33-3,"2,6-二溴苯酚",preferred,review,"PubChem CID 11846；苯酚环上 2,6 位二溴取代"
+608-93-5,五氯苯,preferred,review,按系统命名
+610-39-9,"3,4-二硝基甲苯",preferred,review,按系统命名
 6125-24-2,β-硝基苯乙烷,preferred,review,PubChem 结构 PhCH₂CH₂NO₂：硝基在乙基的 β 碳上，故是 β-硝基苯乙烷（不是环上的邻/间/对硝基乙苯）；源站的希腊字母印成大写 Β，已改为 β
 6125-24-2,1-硝基-2-苯基乙烷,alias,review,
 6125-24-2,硝基乙苯,alias,review,
@@ -1792,6 +1819,8 @@
 615-53-2,NMU,alias,review,
 615-58-7,"2,4-二溴苯酚",preferred,review,"PubChem CID 12004；苯酚环上 2,4 位二溴取代"
 616-25-1,1-戊烯-3-醇,preferred,review,英文名没有定位号，按 IUPAC 取名
+616-38-6,碳酸二甲酯,preferred,review,常用名
+616-38-6,DMC,alias,review,
 616-91-1,N-乙酰-L-半胱氨酸,preferred,review,常用名
 616-91-1,NAC,alias,review,
 617-05-0,香草酸乙酯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
@@ -1801,12 +1830,17 @@
 62-53-3,苯胺,preferred,review,常见的工业化学品规范名
 62-55-5,硫代乙酰胺,preferred,review,按系统命名
 62-73-7,敌敌畏,preferred,review,农药通用名
+62-75-9,N-亚硝基二甲胺,preferred,review,按系统命名
+62-75-9,NDMA,alias,review,
 620-02-0,5-甲基糠醛,preferred,review,
 620-17-7,3-乙基酚,preferred,review,英文名没有定位号，按 IUPAC 取名
 620-17-7,3-乙基苯酚,alias,review,
 622-08-2,2-苄氧基乙醇,preferred,review,按系统命名
+622-45-7,乙酸环己酯,preferred,review,按系统命名
 623-12-1,4-氯苯甲醚,preferred,review,PubChem CID 12170；苯甲醚环上 4 位氯取代，与 IUPAC 名 1-chloro-4-methoxybenzene 同物
 623-42-7,丁酸甲酯,preferred,review,
+623-68-7,巴豆酸酐,preferred,review,按系统命名
+623-68-7,2-丁烯酸酐,alias,review,
 624-41-9,乙酸-2-甲基丁酯,preferred,review,
 624-64-6,反-2-丁烯,preferred,review,按系统命名
 624-64-6,(E)-2-丁烯,alias,review,
@@ -1816,9 +1850,13 @@
 624-89-5,甲乙硫醚,alias,review,
 624-89-5,甲硫乙烷,alias,review,
 624-92-0,二甲基二硫醚,preferred,review,
+625-55-8,甲酸异丙酯,preferred,review,按系统命名
+625-58-1,硝酸乙酯,preferred,review,按系统命名
 62571-86-2,卡托普利,preferred,review,药品通用名
 6258-63-5,2-噻吩甲基硫醇,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 626-17-5,间苯二甲腈,preferred,review,按系统命名
+626-38-0,乙酸-2-戊酯,preferred,review,按系统命名
+626-38-0,乙酸仲戊酯,alias,review,
 626-77-7,己酸丙酯,preferred,review,
 626-82-4,己酸丁酯,preferred,review,
 627-13-4,硝酸丙酯,preferred,review,按系统命名
@@ -1844,10 +1882,17 @@
 629-92-5,正十九烷,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 629-94-7,正二十一烷,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 629-97-0,二十二烷,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+63-68-3,L-蛋氨酸,preferred,review,常用名
+63-68-3,L-甲硫氨酸,alias,review,
+63-91-2,L-苯丙氨酸,preferred,review,常用名
+632-22-4,四甲基脲,preferred,review,按系统命名
+637-07-0,氯贝丁酯,preferred,review,药品通用名
+637-07-0,安妥明,alias,review,
 637-69-4,4-甲氧基苯乙烯,preferred,review,
 637-92-3,乙基叔丁基醚,preferred,review,按系统命名
 6378-65-0,己酸己酯,preferred,review,
 638-11-9,丁酸异丙酯,preferred,review,
+638-21-1,苯膦,preferred,review,按系统命名
 638-66-4,十八醛,preferred,review,
 638-66-4,十八烷醛,alias,review,
 638-66-4,硬脂醛,alias,review,
@@ -1862,6 +1907,7 @@
 64-18-6,蚁酸,alias,review,
 64-19-7,乙酸,preferred,review,
 64-67-5,硫酸二乙酯,preferred,review,按系统命名
+640-15-3,甲基乙拌磷,preferred,review,农药通用名
 64275-73-6,顺式-5-辛烯-1-醇,preferred,review,上游没有给英文名（en 列就是 CAS）
 644-30-4,α-姜黄烯,preferred,review,
 644-97-3,苯基二氯化膦,preferred,review,按系统命名
@@ -1879,7 +1925,9 @@
 6581-06-2,BZ 失能剂,alias,review,
 65909-91-3,"(2Z,4Z)-2,4-癸二烯醛",preferred,review,仅有 IUPAC 名可用
 66-25-1,己醛,preferred,review,
+66-76-2,双香豆素,preferred,review,药品通用名
 6627-88-9,"4-烯丙基-2,6-二甲氧基苯酚",preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+66357-35-5,雷尼替丁,preferred,review,药品通用名
 67-47-0,5-羟甲基糠醛,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 67-56-1,甲醇,preferred,review,常见的工业化学品规范名
 67-56-1,木醇,alias,review,
@@ -1909,17 +1957,25 @@
 6789-80-6,3-己烯醛,preferred,review,
 6789-80-6,顺式-3-己烯醛,alias,review,
 67952-60-7,2-(甲基二硫)-异丁醛,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+68-11-1,巯基乙酸,preferred,review,常用名
 68-12-2,"N,N-二甲基甲酰胺",preferred,review,常用名
 68-12-2,DMF,alias,review,
 680-31-9,六甲基磷酰三胺,preferred,review,按系统命名
 680-31-9,HMPA,alias,review,
 68039-26-9,2-甲基丁酸戊酯,preferred,review,
 68039-47-4,[2-(1-甲乙氧基)乙基]苯,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+68085-85-8,氯氟氰菊酯,preferred,review,农药通用名
 68359-37-5,氟氯氰菊酯,preferred,review,农药通用名
 684-16-2,六氟丙酮,preferred,review,按系统命名
+685-91-6,"N,N-二乙基乙酰胺",preferred,review,按系统命名
+688-74-4,硼酸三丁酯,preferred,review,按系统命名
+689-97-4,乙烯基乙炔,preferred,review,常用名
+689-97-4,丁烯炔,alias,review,
 69064-37-5,反式-2-十二烯-1-醇,preferred,review,
 6909-30-4,柠檬烯环氧化物,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 69134-53-8,2-羟基戊二酸二乙酯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+6915-15-7,苹果酸,preferred,review,常用名
+6915-15-7,羟基丁二酸,alias,review,
 6923-22-4,久效磷,preferred,review,农药通用名
 693-07-2,2-氯乙基乙基硫醚,preferred,review,按系统命名
 693-07-2,半芥子气,alias,review,
@@ -1931,6 +1987,7 @@
 698-10-2,3-羟基-4-甲基-5-乙基-2(5H)呋喃酮,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 698-76-0,δ-辛内酯,preferred,review,
 698-76-0,丁位辛内酯,alias,review,
+701-64-4,磷酸苯酯,preferred,review,按系统命名
 70286-20-3,1-(4-甲基环己-3-烯-1-基)乙酮,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
 70356-09-1,阿伏苯宗,preferred,review,药品/化妆品通用名
 70356-09-1,丁基甲氧基二苯甲酰基甲烷,alias,review,
@@ -1959,11 +2016,13 @@
 72203-98-6,"(3E)-3,7-二甲基-3,6-辛二烯醛",preferred,review,
 7251-61-8,2-甲基喹喔啉,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 72755-76-1,3-过氧氢基-1-辛烯,preferred,review,仅有 IUPAC 名可用
+732-11-6,亚胺硫磷,preferred,review,农药通用名
 7370-92-5,δ-十三内酯,preferred,review,
 7370-92-5,丁位十三内酯,alias,review,
 7370-92-5,十三烷酸内酯,alias,review,
 73744-93-1,倍半水芹烯,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
 74-85-1,乙烯,preferred,review,常用名
+74-86-2,乙炔,preferred,review,常用名
 74-87-3,氯甲烷,preferred,review,常用名
 74-87-3,甲基氯,alias,review,
 74-88-4,碘甲烷,preferred,review,"PubChem CID 6328；CH3I，HSDB 记「Pungent, ether-like odor」"
@@ -1980,6 +2039,8 @@
 74410-10-9,莳萝醚,preferred,review,
 7446-08-4,二氧化硒,preferred,review,PubChem CID 24007；SeO2，HSDB 记「pungent sour smell」
 7446-09-5,二氧化硫,preferred,review,常见的工业化学品规范名
+7446-70-0,氯化铝,preferred,review,常用名
+7446-70-0,三氯化铝,alias,review,
 7452-79-1,2-甲基丁酸乙酯,preferred,review,
 7492-41-3,甲酸龙脑酯,preferred,review,
 7492-66-2,"(2E)-1,1-二乙氧基-3,7-二甲基-2,6-辛二烯",preferred,review,上游没有给英文名（en 列就是 CAS）
@@ -2005,6 +2066,8 @@
 75-28-5,异丁烷,preferred,review,常用名
 75-28-5,2-甲基丙烷,alias,review,
 75-31-0,异丙胺,preferred,review,常用名
+75-33-2,2-丙硫醇,preferred,review,按系统命名
+75-33-2,异丙硫醇,alias,review,
 75-34-3,"1,1-二氯乙烷",preferred,review,按系统命名
 75-35-4,"1,1-二氯乙烯",preferred,review,按系统命名
 75-35-4,偏二氯乙烯,alias,review,
@@ -2018,11 +2081,14 @@
 75-50-3,三甲胺,preferred,review,
 75-50-3,N,alias,review,
 75-50-3,N-二甲基甲胺,alias,review,
+75-52-5,硝基甲烷,preferred,review,按系统命名
 75-54-7,甲基二氯硅烷,preferred,review,按系统命名
 75-55-8,2-甲基氮丙啶,preferred,review,按系统命名
 75-55-8,丙烯亚胺,alias,review,
 75-56-9,环氧丙烷,preferred,review,常用名
 75-56-9,"1,2-环氧丙烷",alias,review,
+75-61-6,二溴二氟甲烷,preferred,review,按系统命名
+75-61-6,Halon 1202,alias,review,
 75-62-7,溴三氯甲烷,preferred,review,按系统命名
 75-64-9,叔丁胺,preferred,review,按系统命名
 75-65-0,叔丁醇,preferred,review,常用名
@@ -2035,6 +2101,10 @@
 75-79-6,甲基三氯硅烷,preferred,review,按系统命名
 75-84-3,新戊醇,preferred,review,常用名
 75-84-3,"2,2-二甲基-1-丙醇",alias,review,
+75-85-4,2-甲基-2-丁醇,preferred,review,按系统命名
+75-85-4,叔戊醇,alias,review,
+75-86-5,丙酮氰醇,preferred,review,常用名
+75-86-5,2-羟基-2-甲基丙腈,alias,review,
 75-87-6,三氯乙醛,preferred,review,常用名
 75-87-6,氯醛,alias,review,
 75-94-5,乙烯基三氯硅烷,preferred,review,按系统命名
@@ -2056,6 +2126,7 @@
 75832-79-0,4-甲基-3-巯基-2-戊酮,preferred,review,英文名没有定位号，按 IUPAC 取名
 75853-49-5,12-甲基十三醛,preferred,review,
 76-01-7,五氯乙烷,preferred,review,按系统命名
+76-03-9,三氯乙酸,preferred,review,按系统命名
 76-05-1,三氟乙酸,preferred,review,常用名
 76-06-2,氯化苦,preferred,review,常用名
 76-06-2,三氯硝基甲烷,alias,review,
@@ -2071,17 +2142,22 @@
 76-38-0,甲氧氟烷,preferred,review,药品通用名
 76-44-8,七氯,preferred,review,农药通用名
 76-50-6,异戊酸龙脑酯,preferred,review,
+76-93-7,二苯乙醇酸,preferred,review,常用名
+76-93-7,二苯基羟乙酸,alias,review,
+762-04-9,亚磷酸氢二乙酯,preferred,review,按系统命名
 7632-51-1,四氯化钒,preferred,review,按系统命名
 7637-07-2,三氟化硼,preferred,review,按系统命名
 764-41-0,"1,4-二氯-2-丁烯",preferred,review,按系统命名
 7646-78-8,四氯化锡,preferred,review,按系统命名
 7647-01-0,氯化氢,preferred,review,常见的工业化学品规范名
 7647-18-9,五氯化锑,preferred,review,按系统命名
+7647-19-0,五氟化磷,preferred,review,按系统命名
 765-34-4,缩水甘油醛,preferred,review,按系统命名
 766-51-8,2-氯苯甲醚,preferred,review,PubChem CID 12441；苯甲醚环上 2 位氯取代，与 IUPAC 名 1-chloro-2-methoxybenzene 同物
 7664-39-3,氟化氢,preferred,review,常见的工业化学品规范名
 7664-41-7,氨,preferred,review,常见的工业化学品规范名
 768-52-5,N-异丙基苯胺,preferred,review,按系统命名
+7696-12-0,胺菊酯,preferred,review,农药通用名
 76963-41-2,尼扎替丁,preferred,review,药品通用名
 7697-37-2,硝酸,preferred,review,常见的工业化学品规范名
 77-10-1,苯环利定,preferred,review,药品通用名
@@ -2089,13 +2165,17 @@
 77-47-4,六氯环戊二烯,preferred,review,按系统命名
 77-53-2,雪松醇,preferred,review,常用名
 77-53-2,柏木醇,alias,review,
+77-67-8,乙琥胺,preferred,review,药品通用名
 77-73-6,双环戊二烯,preferred,review,常用名
 77-81-6,塔崩,preferred,review,毒剂俗名
 77-81-6,二甲氨基氰磷酸乙酯,alias,review,
 77-83-8,3-甲基-3-苯基缩水甘油酸乙酯,preferred,review,按系统命名
 77-83-8,草莓醛,alias,review,
+77-86-1,三羟甲基氨基甲烷,preferred,review,常用名
+77-86-1,Tris,alias,review,
 77-90-7,乙酰柠檬酸三丁酯,preferred,review,常用名
 77-93-0,柠檬酸三乙酯,preferred,review,按系统命名
+770-35-4,1-苯氧基-2-丙醇,preferred,review,按系统命名
 7700-17-6,巴毒磷,preferred,review,农药通用名
 77026-83-6,2-氢过氧基-1-亚甲基-4-异丙烯基环己烷,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
 77026-84-7,"(2S,4S)-2-氢过氧基-1-亚甲基-4-异丙烯基环己烷",preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
@@ -2117,15 +2197,19 @@
 7782-50-5,氯气,alias,review,
 7782-65-2,锗烷,preferred,review,按系统命名
 7782-65-2,甲锗烷,alias,review,
+7782-79-8,叠氮酸,preferred,review,按系统命名
 7783-06-4,硫化氢,preferred,review,常见的工业化学品规范名
 7783-07-5,硒化氢,preferred,review,PubChem CID 533；H2Se，HSDB 记「resembling decayed horseradish」
+7783-41-7,二氟化氧,preferred,review,按系统命名
 7783-54-2,三氟化氮,preferred,review,按系统命名
 7783-60-0,四氟化硫,preferred,review,按系统命名
 7783-61-1,四氟化硅,preferred,review,按系统命名
 7783-70-2,五氟化锑,preferred,review,按系统命名
+7783-80-4,六氟化碲,preferred,review,按系统命名
 7784-34-1,三氯化砷,preferred,review,按系统命名
 7784-42-1,砷化氢,preferred,review,常见的工业化学品规范名
 7784-42-1,胂,alias,review,
+7786-34-7,速灭磷,preferred,review,农药通用名
 7786-44-9,"2,6-壬二烯-1-醇",preferred,review,
 7786-58-5,3-甲基丁酸辛酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 7786-58-5,异戊酸正辛酯,alias,review,
@@ -2142,8 +2226,12 @@
 78-00-2,四乙基铅,preferred,review,按系统命名
 78-10-4,正硅酸乙酯,preferred,review,常用名
 78-10-4,四乙氧基硅烷,alias,review,
+78-11-5,季戊四醇四硝酸酯,preferred,review,按系统命名
+78-11-5,PETN,alias,review,
 78-36-4,丁酸芳樟酯,preferred,review,
 78-38-6,乙基膦酸二乙酯,preferred,review,按系统命名
+78-40-0,磷酸三乙酯,preferred,review,按系统命名
+78-46-6,丁基膦酸二丁酯,preferred,review,按系统命名
 78-48-8,脱叶磷,preferred,review,农药通用名
 78-51-3,磷酸三(2-丁氧基乙)酯,preferred,review,按系统命名
 78-59-1,异佛尔酮,preferred,review,常用名
@@ -2151,6 +2239,10 @@
 78-69-3,"3,7-二甲基-3-辛醇",preferred,review,上游没有给英文名（en 列就是 CAS）
 78-69-3,四氢芳樟醇,alias,review,
 78-70-6,芳樟醇,preferred,review,
+78-76-2,2-溴丁烷,preferred,review,按系统命名
+78-76-2,仲丁基溴,alias,review,
+78-78-4,异戊烷,preferred,review,常用名
+78-78-4,2-甲基丁烷,alias,review,
 78-79-5,异戊二烯,preferred,review,常用名
 78-79-5,"2-甲基-1,3-丁二烯",alias,review,
 78-81-9,异丁胺,preferred,review,按系统命名
@@ -2160,6 +2252,8 @@
 78-84-2,异丁醛,preferred,review,
 78-87-5,"1,2-二氯丙烷",preferred,review,按系统命名
 78-88-6,"2,3-二氯丙烯",preferred,review,按系统命名
+78-89-7,1-氯-2-丙醇,preferred,review,按系统命名
+78-89-7,丙氯醇,alias,review,
 78-92-2,2-丁醇,preferred,review,
 78-92-2,仲丁醇,alias,review,
 78-93-3,2-丁酮,preferred,review,
@@ -2173,18 +2267,26 @@
 78-99-9,"1,1-二氯丙烷",preferred,review,按系统命名
 7803-51-2,磷化氢,preferred,review,PubChem CID 24404；PH3，旧称「膦」
 7803-51-2,膦,alias,review,
+7803-52-3,锑化氢,preferred,review,按系统命名
+7803-52-3,锑烷,alias,review,
+7803-62-5,硅烷,preferred,review,按系统命名
+7803-62-5,甲硅烷,alias,review,
 786-19-6,三硫磷,preferred,review,农药通用名
+79-00-5,"1,1,2-三氯乙烷",preferred,review,按系统命名
 79-01-6,三氯乙烯,preferred,review,常用名
 79-02-7,二氯乙醛,preferred,review,按系统命名
 79-03-8,丙酰氯,preferred,review,按系统命名
 79-04-9,氯乙酰氯,preferred,review,按系统命名
+79-07-2,氯乙酰胺,preferred,review,按系统命名
 79-09-4,丙酸,preferred,review,
 79-10-7,丙烯酸,preferred,review,常用名
 79-11-8,氯乙酸,preferred,review,常用名
 79-11-8,一氯乙酸,alias,review,
+79-20-9,乙酸甲酯,preferred,review,按系统命名
 79-21-0,过氧乙酸,preferred,review,常用名
 79-21-0,过乙酸,alias,review,
 79-22-1,氯甲酸甲酯,preferred,review,按系统命名
+79-24-3,硝基乙烷,preferred,review,按系统命名
 79-27-6,"1,1,2,2-四溴乙烷",preferred,review,按系统命名
 79-31-2,2-甲基丙酸,preferred,review,
 79-31-2,异丁酸,alias,review,
@@ -2224,38 +2326,52 @@
 811-97-2,R-134a,alias,review,
 81334-34-1,灭草烟,preferred,review,农药通用名
 81335-37-7,灭草喹,preferred,review,农药通用名
+814-78-8,甲基异丙烯基酮,preferred,review,按系统命名
 818-49-5,4-甲基己醇,preferred,review,
 818-49-5,4-甲基-1-己醇,alias,review,
 818-61-1,丙烯酸羟乙酯,preferred,review,按系统命名
 82-68-8,五氯硝基苯,preferred,review,农药通用名
 821-55-6,2-壬酮,preferred,review,英文名没有定位号，按 IUPAC 取名
+821-95-4,1-十一烯,preferred,review,按系统命名
 822-06-0,六亚甲基二异氰酸酯,preferred,review,常用名
 822-06-0,HDI,alias,review,
 82558-50-7,异噁草胺,preferred,review,农药通用名
 82657-04-3,联苯菊酯,preferred,review,农药通用名
 83-34-1,粪臭素,preferred,review,
 83-66-9,葵子麝香,preferred,review,香料商品名
+83-88-5,核黄素,preferred,review,常用名
+83-88-5,维生素 B2,alias,review,
 83861-74-9,"1,5-辛二烯-3-醇",preferred,review,
 83926-73-2,花冠醇,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 84-61-7,邻苯二甲酸二环己酯,preferred,review,按系统命名
+84-64-0,邻苯二甲酸丁基环己酯,preferred,review,按系统命名
 84-65-1,蒽醌,preferred,review,常用名
 84-74-2,邻苯二甲酸二丁酯,preferred,review,按系统命名
 84-74-2,DBP,alias,review,
 84-75-3,邻苯二甲酸二己酯,preferred,review,按系统命名
 85-01-8,菲,preferred,review,常用名
+85-44-9,邻苯二甲酸酐,preferred,review,常用名
+85-44-9,苯酐,alias,review,
+85-68-7,邻苯二甲酸丁苄酯,preferred,review,按系统命名
+85-68-7,BBP,alias,review,
 85-91-6,N-甲基邻氨基苯甲酸甲酯,preferred,review,按系统命名
 85213-22-5,2-乙酰基-1-吡咯啉,preferred,review,「2-乙酰基-1-吡咯」是另一个化合物（2-乙酰基吡咯，1072-83-9，吡咯不是吡咯啉），本行只收吡咯啉的写法
 85213-22-5,2-乙酰-1-吡咯啉,alias,review,
 85404-20-2,"2,2,4-三甲基戊烷",preferred,review,按系统命名
 85404-20-2,异辛烷,alias,review,
+85446-17-9,八溴二苯醚,preferred,review,按系统命名
 85761-70-2,反式-2-己烯醛,preferred,review,
 86-22-6,溴苯那敏,preferred,review,药品通用名
+86-74-8,咔唑,preferred,review,常用名
 868-57-5,2-甲基丁酸甲酯,preferred,review,
+868-85-9,甲基膦酸二甲酯,preferred,review,按系统命名
+868-85-9,DMMP,alias,review,
 87-25-2,2-氨基苯甲酸乙酯,preferred,review,按系统命名
 87-25-2,邻氨基苯甲酸乙酯,alias,review,
 87-29-6,邻氨基苯甲酸肉桂酯,preferred,review,按系统命名
 87-40-1,"2,4,6-三氯苯甲醚",preferred,review,"PubChem CID 6934；苯甲醚环上 2,4,6 位三氯取代，按系统命名直译"
 87-44-5,β-石竹烯,preferred,review,
+87-62-7,"2,6-二甲基苯胺",preferred,review,按系统命名
 87-65-0,"2,6-二氯苯酚",preferred,review,"PubChem CID 6899；苯酚环上 2,6 位二氯取代"
 87-68-3,六氯丁二烯,preferred,review,按系统命名
 87-86-5,五氯苯酚,preferred,review,按系统命名
@@ -2263,6 +2379,7 @@
 87-90-1,三氯异氰尿酸,preferred,review,常用名
 87-90-1,强氯精,alias,review,
 87-91-2,L-(+)-酒石酸二乙酯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+872-05-9,1-癸烯,preferred,review,按系统命名
 872-50-4,N-甲基吡咯烷酮,preferred,review,常用名
 872-50-4,NMP,alias,review,
 876-17-5,(+)-顺式-玫瑰醚,preferred,review,
@@ -2300,6 +2417,7 @@
 90-15-3,α-萘酚,alias,review,
 90-30-2,N-苯基-1-萘胺,preferred,review,按系统命名
 90-30-2,防老剂甲,alias,review,
+90-43-7,邻苯基苯酚,preferred,review,按系统命名
 9000-38-8,醉椒素,preferred,review,结构即 kavain（醉椒内酯）
 9000-38-8,卡瓦因,alias,review,
 91-08-7,"甲苯-2,6-二异氰酸酯",preferred,review,按系统命名
@@ -2310,12 +2428,17 @@
 91-20-3,萘,preferred,review,
 91-22-5,喹啉,preferred,review,上游没有给英文名（en 列就是 CAS）
 91-22-5,苯并吡啶,alias,review,
+91-33-8,苄噻嗪,preferred,review,药品通用名
 91-59-8,2-萘胺,preferred,review,按系统命名
 91-59-8,β-萘胺,alias,review,
 91-64-5,香豆素,preferred,review,
 91-81-6,曲吡那敏,preferred,review,药品通用名
+919-86-8,甲基内吸磷-S,preferred,review,农药通用名
+92-06-8,间三联苯,preferred,review,按系统命名
 92-48-8,6-甲基香豆素,preferred,review,按系统命名
+92-52-4,联苯,preferred,review,常用名
 92-67-1,4-氨基联苯,preferred,review,按系统命名
+92-84-2,吩噻嗪,preferred,review,常用名
 92-93-3,4-硝基联苯,preferred,review,按系统命名
 92356-06-4,"2-[(3,3-二甲基环氧乙烷-2-基)甲基]-3-甲基呋喃",preferred,review,"原「(环氧甲基丁基)-甲基呋喃」是片段拼接，把 (3,3-二甲基环氧乙烷-2-基)甲基 读成了一个不存在的环氧甲基丁基，也没写呋喃上的 2、3 位；按 IUPAC 名逐级生成"
 92356-06-4,"2-[(3,3-二甲基-2-环氧乙烷基)甲基]-3-甲基呋喃",alias,review,
@@ -2333,6 +2456,7 @@
 929-06-6,二甘醇胺,preferred,review,常用名
 929-06-6,2-(2-氨基乙氧基)乙醇,alias,review,
 93-08-3,2-萘乙酮,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+93-14-1,愈创木酚甘油醚,preferred,review,药品通用名
 93-15-2,甲基丁香酚,preferred,review,
 93-16-3,异丁香酚甲醚,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 93-28-7,乙酸丁香酚酯,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
@@ -2352,6 +2476,7 @@
 930-68-7,2-环己烯-1-酮,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 931-57-7,1-甲氧基环己烯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 939-48-0,苯甲酸异丙酯,preferred,review,
+94-20-2,氯磺丙脲,preferred,review,药品通用名
 94-30-4,4-甲氧基苯甲酸乙酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 94-30-4,茴香酸乙酯,alias,review,
 94-36-0,过氧化苯甲酰,preferred,review,常用名
@@ -2387,11 +2512,15 @@
 95-93-2,"1,2,4,5-四甲基苯",preferred,review,
 95-93-2,"1,2,4,5-四甲苯",alias,review,
 95-93-2,均四甲基苯,alias,review,
+95-94-3,"1,2,4,5-四氯苯",preferred,review,按系统命名
 95-95-4,"2,4,5-三氯苯酚",preferred,review,按系统命名
+950-37-8,杀扑磷,preferred,review,农药通用名
 953-17-3,甲基三硫磷,preferred,review,农药通用名
 95465-99-9,硫线磷,preferred,review,农药通用名
 95722-42-2,表茉莉酮酸甲酯,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
 95908-33-1,羟基白菖烯,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
+96-08-2,二氧化柠檬烯,preferred,review,按系统命名
+96-08-2,柠檬烯双环氧化物,alias,review,
 96-09-3,氧化苯乙烯,preferred,review,常用名
 96-12-8,"1,2-二溴-3-氯丙烷",preferred,review,按系统命名
 96-12-8,DBCP,alias,review,
@@ -2399,6 +2528,7 @@
 96-18-4,"1,2,3-三氯丙烷",preferred,review,按系统命名
 96-22-0,3-戊酮,preferred,review,
 96-23-1,"1,3-二氯-2-丙醇",preferred,review,按系统命名
+96-26-4,二羟基丙酮,preferred,review,常用名
 96-27-5,巯基甘油,preferred,review,常用名
 96-27-5,"3-巯基-1,2-丙二醇",alias,review,
 96-32-2,溴乙酸甲酯,preferred,review,按系统命名
@@ -2421,10 +2551,16 @@
 97-62-1,异丁酸乙酯,alias,review,
 97-63-2,甲基丙烯酸乙酯,preferred,review,按系统命名
 97-64-3,乳酸乙酯,preferred,review,
+97-65-4,衣康酸,preferred,review,常用名
+97-65-4,亚甲基丁二酸,alias,review,
+97-77-8,双硫仑,preferred,review,药品通用名
+97-77-8,戒酒硫,alias,review,
 97-85-8,异丁酸异丁酯,preferred,review,按系统命名
 97-88-1,甲基丙烯酸丁酯,preferred,review,按系统命名
 97-89-2,异丁酸香茅酯,preferred,review,
 97-89-2,"2-甲基丙酸-3,7-二甲基-6-辛烯酯",alias,review,
+97-99-4,四氢糠醇,preferred,review,常用名
+97-99-4,四氢呋喃甲醇,alias,review,
 97886-45-8,氟硫草定,preferred,review,农药通用名
 98-00-0,糠醇,preferred,review,
 98-00-0,2-羟甲基呋喃,alias,review,
@@ -2446,10 +2582,12 @@
 98-16-8,3-三氟甲基苯胺,alias,review,
 98-46-4,间硝基三氟甲苯,preferred,review,按系统命名
 98-51-1,对叔丁基甲苯,preferred,review,按系统命名
+98-54-4,对叔丁基苯酚,preferred,review,按系统命名
 98-55-5,α-松油醇,preferred,review,
 98-56-6,对氯三氟甲苯,preferred,review,按系统命名
 98-82-8,异丙苯,preferred,review,常用名
 98-82-8,枯烯,alias,review,
+98-83-9,α-甲基苯乙烯,preferred,review,常用名
 98-84-0,1-苯乙胺,preferred,review,按系统命名
 98-85-1,1-苯乙醇,preferred,review,按系统命名
 98-85-1,α-甲基苄醇,alias,review,
@@ -2464,10 +2602,12 @@
 99-09-2,3-硝基苯胺,alias,review,
 99-48-9,香芹醇,preferred,review,
 99-49-0,香芹酮,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+99-66-1,丙戊酸,preferred,review,药品通用名
 99-83-2,α-水芹烯,preferred,review,
 99-85-4,γ-松油烯,preferred,review,
 99-86-5,α-松油烯,preferred,review,
 99-87-6,4-异丙基甲苯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+99-92-3,对氨基苯乙酮,preferred,review,按系统命名
 99-97-8,"N,N-二甲基对甲苯胺",preferred,review,按系统命名
 99-99-0,对硝基甲苯,preferred,review,常用名
 99-99-0,4-硝基甲苯,alias,review,
