@@ -6,8 +6,10 @@ from collections import defaultdict
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Query, Request, Response
+from sqlalchemy import select
 
 from ...models import Molecule, MoleculeDescriptor
+from ...services import odour_similarity, similarity
 from ...services.cas import extract_cas
 from ...services.experimental import mol_block as experimental_mol_block
 from ...services.search import MoleculeFilter, find_molecule_by_cas, search_molecules
@@ -18,6 +20,7 @@ from ..schemas import (
     MoleculeDetailOut,
     MoleculePageOut,
     MoleculeSummaryOut,
+    OdourNeighbourOut,
     ReceptorActivityOut,
     SensorCurveOut,
     SourceRefOut,
@@ -205,6 +208,48 @@ def get_molecule(cas: str, session: SessionDep) -> MoleculeDetailOut:
     if molecule is None:
         raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
     return _detail(molecule)
+
+
+@router.get(
+    "/{cas}/odour-neighbours",
+    response_model=list[OdourNeighbourOut],
+    summary="Molecules that smell like this one, and how far their structures are",
+)
+def get_odour_neighbours(
+    cas: str,
+    session: SessionDep,
+    limit: int = Query(odour_similarity.DEFAULT_LIMIT, ge=1, le=50),
+) -> list[OdourNeighbourOut]:
+    """Odour similarity from the words the sources asserted, never from structure.
+
+    The structure number travels with each row because the interesting answer is
+    usually "same smell, 3% structural overlap" -- a caller that hides it is dropping
+    the point of the endpoint.
+    """
+    normalized = extract_cas(cas) or cas.strip()
+    molecule = find_molecule_by_cas(session, normalized)
+    if molecule is None:
+        raise HTTPException(status_code=404, detail=f"molecule '{cas}' not found")
+    matches = odour_similarity.neighbours(session, molecule.cas, limit=limit)
+    if not matches:
+        return []
+    rows = session.execute(
+        select(Molecule.cas, Molecule.preferred_name).where(
+            Molecule.cas.in_([match.cas for match in matches])
+        )
+    ).all()
+    names = {str(row.cas): str(row.preferred_name) for row in rows}
+    structural = similarity.similarities(session, molecule.cas, [m.cas for m in matches])
+    return [
+        OdourNeighbourOut(
+            cas=match.cas,
+            preferred_name=names.get(match.cas, match.cas),
+            score=round(match.score, 4),
+            structure_similarity=round(structural.get(match.cas, 0.0), 4),
+            shared_concepts=[concept.slug for concept in match.shared],
+        )
+        for match in matches
+    ]
 
 
 @router.get(

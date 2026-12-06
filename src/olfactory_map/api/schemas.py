@@ -35,6 +35,26 @@ class SourceOut(BaseModel):
     license_note: str | None = None
 
 
+class OdourNeighbourOut(BaseModel):
+    """One molecule that shares this one's odour words."""
+
+    cas: str
+    preferred_name: str
+    score: float = Field(
+        description="cosine similarity over idf-weighted odour concepts, 0..1",
+        ge=0.0,
+        le=1.0,
+        examples=[0.9],
+    )
+    structure_similarity: float | None = Field(
+        default=None,
+        description="Tanimoto similarity of the two structures, 0..1 -- often near zero",
+    )
+    shared_concepts: list[str] = Field(
+        default_factory=list, description="concept slugs both molecules carry"
+    )
+
+
 class SourceRefOut(BaseModel):
     source: str
     external_id: str

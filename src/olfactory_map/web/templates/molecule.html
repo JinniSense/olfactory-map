@@ -91,6 +91,31 @@
   {% endif %}
 </section>
 
+<section class="panel">
+  <h2>气味相近的分子</h2>
+  {% if odour_neighbours %}
+  <ul class="neighbours odour">
+    {% for item in odour_neighbours %}
+    <li>
+      <a class="name" href="{{ url_for('molecule_page', cas=item.cas) }}">{{ item.display_name }}</a>
+      {% if item.zh_name and item.zh_name != item.display_name %}<span class="zh-name">{{ item.zh_name }}</span>{% endif %}
+      <code class="cas">{{ item.cas }}</code>
+      {% if item.measured_pdb %}<a class="badge measured" href="{{ url_for('molecule_page', cas=item.cas) }}#measured" title="PDB {{ item.measured_pdb }} 里有这个分子的实测（X 射线）坐标">实测 3D</a>{% endif %}
+      <span class="shared">{% for chip in item.shared %}<span class="chip concept" title="共同的气味概念：{{ chip.slug }}">{{ chip.zh }}</span>{% endfor %}</span>
+      <span class="score" title="共享概念按稀有度加权后的余弦相似度（越少见的词越算数）">{{ item.percent }}% 气味</span>
+      <span class="score structure" title="Morgan 指纹的 Tanimoto 相似度，和上面那张结构相似表同一套算法">{{ item.structure_percent }}% 结构</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="meta small">
+    按<strong>上游给过的气味词</strong>算，不是按结构猜的：共同的概念越少见越算数（「甜香」出现在几百个分子上，「霉味」只有几十个），
+    所以这里排在前面的常常是「结构只有 5%、却说着同一件事」的一对。右边两列并排看，就是这份索引想说明的事。
+  </p>
+  {% else %}
+  <p class="empty">这个分子在上游没有可用的气味词，所以没有「气味相近」可比——按结构去猜它的味道，正是这份索引不肯做的事。</p>
+  {% endif %}
+</section>
+
 <div class="grid">
   <section class="panel">
     <h2>中英描述词</h2>

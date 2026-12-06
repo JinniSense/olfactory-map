@@ -13,6 +13,7 @@ list that hid one enantiomer from the other would be lying about the chemistry.
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import dataclass
 from functools import lru_cache
 from importlib import import_module
@@ -52,6 +53,25 @@ def neighbour_map(session: Session, limit: int = DEFAULT_LIMIT) -> dict[str, lis
     return _index(session, limit)
 
 
+def similarities(session: Session, cas: str, others: Iterable[str]) -> dict[str, float]:
+    """Tanimoto similarity between ``cas`` and each of ``others``, by fingerprint.
+
+    The neighbour list above stops at the top eight, which is the wrong shape for a
+    question like "how similar are these two particular molecules" -- an odour
+    neighbour can be the structural opposite of the molecule it is shown beside, and
+    that contrast is the point.
+    """
+    prints = _fingerprints_by_cas(_state_key(session), _smiles(session))
+    reference = prints.get(cas)
+    if reference is None:
+        return {}
+    return {
+        other: float(_data.TanimotoSimilarity(reference, prints[other]))
+        for other in others
+        if other in prints
+    }
+
+
 def _index(session: Session, limit: int) -> dict[str, list[Neighbour]]:
     return _cached_index(_state_key(session), _smiles(session), limit)
 
@@ -69,6 +89,18 @@ def _smiles(session: Session) -> tuple[tuple[str, str], ...]:
         select(Molecule.cas, Molecule.smiles).where(Molecule.smiles.is_not(None))
     ).all()
     return tuple(sorted((cas, smiles) for cas, smiles in rows if smiles))
+
+
+@lru_cache(maxsize=4)
+def _fingerprints_by_cas(key: str, molecules: tuple[tuple[str, str], ...]) -> dict[str, Any]:
+    generator = _fingerprints.GetMorganGenerator(radius=_RADIUS, fpSize=_BITS)
+    prints: dict[str, Any] = {}
+    for cas, smiles in molecules:
+        molecule = _chem.MolFromSmiles(smiles)
+        if molecule is None:
+            continue
+        prints[cas] = generator.GetFingerprint(molecule)
+    return prints
 
 
 @lru_cache(maxsize=4)

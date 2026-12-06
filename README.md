@@ -105,6 +105,13 @@ $env:OLFACTORY_MAP_ISSUE_URL = "https://github.com/<you>/<repo>/issues/new"
 
 **结构相近的分子**：每个分子页列出按结构最接近的 8 个（Morgan 指纹 r=2／2048 位，Tanimoto 相似度），并在 `data/molecules.json` 里以 `neighbours` 字段给出同样的列表，方便第三方复用。算法在 `services/similarity.py`，整张 880×880 矩阵算一次约 0.5 秒，按数据库状态缓存在内存里，不落库。
 
+**气味相近的分子**：紧挨着结构相似列表的那一块，按**上游给过的气味词**算相似度——两个分子各自带着哪些概念（香草、霉味、土质…），
+共享的概念按稀有度加权（idf）后取余弦：「甜香」挂在几百个分子上，几乎不说明什么；「霉味」只有几十个，说中了就是重点。
+每行同时给出结构相似度，两列并排看才是重点：2,4,6-三氯苯甲醚（软木塞味）与 2-甲基异冰片、bornyl methyl ether 的气味相似度是 100%，
+结构相似度是 0–3%——同一件事、完全不同的化学，这就是这份索引存在的理由。没有气味词的分子在这一块显示「没有可比的对象」，
+而不是按结构去猜它的味道。算法在 `services/odour_similarity.py`（1579 个有词的分子冷启动约 1.3 秒，按数据库状态缓存；
+结构百分比由 `similarity.similarities()` 单对计算），API 是 `GET /api/v1/molecules/{cas}/odour-neighbours`。
+
 **气味相投，结构不像**（`/contrasts`）：每个气味概念里，挑出**共享同一个描述词、结构却最不像**的一对分子并排画出来。要求「共享同一个词」而不是「同一个概念」，是因为要说明的正是「同一个词可以指向完全不同的化学」；相似度 0 的意思是两个指纹没有任何共同片段。57 个概念有可比较的一对，算法在 `services/contrast.py`（同样按输入缓存，不落库）。这一页是阅读清单而不是机理：受体认的是形状，气味却可以靠完全不同的化学达到。
 
 > 指纹**关掉了立体化学**：`(R)`- 与 `(S)`-香芹酮一个像薄荷一个像葛缕子，但结构上是同一个分子，藏起一个反而是在撒谎。所以对映体的相似度是 100%，页面上也能看到它们并排列出。
@@ -370,6 +377,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /molecules/{cas}/structure-3d.svg` | 同一个 SMILES 的低能构象（ETKDG + MMFF）投影成的球棍图，固定视角、可缓存；无构象时 404 |
 | `GET /molecules/{cas}/structure.sdf` | 同一个构象的 mol 文件（含氢），给页面上的 3Dmol.js 做可旋转查看 |
 | `GET /molecules/{cas}/structure-pdb.sdf` | 实验坐标（PDB 配体）的 mol 文件；只有 `pdb-structures` 取到过的分子才有，否则 404 |
+| `GET /molecules/{cas}/odour-neighbours?limit=N` | 气味相近的分子：`score`（概念 idf 加权余弦）、`structure_similarity`（同一对的 Tanimoto）、`shared_concepts` |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |

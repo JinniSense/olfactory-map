@@ -34,6 +34,7 @@ from ..services.industries import detail as industry_detail
 from ..services.industries import industries_for
 from ..services.industries import overview as industry_overview
 from ..services.merge import resolve_cas
+from ..services.odour_similarity import neighbours as odour_neighbours
 from ..services.search import (
     MoleculeFilter,
     find_molecule_by_cas,
@@ -41,7 +42,7 @@ from ..services.search import (
     resolve_concept_ids,
     search_molecules,
 )
-from ..services.similarity import Neighbour, neighbours
+from ..services.similarity import Neighbour, neighbours, similarities
 from ..services.stats import collect_stats
 from ..services.structures import (
     contrast_ink,
@@ -178,6 +179,48 @@ def _neighbour_rows(
                 "score": round(item.score, 3),
                 "percent": f"{item.score * 100:.0f}",
                 "measured_pdb": getattr((measured or {}).get(molecule.cas), "pdb_id", None),
+            }
+        )
+    return output
+
+
+def _odour_rows(
+    session: Session,
+    molecule: Molecule,
+    measured: Mapping[str, Any] | None = None,
+) -> list[dict[str, Any]]:
+    """Molecules that share this one's odour words, with how far their shapes are.
+
+    The structure percentage is what makes the list readable: "土质 霉味" shared at
+    100% by a molecule whose fingerprint is 0% like this one is the whole argument of
+    the index in a single row.
+    """
+    matches = odour_neighbours(session, molecule.cas)
+    if not matches:
+        return []
+    rows = session.scalars(
+        select(Molecule)
+        .options(selectinload(Molecule.names))
+        .where(Molecule.cas.in_([match.cas for match in matches]))
+    ).all()
+    by_cas = {row.cas: row for row in rows}
+    structural = similarities(session, molecule.cas, [match.cas for match in matches])
+    output: list[dict[str, Any]] = []
+    for match in matches:
+        found = by_cas.get(match.cas)
+        if found is None:  # pragma: no cover - the index came from this table
+            continue
+        zh = _preferred_name(found, "zh")
+        output.append(
+            {
+                "cas": found.cas,
+                "display_name": _lead_name(found, zh, _preferred_name(found, "en")),
+                "zh_name": zh,
+                "formula": found.formula,
+                "percent": f"{match.score * 100:.0f}",
+                "structure_percent": f"{structural.get(found.cas, 0.0) * 100:.0f}",
+                "shared": [{"zh": concept.zh, "slug": concept.slug} for concept in match.shared],
+                "measured_pdb": getattr((measured or {}).get(found.cas), "pdb_id", None),
             }
         )
     return output
@@ -493,6 +536,7 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
             "neighbours": _neighbour_rows(
                 session, neighbours(session, molecule.cas), _measured_index(request)
             ),
+            "odour_neighbours": _odour_rows(session, molecule, _measured_index(request)),
             "page_meta": _page_meta(
                 request,
                 f"/molecules/{molecule.cas}",
