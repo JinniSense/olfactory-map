@@ -165,9 +165,7 @@ def seed_vocabulary(session: Session, concepts: Sequence[VocabConcept] | None = 
 
     linked = {
         descriptor_id
-        for (descriptor_id,) in session.execute(
-            select(MoleculeDescriptor.descriptor_id).distinct()
-        )
+        for (descriptor_id,) in session.execute(select(MoleculeDescriptor.descriptor_id).distinct())
     }
     for descriptor in session.scalars(select(Descriptor)):
         if (descriptor.lang, descriptor.normalized) in wanted:
