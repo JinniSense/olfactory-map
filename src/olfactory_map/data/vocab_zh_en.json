@@ -114,6 +114,10 @@
     "cooling": "清凉",
     "fresh": "清新",
     "bready": "面包味",
+    "cereal": "谷物味",
+    "cereals": "谷物味",
+    "grain": "谷物味",
+    "grainy": "谷粒味",
     "malty": "麦芽味",
     "nutty": "坚果味",
     "coconut": "椰子",
@@ -1243,6 +1247,20 @@
         "bread",
         "bready",
         "biscuit"
+      ]
+    },
+    {
+      "slug": "cereal",
+      "category": "谷香",
+      "zh": [
+        "谷物",
+        "谷香"
+      ],
+      "en": [
+        "cereal",
+        "cereals",
+        "grain",
+        "grainy"
       ]
     },
     {

@@ -352,6 +352,8 @@
 140-10-3,肉桂酸,preferred,review,
 140-11-4,乙酸苄酯,preferred,review,
 140-67-0,草蒿脑,preferred,review,
+1400-61-9,制霉菌素,preferred,review,
+1400-61-9,制霉素,alias,review,
 14009-71-3,顺式-芳樟醇吡喃氧化物,preferred,review,英文名拼不出中文名，按结构与命名惯例推导，无源站可核
 14049-11-7,"2,2,6-三甲基-6-乙烯基四氢-2H-呋喃-3-醇",preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 141-12-8,乙酸橙花酯,preferred,review,
@@ -636,6 +638,7 @@
 34047-39-7,4-甲硫基-2-丁酮,preferred,review,
 34300-94-2,3-甲基-3-巯基-1-丁醇,preferred,review,英文名没有定位号，按 IUPAC 取名
 34318-21-3,"9-羟基-4,7-巨豆二烯-3-酮",preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+34786-70-4,制霉菌素 A1,preferred,review,
 34995-77-2,反式芳樟醇氧化物,preferred,review,
 3581-91-7,"4,5-二甲基噻唑",preferred,review,
 35854-86-5,顺式-6-壬烯-1-醇,preferred,review,上游没有给英文名（en 列就是 CAS）

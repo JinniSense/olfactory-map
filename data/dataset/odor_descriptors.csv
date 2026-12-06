@@ -769,6 +769,7 @@
 140-67-0,en,anise,anise,pubchem_odor,0
 140-67-0,en,sweet,sweet,pubchem_odor,1
 140-88-5,en,acrid,pungent,pubchem_odor,0
+1400-61-9,en,cereals,cereal,pubchem_odor,0
 14009-71-3,en,citrus,citrus,flavornet,0
 14009-71-3,en,green,green,flavornet,1
 14049-11-7,en,flower,floral,flavornet,0
@@ -1209,6 +1210,7 @@
 34590-94-8,en,ether,ethereal,pubchem_odor,0
 3478-94-2,en,musty,moldy,pubchem_odor,0
 3478-94-2,en,straw,hay,pubchem_odor,1
+34786-70-4,en,cereals,cereal,pubchem_odor,0
 34995-77-2,en,flower,floral,flavornet,0
 352-93-2,en,garlic,garlic,pubchem_odor,0
 353-50-4,en,irritating,pungent,pubchem_odor,0

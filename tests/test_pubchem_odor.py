@@ -1,19 +1,41 @@
 from __future__ import annotations
 
 import csv
+from importlib import import_module
 from pathlib import Path
+from urllib.error import HTTPError
+
+import pytest
 
 from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.pubchem_odor import (
     HarvestStats,
+    OdorAnnotation,
     Odorant,
+    build_odorants,
     descriptor_terms,
+    fetch_cas,
     harvest,
     is_odorless,
     parse_annotations,
     select_elements,
     write_csv,
 )
+
+
+class _Body:
+    def __init__(self, payload: bytes) -> None:
+        self._payload = payload
+
+    def read(self) -> bytes:
+        return self._payload
+
+    def __enter__(self) -> _Body:
+        return self
+
+    def __exit__(self, *_exc: object) -> None:
+        return None
+
 
 _ANNOTATION_PAGE = {
     "Annotations": {
@@ -166,6 +188,191 @@ def test_select_elements_answers_the_question_with_data() -> None:
     ]
 
     assert [row.cid for row in select_elements(rows, ["I", "Se"])] == [1, 3]
+
+
+def test_a_transient_gateway_error_is_retried(monkeypatch) -> None:
+    """One 502 from PubChem must not throw away a thousand-request harvest."""
+    module = import_module("olfactory_map.ingest.pubchem_odor")
+    responses: list[object] = [
+        HTTPError("https://example.invalid", 502, "Bad Gateway", None, None),  # type: ignore[arg-type]
+        _Body(b'{"ok": "yes"}'),
+    ]
+    delays: list[float] = []
+
+    def fake_urlopen(request, **_kwargs):
+        answer = responses.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(module, "urlopen", fake_urlopen)
+
+    assert module.fetch_json("https://example.invalid", sleep=delays.append) == {"ok": "yes"}
+    assert len(delays) == 1
+
+
+def test_a_missing_record_is_not_retried(monkeypatch) -> None:
+    module = import_module("olfactory_map.ingest.pubchem_odor")
+    delays: list[float] = []
+
+    def fake_urlopen(request, **_kwargs):
+        raise HTTPError("https://example.invalid", 404, "Not Found", None, None)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(module, "urlopen", fake_urlopen)
+
+    with pytest.raises(HTTPError):
+        module.fetch_json("https://example.invalid", sleep=delays.append)
+    assert delays == []
+
+
+def test_records_of_one_substance_agree_on_its_name() -> None:
+    """Siblings sharing a registry number must not be named after a supplier code."""
+    systematic = (
+        "(1S,3R,4R,7R,9R,11R,15S,16S,17R,18S,33R,36R,37S)-33-[(2S,3R,4R,5R,6S)"
+        "-4-amino-3,5-dihydroxy-6-methyloxan-2-yl]oxy-1,3,4,7,9,11,17,37-octahydroxy"
+    )
+    annotations = [
+        OdorAnnotation(
+            cid=1,
+            name="NYSTATIN",
+            smell="Odorless when pure",
+            source="s",
+            source_url="",
+            license_url="",
+        ),
+        OdorAnnotation(
+            cid=2, name="NYSTATIN", smell="Musty odor", source="s", source_url="", license_url=""
+        ),
+        OdorAnnotation(
+            cid=3,
+            name="SCHEMBL27414419",
+            smell="Musty odor",
+            source="s",
+            source_url="",
+            license_url="",
+        ),
+    ]
+    properties = {
+        cid: {
+            "CID": cid,
+            "MolecularFormula": "C47H75NO17",
+            "SMILES": "CC",
+            "InChIKey": f"K{cid}",
+            "Title": title,
+        }
+        for cid, title in (
+            (1, "Nystatin"),
+            (2, systematic),
+            (3, "Schembl27414419"),
+        )
+    }
+
+    rows = build_odorants(
+        annotations,
+        properties=properties,
+        cas_by_cid={1: "1400-61-9", 2: "1400-61-9", 3: "1400-61-9"},
+        synonyms_by_cid={2: ("Nystatin",), 3: ()},
+    )
+
+    assert [row.name for row in rows] == ["Nystatin", "Nystatin"]
+
+
+def test_a_record_without_a_number_takes_the_one_its_namesakes_agree_on() -> None:
+    """Six CAS-less nystatin records would otherwise be six pages of one drug."""
+    annotations = [
+        OdorAnnotation(
+            cid=1, name="NYSTATIN", smell="Musty odor", source="s", source_url="", license_url=""
+        ),
+        OdorAnnotation(
+            cid=2, name="NYSTATIN", smell="Musty odor", source="s", source_url="", license_url=""
+        ),
+        OdorAnnotation(
+            cid=3, name="MYSTERY", smell="Musty odor", source="s", source_url="", license_url=""
+        ),
+    ]
+    properties = {
+        cid: {
+            "CID": cid,
+            "MolecularFormula": "C2H6",
+            "SMILES": "CC",
+            "InChIKey": f"K{cid}",
+            "Title": title,
+        }
+        for cid, title in ((1, "Nystatin"), (2, "Nystatin"), (3, "Mystery"))
+    }
+    stats = HarvestStats()
+
+    rows = build_odorants(
+        annotations,
+        properties=properties,
+        cas_by_cid={1: "1400-61-9"},
+        stats=stats,
+    )
+
+    assert [row.cas for row in rows] == [None, "1400-61-9", "1400-61-9"]
+    assert stats.cas_by_name == 1
+
+
+def test_a_name_with_two_numbers_answers_nothing() -> None:
+    """Two registry numbers under one name is a question, not an answer."""
+    annotations = [
+        OdorAnnotation(
+            cid=1, name="X", smell="Musty odor", source="s", source_url="", license_url=""
+        ),
+        OdorAnnotation(
+            cid=2, name="X", smell="Musty odor", source="s", source_url="", license_url=""
+        ),
+        OdorAnnotation(
+            cid=3, name="X", smell="Musty odor", source="s", source_url="", license_url=""
+        ),
+    ]
+    properties = {
+        cid: {
+            "CID": cid,
+            "MolecularFormula": "C2H6",
+            "SMILES": "CC",
+            "InChIKey": f"K{cid}",
+            "Title": f"X{cid}",
+        }
+        for cid in (1, 2, 3)
+    }
+
+    rows = build_odorants(
+        annotations,
+        properties=properties,
+        cas_by_cid={1: "100-00-1", 2: "100-00-2"},
+    )
+
+    assert [row.cas for row in rows] == ["100-00-1", "100-00-2", None]
+
+
+def test_the_registry_number_survives_a_prefix() -> None:
+    """DSSTox writes ``CAS-1400-61-9``; matching only bare numbers lost nystatin."""
+    payload = {
+        "InformationList": {
+            "Information": [
+                {"CID": 6708468, "Synonym": ["nystatin", "CAS-1400-61-9"]},
+                {"CID": 6328, "Synonym": ["Methyl iodide", "74-88-4"]},
+            ]
+        }
+    }
+
+    assert fetch_cas([6708468, 6328], fetch=lambda *_a, **_k: payload) == {
+        6708468: "1400-61-9",
+        6328: "74-88-4",
+    }
+
+
+def test_the_pool_keeps_one_row_per_pubchem_record(tmp_path: Path) -> None:
+    """Seven CIDs of the same substance must stay seven rows, keyed by CID."""
+    rows = harvest(fetch=_fake_fetch)
+    path = tmp_path / "pool.csv"
+
+    write_csv(path, rows)
+
+    records = get_adapter("pubchem_odor").parse(path.read_text(encoding="utf-8"))
+    assert [record.external_id for record in records] == ["cid6328"]
+    assert records[0].cas == "74-88-4"
 
 
 def test_the_candidate_csv_is_what_the_ingest_adapter_reads(tmp_path: Path) -> None:

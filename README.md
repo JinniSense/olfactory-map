@@ -420,7 +420,7 @@ PubChem 有 **`Odor` 注释**（几乎全部来自 HSDB——美国国家医学�
 一次能拿全：
 
 ```powershell
-# 全量候选池 -> data/odor-candidates.csv（1,324 行，含 7 条没有 CAS 的，存而不入）
+# 全量候选池 -> data/odor-candidates.csv（1,324 行）
 .\.venv\Scripts\python.exe -m olfactory_map fetch pubchem-odor
 # 只要含碘/硒、且气味文本能对上概念词的子集 -> data/odor-element-gaps.csv
 .\.venv\Scripts\python.exe -m olfactory_map fetch pubchem-odor --only I,Se --out data\odor-element-gaps.csv
@@ -430,16 +430,25 @@ PubChem 有 **`Odor` 注释**（几乎全部来自 HSDB——美国国家医学�
 管道上每一步都写在输出里，不静默丢数据（2026-12 的一次实际运行）：
 
 ```text
-pubchem-odor: annotations=2266 compounds=1324 odorless=814 salts=121 unparsable=3 no_cas=7
-candidates=1324 with_words=722 selected=10 -> data\odor-element-gaps.csv
+pubchem-odor: annotations=2266 compounds=1324 odorless=814 salts=121 unparsable=3 no_cas=6 cas_by_name=6
+candidates=1324 with_words=792 selected=10 -> data\odor-element-gaps.csv
 elements in selection: I 6, O 4, Se 4, N 3, Cl 1
 ```
 
 - **无味去掉**：`ODORLESS`、`practically odorless`、`none` 之类不是气味（814 条）
 - **盐和多组分去掉**：SMILES 里有两个片段的（`[Na+].[I-]`）不是「一个气味分子」（121 条）
 - **文本要能对上概念词**：`descriptor_terms()` 用我们自己的词表在自由文本里找词，`Pungent, ether-like odor.`
-  → `pungent, ether`（连字符当空格，所以能击中 `ether`）；`MILD ODOR` 一个词都给不出——这种条目
-  留在候选文件里备查，但**不入库**，否则页面上会出现一个「没有气味词的气味分子」
+  → `pungent, ether`（连字符当空格，所以能击中 `ether`）。`Pleasant odor`、`MILD ODOR` 一个词都给不出：
+  全量导入时这类条目照样入库（页面上有上游原文、没有描述词 chip，不假装知道味道），`--only` 子集
+  则要求先对上词，免得挑出来的 10 条里有一半是空的
+- **登记号要能认出来**：HSDB 与 DSSTox 常把 CAS 写成 `CAS-1400-61-9`，只认裸号码会让制霉菌素
+  这类条目的号码全部漏掉；同一个 CID 的登记号与名字现在从同一次同义词请求里取
+- **一个物质一个名字**：PubChem 的 `Title` 是提交者写的，可能是 224 字的系统名，也可能是
+  `Schembl27414419` 这种供应商代码。名字不可用时退回同义词表里第一个像名字的；共享同一个 CAS
+  的一批记录再按多数统一（制霉菌素的 30 条记录里 24 条就叫 `Nystatin`），免得页面上出现
+  「同一物质九种写法」
+- **没有号码但有名字的，按同名补齐**：6 条记录列了 `nystatin` 却没有登记号，而同名的其它记录
+  只有 1400-61-9 一个号码——这是个答案，就补上；同名对应两个号码的是个问题，就留着 `cid<CID>`
 
 这条路给出的答案很干脆：**PubChem 记录过气味的含碘化合物一共 10 个**（另有 19 个是「无味」的碘盐、
 造影剂），其中 6 个的文本能对上词，加上手工补的碘仿（HSDB 只写「Characteristic, disagreeable」），
@@ -678,7 +687,7 @@ butanol,flavornet,78-92-2,2-butanol
 
 ## 中英描述词表与概念检索
 
-`src/olfactory_map/data/vocab_zh_en.json` 是词表源文件（75 个概念、601 条中英别名），`seed`/`init-db` 会把它写进 `descriptor_concepts` + `descriptors`：
+`src/olfactory_map/data/vocab_zh_en.json` 是词表源文件（76 个概念、637 条中英别名），`seed`/`init-db` 会把它写进 `descriptor_concepts` + `descriptors`：
 
 - 导入时，描述词按 `(语言, 归一化文本)` 归到概念上（`sweet`、`甜香`、`honeyed` → `sweet`）；词表里没有的词照样入库，只是没有概念，`audit` 会把它们列出来，作为下一轮补词表的依据。
 - 检索时是**三层**粒度，从窄到宽：

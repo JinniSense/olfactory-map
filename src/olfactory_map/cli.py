@@ -487,7 +487,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"compounds={harvest_stats.compounds} odorless={harvest_stats.odorless} "
                 f"salts={harvest_stats.multi_component} "
                 f"unparsable={harvest_stats.unparsable} "
-                f"no_cas={harvest_stats.no_cas}"
+                f"no_cas={harvest_stats.no_cas} "
+                f"cas_by_name={harvest_stats.cas_by_name}"
             )
             print(
                 f"candidates={len(everything)} with_words={harvest_stats.with_descriptors} "

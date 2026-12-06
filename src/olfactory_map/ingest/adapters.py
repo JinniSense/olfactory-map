@@ -261,11 +261,20 @@ class PubChemOdorAdapter(CsvOdorAdapter):
         The CSV carries a ``descriptors`` column so a human can see what was matched,
         but the vocabulary keeps growing: reading the sentence again on every ingest
         means a new alias (``suffocating`` -> pungent) applies without re-harvesting.
+
+        The record key is the PubChem CID, not the CAS: several CIDs can describe the
+        same substance (PubChem keeps one record per stereoisomer), and keying by CAS
+        would collapse them into a single row.
         """
         records = super().parse(text)
         return [
-            replace(record, descriptors=descriptor_terms(str(record.payload.get("smell") or "")))
+            replace(
+                record,
+                external_id=f"cid{record.payload['cid']}",
+                descriptors=descriptor_terms(str(record.payload.get("smell") or "")),
+            )
             for record in records
+            if record.payload.get("cid")
         ]
 
 

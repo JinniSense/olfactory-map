@@ -24,12 +24,15 @@ from __future__ import annotations
 import csv
 import json
 import re
+import time
+from collections import Counter
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import lru_cache
 from importlib import import_module
 from pathlib import Path
 from typing import Any
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -37,6 +40,7 @@ from ..services.cas import is_provisional, provisional_key
 from ..services.descriptors import normalize_term
 from ..services.http import USER_AGENT
 from ..services.vocabulary import load_vocab
+from .pubchem import _usable_title, pick_title
 
 _chem: Any = import_module("rdkit.Chem")
 
@@ -52,6 +56,8 @@ _ODORLESS = re.compile(
 )
 _PROPERTY_BATCH = 150
 _SYNONYM_BATCH = 100
+_RETRY_STATUS = frozenset({429, 500, 502, 503, 504})
+_RETRY_ATTEMPTS = 5
 _CAS_PATTERN = re.compile(r"^\d{2,7}-\d{2}-\d$")
 _SEPARATORS = re.compile(r"[^a-z0-9]+")
 
@@ -97,12 +103,22 @@ class HarvestStats:
     no_structure: int = 0
     with_descriptors: int = 0
     no_cas: int = 0
+    cas_by_name: int = 0
 
 
 def fetch_json(
-    url: str, data: Mapping[str, object] | None = None, *, timeout: float = 120.0
+    url: str,
+    data: Mapping[str, object] | None = None,
+    *,
+    timeout: float = 120.0,
+    sleep: Callable[[float], None] = time.sleep,
 ) -> Any:
-    """GET, or POST form data, and decode JSON. Injectable in tests."""
+    """GET, or POST form data, and decode JSON. Injectable in tests.
+
+    A harvest is a thousand-odd requests, so one transient 502 from PubChem would
+    otherwise throw away the whole run. Only a status that means "try again" is
+    retried; a 404 is a real answer and is raised at once.
+    """
     body = (
         None
         if data is None
@@ -117,8 +133,18 @@ def fetch_json(
             "Content-Type": "application/x-www-form-urlencoded",
         },
     )
-    with urlopen(request, timeout=timeout) as response:
-        return json.loads(response.read().decode("utf-8"))
+    for attempt in range(_RETRY_ATTEMPTS):
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return json.loads(response.read().decode("utf-8"))
+        except HTTPError as error:
+            if error.code not in _RETRY_STATUS or attempt == _RETRY_ATTEMPTS - 1:
+                raise
+        except (URLError, TimeoutError):
+            if attempt == _RETRY_ATTEMPTS - 1:
+                raise
+        sleep(min(2**attempt, 30))
+    raise AssertionError("unreachable")  # pragma: no cover - loop always returns or raises
 
 
 def _text_of(block: dict[str, Any]) -> str:
@@ -189,21 +215,83 @@ def fetch_properties(
     return found
 
 
-def fetch_cas(cids: Sequence[int], *, fetch: Callable[..., Any] | None = None) -> dict[int, str]:
-    """The first CAS-number-shaped synonym per CID; the registry number, in practice."""
+def fetch_synonyms(
+    cids: Sequence[int], *, fetch: Callable[..., Any] | None = None
+) -> dict[int, tuple[str, ...]]:
+    """Every synonym PubChem lists per CID: the registry number *and* a readable name.
+
+    DSSTox and friends write the number as ``CAS-1400-61-9``, so a bare pattern match
+    misses exactly the records whose other synonyms are all supplier codes -- which is
+    how seven PubChem records of nystatin ended up in the index without a registry
+    number and with a 224-character IUPAC title as their only name.
+    """
     post = fetch or fetch_json
-    found: dict[int, str] = {}
+    found: dict[int, tuple[str, ...]] = {}
     for chunk in _chunks(list(cids), _SYNONYM_BATCH):
         payload = post(
             f"{PUG_REST}/cid/synonyms/JSON", {"cid": ",".join(str(cid) for cid in chunk)}
         )
         for item in payload.get("InformationList", {}).get("Information", ()) or ():
             cid = int(item.get("CID") or 0)
-            for synonym in item.get("Synonym", ()) or ():
-                if _CAS_PATTERN.match(synonym):
-                    found[cid] = synonym
-                    break
+            found[cid] = tuple(str(name) for name in item.get("Synonym", ()) or ())
     return found
+
+
+def cas_from_synonyms(synonyms: Sequence[str]) -> str | None:
+    """The first registry number in the list, with a ``CAS-`` prefix tolerated."""
+    for synonym in synonyms:
+        candidate = _strip_cas_prefix(synonym)
+        if _CAS_PATTERN.match(candidate):
+            return candidate
+    return None
+
+
+def fetch_cas(cids: Sequence[int], *, fetch: Callable[..., Any] | None = None) -> dict[int, str]:
+    """Registry number per CID, derived from the synonym lists."""
+    found: dict[int, str] = {}
+    for cid, synonyms in fetch_synonyms(cids, fetch=fetch).items():
+        cas = cas_from_synonyms(synonyms)
+        if cas is not None:
+            found[cid] = cas
+    return found
+
+
+def _strip_cas_prefix(synonym: str) -> str:
+    """``CAS-1400-61-9`` -> ``1400-61-9``; anything else is returned unchanged."""
+    text = synonym.strip()
+    if text[:4].lower() == "cas-":
+        return text[4:].strip()
+    return text
+
+
+_TITLE_MAX_LENGTH = 60
+_SYSTEMATIC = re.compile(r"[()\[\]=,]")
+
+
+def _reads_as_a_name(text: str) -> bool:
+    """A trade name ("Nystatin"), not a systematic one ("(1S,3R,...)-33-[(2R,...").
+
+    Systematic names are built out of stereo descriptors and brackets; a name people
+    write does not need them. This only decides between two usable strings, never
+    whether a string is usable at all.
+    """
+    return not _SYSTEMATIC.search(text)
+
+
+def display_name(title: str, synonyms: Sequence[str]) -> str:
+    """A name a page can show: the title unless it is unusable, else the best synonym.
+
+    Hydrogen sulfide's title is already fine. Nystatin's is a 224-character systematic
+    name, and one of these records was titled ``Schembl27414419`` -- a supplier code.
+    ``pick_title`` knows which synonyms are names (it drops registry codes and cut-off
+    index entries), so it fills in exactly those cases. The titles themselves are kept
+    in PubChem order: an abbreviation like "124-TCB" is a synonym of the depositor, not
+    the name of the substance.
+    """
+    cleaned = title.strip()
+    if cleaned and _usable_title(cleaned):
+        return cleaned
+    return pick_title(synonyms) or cleaned
 
 
 def is_odorless(smell: str) -> bool:
@@ -266,6 +354,7 @@ def build_odorants(
     *,
     properties: dict[int, dict[str, Any]],
     cas_by_cid: dict[int, str],
+    synonyms_by_cid: dict[int, tuple[str, ...]] | None = None,
     stats: HarvestStats | None = None,
 ) -> list[Odorant]:
     """Keep the compounds that have a structure and a smell; count what is dropped."""
@@ -294,7 +383,10 @@ def build_odorants(
             counted.no_cas += 1
         selected[annotation.cid] = Odorant(
             cid=annotation.cid,
-            name=str(item.get("Title") or annotation.name),
+            name=display_name(
+                str(item.get("Title") or annotation.name),
+                (synonyms_by_cid or {}).get(annotation.cid, ()),
+            ),
             cas=cas,
             formula=str(item.get("MolecularFormula") or ""),
             smiles=smiles,
@@ -303,10 +395,67 @@ def build_odorants(
             elements=elements_of(smiles),
             descriptors=descriptor_terms(annotation.smell),
         )
-    rows = sorted(selected.values(), key=lambda row: (row.name.lower(), row.cid))
+    rows = _agree_on_names(list(selected.values()))
+    rows = _fill_missing_cas(rows, stats=counted)
+    rows.sort(key=lambda row: (row.name.lower(), row.cid))
     counted.compounds = len(rows)
     counted.with_descriptors = sum(1 for row in rows if row.descriptors)
     return rows
+
+
+def _agree_on_names(rows: list[Odorant]) -> list[Odorant]:
+    """Siblings that share a registry number share one name.
+
+    Fifteen PubChem records of nystatin carry CAS 1400-61-9; some are titled with a
+    224-character systematic name and others with a supplier code, and the import
+    would name the molecule after whichever it saw first. The name most of the group
+    agrees on is the one a person would write, so every row in the group takes it.
+    """
+    counts: dict[str, Counter[str]] = {}
+    for row in rows:
+        if row.cas and not is_provisional(row.cas):
+            counts.setdefault(row.cas, Counter())[row.name] += 1
+    agreed = {
+        cas: min(
+            names.items(), key=lambda item: (-item[1], not _reads_as_a_name(item[0]), len(item[0]))
+        )[0]
+        for cas, names in counts.items()
+        if len(names) > 1
+    }
+    if not agreed:
+        return rows
+    return [replace(row, name=agreed[row.cas]) if row.cas in agreed else row for row in rows]
+
+
+def _fill_missing_cas(rows: list[Odorant], *, stats: HarvestStats) -> list[Odorant]:
+    """Give a nameless-registry record the number its namesakes agree on.
+
+    Six PubChem records of ``nystatin`` list the trade name and the structure but no
+    registry number; eighteen records of the same name do carry 1400-61-9. Keyed by
+    CAS, the six would become six pages of one drug, each titled "CAS 待补". Only an
+    unambiguous answer is used: a name that maps to exactly one number across the
+    pool. A name seen with two different numbers is left alone, since that is a
+    question, not an answer.
+    """
+    numbers: dict[str, set[str]] = {}
+    for row in rows:
+        if row.cas and not is_provisional(row.cas):
+            numbers.setdefault(_comparable_name(row.name), set()).add(row.cas)
+    filled: list[Odorant] = []
+    for row in rows:
+        if not row.cas or is_provisional(row.cas):
+            agreed = numbers.get(_comparable_name(row.name), set())
+            if len(agreed) == 1:
+                stats.cas_by_name += 1
+                filled.append(replace(row, cas=next(iter(agreed))))
+                continue
+        filled.append(row)
+    return filled
+
+
+def _comparable_name(name: str) -> str:
+    """Lowercase, letters and digits only, so "1,2-Diethylbenzene" matches its twin."""
+    return "".join(char for char in name.lower() if char.isalnum())
 
 
 def harvest(
@@ -320,8 +469,20 @@ def harvest(
     annotations = harvest_annotations(fetch=fetch, max_pages=max_pages)
     cids = sorted({annotation.cid for annotation in annotations})
     properties = fetch_properties(cids, fetch=fetch)
-    cas_by_cid = fetch_cas([cid for cid in cids if cid in properties], fetch=fetch)
-    return build_odorants(annotations, properties=properties, cas_by_cid=cas_by_cid, stats=counted)
+    with_structure = [cid for cid in cids if cid in properties]
+    synonyms_by_cid = fetch_synonyms(with_structure, fetch=fetch)
+    cas_by_cid = {
+        cid: cas
+        for cid, synonyms in synonyms_by_cid.items()
+        if (cas := cas_from_synonyms(synonyms)) is not None
+    }
+    return build_odorants(
+        annotations,
+        properties=properties,
+        cas_by_cid=cas_by_cid,
+        synonyms_by_cid=synonyms_by_cid,
+        stats=counted,
+    )
 
 
 FIELDS = (
