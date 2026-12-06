@@ -22,6 +22,7 @@ from sqlalchemy.orm import Session, selectinload
 from ..models import Descriptor, Industry, Molecule, MoleculeDescriptor, MoleculeIndustry
 from .merge import resolve_cas
 from .structures import heteroatoms
+from .vocabulary import term_zh
 
 FIELDS = (
     "industry_slug",
@@ -147,13 +148,20 @@ def load(session: Session, rows: list[IndustryRow]) -> IndustryLoadStats:
 
 
 @dataclass(frozen=True, slots=True)
+class DescriptorChip:
+    """One English odour word with its own Chinese, and the concept it belongs to."""
+
+    term: str
+    zh: str | None
+    concept: str | None
+
+
+@dataclass(frozen=True, slots=True)
 class IndustryMolecule:
     cas: str
     name: str
     zh_name: str | None
-    # (Chinese concept name, English terms filed under it) -- the page shows both, so a
-    # reader who knows "paint" but not 化学 (or the other way round) can still read it.
-    descriptor_groups: tuple[tuple[str | None, tuple[str, ...]], ...]
+    descriptors: tuple[DescriptorChip, ...]
     smell: str | None
     note: str | None
     elements: tuple[str, ...]
@@ -195,25 +203,27 @@ def _smell(molecule: Molecule) -> str | None:
     return None
 
 
-def _descriptor_groups(
-    molecule: Molecule,
-) -> tuple[tuple[str | None, tuple[str, ...]], ...]:
-    """English terms grouped under the Chinese concept name they belong to.
+def _descriptor_chips(molecule: Molecule) -> tuple[DescriptorChip, ...]:
+    """English terms with their own Chinese word, keeping the concept only as context.
 
-    ``paint`` is filed under 化学 and ``pungent`` under 辛辣, so the page can show
-    "化学 paint" instead of a bare English word the Chinese page cannot explain.
+    ``paint`` gets 油漆味 (its translation), not 化学 (the concept it is filed under);
+    the concept name travels in the tooltip so the grouping is still visible.
     """
-    grouped: dict[str | None, set[str]] = {}
-    order: list[str | None] = []
+    seen: set[str] = set()
+    chips: list[DescriptorChip] = []
     for link in molecule.descriptor_links:
-        if link.descriptor.lang != "en":
+        if link.descriptor.lang != "en" or link.descriptor.text in seen:
             continue
-        category = link.descriptor.concept.category if link.descriptor.concept else None
-        if category not in grouped:
-            grouped[category] = set()
-            order.append(category)
-        grouped[category].add(link.descriptor.text)
-    return tuple((category, tuple(sorted(grouped[category]))) for category in order)
+        seen.add(link.descriptor.text)
+        concept = link.descriptor.concept
+        chips.append(
+            DescriptorChip(
+                term=link.descriptor.text,
+                zh=term_zh(link.descriptor.text),
+                concept=concept.category if concept else None,
+            )
+        )
+    return tuple(chips)
 
 
 def _molecule_links(session: Session) -> list[MoleculeIndustry]:
@@ -270,7 +280,7 @@ def detail(session: Session, slug: str) -> tuple[Industry, tuple[IndustryStep, .
                 cas=molecule.cas,
                 name=molecule.preferred_name,
                 zh_name=_zh_name(molecule),
-                descriptor_groups=_descriptor_groups(molecule),
+                descriptors=_descriptor_chips(molecule),
                 smell=_smell(molecule),
                 note=link.note,
                 elements=tuple(entry[0] for entry in heteroatoms(molecule.smiles)),

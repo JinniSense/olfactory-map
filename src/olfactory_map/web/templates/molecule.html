@@ -101,7 +101,7 @@
         </div>
         <div class="chips">
           {% for entry in group.entries %}
-          <span class="chip {{ entry.lang }}" title="{{ entry.sources|join(', ') }}">{{ entry.text }}</span>
+          <span class="chip {{ entry.lang }}" title="{{ entry.sources|join(', ') }}">{% if entry.zh %}{{ entry.zh }} <span class="mono small">{{ entry.text }}</span>{% else %}{{ entry.text }}{% endif %}</span>
           {% endfor %}
         </div>
       </div>

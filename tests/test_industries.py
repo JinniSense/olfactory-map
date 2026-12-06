@@ -172,10 +172,10 @@ def test_the_industry_pages_explain_a_process(client: TestClient, session: Sessi
     assert client.get("/industries/nope").status_code == 404
 
 
-def test_the_industry_page_shows_the_odour_words_in_both_languages(
+def test_the_industry_page_translates_the_word_not_the_concept(
     client: TestClient, session: Session
 ) -> None:
-    """``paint`` filed under 化学 means a reader gets 化学 paint, not a bare English word."""
+    """``paint`` is 油漆味; 化学 is only the concept it is filed under, not a translation."""
     molecule = _molecule(session, "108-88-3", "Toluene")
     concept = session.scalars(
         select(DescriptorConcept).where(DescriptorConcept.slug == "chemical")
@@ -197,8 +197,10 @@ def test_the_industry_page_shows_the_odour_words_in_both_languages(
 
     page = client.get("/industries/pcb").text
 
-    assert "化学" in page
+    assert "油漆味" in page
     assert "paint" in page
+    # The concept name must never stand where the word's translation belongs.
+    assert "化学 paint" not in page
 
 
 def test_a_molecule_page_links_back_to_its_industries(client: TestClient, session: Session) -> None:

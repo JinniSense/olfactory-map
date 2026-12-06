@@ -23,7 +23,7 @@
           <span class="mono small">{{ molecule.cas }}</span>
           {% for element in molecule.elements %}<span class="element" style="--element-color: {{ element.color }}; --element-ink: {{ element.ink }}" title="{{ element.zh }}（{{ element.symbol }}）">{{ element.symbol }}</span>{% endfor %}
         </td>
-        <td>{% for category, terms in molecule.descriptor_groups %}<span class="chip"><span class="zh">{{ category or '未归类' }}</span> <span class="mono small">{{ terms|join(' ') }}</span></span>{% else %}<span class="empty" title="上游原文里没有能归到概念词的说法，右侧引的是原文">—</span>{% endfor %}</td>
+        <td>{% for chip in molecule.descriptors %}<span class="chip" title="{{ chip.term }}{% if chip.concept %}（归在「{{ chip.concept }}」）{% endif %}">{% if chip.zh %}{{ chip.zh }} <span class="mono small">{{ chip.term }}</span>{% else %}{{ chip.term }}{% endif %}</span>{% else %}<span class="empty" title="上游原文里没有能归到概念词的说法，右侧引的是原文">—</span>{% endfor %}</td>
         <td class="small">{{ molecule.smell or '—' }}</td>
         <td class="small">{{ molecule.note or '—' }}</td>
       </tr>

@@ -11,6 +11,7 @@ import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from difflib import SequenceMatcher
+from functools import lru_cache
 from importlib import resources
 
 from sqlalchemy import func, select
@@ -53,6 +54,30 @@ def load_vocab() -> tuple[VocabConcept, ...]:
             )
         )
     return tuple(concepts)
+
+
+@lru_cache(maxsize=1)
+def term_zh_map() -> dict[str, str]:
+    """English alias -> its own Chinese word, e.g. ``paint`` -> ``油漆味``.
+
+    The concept a term belongs to has a Chinese *category* (``chemical`` -> 化学),
+    which is a grouping, not a translation: printing 化学 where the word is "paint"
+    reads as a wrong translation. Terms without an entry simply have no Chinese yet.
+    """
+    raw = json.loads(
+        resources.files("olfactory_map.data").joinpath(VOCAB_RESOURCE).read_text(encoding="utf-8")
+    )
+    entries = raw.get("term_zh") or {}
+    return {
+        normalize_term(str(term)): str(zh) for term, zh in entries.items() if normalize_term(term)
+    }
+
+
+def term_zh(term: str | None) -> str | None:
+    """The Chinese word for one descriptor term, or ``None`` when we have none."""
+    if not term:
+        return None
+    return term_zh_map().get(normalize_term(term))
 
 
 def build_term_index(

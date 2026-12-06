@@ -8,6 +8,7 @@ from olfactory_map.services.vocabulary import (
     find_near_duplicate_terms,
     seed_vocabulary,
     suggest_gap_concepts,
+    term_zh,
 )
 
 
@@ -84,3 +85,11 @@ def test_two_aliases_of_one_concept_are_not_a_duplicate(session: Session) -> Non
     pairs = {(item.term, item.other_term) for item in find_near_duplicate_terms(session)}
 
     assert ("greens", "greenss") not in pairs
+
+
+def test_a_term_gets_its_own_chinese_word_not_the_concept_name() -> None:
+    """``paint`` is 油漆味; 化学 is the concept it is filed under, not a translation."""
+    assert term_zh("paint") == "油漆味"
+    assert term_zh("Pungent") == "刺鼻"
+    assert term_zh("not-a-word-we-know") is None
+    assert term_zh(None) is None

@@ -52,6 +52,7 @@ from ..services.structures import (
     render_3d_svg_from_block,
     render_svg,
 )
+from ..services.vocabulary import term_zh
 
 TEMPLATES_DIR = Path(__file__).parent / "templates"
 STATIC_DIR = Path(__file__).parent / "static"
@@ -341,7 +342,15 @@ def _descriptor_groups(molecule: Molecule) -> list[dict[str, Any]]:
             order.append(key)
         entry = group["entries"].setdefault(
             (descriptor.lang, descriptor.text),
-            {"lang": descriptor.lang, "text": descriptor.text, "sources": set()},
+            {
+                "lang": descriptor.lang,
+                "text": descriptor.text,
+                # The Chinese word for this very term ("paint" -> 油漆味), not the
+                # concept name it is filed under (化学); showing the latter as if it
+                # were a translation reads as a wrong translation.
+                "zh": term_zh(descriptor.text) if descriptor.lang == "en" else None,
+                "sources": set(),
+            },
         )
         if link.source is not None:
             entry["sources"].add(link.source.slug)
@@ -838,7 +847,14 @@ def industry_page(request: Request, session: SessionDep, slug: str) -> HTMLRespo
                             "cas": molecule.cas,
                             "name": molecule.name,
                             "zh_name": molecule.zh_name,
-                            "descriptor_groups": molecule.descriptor_groups,
+                            "descriptors": [
+                                {
+                                    "term": chip.term,
+                                    "zh": chip.zh,
+                                    "concept": chip.concept,
+                                }
+                                for chip in molecule.descriptors
+                            ],
                             "smell": molecule.smell,
                             "note": molecule.note,
                             "elements": [_element_chip(symbol) for symbol in molecule.elements],
