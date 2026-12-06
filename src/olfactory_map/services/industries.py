@@ -19,7 +19,7 @@ from pathlib import Path
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from ..models import Industry, Molecule, MoleculeDescriptor, MoleculeIndustry
+from ..models import Descriptor, Industry, Molecule, MoleculeDescriptor, MoleculeIndustry
 from .merge import resolve_cas
 from .structures import heteroatoms
 
@@ -151,7 +151,9 @@ class IndustryMolecule:
     cas: str
     name: str
     zh_name: str | None
-    descriptors: tuple[str, ...]
+    # (Chinese concept name, English terms filed under it) -- the page shows both, so a
+    # reader who knows "paint" but not 化学 (or the other way round) can still read it.
+    descriptor_groups: tuple[tuple[str | None, tuple[str, ...]], ...]
     smell: str | None
     note: str | None
     elements: tuple[str, ...]
@@ -193,6 +195,27 @@ def _smell(molecule: Molecule) -> str | None:
     return None
 
 
+def _descriptor_groups(
+    molecule: Molecule,
+) -> tuple[tuple[str | None, tuple[str, ...]], ...]:
+    """English terms grouped under the Chinese concept name they belong to.
+
+    ``paint`` is filed under 化学 and ``pungent`` under 辛辣, so the page can show
+    "化学 paint" instead of a bare English word the Chinese page cannot explain.
+    """
+    grouped: dict[str | None, set[str]] = {}
+    order: list[str | None] = []
+    for link in molecule.descriptor_links:
+        if link.descriptor.lang != "en":
+            continue
+        category = link.descriptor.concept.category if link.descriptor.concept else None
+        if category not in grouped:
+            grouped[category] = set()
+            order.append(category)
+        grouped[category].add(link.descriptor.text)
+    return tuple((category, tuple(sorted(grouped[category]))) for category in order)
+
+
 def _molecule_links(session: Session) -> list[MoleculeIndustry]:
     return list(
         session.scalars(
@@ -201,7 +224,8 @@ def _molecule_links(session: Session) -> list[MoleculeIndustry]:
                 selectinload(MoleculeIndustry.molecule).selectinload(Molecule.source_records),
                 selectinload(MoleculeIndustry.molecule)
                 .selectinload(Molecule.descriptor_links)
-                .selectinload(MoleculeDescriptor.descriptor),
+                .selectinload(MoleculeDescriptor.descriptor)
+                .selectinload(Descriptor.concept),
                 selectinload(MoleculeIndustry.industry),
             )
         )
@@ -246,9 +270,7 @@ def detail(session: Session, slug: str) -> tuple[Industry, tuple[IndustryStep, .
                 cas=molecule.cas,
                 name=molecule.preferred_name,
                 zh_name=_zh_name(molecule),
-                descriptors=tuple(
-                    sorted({entry.descriptor.text for entry in molecule.descriptor_links})
-                ),
+                descriptor_groups=_descriptor_groups(molecule),
                 smell=_smell(molecule),
                 note=link.note,
                 elements=tuple(entry[0] for entry in heteroatoms(molecule.smiles)),

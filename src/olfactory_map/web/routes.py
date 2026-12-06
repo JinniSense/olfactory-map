@@ -838,7 +838,7 @@ def industry_page(request: Request, session: SessionDep, slug: str) -> HTMLRespo
                             "cas": molecule.cas,
                             "name": molecule.name,
                             "zh_name": molecule.zh_name,
-                            "descriptors": molecule.descriptors,
+                            "descriptor_groups": molecule.descriptor_groups,
                             "smell": molecule.smell,
                             "note": molecule.note,
                             "elements": [_element_chip(symbol) for symbol in molecule.elements],

@@ -3,9 +3,18 @@ from __future__ import annotations
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from olfactory_map.models import Molecule, MoleculeIndustry, Source, SourceRecord
+from olfactory_map.models import (
+    Descriptor,
+    DescriptorConcept,
+    Molecule,
+    MoleculeDescriptor,
+    MoleculeIndustry,
+    Source,
+    SourceRecord,
+)
 from olfactory_map.services.industries import (
     IndustryRow,
     detail,
@@ -161,6 +170,35 @@ def test_the_industry_pages_explain_a_process(client: TestClient, session: Sessi
     assert "Isopropanol" in page.text
 
     assert client.get("/industries/nope").status_code == 404
+
+
+def test_the_industry_page_shows_the_odour_words_in_both_languages(
+    client: TestClient, session: Session
+) -> None:
+    """``paint`` filed under 化学 means a reader gets 化学 paint, not a bare English word."""
+    molecule = _molecule(session, "108-88-3", "Toluene")
+    concept = session.scalars(
+        select(DescriptorConcept).where(DescriptorConcept.slug == "chemical")
+    ).first()
+    if concept is None:
+        concept = DescriptorConcept(slug="chemical", category="化学")
+        session.add(concept)
+        session.flush()
+    descriptor = session.scalars(select(Descriptor).where(Descriptor.text == "paint")).first()
+    if descriptor is None:
+        descriptor = Descriptor(lang="en", text="paint", normalized="paint", concept_id=concept.id)
+        session.add(descriptor)
+        session.flush()
+    session.add(
+        MoleculeDescriptor(molecule_id=molecule.id, descriptor_id=descriptor.id, source_id=None)
+    )
+    load(session, [_row("pcb", "光刻与显影", "108-88-3")])
+    session.commit()
+
+    page = client.get("/industries/pcb").text
+
+    assert "化学" in page
+    assert "paint" in page
 
 
 def test_a_molecule_page_links_back_to_its_industries(client: TestClient, session: Session) -> None:
