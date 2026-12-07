@@ -112,6 +112,13 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
         site_url=site_url,
     )
     stats.pages += 1
+    _write_page(
+        out_dir,
+        "spectrum",
+        _html(routes.spectrum_page(_request(app, "/spectrum"), session)),
+        site_url=site_url,
+    )
+    stats.pages += 1
     for symbol in session.scalars(select(Receptor.symbol).order_by(Receptor.symbol)):
         page = routes.receptor_page(_request(app, f"/receptors/{symbol}"), symbol, session)
         _write_page(out_dir, f"receptors/{symbol}", _html(page), site_url=site_url)
@@ -200,6 +207,7 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     paths += ["receptors"] + [
         f"receptors/{symbol}" for symbol in session.scalars(select(Receptor.symbol))
     ]
+    paths += ["spectrum"]
     paths += [
         "vocabulary",
         "contrasts",

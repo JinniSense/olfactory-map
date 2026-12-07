@@ -38,4 +38,22 @@
   <p class="empty">暂无记录。</p>
   {% endif %}
 </section>
+
+{% if spectrum %}
+<section class="panel">
+  <h2>它的配体闻起来像什么
+    <span class="count">{{ spectrum.described }} / {{ spectrum.ligands }} 个配体有气味词</span>
+  </h2>
+  <p class="meta small">按概念统计后与整个索引的背景比例相比；<a href="{{ url_for('spectrum_page') }}">全部受体的气味谱 →</a></p>
+  <div class="spectrum">
+    {% for reading in spectrum.readings %}
+    <div class="spectrum-row" title="占该受体有气味词配体的 {{ reading.share }}%，是索引平均水平的 {{ reading.lift }} 倍">
+      <a class="spectrum-label" href="{{ url_for('search_page') }}?concept={{ reading.concept }}">{{ reading.category }}</a>
+      <span class="spectrum-bar" style="--share: {{ reading.share }}%"></span>
+      <span class="small">{{ reading.ligands }} 个 · ×{{ reading.lift }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock %}

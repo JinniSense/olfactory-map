@@ -2,9 +2,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from olfactory_map.db import session_scope
 from olfactory_map.ingest.adapters import get_adapter
 from olfactory_map.ingest.olfactionbase_pairs import (
     RawReceptorPair,
@@ -16,6 +19,7 @@ from olfactory_map.ingest.olfactionbase_pairs import (
 )
 from olfactory_map.ingest.pipeline import Ingestor
 from olfactory_map.models import Molecule, Receptor, ReceptorActivity
+from olfactory_map.services.receptors import build_spectra
 
 
 def _read(data_dir: Path, name: str) -> str:
@@ -133,3 +137,92 @@ def test_adapter_exposes_pairs_parsing(data_dir: Path) -> None:
     )
 
     assert [pair.receptor for pair in pairs] == ["MOR261-1", "OR52D1"]
+
+
+def test_a_lift_is_measured_against_the_catalogue_background() -> None:
+    """0.6 of a receptor's ligands against 0.1 of the catalogue is a lift of 6."""
+    spectra = build_spectra(
+        [(1, "fruity", "果香", 3), (1, "sweet", "甜香", 2)],
+        ligands={1: 5},
+        described={1: 5},
+        meta={1: ("OR1G1", "OR", "Human")},
+        background={"fruity": 100, "sweet": 200},
+        total=1000,
+    )
+
+    reading = spectra[0].readings[0]
+    assert reading.concept == "fruity"
+    assert reading.share == pytest.approx(0.6)
+    assert reading.lift == pytest.approx(6.0)
+
+
+def test_a_concept_on_a_single_ligand_is_not_a_reading() -> None:
+    """One ligand out of fifty beats every background, so it would top every spectrum."""
+    spectra = build_spectra(
+        [(1, "perfumy", "香水", 1), (1, "peach", "果香", 2)],
+        ligands={1: 5},
+        described={1: 5},
+        meta={1: ("OR1G1", "OR", "Human")},
+        background={"perfumy": 5, "peach": 40},
+        total=1000,
+    )
+
+    assert [reading.concept for reading in spectra[0].readings] == ["peach"]
+
+
+def test_a_receptor_with_too_little_evidence_gets_no_spectrum() -> None:
+    spectra = build_spectra(
+        [(1, "fruity", "果香", 2)],
+        ligands={1: 2},
+        described={1: 2},
+        meta={1: ("OR1G1", "OR", "Human")},
+        background={"fruity": 100},
+        total=1000,
+    )
+
+    assert spectra == []
+
+
+def _or1g1_with_shared_citrus(seeded_client: TestClient) -> None:
+    """Give OR1G1 three described ligands, two of which smell of citrus."""
+    with session_scope(seeded_client.app.state.session_factory) as session:  # type: ignore[attr-defined]
+        ingestor = Ingestor(session)
+        ingestor.ingest(
+            get_adapter("flavornet").parse(
+                "CAS\tname\tdescriptors\n106-24-1\tGeraniol\tcitrus, floral\n"
+            )
+        )
+        ingestor.ingest_receptor_pairs(
+            [
+                RawReceptorPair(cas="106-24-1", receptor="OR1G1", organism="Human"),
+                RawReceptorPair(cas="138-86-3", receptor="OR1G1", organism="Human"),
+            ]
+        )
+
+
+def test_the_page_shows_what_a_receptors_ligands_smell_of(seeded_client: TestClient) -> None:
+    _or1g1_with_shared_citrus(seeded_client)
+
+    page = seeded_client.get("/spectrum").text
+
+    assert "受体气味谱" in page
+    assert "OR1G1" in page
+    assert "富集倍数" in page
+    # The block travels with the receptor too, so nobody has to find this page first.
+    detail = seeded_client.get("/receptors/OR1G1").text
+    assert "它的配体闻起来像什么" in detail
+
+
+def test_the_api_returns_the_same_spectrum(seeded_client: TestClient) -> None:
+    _or1g1_with_shared_citrus(seeded_client)
+
+    items = seeded_client.get("/api/v1/receptor-spectra").json()
+
+    or1g1 = next(item for item in items if item["symbol"] == "OR1G1")
+    assert or1g1["described"] >= 2
+    reading = or1g1["readings"][0]
+    assert {"concept", "category", "ligands", "share", "lift"} <= set(reading)
+    assert reading["lift"] > 1.0, "citrus is rarer among two-molecule receptors than here"
+    assert (
+        seeded_client.get("/api/v1/receptor-spectra?receptor=OR1G1").json()[0]["symbol"] == "OR1G1"
+    )

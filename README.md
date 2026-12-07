@@ -265,10 +265,10 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2171 conformers=1976 size=94.2 MB
+# wrote site: pages=2172 conformers=1976 size=94.4 MB
 ```
 
-一次产出：首页 + 1993 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 阈值页 + 配方页 + 来源页 + 状态页（共 2171 个 HTML）、1976 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 1993 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 阈值页 + 配方页 + 来源页 + 状态页（共 2172 个 HTML）、1976 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
@@ -282,7 +282,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 1. `pip install -e .`（装着 RDKit）
 2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
-3. `build-static --site-url <Pages 地址>` —— 渲染 2171 个页面 + 1976 个构象 + 1979 张预览图
+3. `build-static --site-url <Pages 地址>` —— 渲染 2172 个页面 + 1976 个构象 + 1979 张预览图
 4. 交给 `actions/deploy-pages` 发布
 
 所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
@@ -294,7 +294,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2171 conformers=1976 previews=1979 size=94.2 MB
+# wrote site: pages=2172 conformers=1976 previews=1979 size=94.4 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -393,6 +393,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |
 | `GET /receptor-activities?receptor=&cas=` | 受体–分子证据，可按受体或分子过滤 |
+| `GET /receptor-spectra?receptor=` | 每个受体的气味谱：配体涉及的概念计数、占比与相对全库的富集倍数（`lift`） |
 | `GET /name-resolutions` | 同名歧义裁定表（`raw_name` → CAS + 统一首选名） |
 | `GET /sensors` | 仪器/通道列表及点数、曲线数 |
 | `GET /sensor-curves?cas=&device=` | 已拟合的响应曲线 |
@@ -1039,6 +1040,28 @@ butanol,flavornet,78-92-2,2-butanol
 
 实测：862 对 → 154 个受体、862 条证据，全部对齐；OR1G1 的配体包括苯甲醇、苯甲醛、2-乙基己醇、十三醛、丁酸乙酯。
 
+### 受体气味谱：受体自己没有味道，配体有
+
+受体不产生气味，能说的只有一件事：**让它响应的那些分子闻起来像什么**。`/spectrum` 把每个受体的配体
+按气味概念统计，再和整个索引的背景比例相除，得到**富集倍数**——不这么做的话每个受体都会显得「果香」，
+因为果香本来就是全库最常见的词。
+
+```powershell
+GET /api/v1/receptor-spectra?receptor=OR52D1
+# symbol=OR52D1 ligands=43 described=39
+# 发酵 cheesy 7/39 ×18.9 · 动物 animal 5 ×9.0 · 奶香 creamy 5 ×8.3 · 酸 sour 7 ×8.0
+```
+
+两条规矩，写进页面也写进代码：
+
+- **只算至少 2 个配体共有的概念**（`MINIMUM_READING`）：单个配体带来的一票，按富集倍数排会在每个
+  受体上占第一（50 个配体里出现 1 个太容易跑赢背景），那是巧合不是谱
+- **少于 3 个有气味词的配体就不给谱**（`MINIMUM_LIGANDS`）：66 个受体有人看，其余 88 个只留配体表
+
+页面本身也把限制写在开头：配体是某些实验室**选择去测**的那批分子，不是受体的完整感受范围；气味属于
+配体、来自上游描述词，不是对受体「检测什么」的测量。分子页与受体页互相跳转，每个概念链接到
+`?concept=` 检索。
+
 ## 开发
 
 ```powershell
@@ -1088,6 +1111,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 词表补全：108 个缺口全部归并（新增 17 个概念），未归类描述词降到 0
 - [x] 概念检索（`?concept=`）：`花香` 与 `floral` 命中同一批分子
 - [x] 受体活性数据源适配：OlfactionBase OR–气味物质对（862 对 / 154 受体）
+- [x] 受体气味谱：`/spectrum` 把每个受体的配体按气味概念统计，并与全库背景相比给出富集倍数；只算 ≥2 个配体共有的概念，<3 个有气味配体的受体不给谱（66 个受体有谱）
 - [ ] 受体剂量数据（EC50）：OlfactionBase 只给结合证据，需另找带剂量表的来源
 - [ ] 受体激活谱（第 2 层完整化）：OR 组合编码数据（如 DoOR）可补，但需先确认许可与数据形态
 - [ ] 感知层（第 3 层）：要求带 panel 元数据的群体统计（检测阈值／愉悦度／ASTM DS-61 词表命中率），目前无公开数据源

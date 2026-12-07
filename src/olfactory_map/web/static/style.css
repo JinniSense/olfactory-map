@@ -303,6 +303,23 @@ summary:hover { color: var(--ink); }
 .concept-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .concept-card .meta { margin: 8px 0 0; }
 
+/* Receptor odour spectrum: one row per concept, bar length = share of the ligands. */
+.spectrum { display: grid; gap: 6px; margin-top: 10px; }
+.spectrum-row {
+  display: grid; gap: 10px; align-items: center;
+  grid-template-columns: minmax(5rem, 8rem) 1fr auto;
+}
+.spectrum-label { color: var(--ink-strong); text-decoration: none; }
+.spectrum-label:hover { color: var(--accent); }
+.spectrum-bar {
+  position: relative; display: block; height: 7px; border-radius: 999px;
+  background: var(--panel-alt); overflow: hidden;
+}
+.spectrum-bar::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: var(--share);
+  border-radius: 999px; background: var(--accent);
+}
+
 .stat-grid {
   display: grid; gap: 8px; margin-bottom: 16px;
   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

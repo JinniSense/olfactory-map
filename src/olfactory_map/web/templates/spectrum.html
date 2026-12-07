@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}受体气味谱 · 嗅图{% endblock %}
+{% block content %}
+<h1>受体气味谱</h1>
+<p class="meta">
+  受体本身没有味道。这一页能说的是：<strong>让它响应的那些分子闻起来像什么</strong>——
+  取每个配体自己的气味词、按概念统计，再和整个索引的背景比例相除，得到「富集倍数」。
+  {{ spectra|length }} 个受体有足够的气味词可算（至少 3 个配体带描述词），共 {{ readings }} 条读法。
+</p>
+<p class="meta small">
+  两条限制：配体是某些实验室<strong>选择去测</strong>的那批分子，不是受体的完整感受范围；
+  气味属于配体、来自上游描述词，不是对受体「检测什么」的测量。富集倍数只说明
+  「比索引平均更多见」，不说明因果。
+</p>
+
+{% if spectra %}
+{% for item in spectra %}
+<section class="panel">
+  <h2>
+    <a href="{{ url_for('receptor_page', symbol=item.symbol) }}">{{ item.symbol }}</a>
+    <span class="tag">{{ item.family or '—' }}</span>
+    <span class="tag">{{ item.species }}</span>
+    <span class="count">{{ item.described }} / {{ item.ligands }} 个配体有气味词</span>
+  </h2>
+  <div class="spectrum">
+    {% for reading in item.readings %}
+    <div class="spectrum-row" title="占该受体有气味词配体的 {{ reading.share }}%，是索引平均水平的 {{ reading.lift }} 倍">
+      <a class="spectrum-label" href="{{ url_for('search_page') }}?concept={{ reading.concept }}">{{ reading.category }}</a>
+      <span class="spectrum-bar" style="--share: {{ reading.share }}%"></span>
+      <span class="small">{{ reading.ligands }} 个 · ×{{ reading.lift }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% else %}
+<p class="empty">还没有受体拥有足够的气味配体（≥3 个带描述词）。</p>
+{% endif %}
+{% endblock %}

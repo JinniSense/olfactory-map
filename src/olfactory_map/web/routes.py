@@ -25,7 +25,7 @@ from ..models import (
     ReceptorActivity,
     Source,
 )
-from ..services import detection, recipes, thresholds
+from ..services import detection, receptors, recipes, thresholds
 from ..services.audit import audit
 from ..services.contrast import contrasts
 from ..services.experimental import index as lookup_experimental_index
@@ -719,6 +719,55 @@ def receptors_page(
     )
 
 
+@router.get("/spectrum", response_class=HTMLResponse, name="spectrum_page")
+def spectrum_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """What the molecules each receptor answers to smell like.
+
+    The receptor itself has no odour; this is the only statement the data supports.
+    Every reading is given as a lift against the whole catalogue, because "fruity" is
+    the commonest word in the index and would otherwise make every receptor look alike.
+    """
+    spectra = receptors.load(session)
+    rows = _spectrum_rows(spectra)
+    return templates.TemplateResponse(
+        request,
+        "spectrum.html",
+        {
+            "spectra": rows,
+            "readings": sum(len(spectrum.readings) for spectrum in spectra),
+            "described": sum(spectrum.described for spectrum in spectra),
+            "description": (
+                f"受体气味谱：{len(rows)} 个受体的配体气味分布，按概念统计并与整个索引的背景"
+                "比例相比得出富集倍数——受体本身没有味道，能说的只是它的配体闻起来像什么。"
+            ),
+            "page_meta": _page_meta(request, "/spectrum"),
+        },
+    )
+
+
+def _spectrum_rows(spectra: list[receptors.Spectrum]) -> list[dict[str, object]]:
+    return [
+        {
+            "symbol": spectrum.symbol,
+            "family": spectrum.family,
+            "species": spectrum.species,
+            "ligands": spectrum.ligands,
+            "described": spectrum.described,
+            "readings": [
+                {
+                    "concept": reading.concept,
+                    "category": reading.category or reading.concept,
+                    "ligands": reading.ligands,
+                    "share": round(reading.share * 100),
+                    "lift": round(reading.lift, 1),
+                }
+                for reading in spectrum.readings
+            ],
+        }
+        for spectrum in spectra
+    ]
+
+
 @router.get("/receptors/{symbol}", response_class=HTMLResponse, name="receptor_page")
 def receptor_page(request: Request, symbol: str, session: SessionDep) -> HTMLResponse:
     receptor = session.scalar(select(Receptor).where(Receptor.symbol == symbol))
@@ -744,6 +793,13 @@ def receptor_page(request: Request, symbol: str, session: SessionDep) -> HTMLRes
         }
         for activity, molecule in rows
     ]
+    # The same spectrum as /spectrum, when this receptor has enough described ligands
+    # to say anything at all; a receptor tested with two molecules gets no block rather
+    # than a claim built on two molecules.
+    own = next(
+        (item for item in _spectrum_rows(receptors.load(session)) if item["symbol"] == symbol),
+        None,
+    )
     return templates.TemplateResponse(
         request,
         "receptor.html",
@@ -755,6 +811,7 @@ def receptor_page(request: Request, symbol: str, session: SessionDep) -> HTMLRes
                 "name": receptor.name,
             },
             "molecules": molecules,
+            "spectrum": own,
             "description": (
                 f"{receptor.symbol}（{receptor.species}）响应的 {len(molecules)} 个气味分子，"
                 "含实验类型与 EC50。"

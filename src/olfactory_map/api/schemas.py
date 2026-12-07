@@ -177,6 +177,27 @@ class ReceptorOut(BaseModel):
     activities: int
 
 
+class ReceptorSpectrumReadingOut(BaseModel):
+    concept: str = Field(examples=["fruity"])
+    category: str | None = Field(default=None, examples=["果香"])
+    ligands: int = Field(description="Ligands of this receptor carrying the concept")
+    share: float = Field(description="Share of the receptor's described ligands")
+    lift: float = Field(
+        description="Share divided by the concept's share of the whole index; 1 means average"
+    )
+
+
+class ReceptorSpectrumOut(BaseModel):
+    """What the molecules activating one receptor smell of."""
+
+    symbol: str
+    family: str | None = None
+    species: str
+    ligands: int = Field(description="Molecules reported to activate this receptor")
+    described: int = Field(description="Of those, how many carry an odour concept")
+    readings: list[ReceptorSpectrumReadingOut] = Field(default_factory=list)
+
+
 class ReceptorActivityDetailOut(BaseModel):
     receptor: str
     cas: str

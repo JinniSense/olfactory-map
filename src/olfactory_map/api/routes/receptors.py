@@ -7,8 +7,14 @@ from sqlalchemy import func, select
 
 from ...models import Molecule, Receptor, ReceptorActivity, Source
 from ...services.cas import extract_cas
+from ...services.receptors import load as load_spectra
 from ..deps import SessionDep
-from ..schemas import ReceptorActivityDetailOut, ReceptorOut
+from ..schemas import (
+    ReceptorActivityDetailOut,
+    ReceptorOut,
+    ReceptorSpectrumOut,
+    ReceptorSpectrumReadingOut,
+)
 
 router = APIRouter(tags=["receptors"])
 
@@ -38,6 +44,46 @@ def list_receptors(
             activities=int(counts.get(receptor.id, 0)),
         )
         for receptor in session.scalars(stmt)
+    ]
+
+
+@router.get(
+    "/receptor-spectra",
+    response_model=list[ReceptorSpectrumOut],
+    summary="What each receptor's ligands smell of",
+)
+def list_receptor_spectra(
+    session: SessionDep,
+    receptor: str | None = Query(default=None, description="Receptor symbol, e.g. OR1G1"),
+    limit: int = Query(default=200, ge=1, le=2000),
+) -> list[ReceptorSpectrumOut]:
+    """Odour concepts per receptor, scored against the catalogue's own background.
+
+    ``lift`` is the honest part: an absolute count would make every receptor look
+    fruity, because fruity is the commonest word in the index.
+    """
+    spectra = load_spectra(session)
+    if receptor:
+        spectra = [item for item in spectra if item.symbol == receptor.strip()]
+    return [
+        ReceptorSpectrumOut(
+            symbol=spectrum.symbol,
+            family=spectrum.family,
+            species=spectrum.species,
+            ligands=spectrum.ligands,
+            described=spectrum.described,
+            readings=[
+                ReceptorSpectrumReadingOut(
+                    concept=reading.concept,
+                    category=reading.category,
+                    ligands=reading.ligands,
+                    share=round(reading.share, 4),
+                    lift=round(reading.lift, 3),
+                )
+                for reading in spectrum.readings
+            ],
+        )
+        for spectrum in spectra[:limit]
     ]
 
 
