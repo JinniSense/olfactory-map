@@ -25,6 +25,7 @@ from ..models import (
     ReceptorActivity,
     Source,
 )
+from ..services import detection
 from ..services.audit import audit
 from ..services.contrast import contrasts
 from ..services.experimental import index as lookup_experimental_index
@@ -584,6 +585,9 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                     f"/api/v1/molecules/{molecule.cas}/structure.sdf?v={ASSET_VERSION}"
                 ),
                 "measured": _measured_structure(request, molecule.cas),
+                # What kind of instrument answers for this molecule -- knowledge from
+                # datasheets, not a measurement; the index has none of the latter.
+                "detection": detection.for_molecule(detection.load(), molecule.cas),
                 "hazard": recorded_hazard(molecule),
                 # The upstream sentence ("Suffocating odor"), shown as written: a
                 # molecule the concept vocabulary cannot name still has a smell.
@@ -1046,6 +1050,72 @@ def hazard_page(request: Request, session: SessionDep) -> HTMLResponse:
             "page_meta": _page_meta(request, "/hazard"),
         },
     )
+
+
+@router.get("/detection", response_class=HTMLResponse, name="detection_page")
+def detection_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """Which instrument answers for which molecule, and what it cannot tell apart.
+
+    The sensor axis holds measurements, and the index has none. This page is the honest
+    half of that axis: instrument classes from public datasheets and standard methods,
+    with the span, the resolution and the cross-interferences those documents state.
+    """
+    methods = detection.load()
+    groups = detection.by_principle(methods)
+    names = _molecule_names(session, {method.cas for method in methods})
+    return templates.TemplateResponse(
+        request,
+        "detection.html",
+        {
+            "groups": [
+                {
+                    "principle": group.principle,
+                    "count": group.count,
+                    "molecules": group.molecules,
+                    "methods": [
+                        {
+                            "cas": method.cas,
+                            "name": names.get(method.cas, {}).get("name", method.cas),
+                            "zh": names.get(method.cas, {}).get("zh"),
+                            "device": method.device,
+                            "span": method.span,
+                            "resolution": method.resolution,
+                            "interference": method.interference,
+                            "note": method.note,
+                            "reference": method.reference,
+                        }
+                        for method in group.methods
+                    ],
+                }
+                for group in groups
+            ],
+            "total": len(methods),
+            "molecules": len({method.cas for method in methods}),
+            "description": (
+                f"{len({m.cas for m in methods})} 个分子能怎么测："
+                "按仪器类别列出量程、分辨率与交叉干扰，来源是数据手册与标准方法。"
+            ),
+            "page_meta": _page_meta(request, "/detection"),
+        },
+    )
+
+
+def _molecule_names(session: Session, cas_numbers: set[str]) -> dict[str, dict[str, str | None]]:
+    """Names for the detection table, without loading the whole index."""
+    if not cas_numbers:
+        return {}
+    rows = session.scalars(
+        select(Molecule).options(selectinload(Molecule.names)).where(Molecule.cas.in_(cas_numbers))
+    ).all()
+    return {
+        row.cas: {
+            "name": row.preferred_name or row.cas,
+            "zh": next(
+                (name.text for name in row.names if name.lang == "zh" and name.is_preferred), None
+            ),
+        }
+        for row in rows
+    }
 
 
 @router.get("/status", response_class=HTMLResponse, name="status_page")

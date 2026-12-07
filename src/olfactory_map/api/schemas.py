@@ -74,6 +74,28 @@ class HazardOut(BaseModel):
     note: str = Field(default="", examples=["NIOSH REL TWA 25 ppm，IDLH 1200 ppm"])
 
 
+class DetectionMethodOut(BaseModel):
+    """One instrument class that answers for a molecule, as its datasheet states it."""
+
+    cas: str
+    principle: str = Field(examples=["电化学", "NDIR（红外吸收）", "PID（光离子）"])
+    device: str = Field(default="", description="Typical commercial parts, e.g. Alphasense CO-A4")
+    span: str = Field(default="", description="Concentration span of the class")
+    resolution: str = Field(default="", description="What the class can resolve, roughly")
+    interference: str = Field(
+        default="", description="What else sets it off — often the real limit"
+    )
+    note: str = Field(default="", description="Why this channel, and what it cannot tell apart")
+    reference: str | None = Field(default=None, description="Datasheet or standard method")
+
+
+class DetectionGroupOut(BaseModel):
+    principle: str
+    count: int
+    molecules: int
+    methods: list[DetectionMethodOut] = Field(default_factory=list)
+
+
 class HazardEntryOut(BaseModel):
     cas: str
     name: str
@@ -182,6 +204,10 @@ class MoleculeDetailOut(MoleculeSummaryOut):
     hazard: HazardOut | None = Field(
         default=None,
         description="Recorded hazard (odourless but toxic, asphyxiating…), if any record states it",
+    )
+    detection: list[DetectionMethodOut] = Field(
+        default_factory=list,
+        description="Instrument classes that can measure it (datasheets, not measurements)",
     )
     receptor_activities: list[ReceptorActivityOut] = Field(default_factory=list)
     sensor_curves: list[SensorCurveOut] = Field(default_factory=list)

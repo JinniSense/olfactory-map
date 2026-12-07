@@ -4,10 +4,21 @@ from __future__ import annotations
 
 from fastapi import APIRouter
 
-from . import descriptors, hazards, molecules, receptors, resolutions, sensors, sources, stats
+from . import (
+    descriptors,
+    detection,
+    hazards,
+    molecules,
+    receptors,
+    resolutions,
+    sensors,
+    sources,
+    stats,
+)
 
 api_router = APIRouter()
 api_router.include_router(molecules.router)
+api_router.include_router(detection.router)
 api_router.include_router(hazards.router)
 api_router.include_router(descriptors.router)
 api_router.include_router(receptors.router)

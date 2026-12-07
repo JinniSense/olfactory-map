@@ -22,6 +22,12 @@
     <strong>{{ molecule.hazard.label }}</strong>：{{ molecule.hazard.note }}
   </p>
   {% endif %}
+  {% if molecule.detection %}
+  <p class="zh-note detection-note" title="来自数据手册与标准方法的仪器知识，不是本库的测量数据">
+    怎么测：{% for method in molecule.detection %}<span class="chip" title="{{ method.device }}｜量程 {{ method.span }}｜分辨率 {{ method.resolution }}｜干扰 {{ method.interference or '—' }}">{{ method.principle }}</span>{% endfor %}
+    <a class="meta small" href="{{ url_for('detection_page') }}">全部通道</a>
+  </p>
+  {% endif %}
   {% if molecule.zh_aliases %}
   <p class="zh-aliases">别名：{% for alias in molecule.zh_aliases %}<span class="chip alias">{{ alias }}</span>{% endfor %}</p>
   {% endif %}

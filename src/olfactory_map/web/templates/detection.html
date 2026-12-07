@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}怎么测 · 嗅图{% endblock %}
+{% block content %}
+<h1>这些分子怎么测</h1>
+<p class="lede">
+  索引里的「传感器」这一层本该是响应曲线，可那是要拿标气和器件在实验室里做出来的东西——
+  本库一条都没有，也不打算编。这一页是它的另一半：<strong>{{ molecules }} 个分子</strong>分别能用
+  <strong>哪一类仪器</strong>测、量程到哪、分辨率多少、什么东西会干扰它。来源是厂商数据手册
+  （Alphasense、Figaro、Sensirion、Ion Science、Gastec）与公开标准方法（NIOSH NMAM），
+  逐行给出链接。
+</p>
+
+<section class="panel">
+  <h2>先说清楚这一页不是什么</h2>
+  <p class="meta">
+    它不是标定数据：没有「某器件在 50 ppm 下输出多少 nA」这种数字，那需要实物与标气。
+    它也不保证「有器件就测得好」——同一类器件对同族分子的响应往往分不开，所以每行的
+    <strong>交叉干扰</strong>列比量程更重要。真正能分辨到分子级的通道只有三条：NDIR（吸收谱）、
+    金膜汞分析（元素专一）、以及实验室里的 GC-MS／FTIR。
+  </p>
+</section>
+
+<section class="panel">
+  <h2>按仪器类别 <span class="count">{{ groups|length }} 类 · {{ total }} 条</span></h2>
+  <table class="table">
+    <thead><tr><th>类别</th><th>条目</th><th>分子数</th><th>能回答什么问题</th></tr></thead>
+    <tbody>
+      {% for group in groups %}
+      <tr>
+        <td><a href="#p-{{ loop.index }}">{{ group.principle }}</a></td>
+        <td>{{ group.count }}</td>
+        <td>{{ group.molecules }}</td>
+        <td class="small">
+          {% if group.principle == '电化学' %}单个气体的浓度，ppm 级，选择性靠电极体系——现场报警的主流
+          {% elif group.principle == '催化燃烧（LEL）' %}可燃总量（%LEL），不区分是哪一种碳氢
+          {% elif group.principle == 'NDIR（红外吸收）' %}有特征吸收峰的气体（CO₂、CO、CH₄、制冷剂），可到分子级
+          {% elif group.principle == '半导体（MOS）' %}广谱 VOC 的相对变化，便宜、灵敏、选择性差
+          {% elif group.principle == 'PID（光离子）' %}总挥发性有机物（TVOC），按电离能一刀切
+          {% elif group.principle == '比色管／纸带' %}半定量的单次测量，不需要电源
+          {% elif group.principle == '卤素检漏（加热二极管）' %}「有卤代物」，不问是哪一种
+          {% elif group.principle == '金膜富集（CVAAS）' %}汞蒸气，元素专一
+          {% elif group.principle == '间接（氧/热导）' %}惰性气体的真正指标是氧含量，不是它自己
+          {% elif group.principle == '非化学传感（α 谱）' %}放射性，不是化学传感
+          {% else %}分子级定性定量，但只能在实验室
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+{% for group in groups %}
+<section class="panel" id="p-{{ loop.index }}">
+  <h2>{{ group.principle }} <span class="count">{{ group.count }}</span></h2>
+  <table class="table">
+    <thead><tr><th>分子</th><th>典型器件</th><th>量程</th><th>分辨率</th><th>交叉干扰</th><th>说明</th></tr></thead>
+    <tbody>
+      {% for method in group.methods %}
+      <tr>
+        <td>
+          <a href="{{ url_for('molecule_page', cas=method.cas) }}">{{ method.name }}</a>
+          {% if method.zh and method.zh != method.name %}<span class="zh-name">{{ method.zh }}</span>{% endif %}
+          <code class="cas">{{ method.cas }}</code>
+        </td>
+        <td class="small">{{ method.device }}</td>
+        <td class="small mono">{{ method.span }}</td>
+        <td class="small mono">{{ method.resolution }}</td>
+        <td class="small">{{ method.interference or '—' }}</td>
+        <td class="small">
+          {{ method.note }}
+          {% if method.reference %}<a class="meta small" href="{{ method.reference }}" target="_blank" rel="noreferrer">来源</a>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}
+
+<section class="panel">
+  <h2>为什么这一页比响应曲线更能说明问题</h2>
+  <ul class="checks">
+    <li class="ok">它把「电子鼻能不能分辨」摊开了：{{ total }} 条里有相当一部分是<strong>总量通道</strong>——PID 只知道有 VOC，催化燃烧只知道有可燃气，MOS 什么都知道一点。要分辨分子，得靠色谱或红外谱。</li>
+    <li class="ok">它标出了边界：氡没有化学传感，氮气与氩气只能间接测氧，全氟异丁烯只有实验室方法够得着 0.01 ppm 的限值。</li>
+    <li class="ok">每一行都能点开源头：厂商数据手册或 NIH/NIOSH 的标准方法，读者可以自己核对量程与干扰，而不是信一句话。</li>
+    <li class="ok">新增一行就是加一条 <a href="https://github.com/JinniSense/olfactory-map/blob/main/data/detection.csv">data/detection.csv</a>，不需要改数据库——这是知识表，不是测量表。</li>
+  </ul>
+</section>
+{% endblock %}

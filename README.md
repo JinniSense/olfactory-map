@@ -167,11 +167,12 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset --out dist --author "Shi Jinghai"
-# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 82 KB）
+# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 228 KB）
 ```
 
-一个包里有**七张 CSV**（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
-`receptor_evidence` / `sources` / `source_records`）、`README.md`（字段说明、来源与许可、
+一个包里有**十张 CSV**（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
+`receptor_evidence` / `sources` / `source_records` / `industries` / `industry_links` /
+`detection`）、`README.md`（字段说明、来源与许可、
 已知局限）、`CITATION.cff`，以及 `MANIFEST.json`——后者记版本、构建提交号、每个文件的行数
 与 SHA-256，下载的人可以核对有没有被改动。同目录下还会打一个 `.zip`（条目时间戳固定，
 同一份数据重建两次字节一致），发 Release 时上传它就够了。
@@ -191,7 +192,7 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 （`sources=4` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase` 几家最后都在库里。）
 
-`data/dataset/` 里就存着一份（~775 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
+`data/dataset/` 里就存着一份（~783 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
 的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
 
 几条刻意的规矩：
@@ -259,10 +260,10 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2166 conformers=1974 size=92.2 MB
+# wrote site: pages=2167 conformers=1974 size=92.4 MB
 ```
 
-一次产出：首页 + 1991 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 来源页 + 状态页（共 2166 个 HTML）、1974 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 1991 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 来源页 + 状态页（共 2167 个 HTML）、1974 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
@@ -276,7 +277,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 1. `pip install -e .`（装着 RDKit）
 2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
-3. `build-static --site-url <Pages 地址>` —— 渲染 2166 个页面 + 1974 个构象 + 1977 张预览图
+3. `build-static --site-url <Pages 地址>` —— 渲染 2167 个页面 + 1974 个构象 + 1977 张预览图
 4. 交给 `actions/deploy-pages` 发布
 
 所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
@@ -288,7 +289,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2166 conformers=1974 previews=1977 size=92.2 MB
+# wrote site: pages=2167 conformers=1974 previews=1977 size=92.4 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -306,7 +307,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 | `db upgrade` / `db current` / `db head` | 应用迁移 / 查看当前版本 / 查看最新版本 |
 | `export [--out PATH]` | 把整个索引导成一个 JSON（含未对齐记录） |
 | `import <file>` | 把 JSON 导入当前数据库（可重复执行，已存在的跳过） |
-| `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（七张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
+| `dataset [--out DIR] [--version V] [--author NAME]` | 写可引用的数据包（十张 CSV + `README.md` + `CITATION.cff` + `MANIFEST.json`），不含上游原始行 |
 | `dataset-import <DIR>` | 从数据包重建数据库（不联网），站点部署与本地复现都走这条 |
 | `pdb-structures [--cas ...] [--out DIR] [--cache-dir DIR] [--download-dictionary]` | 从 PDB 取实验构象（配体坐标），写到 `data/experimental/`；首次需下载约 120 MB 的配体字典 |
 | `build-static [--out DIR] [--site-url URL] [--branch NAME]` | 把整站预渲染成静态文件（GitHub Pages 用），链接转相对路径、搜索转浏览器端；`--branch` 顺手把结果做成一个待推送的提交并打印推送命令 |
@@ -379,6 +380,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /molecules/{cas}/structure-pdb.sdf` | 实验坐标（PDB 配体）的 mol 文件；只有 `pdb-structures` 取到过的分子才有，否则 404 |
 | `GET /molecules/{cas}/odour-neighbours?limit=N` | 气味相近的分子：`score`（概念 idf 加权余弦）、`structure_similarity`（同一对的 Tanimoto）、`shared_concepts` |
 | `GET /hazards` | 无味危险气体层，按危害分组（剧毒／有毒／易燃·窒息／窒息／放射性），每条带危害说明、职业限值、PubChem 链接与所在工艺环节——给电子鼻当目标清单 |
+| `GET /detection` | 每个分子能用哪类仪器测：原理、典型器件、量程、分辨率、交叉干扰与来源链接；分子详情里对应 `detection` 字段 |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |
@@ -619,6 +621,44 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 
 **每条都要写中文名**（走 `docs/zh-names-reviewed.csv` 同一套流程）：一氧化碳、二氧化碳、甲烷……这些
 名字本身没有争议，但没有中文名的分子在页面上只剩英文，行业页也就没法读。
+
+### 怎么测：仪器知识，不是标定数据
+
+「四元索引」里的传感器那一元一直是空的（`sensors=0`、`sensor_response_curves=0`），而且应该继续空着——
+响应曲线要拿器件和标气在实验室里跑出来，本库没有条件，编一条就是造假。但**另一半问题**可以如实回答，
+而且不需要任何硬件：某个分子**能用哪一类仪器测**、量程到哪、分辨率多少、什么东西会干扰它。
+
+[`data/detection.csv`](data/detection.csv)：39 条 / 34 个分子 / 11 类仪器，每条带厂商数据手册或标准方法的链接。
+
+| 类别 | 条数 | 它能回答什么 |
+| --- | --- | --- |
+| 电化学 | 6 | 单个气体浓度（ppm 级），现场报警的主流 |
+| 催化燃烧（LEL） | 5 | 可燃总量，不分是哪一种碳氢 |
+| NDIR（红外吸收） | 8 | 有特征吸收峰的气体（CO₂／CO／CH₄／制冷剂），可到分子级 |
+| 半导体（MOS） | 4 | 广谱 VOC 的相对变化：便宜、灵敏、选择性差 |
+| PID（光离子） | 3 | TVOC 总量，按电离能一刀切 |
+| 比色管／纸带 | 1 | 半定量单次测量，不需要电源 |
+| 卤素检漏（加热二极管） | 1 | 「有卤代物」，不问是哪一种 |
+| 金膜富集（CVAAS） | 1 | 汞蒸气，元素专一 |
+| 间接（氧/热导） | 3 | 惰性气体的真正指标是氧含量 |
+| 非化学传感（α 谱） | 1 | 氡：放射性，不是化学传感 |
+| 实验室方法（GC-MS／FTIR） | 6 | 分子级定性定量，但只能在实验室 |
+
+几个刻意的取舍：
+
+- **每行先写干扰，再写量程**。量程好看，干扰才决定能不能用：PID 对苯与甲苯给的是同一个数，
+  催化燃烧对甲烷与丙烷一视同仁。
+- **明确标出不存在的通道**：氡没有化学传感；氮气、氦气、氩气只能测氧间接判断；全氟异丁烯的
+  TLV 是 0.01 ppm，只有实验室方法够得着；香兰素的蒸气压太低，只能采样＋色谱（或人）。
+- **全部 26 个无味危险气体都有对应的测法**，`tests/test_detection.py` 用测试锁住这条——
+  危险层里出现一个「不知道怎么测」的气体，就是这一层的洞。
+- **数字给量级，不装作精确**：量程写「典型 0–500 至 0–2000 ppm」，分辨率写「1 ppm 量级」，
+  因为具体型号之间本来就有差别，读者按链接去查数据手册即可。
+
+呈现：`/detection` 页按仪器类别分组列出全部条目；分子页标题下挂一行「怎么测」小标签（悬浮显示
+器件、量程、干扰）；`GET /api/v1/detection` 与分子详情的 `detection` 字段给程序用。
+这张表不进数据库——它是关于仪器的知识，不是对某台仪器的测量，`build-static` 与 API 直接读仓库里
+这份 CSV，也随数据包一起发布。
 
 ### 中文名补到最后一个：1,991 个分子全都有中文名
 

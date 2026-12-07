@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import io
 import json
 import subprocess
 import zipfile
@@ -37,6 +38,7 @@ from ..models import (
     Source,
     SourceRecord,
 )
+from . import detection
 
 DATASET_NAME = "olfactory-map"
 DATASET_FORMAT = "olfactory-map-dataset"
@@ -52,6 +54,7 @@ SOURCES = "sources.csv"
 RECORDS = "source_records.csv"
 INDUSTRIES = "industries.csv"
 INDUSTRY_LINKS = "industry_links.csv"
+DETECTION = "detection.csv"
 
 _INDUSTRY_COLUMNS = ("slug", "name_zh", "name_en", "summary", "reference")
 _INDUSTRY_LINK_COLUMNS = ("industry_slug", "cas", "role", "note", "position")
@@ -98,6 +101,16 @@ _RECORD_COLUMNS = (
     # of the payload stays out (see the module docstring).
     "hazard",
     "hazard_note",
+)
+_DETECTION_COLUMNS = (
+    "cas",
+    "principle",
+    "device",
+    "span",
+    "resolution",
+    "interference",
+    "note",
+    "reference",
 )
 
 
@@ -153,6 +166,10 @@ def build_dataset(
         # a rebuild without it would publish a site with no /industries pages at all.
         _write_csv(out_dir / INDUSTRIES, _INDUSTRY_COLUMNS, _industry_rows(session)),
         _write_csv(out_dir / INDUSTRY_LINKS, _INDUSTRY_LINK_COLUMNS, _industry_link_rows(session)),
+        # Instrument knowledge, not a measurement: it lives in a repo file rather than
+        # in the database, and it travels with the package so a reader who cites the
+        # data also gets the table that says how any of it could be measured.
+        _write_csv(out_dir / DETECTION, _DETECTION_COLUMNS, _detection_rows()),
     ]
 
     manifest = DatasetManifest(version=resolved, generated_at=stamp.isoformat(), path=out_dir)
@@ -352,6 +369,16 @@ def _record_rows(session: Session) -> Iterable[Sequence[Any]]:
 # --------------------------------------------------------------------------- #
 
 
+def _detection_rows() -> Iterable[Sequence[Any]]:
+    """The instrument table as authored in ``data/detection.csv``."""
+    path = detection.DEFAULT_PATH
+    if not path.is_file():
+        return
+    rows = csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig")))
+    for row in rows:
+        yield tuple((row.get(column) or "").strip() for column in _DETECTION_COLUMNS)
+
+
 def _write_csv(path: Path, columns: Sequence[str], rows: Iterable[Sequence[Any]]) -> DatasetFile:
     count = 0
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
@@ -462,6 +489,7 @@ def _readme(manifest: DatasetManifest, *, author: str) -> str:
                 RECORDS,
                 "每个分子是从上游哪一行对过来的（原始行不随包发布；只带本项目自写的 hazard 两列）",
             ),
+            (DETECTION, "每个分子能用哪类仪器测：量程、分辨率、交叉干扰与来源"),
         )
     )
     return f"""# 嗅图 · Olfactory Map 数据集 v{manifest.version}

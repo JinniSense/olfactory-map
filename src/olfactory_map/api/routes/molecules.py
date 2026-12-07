@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Query, Request, Response
 from sqlalchemy import select
 
 from ...models import Molecule, MoleculeDescriptor
+from ...services import detection as detection_service
 from ...services import odour_similarity, similarity
 from ...services.cas import extract_cas
 from ...services.experimental import mol_block as experimental_mol_block
@@ -27,6 +28,7 @@ from ..schemas import (
     SensorCurveOut,
     SourceRefOut,
 )
+from .detection import method_out
 
 router = APIRouter(prefix="/molecules", tags=["molecules"])
 
@@ -136,6 +138,10 @@ def _detail(molecule: Molecule) -> MoleculeDetailOut:
             if record.source is not None
         ],
         hazard=_hazard_out(molecule),
+        detection=[
+            method_out(method)
+            for method in detection_service.for_molecule(detection_service.load(), molecule.cas)
+        ],
         receptor_activities=[
             ReceptorActivityOut(
                 receptor=activity.receptor.symbol,
