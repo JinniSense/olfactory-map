@@ -776,11 +776,13 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 不是「怎么复刻」。
 
 **缺口怎么结清的**：烘焙咖啡的核心 2-呋喃甲硫醇（糠基硫醇）其实一直在库里，只是上游 Flavornet 把
-英文名拼成了 `fufuryl mercaptan`，搜 `furfuryl` 搜不到——按中文名找才认出来，现在把它接进咖啡配方
-当主调。烤面包皮的 2,3,5,6-四甲基吡嗪补进库（描述词取 PubChem 里的 **FEMA Flavor Profile** 段：
-`Cocoa, Coffee, Green, Mocha, Roast`），接进吐司配方。皮革那句「喹啉类为特征组分」查不到出处——
-PubChem 对异喹啉没有 `Odor` 注解，只有维基百科的 `penetrating, unpleasant odor`——所以**异喹啉照样
-入库，但那句话从皮革的 `summary` 里删掉了**：宁可少一个成分，不留一句没有来源的断言。
+英文名拼成了 `fufuryl mercaptan`，搜 `furfuryl` 搜不到。现在在 `name_resolutions.csv` 里把它裁定成
+`furfuryl mercaptan`——**上游原拼写仍留在 `source_records.raw_name`**，要核对的随时能看到，页面上
+不再带错字；同时把它接进咖啡配方当主调。烤面包皮的 2,3,5,6-四甲基吡嗪补进库（描述词取 PubChem 里的
+**FEMA Flavor Profile** 段：`Cocoa, Coffee, Green, Mocha, Roast`），接进吐司配方。皮革那句「喹啉类为
+特征组分」查不到出处——PubChem 对异喹啉没有 `Odor` 注解，只有维基百科的 `penetrating, unpleasant
+odor`——所以**异喹啉照样入库，但那句话从皮革的 `summary` 里删掉了**：宁可少一个成分，不留一句没有
+来源的断言。
 
 呈现：`/recipes` 页每个气味一块（按角色顺序列成分，链到分子页）、分子页挂「出现在配方」标签
 （`#slug` 直达）、`GET /api/v1/recipes` 给程序用。这张表和检测层、阈值层一样不进数据库，
@@ -885,6 +887,7 @@ butanol,flavornet,78-92-2,2-butanol
 - `source_db` 填适配器 slug 或站点显示名（`flavornet` / `Flavornet` 都认）；留空表示对所有来源生效，来源级条目优先。
 - 同一 `raw_name` + 同一 `cas_number` 的重复行保留更完整的 `preferred_name`。
 - **同一名称在同一来源下对应多个 CAS 时，该名称不会被自动指派 CAS**：只有记录自带 CAS 才能落库，否则保持 `unmatched`。
+- **拼写错误也走这张表**：Flavornet 的 `fufuryl mercaptan`（98-02-2）在这里裁定为 `furfuryl mercaptan`——上游原拼写留在 `source_records.raw_name` 里不动，页面上不再出现错字，检索 `furfuryl` 也能命中。
 - 同一名称在不同来源指向同一 CAS 无需入表 —— 索引本来就以 CAS 为键，自动合并。
 - 若冲突各条目的 **InChIKey 完全相同**，那不是一个名称对应多种物质，而是同一物质登记了多个 CAS（重复登记），`conflicts` 会标注 `[same substance, duplicate CAS]` 并跳过导出 —— 这类问题需要的是**合并策略**，不是改名。
 
