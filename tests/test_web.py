@@ -475,3 +475,26 @@ def test_static_css_is_served(client: TestClient) -> None:
 
     assert response.status_code == 200
     assert "--accent" in response.text
+
+
+def _current_nav(response_html: str) -> list[str]:
+    return re.findall(r'aria-current="page">([^<]+)</a>', response_html)
+
+
+def test_the_nav_says_which_page_you_are_on(seeded_client: TestClient) -> None:
+    assert _current_nav(seeded_client.get("/receptors").text) == ["受体"]
+    assert _current_nav(seeded_client.get("/status").text) == ["状态"]
+
+
+def test_a_detail_page_highlights_the_list_it_belongs_to(seeded_client: TestClient) -> None:
+    page = seeded_client.get("/receptors/OR1G1")
+
+    assert page.status_code == 200
+    assert _current_nav(page.text) == ["受体"]
+
+
+def test_a_molecule_page_belongs_to_search(seeded_client: TestClient) -> None:
+    page = seeded_client.get("/molecules/121-33-5")
+
+    assert page.status_code == 200
+    assert _current_nav(page.text) == ["检索"]

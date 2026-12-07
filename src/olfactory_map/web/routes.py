@@ -87,6 +87,36 @@ def _asset_version() -> str:
 ASSET_VERSION = _asset_version()
 templates.env.globals["asset_version"] = ASSET_VERSION
 
+# Which navigation item the current URL belongs to. Detail pages belong to the section
+# that lists them (a receptor page is still 受体, an industry page is still 行业), and a
+# molecule page belongs to 检索, because that is the list it came out of.
+_NAV_SECTIONS: tuple[tuple[str, str], ...] = (
+    ("/receptors", "receptors"),
+    ("/spectrum", "spectrum"),
+    ("/vocabulary", "vocabulary"),
+    # 气味相投 is reached from the word list and has no nav item of its own.
+    ("/contrasts", "vocabulary"),
+    ("/unworded", "unworded"),
+    ("/hazard", "hazard"),
+    ("/detection", "detection"),
+    ("/thresholds", "thresholds"),
+    ("/recipes", "recipes"),
+    ("/industries", "industries"),
+    ("/sources", "sources"),
+    ("/status", "status"),
+)
+
+
+def nav_section(path: str) -> str:
+    """The nav item that should look current for this path."""
+    for prefix, section in sorted(_NAV_SECTIONS, key=lambda item: -len(item[0])):
+        if path == prefix or path.startswith(f"{prefix}/"):
+            return section
+    return "search"
+
+
+templates.env.globals["nav_section"] = nav_section
+
 router = APIRouter(include_in_schema=False, tags=["ui"])
 
 PAGE_SIZE = 20

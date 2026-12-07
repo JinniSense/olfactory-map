@@ -246,6 +246,23 @@ def test_the_build_does_not_leave_the_templates_in_static_mode(built: tuple[Path
     assert "static_site" not in routes.templates.env.globals
 
 
+def test_each_page_marks_the_nav_item_it_belongs_to(built: tuple[Path, Path]) -> None:
+    """A pre-rendered page must still tell the reader where they landed."""
+    site, _ = built
+
+    def current(relative: str) -> list[str]:
+        page = (site / relative).read_text(encoding="utf-8")
+        return re.findall(r'aria-current="page">([^<]+)</a>', page)
+
+    assert current("index.html") == ["检索"]
+    assert current("molecules/121-33-5/index.html") == ["检索"]
+    assert current("receptors/index.html") == ["受体"]
+    assert current("receptors/OR1G1/index.html") == ["受体"]
+    # 气味相投 (contrasts) hangs off the word list, so that is the item it lights up.
+    assert current("vocabulary/index.html") == ["词表"]
+    assert current("contrasts/index.html") == ["词表"]
+
+
 def test_publishing_puts_the_site_at_the_branch_root(tmp_path: Path) -> None:
     """Pages serves the branch root: index.html must not end up under site/."""
     repo = tmp_path / "repo"

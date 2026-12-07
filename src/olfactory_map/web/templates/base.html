@@ -41,19 +41,20 @@
 <body>
 <header class="topbar">
   <a class="brand" href="{{ url_for('search_page') }}">嗅图 <span>Olfactory Map</span></a>
+  {% set section = nav_section(request.url.path) %}
   <nav>
-    <a href="{{ url_for('search_page') }}">检索</a>
-    <a href="{{ url_for('receptors_page') }}">受体</a>
-    <a href="{{ url_for('spectrum_page') }}">气味谱</a>
-    <a href="{{ url_for('vocabulary_page') }}">词表</a>
-    <a href="{{ url_for('unworded_page') }}">空描述</a>
-    <a href="{{ url_for('hazard_page') }}">无味危险</a>
-    <a href="{{ url_for('detection_page') }}">怎么测</a>
-    <a href="{{ url_for('thresholds_page') }}">阈值</a>
-    <a href="{{ url_for('recipes_page') }}">配方</a>
-    <a href="{{ url_for('industries_page') }}">行业</a>
-    <a href="{{ url_for('sources_page') }}">来源</a>
-    <a href="{{ url_for('status_page') }}">状态</a>
+    <a href="{{ url_for('search_page') }}"{% if section == 'search' %} class="active" aria-current="page"{% endif %}>检索</a>
+    <a href="{{ url_for('receptors_page') }}"{% if section == 'receptors' %} class="active" aria-current="page"{% endif %}>受体</a>
+    <a href="{{ url_for('spectrum_page') }}"{% if section == 'spectrum' %} class="active" aria-current="page"{% endif %}>气味谱</a>
+    <a href="{{ url_for('vocabulary_page') }}"{% if section == 'vocabulary' %} class="active" aria-current="page"{% endif %}>词表</a>
+    <a href="{{ url_for('unworded_page') }}"{% if section == 'unworded' %} class="active" aria-current="page"{% endif %}>空描述</a>
+    <a href="{{ url_for('hazard_page') }}"{% if section == 'hazard' %} class="active" aria-current="page"{% endif %}>无味危险</a>
+    <a href="{{ url_for('detection_page') }}"{% if section == 'detection' %} class="active" aria-current="page"{% endif %}>怎么测</a>
+    <a href="{{ url_for('thresholds_page') }}"{% if section == 'thresholds' %} class="active" aria-current="page"{% endif %}>阈值</a>
+    <a href="{{ url_for('recipes_page') }}"{% if section == 'recipes' %} class="active" aria-current="page"{% endif %}>配方</a>
+    <a href="{{ url_for('industries_page') }}"{% if section == 'industries' %} class="active" aria-current="page"{% endif %}>行业</a>
+    <a href="{{ url_for('sources_page') }}"{% if section == 'sources' %} class="active" aria-current="page"{% endif %}>来源</a>
+    <a href="{{ url_for('status_page') }}"{% if section == 'status' %} class="active" aria-current="page"{% endif %}>状态</a>
     {% if not static_site %}<a href="/docs" target="_blank" rel="noreferrer">API</a>{% endif %}
     <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深浅色">浅色</button>
   </nav>
