@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}闻不到的危险 · 嗅图{% endblock %}
+{% block content %}
+<h1>闻不到，但会伤人</h1>
+<p class="lede">
+  这个索引里有 {{ report.total }} 个分子，上游记录只写了一行 <code>Odorless</code>。
+  它们没有气味可描述，因此一条"气味词"都留不住——可它们恰恰是电子鼻存在的理由：
+  <strong>鼻子给不出任何预警的时候，得靠仪器</strong>。
+</p>
+
+<section class="panel">
+  <h2>这一层的规矩</h2>
+  <p class="meta">
+    只收两头都能查的分子：<strong>气味确实记作无味</strong>（HSDB／PubChem「Odor」注释原文，
+    或全氟代饱和物这类无官能团、文献一致记作无味的物质），并且<strong>有公开的危害记录与职业限值</strong>。
+    危害说明与限值写在数据里（<a href="https://github.com/JinniSense/olfactory-map/blob/main/data/hazardous_gases.csv">data/hazardous_gases.csv</a>），
+    每行带一条 PubChem 条目链接，页面上照原样显示，不由模板生成。
+  </p>
+  <p class="meta">
+    它们同时挂着「无味」概念，所以不会被当成气味分子：<a href="{{ url_for('search_page') }}?concept=odorless">按概念 odorless 筛选</a>
+    看到的就是这一层。「无味」本身不参与「气味相近」的计算——无味不是一种气味，
+    把它算进余弦会让这些分子彼此"气味 100% 相同"，而那正是它们唯一不该被比较的地方。
+  </p>
+</section>
+
+{% for group in report.groups %}
+<section class="panel">
+  <h2><span class="badge hazard">{{ group.label }}</span> <span class="count">{{ group.count }}</span></h2>
+  <table class="table">
+    <thead>
+      <tr><th>分子</th><th>危害与限值</th><th>在哪里遇到</th><th>来源</th></tr>
+    </thead>
+    <tbody>
+      {% for entry in group.entries %}
+      <tr>
+        <td>
+          <a href="{{ url_for('molecule_page', cas=entry.cas) }}">{{ entry.display_name }}</a>
+          {% if entry.zh and entry.zh != entry.display_name %}<span class="zh-name">{{ entry.zh }}</span>{% endif %}
+          <code class="cas">{{ entry.cas }}</code>
+          {% if entry.formula %}<span class="formula">{{ entry.formula }}</span>{% endif %}
+        </td>
+        <td class="small">{{ entry.note }}</td>
+        <td class="small">
+          {% for slug, name, role in entry.industries %}
+          <a class="chip" href="{{ url_for('industry_page', slug=slug) }}" title="{{ role }}">{{ name }} · {{ role }}</a>
+          {% else %}
+          <span class="meta small">—</span>
+          {% endfor %}
+        </td>
+        <td class="small">
+          {% if entry.url %}<a href="{{ entry.url }}" target="_blank" rel="noreferrer">PubChem</a>{% else %}—{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}
+
+<section class="panel">
+  <h2>为什么毒气要进一个「气味」索引</h2>
+  <ul class="checks">
+    <li class="ok">电子鼻的用途从来不是复刻人的鼻子：一氧化碳、氮气、六氟化硫、汞蒸气这些物质，人根本闻不到，而它们每年都在夺命。把它们收进来，索引才有「该测什么」这一栏。</li>
+    <li class="ok">「无味」这一条本身就是数据：上游写了 <code>Odorless</code>，我们把它变成可检索的概念，而不是在抓取时当噪声丢掉。</li>
+    <li class="ok">危害说明与职业限值让筛选有物理意义：<code>TLV-TWA 25 ppm</code>、<code>IDLH 1200 ppm</code> 是可核的数字，能直接对照传感器量程。</li>
+    <li class="ok">哪些还不能靠气体传感器：氡是放射性惰性气体，常规传感对它无能为力；列在这里是为了把这一层的边界说清楚，而不是凑数。</li>
+  </ul>
+  <p class="meta small">
+    {{ report.total }} 个分子里有 {{ report.industries }} 个同时挂在<a href="{{ url_for('industries_page') }}">行业轴</a>上，
+    标出它出现在哪个工艺环节——「在哪里会闻到」对无味气体读作「在哪里会泄漏」。
+  </p>
+</section>
+{% endblock %}

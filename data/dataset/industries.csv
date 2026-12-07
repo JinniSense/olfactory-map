@@ -1,11 +1,11 @@
 ﻿slug,name_zh,name_en,summary,reference
-agrochemical,农药与农化,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,NIOSH Pocket Guide：Methyl bromide
-chemical,化工与石化,chemical and petrochemical,化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味,NIOSH Pocket Guide：Hydrogen
+agrochemical,农药与农化,agrochemicals,农药厂与施药现场的味道以「硫」为主：有机磷的硫代磷酸酯、二硫代氨基甲酸酯，以及氨与硫磺,NIOSH Pocket Guide：Sulfuryl fluoride
+chemical,化工与石化,chemical and petrochemical,化工厂的「溶剂味」是混合物：芳烃、醛酮、胺和酸性气体按工艺段排出，各自有完全不同的气味,NIOSH Pocket Guide：Hexafluoropropylene
 coating,涂装与印刷,coating and printing,喷漆房和印刷车间的「油漆味」＝芳烃＋酯＋酮的组合；水性化之后气味变淡，但成膜助剂仍有味道,NIOSH Pocket Guide：Toluene；GB 30981 涂料有害物质限量
 food,食品加工,food processing,食品厂的气味是「有意的」：发酵产醇酯，热加工产美拉德产物，油脂氧化则带来哈喇味,NIOSH Pocket Guide：Carbon dioxide
-machining,机加工与金属加工液,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH 金属加工液安全指南；OSHA 29 CFR 1910.1201
+machining,机加工与金属加工液,machining and metalworking fluids,机加工车间的气味几乎全部来自金属加工液：胺类防锈剂、杀菌剂，以及细菌把乳化液分解出的有机酸,NIOSH Pocket Guide：CFC-113
 mining,矿业与冶金,mining and metallurgy,井下与冶炼车间闻到的味道，大半来自含硫矿物、爆破废气和选矿药剂,ICRP 第 65 号出版物；NIOSH 氡职业危害资料
-pcb,PCB 与电子,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Perfluoroisobutene；ACGIH TLV 0.01 ppm
+pcb,PCB 与电子,PCB and electronics,电路板车间的气味是「溶剂＋酸」的组合：显影与清洗用醇酮溶剂，蚀刻用酸，助焊剂受热分解出氨与醛,NIOSH Pocket Guide：Bromotrifluoromethane
 pharma,制药,pharmaceutical,制药车间没有「一种」味道：发酵罐是醇与酯，合成车间是吡啶与胺，洁净区是异丙醇和丙酮,NIOSH Pocket Guide：Ethanol；GMP 清洁验证（残留溶剂）
 pulp,造纸与制浆,pulp and paper,纸厂最标志性的是「硫酸盐法」的四类还原硫化物（TRS）：硫化氢、甲硫醇、二甲基硫、二甲基二硫，微量就能飘出几公里,NIOSH Pocket Guide：Hydrogen sulfide；造纸行业 TRS 恶臭标准
 textile,纺织与印染,textile and dyeing,纺织车间的味道主要来自三处：整理剂释放的甲醛、染整助剂里的胺与吡啶，以及漂白与还原浴的酸,GB 18401 纺织品基本安全规范（甲醛限量）；NIOSH Pocket Guide

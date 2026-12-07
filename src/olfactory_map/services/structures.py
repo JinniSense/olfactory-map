@@ -97,6 +97,8 @@ _ATOM_COLORS = {
     # or radon ball would come out in the unknown-element grey.
     "HE": "#8fc4d4",
     "RN": "#8a6a9e",
+    "AR": "#7fc4bf",
+    "HG": "#b0b6bd",
 }
 _ELEMENT_NAMES_ZH = {
     "H": "氢",
@@ -116,6 +118,8 @@ _ELEMENT_NAMES_ZH = {
     "K": "钾",
     "HE": "氦",
     "RN": "氡",
+    "AR": "氩",
+    "HG": "汞",
 }
 _ATOM_RADII = {"C": 0.30, "N": 0.32, "O": 0.32, "S": 0.36, "P": 0.36}
 _FALLBACK_COLOR = "#5b6672"

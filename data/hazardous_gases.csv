@@ -13,3 +13,15 @@ cas,name,descriptors,element_class,source_url,hazard,note
 74-98-6,Propane,"odorless, 无味",C,https://pubchem.ncbi.nlm.nih.gov/compound/6334,易燃·窒息,纯品无味，商品液化石油气人为加臭；比空气重，易在低洼处积聚，爆炸下限约 2.1%。
 1333-74-0,Hydrogen,"odorless, 无味",H,https://pubchem.ncbi.nlm.nih.gov/compound/783,易燃·窒息,无味，火焰在日光下几乎不可见；泄漏时听觉（嘶声）与氢敏传感器比嗅觉可靠，电子鼻需要钯基或金属氧化物氢敏通道。
 10043-92-2,Radon,"odorless, 无味",Rn,https://pubchem.ncbi.nlm.nih.gov/compound/24857,放射性,无味放射性惰性气体，来自土壤和建材中镭的衰变，室内积聚是肺癌的重要诱因（矿工限值以 WLM 计）；只能靠氡探测器（α 谱）测，常规气体传感器对它无能为力，列在这里是为了说明这一层的边界。
+7439-97-6,Mercury,"odorless, 无味",Hg,https://pubchem.ncbi.nlm.nih.gov/compound/23931,剧毒,室温下就在挥发，汞蒸气无色无味，鼻子与眼睛都察觉不到；慢性吸入损伤中枢神经与肾（水俣病即是甲基汞经食物链富集）。TLV-TWA 0.025 mg/m³（按汞计），远低于能闻到的浓度。
+2699-79-8,Sulfuryl Fluoride,"odorless, 无味",S,https://pubchem.ncbi.nlm.nih.gov/compound/17607,有毒,无味熏蒸剂（商品名 Vikane），溴甲烷的替代品之一；作用于中枢神经，表现为抽搐与肺水肿。TLV-TWA 5 ppm，IDLH 200 ppm——限值与人体可感知浓度之间有巨大空档。
+116-14-3,Tetrafluoroethylene,"odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/8301,有毒,无味，聚四氟乙烯的单体；过量接触损伤肝、肾，受热分解还会生成更毒的全氟异丁烯（本表另有一条）。TLV-TWA 10 ppm，且极易燃。
+116-15-4,Hexafluoropropylene,"odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/8302,有毒,无味含氟单体，氟橡胶与改性 PTFE 的共聚原料；毒性与四氟乙烯相近，职业限值在 ppm 级。
+75-63-8,Bromotrifluoromethane,"odorless, 无味",Br,https://pubchem.ncbi.nlm.nih.gov/compound/6384,窒息,无味灭火剂（哈龙 1301），机房与机舱灭火后留下的气体无色无味；高浓度下心脏对儿茶酚胺敏感化，可诱发致命心律失常，同时置换氧气。
+353-59-3,Bromochlorodifluoromethane,"odorless, 无味",Br,https://pubchem.ncbi.nlm.nih.gov/compound/9625,窒息,几乎无味的手提灭火剂（哈龙 1211），近距离灭火时吸入浓度很高；与哈龙 1301 同属卤代烷，心脏致敏加窒息。
+75-71-8,Dichlorodifluoromethane,"odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/6391,窒息,氟利昂 12：常温无味，只有极高浓度才有一丝醚味；比空气重，会沉在冷库、地下室与船舱底部，窒息之外还会致心律失常。已因破坏臭氧层停产。
+75-45-6,Chlorodifluoromethane,"odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/6372,窒息,氟利昂 22：几乎无味，家用与商用空调的主力制冷剂，也是四氟乙烯的工业原料；泄漏后在低洼处积聚，心脏致敏风险同其它卤代烃。
+75-46-7,Trifluoromethane,"odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/6373,窒息,R23：无味，灭火与低温制冷用，也是半导体刻蚀气；GWP 约 14800，泄漏既是窒息风险也是排放问题。
+75-37-6,"1,1-Difluoroethane","odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/6368,易燃·窒息,R152a：无味且易燃（比空气重），气雾剂推进剂与低温制冷剂；可燃性让它比其它氟利昂多一层爆炸风险。
+76-13-1,"1,1,2-Trichlorotrifluoroethane","odorless, 无味",F,https://pubchem.ncbi.nlm.nih.gov/compound/6428,窒息,CFC-113：几乎无味，曾是电子与精密件的标准清洗剂，敞口清洗槽边浓度很容易超限；臭氧层消耗物质，已按《蒙特利尔议定书》淘汰。
+7440-37-1,Argon,"odorless, 无味",Ar,https://pubchem.ncbi.nlm.nih.gov/compound/23968,窒息,无味惰性气体，焊接保护气与气相色谱载气；比空气重，泄漏后沉在地坑与狭小空间底部——惰性气体窒息事故里最常见的一种，事前没有任何可感知的信号。

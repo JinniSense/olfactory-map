@@ -30,6 +30,7 @@ from ..services.contrast import contrasts
 from ..services.experimental import index as lookup_experimental_index
 from ..services.experimental import lookup as lookup_experimental
 from ..services.experimental import mol_block as experimental_mol_block
+from ..services.hazard import collect as collect_hazards
 from ..services.hazard import recorded_hazard
 from ..services.industries import detail as industry_detail
 from ..services.industries import industries_for
@@ -1020,6 +1021,29 @@ def unworded_page(request: Request, session: SessionDep) -> HTMLResponse:
                 "HSDB 写的是「淡」「有特征」「好闻」，不是知觉，所以本库不给它们编造气味词。"
             ),
             "page_meta": _page_meta(request, "/unworded"),
+        },
+    )
+
+
+@router.get("/hazard", response_class=HTMLResponse, name="hazard_page")
+def hazard_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """The odourless gases, grouped by how they hurt.
+
+    Kept as a page of its own rather than a search filter: the layer answers a
+    different question from the rest of the index ("what must an e-nose be pointed
+    at", not "what does this smell like"), and it is small enough to read in full.
+    """
+    report = collect_hazards(session)
+    return templates.TemplateResponse(
+        request,
+        "hazard.html",
+        {
+            "report": report,
+            "description": (
+                f"闻不到却会伤人的 {report.total} 个分子："
+                "上游只写了一行 Odorless，本库把它们单列一层，写明危害与职业限值。"
+            ),
+            "page_meta": _page_meta(request, "/hazard"),
         },
     )
 

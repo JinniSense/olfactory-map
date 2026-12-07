@@ -184,14 +184,14 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset-import data\dataset
-# imported sources=4 molecules=1978 cas_aliases=15 names=2643 en_names=137 concepts=0 descriptors=1
-#          descriptor_links=2666 receptors=154 activities=862 records=2087
-#          industries=12 industry_links=314
+# imported sources=4 molecules=1990 cas_aliases=15 names=2667 en_names=137 concepts=0 descriptors=1
+#          descriptor_links=2690 receptors=154 activities=862 records=2099
+#          industries=12 industry_links=321
 ```
 
 （`sources=4` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase` 几家最后都在库里。）
 
-`data/dataset/` 里就存着一份（~757 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
+`data/dataset/` 里就存着一份（~772 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
 的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
 
 几条刻意的规矩：
@@ -259,15 +259,15 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2152 conformers=1961 size=91.7 MB
+# wrote site: pages=2165 conformers=1973 size=92.2 MB
 ```
 
-一次产出：首页 + 1978 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 来源页 + 状态页（共 2152 个 HTML）、1961 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 1990 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 来源页 + 状态页（共 2165 个 HTML）、1973 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
 - **链接全部变成相对路径**。`url_for` 输出的是根绝对路径（`/molecules/...`），放到 `https://<user>.github.io/olfactory-map/` 下就全断了；每页按自己的深度重写成 `../../molecules/...`，于是同一份构建放在任意子路径、甚至 `file://` 下都能打开。
-- **搜索改在浏览器里做**。首页一次带出全部 1981 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
+- **搜索改在浏览器里做**。首页一次带出全部 1990 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
 - **3D 视图不再请求 API**。构象在构建时写成 `data/conformers/<cas>.sdf`，`data-conformer` 指向它。
 
 代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、英文名（本项目补的那部分）、别名、概念、气味词、来源、受体证据数、杂原子 `elements`、结构邻居 `neighbours`，外加详情页的相对地址，任何静态前端都能直接 fetch。
@@ -276,7 +276,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 1. `pip install -e .`（装着 RDKit）
 2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
-3. `build-static --site-url <Pages 地址>` —— 渲染 2154 个页面 + 1957 个构象 + 1960 张预览图
+3. `build-static --site-url <Pages 地址>` —— 渲染 2165 个页面 + 1973 个构象 + 1976 张预览图
 4. 交给 `actions/deploy-pages` 发布
 
 所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
@@ -288,7 +288,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2152 conformers=1961 previews=1964 size=91.7 MB
+# wrote site: pages=2165 conformers=1973 previews=1976 size=92.2 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -378,6 +378,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /molecules/{cas}/structure.sdf` | 同一个构象的 mol 文件（含氢），给页面上的 3Dmol.js 做可旋转查看 |
 | `GET /molecules/{cas}/structure-pdb.sdf` | 实验坐标（PDB 配体）的 mol 文件；只有 `pdb-structures` 取到过的分子才有，否则 404 |
 | `GET /molecules/{cas}/odour-neighbours?limit=N` | 气味相近的分子：`score`（概念 idf 加权余弦）、`structure_similarity`（同一对的 Tanimoto）、`shared_concepts` |
+| `GET /hazards` | 无味危险气体层，按危害分组（剧毒／有毒／易燃·窒息／窒息／放射性），每条带危害说明、职业限值、PubChem 链接与所在工艺环节——给电子鼻当目标清单 |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |
@@ -391,7 +392,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 
 页面上的 3D 结构带**元素图例**（C 碳 / H 氢 / O 氧 …）。图例、可旋转的 3Dmol 视图与静态球棍图读同一张配色表 `structures._ATOM_COLORS`，所以色块和球永远是同一个颜色——3Dmol 的默认 Jmol 配色在这里被显式覆盖掉了。
 
-**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。1981 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
+**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。1990 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
 
 **有实测坐标的分子挂「实测 3D」徽章**：检索卡片、结构相近列表、受体页的分子表、行业页的每一步、分子页标题栏都会标出来，点进去直达那张 X 射线图（`#measured` 锚点）。这件事列表页原本没法表达——同一张卡片上的 3D 图，一个是算出来的低能构象，一个是别人测出来的原子坐标，差别只在详情页的一行小字里。徽章的数据源就是 `data/experimental/INDEX.csv`（`services/experimental.index()` 按文件 mtime 缓存），所以一次渲染两千张卡片只读一次索引文件。
 
@@ -514,10 +515,10 @@ elements in selection: I 6, O 4, Se 4, N 3, Cl 1
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map industries data\industries.csv
-# industries: rows=314 industries=12 links_created=14 links_updated=300 missing=0
+# industries: rows=321 industries=12 links_created=7 links_updated=314 missing=0
 ```
 
-覆盖（12 个行业、50 个工艺环节、314 条「分子 × 行业」关联、139 个分子，每个环节 3–8 个）：矿业与冶金、化工与石化、机加工与
+覆盖（12 个行业、50 个工艺环节、321 条「分子 × 行业」关联、146 个分子，每个环节 3–8 个）：矿业与冶金、化工与石化、机加工与
 金属加工液、纺织与印染、PCB 与电子、涂装与印刷、造纸与制浆、污水处理、农药与农化、制药、食品
 加工、烟草与香精。举几个「同一个分子两种读法」的例子：
 
@@ -573,8 +574,8 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 电子鼻的一半用途是替人闻**闻不到**的东西。但如果库只收「有气味词」的分子，一氧化碳、氮气、
 六氟化硫这些最需要监测的气体一个都进不来——HSDB 对它们的记录就是一句 `Odorless`，抓取管线按
 「无味不是气味」把整批丢掉（见上一节）。所以另开一层 `hazard_gas`（显示名「无味危险气体」），
-数据在 [`data/hazardous_gases.csv`](data/hazardous_gases.csv)：14 条，每条带 PubChem 条目链接、
-一句危害说明和职业限值。
+数据在 [`data/hazardous_gases.csv`](data/hazardous_gases.csv)：26 条，每条带 PubChem 条目链接、
+一句危害说明和职业限值，按危害分五组呈现在 **`/hazard`** 页上（`GET /api/v1/hazards` 给程序用）。
 
 - **气味词固定写「无味」**：词表为此新增 `odorless` 概念（无味／无臭／无气味；`odorless` /
   `odourless` / `no odor` / `inodorous`），并在 `term_zh` 里给出中文。描述词列同时写
@@ -582,24 +583,34 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 - **危险写在数据里，不是写在文案里**：CSV 多一列 `hazard`（有毒／剧毒／窒息／易燃·窒息／放射性），
   载入后进 `source_records.payload`。检索卡片上是徽章，分子页标题栏也是，分子页正文再展开一整句
   （「NIOSH REL TWA 25 ppm，IDLH 1200 ppm。电子鼻靠电化学或 NDIR 通道识别」这种）
-- **「无味」不参与气味相似计算**：`odour_similarity` 把 `odorless` 从余弦里排除。留着它，14 个
+- **「无味」不参与气味相似计算**：`odour_similarity` 把 `odorless` 从余弦里排除。留着它，这批
   气体彼此就是「气味 100% 相同、结构 0%」——恰是它们最不该被比较的地方。它们的「气味相近」一栏
   改写一句：这一条记录为「无味」，没有气味可比，正是它需要电子鼻的理由
-- **端上元素要有配色**：氦、氡是这套表里第一次出现的元素，`_ATOM_COLORS` / `_ELEMENT_NAMES_ZH`
-  各补一行（`HE` 氦、`RN` 氡），否则页面上是「未知元素」的灰球。`tests/test_structures.py` 现在
+- **端上元素要有配色**：氦、氡、氩、汞是这套表里后来才出现的元素，`_ATOM_COLORS` /
+  `_ELEMENT_NAMES_ZH` 各补一行，否则页面上是「未知元素」的灰球。`tests/test_structures.py` 现在
   同时检查这两份 CSV 的每个 `element_class`
 - **没有重原子的分子也要能出坐标**：氢气是 `[HH]`，`conformer_mol_block()` 原来在找视图主轴时
   除以零，整站构建会在这里停下
 
-收的 14 个：一氧化碳、硫化羰、溴甲烷、全氟异丁烯（无味剧毒，PTFE 过热分解产物）、二氧化碳、
-氮气、氦气、六氟化硫、四氟化碳、甲烷、乙烷、丙烷、氢气、氡。**不追求「所有无味气体」**，只收
-有公开危害记录与职业限值的；氡列进来是反例——它无味、致癌，但只能靠氡探测器测，常规气体传感器
-对它无能为力，写在这里是为了说明这一层的边界在哪。
+收的 26 个分五类危害，覆盖五个真实场景：
 
-同时给它们接上行业轴（14 条关联）：一氧化碳进矿业「爆破与柴油设备」、化工新增的「合成气与羰基化」
-环节和烟草「烟叶调制与发酵」（烤房燃煤）；甲烷与二氧化碳进污水「厌氧与腐败」与食品「发酵」；
-六氟化硫、四氟化碳、氮气、全氟异丁烯进 PCB「气体与化学品」与「焊接与助焊剂」；溴甲烷进农药「熏蒸」；
-氡进矿业「硫化矿采掘与坑道」。
+| 组 | 分子 | 典型场景 |
+| --- | --- | --- |
+| 剧毒 2 | 全氟异丁烯、汞（蒸气） | 含氟材料过热分解；汞法氯碱与含汞仪表 |
+| 有毒 6 | 一氧化碳、硫化羰、溴甲烷、硫酰氟、四氟乙烯、六氟丙烯 | 燃烧与合成气；粮食与土壤熏蒸；含氟单体 |
+| 易燃·窒息 5 | 甲烷、乙烷、丙烷、氢气、1,1-二氟乙烷（R152a） | 燃气、合成氨、焊接与制冷剂 |
+| 窒息 12 | 二氧化碳、氮气、氦气、氩气、六氟化硫、四氟化碳、二氟二氯甲烷（氟利昂 12）、二氟一氯甲烷（氟利昂 22）、三氟甲烷（R23）、三氯三氟乙烷（CFC-113）、哈龙 1301、哈龙 1211 | 密闭空间惰性气体、制冷与空调、灭火剂、精密清洗 |
+| 放射性 1 | 氡 | 井下与地下空间 |
+
+**不追求「所有无味气体」**，只收有公开危害记录与职业限值的，且气味必须真被记作无味（HSDB 原文，
+或全氟代饱和物这类无官能团、文献一致记作无味的物质）。氡是反例——它无味、致癌，但只能靠氡探测器
+测，常规气体传感器对它无能为力；列在这里是为了把这一层的边界说清楚，而不是凑数。
+
+行业轴接上 21 条关联：一氧化碳进矿业「爆破与柴油设备」、化工「合成气与羰基化」和烟草「烟叶调制
+与发酵」（烤房燃煤）；甲烷与二氧化碳进污水「厌氧与腐败」与食品「发酵」；含氟气体进 PCB「气体与
+化学品」与「焊接与助焊剂」；溴甲烷与硫酰氟进农药「熏蒸」；汞与氟利昂进化工「卤素与无机酸」；
+四氟乙烯与六氟丙烯进「环氧与单体」；CFC-113 进机加工「清洗与脱脂」；哈龙 1301 进 PCB「气体与
+化学品」；氡进矿业「硫化矿采掘与坑道」。
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map ingest hazard_gas data\hazardous_gases.csv

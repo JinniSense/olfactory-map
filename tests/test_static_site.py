@@ -154,8 +154,9 @@ def test_the_static_site_tells_crawlers_where_things_are(built: tuple[Path, Path
     assert "<loc>https://example.org/site/sources</loc>" in sitemap
     assert "<loc>https://example.org/site/industries</loc>" in sitemap
     assert "<loc>https://example.org/site/unworded</loc>" in sitemap
-    # home + 3 molecules + receptors + 1 + 6 more pages
-    assert sitemap.count("<url>") == 12
+    assert "<loc>https://example.org/site/hazard</loc>" in sitemap
+    # home + 3 molecules + receptors + 1 + 7 more pages
+    assert sitemap.count("<url>") == 13
 
 
 def test_a_missing_page_still_knows_the_way_home(built: tuple[Path, Path]) -> None:

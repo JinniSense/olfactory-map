@@ -74,6 +74,27 @@ class HazardOut(BaseModel):
     note: str = Field(default="", examples=["NIOSH REL TWA 25 ppm，IDLH 1200 ppm"])
 
 
+class HazardEntryOut(BaseModel):
+    cas: str
+    name: str
+    zh_name: str | None = None
+    formula: str | None = None
+    hazard: str = Field(examples=["有毒", "窒息"])
+    note: str = Field(default="", description="Why it hurts, and at what occupational limit")
+    url: str | None = Field(default=None, description="Public record the row cites")
+    industries: list[str] = Field(
+        default_factory=list, description="Process steps where this substance is met"
+    )
+
+
+class HazardGroupOut(BaseModel):
+    """One hazard label and every odourless molecule it applies to."""
+
+    label: str = Field(examples=["剧毒", "有毒", "窒息"])
+    count: int
+    entries: list[HazardEntryOut] = Field(default_factory=list)
+
+
 class ReceptorActivityOut(BaseModel):
     receptor: str
     receptor_name: str | None = None

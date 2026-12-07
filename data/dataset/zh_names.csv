@@ -551,6 +551,10 @@
 115-96-8,TCEP,alias,review,
 115-99-1,甲酸芳樟酯,preferred,review,
 116-06-3,涕灭威,preferred,review,农药通用名
+116-14-3,四氟乙烯,preferred,review,常用名；PTFE 的单体，工业上多用缩写 TFE
+116-14-3,TFE,alias,review,
+116-15-4,六氟丙烯,preferred,review,常用名；工业上多用缩写 HFP
+116-15-4,HFP,alias,review,
 116-16-5,六氯丙酮,preferred,review,按系统命名
 116-17-6,亚磷酸三异丙酯,preferred,review,按系统命名
 116-26-7,藏红花醛,preferred,review,
@@ -1191,6 +1195,8 @@
 2696-92-6,亚硝酰氯,preferred,review,按系统命名
 2698-41-1,邻氯亚苄基丙二腈,preferred,review,按系统命名
 2698-41-1,CS 催泪剂,alias,review,
+2699-79-8,硫酰氟,preferred,review,常用名；商品名 Vikane 是熏蒸剂品牌
+2699-79-8,Vikane,alias,review,
 2705-87-5,菠萝酯,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 271-89-6,苯并呋喃,preferred,review,常用名
 27154-44-5,六氯环己烷,preferred,review,按系统命名
@@ -1337,6 +1343,8 @@
 352-93-2,乙硫醚,alias,review,
 353-50-4,碳酰氟,preferred,review,按系统命名
 353-50-4,氟化羰,alias,review,
+353-59-3,二氟一氯溴甲烷,preferred,review,系统名；灭火剂行业通称哈龙 1211
+353-59-3,哈龙 1211,alias,review,
 354-32-5,三氟乙酰氯,preferred,review,按系统命名
 35400-43-2,硫丙磷,preferred,review,农药通用名
 3563-36-8,倍半芥子气,preferred,review,毒剂俗名
@@ -2058,6 +2066,10 @@
 74-99-7,甲基乙炔,alias,review,
 741-58-2,地散磷,preferred,review,农药通用名
 74223-64-6,甲磺隆,preferred,review,农药通用名
+7439-97-6,汞,preferred,review,元素名；水银为俗称
+7439-97-6,水银,alias,review,
+7440-37-1,氩气,preferred,review,常用名
+7440-37-1,氩,alias,review,
 7440-59-7,氦气,preferred,review,常用名
 7440-59-7,氦,alias,review,
 74410-10-9,莳萝醚,preferred,review,
@@ -2096,10 +2108,16 @@
 75-35-4,"1,1-二氯乙烯",preferred,review,按系统命名
 75-35-4,偏二氯乙烯,alias,review,
 75-36-5,乙酰氯,preferred,review,按系统命名
+75-37-6,"1,1-二氟乙烷",preferred,review,按系统命名；制冷剂代号 R152a
+75-37-6,R152a,alias,review,
 75-43-4,二氯一氟甲烷,preferred,review,按系统命名
 75-43-4,HCFC-21,alias,review,
 75-44-5,光气,preferred,review,常用名
 75-44-5,碳酰氯,alias,review,
+75-45-6,二氟一氯甲烷,preferred,review,系统名；制冷剂代号 R22／氟利昂 22
+75-45-6,氟利昂 22,alias,review,
+75-46-7,三氟甲烷,preferred,review,系统名；氟仿为旧称，制冷剂代号 R23
+75-46-7,氟仿,alias,review,
 75-47-8,三碘甲烷,preferred,review,PubChem CID 6374；分子式 CHI3，中文常用名「碘仿」留作别名
 75-47-8,碘仿,alias,review,
 75-50-3,三甲胺,preferred,review,
@@ -2114,9 +2132,13 @@
 75-61-6,二溴二氟甲烷,preferred,review,按系统命名
 75-61-6,Halon 1202,alias,review,
 75-62-7,溴三氯甲烷,preferred,review,按系统命名
+75-63-8,三氟溴甲烷,preferred,review,系统名；灭火剂行业通称哈龙 1301
+75-63-8,哈龙 1301,alias,review,
 75-64-9,叔丁胺,preferred,review,按系统命名
 75-65-0,叔丁醇,preferred,review,常用名
 75-66-1,叔丁硫醇,preferred,review,按系统命名
+75-71-8,二氟二氯甲烷,preferred,review,系统名；制冷剂代号 R12／氟利昂 12
+75-71-8,氟利昂 12,alias,review,
 75-72-9,一氟三氯甲烷,preferred,review,按系统命名
 75-72-9,CFC-13,alias,review,
 75-73-0,四氟化碳,preferred,review,常用名
@@ -2162,6 +2184,8 @@
 76-11-9,CFC-112a,alias,review,
 76-12-0,"1,1,2,2-四氯-1,2-二氟乙烷",preferred,review,按系统命名
 76-12-0,CFC-112,alias,review,
+76-13-1,"1,1,2-三氯三氟乙烷",preferred,review,按系统命名；清洗剂行业通称 CFC-113／F113
+76-13-1,CFC-113,alias,review,
 76-14-2,"1,2-二氯四氟乙烷",preferred,review,按系统命名
 76-14-2,CFC-114,alias,review,
 76-22-2,樟脑,preferred,review,

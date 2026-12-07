@@ -407,6 +407,8 @@
 115-99-1,linalyl formate,甲酸芳樟酯,,"3,7-dimethylocta-1,6-dien-3-yl formate",C11H18O2,182.26,CC(=CCCC(C)(C=C)OC=O)C,JZOCDHMHLGUPFI-UHFFFAOYSA-N,,,0,2,0,flavornet
 116-01-8,Ethoate-methyl,,,,C6H14NO3PS2,,CCNC(=O)CSP(=S)(OC)OC,DICRHEJCQXFJBY-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 116-06-3,Aldicarb,涕灭威,,,C7H14N2O2S,,CC(C)(/C=N/OC(=O)NC)SC,QGLZXHRNAYXIBU-WEVVVXLNSA-N,,,0,1,0,pubchem_odor
+116-14-3,Tetrafluoroethylene,四氟乙烯,,"1,1,2,2-tetrafluoroethene",C2F4,100.01,C(=C(F)F)(F)F,BFKJFAAPBSQJPD-UHFFFAOYSA-N,,TFE,1,1,0,hazard_gas
+116-15-4,Hexafluoropropylene,六氟丙烯,,"1,1,2,3,3,3-hexafluoroprop-1-ene",C3F6,150.02,C(=C(F)F)(C(F)(F)F)F,HCDGVLDPFQMKDK-UHFFFAOYSA-N,,HFP,1,1,0,hazard_gas
 116-16-5,Hexachloroacetone,六氯丙酮,,,C3Cl6O,,C(=O)(C(Cl)(Cl)Cl)C(Cl)(Cl)Cl,DOJXGHGHTWFZHK-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 116-17-6,Triisopropyl phosphite,亚磷酸三异丙酯,,,C9H21O3P,,CC(C)OP(OC(C)C)OC(C)C,SJHCUXCOGGKFAI-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 116-26-7,safranal,藏红花醛,,"2,6,6-trimethylcyclohexa-1,3-diene-1-carbaldehyde",C10H14O,150.22,CC1=C(C(CC=C1)(C)C)C=O,SGAWOGXMMPSZPB-UHFFFAOYSA-N,,"2,6,6-三甲基环己-1,3-二烯-1-甲醛",0,2,0,flavornet
@@ -903,6 +905,7 @@
 26927-90-2,bornyl benzoate,苯甲酸龙脑酯,,"[(1S,4S)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] benzoate",C17H22O2,258.35,C[C@]12CC[C@H](C1(C)C)CC2OC(=O)C3=CC=CC=C3,FLOISDYCXINJOB-BHVXPOTESA-N,,"(1S,2R,4S)-1,7,7-三甲基双环[2.2.1]庚-2-基苯甲酸酯",0,2,0,flavornet
 2696-92-6,Nitrosyl chloride,亚硝酰氯,,,ClNO,,N(=O)Cl,VPCDQGACGWYTMC-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 2698-41-1,2-Chlorobenzylidenemalononitrile,邻氯亚苄基丙二腈,,,C10H5ClN2,,C1=CC=C(C(=C1)C=C(C#N)C#N)Cl,JJNZXLAFIPKXIG-UHFFFAOYSA-N,,CS 催泪剂,0,1,0,pubchem_odor
+2699-79-8,Sulfuryl Fluoride,硫酰氟,,sulfuryl difluoride,F2O2S,102.06,O=S(=O)(F)F,OBTWBSRJZRCYQV-UHFFFAOYSA-N,,Vikane,1,1,0,hazard_gas
 2705-87-5,2705-87-5,菠萝酯,Allyl cyclohexanepropionate,prop-2-enyl 3-cyclohexylpropanoate,C12H20O2,196.29,C=CCOC(=O)CCC1CCCCC1,TWXUTZNBHUWMKJ-UHFFFAOYSA-N,,,0,0,1,
 271-89-6,Benzofuran,苯并呋喃,,,C8H6O,,C1=CC=C2C(=C1)C=CO2,IANQTJSKSUMEQM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 27154-44-5,Hexachlorocyclohexane,六氯环己烷,,,C6H6Cl6,,C1(C(C(C(C(C1Cl)Cl)Cl)Cl)Cl)Cl,JLYXXMFPNIAWKQ-UHFFFAOYSA-N,,六六六,0,1,0,pubchem_odor
@@ -1015,6 +1018,7 @@
 34995-77-2,(E)-linalool oxide,反式芳樟醇氧化物,,"2-[(2R,5R)-5-ethenyl-5-methyloxolan-2-yl]propan-2-ol",C10H18O2,170.25,C[C@@]1(CC[C@@H](O1)C(C)(C)O)C=C,BRHDDEIRQPDPMG-SCZZXKLOSA-N,,,0,1,0,flavornet
 352-93-2,Ethyl sulfide,二乙硫醚,,,C4H10S,,CCSCC,LJSQFQKUNVCTIA-UHFFFAOYSA-N,,乙硫醚,0,1,0,pubchem_odor
 353-50-4,Carbonyl fluoride,碳酰氟,,,CF2O,,C(=O)(F)F,IYRWEQXVUNLMAY-UHFFFAOYSA-N,,氟化羰,0,1,0,pubchem_odor
+353-59-3,Bromochlorodifluoromethane,二氟一氯溴甲烷,,bromo-chloro-difluoromethane,CBrClF2,165.36,C(F)(F)(Cl)Br,MEXUFEQDCXZEON-UHFFFAOYSA-N,,哈龙 1211,1,1,0,hazard_gas
 354-32-5,Trifluoroacetyl chloride,三氟乙酰氯,,,C2ClF3O,,C(=O)(C(F)(F)F)Cl,PNQBEPDZQUOCNY-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 35400-43-2,Sulprofos,硫丙磷,,,C12H19O2PS3,,CCCSP(=S)(OCC)OC1=CC=C(C=C1)SC,JXHJNEJVUNHLKO-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 3563-36-8,Sesquimustard,倍半芥子气,,,C6H12Cl2S2,,C(CSCCCl)SCCCl,AMGNHZVUZWILSB-UHFFFAOYSA-N,,"1,2-双(2-氯乙硫基)乙烷",0,1,0,pubchem_odor
@@ -1553,6 +1557,8 @@
 74-99-7,Propyne,丙炔,,,C3H4,,CC#C,MWWATHDPGQKSAR-UHFFFAOYSA-N,,甲基乙炔,0,1,0,pubchem_odor
 741-58-2,Bensulide,地散磷,,,C14H24NO4PS3,,CC(C)OP(=S)(OC(C)C)SCCNS(=O)(=O)C1=CC=CC=C1,RRNIZKPFKNDSRS-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 74223-64-6,Metsulfuron-methyl,甲磺隆,,,C14H15N5O6S,,CC1=NC(=NC(=N1)OC)NC(=O)NS(=O)(=O)C2=CC=CC=C2C(=O)OC,RSMUVYRMZCOLBH-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
+7439-97-6,Mercury,汞,,mercury,Hg,200.59,[Hg],QSHDDOUJBYECFT-UHFFFAOYSA-N,,水银,1,1,0,hazard_gas
+7440-37-1,Argon,氩气,,argon,Ar,39.9,[Ar],XKRFYHLGVUSROY-UHFFFAOYSA-N,,氩,1,1,0,hazard_gas
 7440-59-7,Helium,氦气,,helium,He,4.0026,[He],SWQJXJOGLNCZEY-UHFFFAOYSA-N,,氦,1,1,0,hazard_gas
 74410-10-9,dill ether,莳萝醚,,"(3S,3aS,7aR)-3,6-dimethyl-2,3,3a,4,5,7a-hexahydro-1-benzofuran",C10H16O,152.23,C[C@@H]1CO[C@@H]2[C@H]1CCC(=C2)C,KBPPPUZMFQKLNP-UTLUCORTSA-N,,,0,1,0,flavornet
 7446-08-4,Selenium Dioxide,二氧化硒,,selenium dioxide,O2Se,110.97,O=[Se]=O,JPJALAQPGMAKDF-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
@@ -1583,8 +1589,11 @@
 75-34-3,"1,1-Dichloroethane","1,1-二氯乙烷",,,C2H4Cl2,,CC(Cl)Cl,SCYULBFZEHDVBN-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 75-35-4,Vinylidene chloride,"1,1-二氯乙烯",,,C2H2Cl2,,C=C(Cl)Cl,LGXVIGDEPROXKC-UHFFFAOYSA-N,,偏二氯乙烯,0,2,0,pubchem_odor
 75-36-5,Acetyl chloride,乙酰氯,,,C2H3ClO,,CC(=O)Cl,WETWJCDKMRHUPV-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-37-6,"1,1-Difluoroethane","1,1-二氟乙烷",,"1,1-difluoroethane",C2H4F2,66.05,CC(F)F,NPNPZTNLOVBDOC-UHFFFAOYSA-N,,R152a,1,1,0,hazard_gas
 75-43-4,Dichlorofluoromethane,二氯一氟甲烷,,,CHCl2F,,C(F)(Cl)Cl,UMNKXPULIDJLSU-UHFFFAOYSA-N,,HCFC-21,0,1,0,pubchem_odor
 75-44-5,Phosgene,光气,,,CCl2O,,C(=O)(Cl)Cl,YGYAWVDWMABLBF-UHFFFAOYSA-N,,碳酰氯,0,3,0,pubchem_odor
+75-45-6,Chlorodifluoromethane,二氟一氯甲烷,,chloro(difluoro)methane,CHClF2,86.47,C(F)(F)Cl,VOPWNXZWBYDODV-UHFFFAOYSA-N,,氟利昂 22,1,1,0,hazard_gas
+75-46-7,Trifluoromethane,三氟甲烷,,fluoroform,CHF3,70.014,C(F)(F)F,XPDWGBQVDMORPB-UHFFFAOYSA-N,,氟仿,1,1,0,hazard_gas
 75-47-8,Iodoform,三碘甲烷,,iodoform,CHI3,393.732,C(I)(I)I,OKJPEAGHQZHRQV-UHFFFAOYSA-N,,碘仿,0,3,0,curated;pubchem_odor
 75-50-3,Trimethylamine,三甲胺,,"N,N-dimethylmethanamine",C3H9N,59.11,CN(C)C,GETQZCLCWQTVFV-UHFFFAOYSA-N,,N;N-二甲基甲胺,0,4,0,flavornet;pubchem_odor
 75-52-5,Nitromethane,硝基甲烷,,,CH3NO2,,C[N+](=O)[O-],LYGJENNIWJXYER-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
@@ -1593,9 +1602,11 @@
 75-56-9,Propylene Oxide,环氧丙烷,,,C3H6O,,CC1CO1,GOOHAUXETOMSMM-UHFFFAOYSA-N,,"1,2-环氧丙烷",0,4,0,pubchem_odor
 75-61-6,Dibromodifluoromethane,二溴二氟甲烷,,,CBr2F2,,C(F)(F)(Br)Br,AZSZCFSOHXEJQE-UHFFFAOYSA-N,,Halon 1202,0,0,0,pubchem_odor
 75-62-7,Bromotrichloromethane,溴三氯甲烷,,,CBrCl3,,C(Cl)(Cl)(Cl)Br,XNNQFQFUQLJSQT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-63-8,Bromotrifluoromethane,三氟溴甲烷,,bromo(trifluoro)methane,CBrF3,148.91,C(F)(F)(F)Br,RJCQBQGAPKAMLL-UHFFFAOYSA-N,,哈龙 1301,1,1,0,hazard_gas
 75-64-9,Tert-Butylamine,叔丁胺,,,C4H11N,,CC(C)(C)N,YBRBMKDOPFTVDT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75-65-0,tert-Butanol,叔丁醇,,,C4H10O,,CC(C)(C)O,DKGAVHZHDRPRBM-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 75-66-1,tert-Butyl mercaptan,叔丁硫醇,,,C4H10S,,CC(C)(C)S,WMXCDAVJEZZYLT-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
+75-71-8,Dichlorodifluoromethane,二氟二氯甲烷,,dichloro(difluoro)methane,CCl2F2,120.91,C(F)(F)(Cl)Cl,PXBRQCKWGAHEHS-UHFFFAOYSA-N,,氟利昂 12,1,1,0,hazard_gas
 75-72-9,Chlorotrifluoromethane,一氟三氯甲烷,,,CClF3,,C(F)(F)(F)Cl,AFYPFACVUDMOHA-UHFFFAOYSA-N,,CFC-13,0,1,0,pubchem_odor
 75-73-0,Carbon Tetrafluoride,四氟化碳,,tetrafluoromethane,CF4,88.004,C(F)(F)(F)F,TXEYQDLBPFQVAA-UHFFFAOYSA-N,,四氟甲烷,1,1,0,hazard_gas
 75-74-1,Tetramethyllead,四甲基铅,,,C4H12Pb,,C[Pb](C)(C)C,XOOGZRUBTYCLHG-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
@@ -1626,6 +1637,7 @@
 76-08-4,"1,1,1-Tribromo-2-methyl-2-propanol","1,1,1-三溴-2-甲基-2-丙醇",,,C4H7Br3O,,CC(C)(C(Br)(Br)Br)O,JUGRTVJQTFZHOM-UHFFFAOYSA-N,,三溴叔丁醇,0,1,0,pubchem_odor
 76-11-9,"1,1,1,2-Tetrachloro-2,2-difluoroethane","1,1,1,2-四氯-2,2-二氟乙烷",,,C2Cl4F2,,C(C(Cl)(Cl)Cl)(F)(F)Cl,SLGOCMATMKJJCE-UHFFFAOYSA-N,,CFC-112a,0,1,0,pubchem_odor
 76-12-0,"1,1,2,2-Tetrachloro-1,2-difluoroethane","1,1,2,2-四氯-1,2-二氟乙烷",,,C2Cl4F2,,C(C(F)(Cl)Cl)(F)(Cl)Cl,UGCSPKPEHQEOSR-UHFFFAOYSA-N,,CFC-112,0,1,0,pubchem_odor
+76-13-1,"1,1,2-Trichlorotrifluoroethane","1,1,2-三氯三氟乙烷",,"1,1,2-trichloro-1,2,2-trifluoroethane",C2Cl3F3,187.37,C(C(F)(Cl)Cl)(F)(F)Cl,AJDIZQLSFPQPEY-UHFFFAOYSA-N,,CFC-113,1,1,0,hazard_gas
 76-14-2,Cfc 114,"1,2-二氯四氟乙烷",,,C2Cl2F4,,C(C(F)(F)Cl)(F)(F)Cl,DDMOUSALMHHKOS-UHFFFAOYSA-N,,CFC-114,0,1,0,pubchem_odor
 76-22-2,Camphor,樟脑,,"1,7,7-trimethylbicyclo[2.2.1]heptan-2-one",C10H16O,152.23,CC1(C2CCC1(C(=O)C2)C)C,DSSYKIVIOFKYAU-UHFFFAOYSA-N,,,0,2,1,flavornet;pubchem_odor
 76-38-0,Methoxyflurane,甲氧氟烷,,,C3H4Cl2F2O,,COC(C(Cl)Cl)(F)F,RFKMCNOHBTXSMU-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
