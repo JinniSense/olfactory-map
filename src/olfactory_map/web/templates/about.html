@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}这是什么 · 嗅图{% endblock %}
+{% block content %}
+<h1>这是什么</h1>
+<p class="lede">嗅图是一张<strong>跨库的气味索引</strong>。同一个分子在几个上游库里各叫什么、闻起来像什么、
+哪些嗅觉受体对它响应——在这里对齐到同一行，每一格都留着来源。它不镜像任何上游库，也不替你判断
+「这个味道好不好闻」；它做的是把各家说法摆到一处，让你能看见分歧在哪。</p>
+
+<section class="panel">
+  <h2>为什么需要对齐</h2>
+  <p>同一个分子在不同库里名字不同、拼写不一致、描述词各写各的。本项目把 <strong>CAS 登记号</strong>当唯一主键
+  （校验位会验），每个上游行保存为一条来源记录，再按 CAS 落到同一行分子上。于是两件事变得可以一次回答：
+  「这个分子被几个库覆盖」、「各家对它的气味说法一致吗」——不必打开五个网站手工比对。</p>
+  <p class="meta small">上游的原始拼写不会改写（比如 Flavornet 的 <code>fufuryl mercaptan</code>）：
+  要更正就走一张裁定表，显示名纠正、原拼写留在来源记录里，两边都能查。</p>
+</section>
+
+<section class="panel">
+  <h2>四层模型：一个味道能拆成什么</h2>
+  <p>「闻到一股味道」可以拆成四层，每层的<strong>可复现程度</strong>不同，能进公共库的东西也就不同。
+  下面这套划分是本项目自己整理的说法，不是学界通行框架。</p>
+  <table class="table">
+    <thead><tr><th>层</th><th>内容</th><th>嗅图有什么</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>1 分子层</td>
+        <td>CAS 号、分子式、SMILES、InChIKey</td>
+        <td><strong>主干</strong>：跨库对齐、去重、补齐属性</td>
+      </tr>
+      <tr>
+        <td>2 受体层</td>
+        <td>嗅觉受体（OR）对哪些分子响应</td>
+        <td><strong>一部分</strong>：有 OR–气味物质结合证据，还没有完整激活谱</td>
+      </tr>
+      <tr>
+        <td>3 感知层</td>
+        <td>描述词、愉悦度、强度、阈值</td>
+        <td><strong>只留位置</strong>：描述词是上游标注，不是人群统计；没有人数／浓度／方法的感知值不入库</td>
+      </tr>
+      <tr>
+        <td>4 个人层</td>
+        <td>记忆关联、偏好漂移</td>
+        <td><strong>不存在</strong>：本站不存任何个人感知数据</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="meta small">传感器（电子鼻）不是第五层：它测的是分子–仪器响应曲线，属于第 1 层的仪器化测量，
+  不是人的感受。</p>
+</section>
+
+<section class="panel">
+  <h2>每一页回答什么问题</h2>
+  <table class="table">
+    <thead><tr><th>页面</th><th>它回答</th></tr></thead>
+    <tbody>
+      <tr><td><a href="{{ url_for('search_page') }}">检索</a></td><td>哪个分子对应这个 CAS／名字／气味词？某种气味一共多少个分子？</td></tr>
+      <tr><td><a href="{{ url_for('receptors_page') }}">受体</a></td><td>这个受体被测试过哪些配体？</td></tr>
+      <tr><td><a href="{{ url_for('spectrum_page') }}">气味谱</a></td><td>一个受体响应的那些分子，闻起来有什么共性？</td></tr>
+      <tr><td><a href="{{ url_for('vocabulary_page') }}">词表</a></td><td>气味词怎么归并成概念？中文怎么说？每个概念覆盖多少分子？</td></tr>
+      <tr><td><a href="{{ url_for('contrasts_page') }}">气味相投</a></td><td>同一股气味、结构却完全不像的两个分子是哪些？</td></tr>
+      <tr><td><a href="{{ url_for('unworded_page') }}">空描述</a></td><td>上游只说「有味」、没说是什么味，原文到底怎么写的？</td></tr>
+      <tr><td><a href="{{ url_for('hazard_page') }}">无味危险</a></td><td>哪些有害气体闻不到，必须靠仪器？</td></tr>
+      <tr><td><a href="{{ url_for('detection_page') }}">怎么测</a></td><td>这种物质在工厂里用什么原理的传感器测？</td></tr>
+      <tr><td><a href="{{ url_for('thresholds_page') }}">阈值</a></td><td>多少浓度才闻得到？和职业接触限值差多少个数量级？</td></tr>
+      <tr><td><a href="{{ url_for('recipes_page') }}">配方</a></td><td>「书香」「咖啡」这类复合气味由哪些分子拼成？</td></tr>
+      <tr><td><a href="{{ url_for('industries_page') }}">行业</a></td><td>某个行业的哪道工序会挥发哪些分子？</td></tr>
+      <tr><td><a href="{{ url_for('sources_page') }}">来源</a></td><td>每一行数据原本在哪、许可怎么说？</td></tr>
+      <tr><td><a href="{{ url_for('status_page') }}">状态</a></td><td>每一层覆盖多少分子、缺的是什么？</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="panel">
+  <h2>检索怎么工作</h2>
+  <ul class="checks">
+    <li class="ok">能搜的字段：CAS、中文名、英文名、别名、分子式、InChIKey、气味词。输入 <code>121-33-5</code>
+      或 <code>香兰素</code> 或 <code>vanillin</code> 都落到同一个分子。</li>
+    <li class="ok">词表认识的词会<strong>按概念展开</strong>：<code>果香</code> 不只匹配字面，还会带回整个
+      fruity 概念的分子，并在结果上方写明「关键词按概念 果香 匹配」——否则一屏不含这两个字的卡片看起来像 bug。</li>
+    <li class="ok">状态都在 URL 里（<code>?q=</code> / <code>?concept=</code> / <code>?source=</code> / <code>?offset=</code>），
+      链接可以直接分享，前进后退照常。</li>
+    <li class="warn">线上是 GitHub Pages 的静态快照，没有后端：同一份「别名 → 概念」映射随首页一次性下发，
+      展开在浏览器里做。代价是没有 <code>/api/v1</code> 和 <code>/docs</code>（本地跑就有）。</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>现在的规模</h2>
+  <table class="table">
+    <tbody>
+      <tr><td>分子（按 CAS 唯一）</td><td>{{ '{:,}'.format(size.molecules) }}</td></tr>
+      <tr><td>其中被两个以上来源覆盖</td><td>{{ '{:,}'.format(size.multi_source) }}</td></tr>
+      <tr><td>已入库来源</td><td>{{ size.sources }} 个</td></tr>
+      <tr><td>气味描述词 · 概念</td><td>{{ '{:,}'.format(size.descriptors) }} 条 · {{ size.concepts }} 个</td></tr>
+      <tr><td>分子–描述词链接</td><td>{{ '{:,}'.format(size.links) }}</td></tr>
+      <tr><td>被测试过的受体 · 受体证据</td><td>{{ size.receptors }} 个 · {{ '{:,}'.format(size.evidence) }} 条</td></tr>
+    </tbody>
+  </table>
+  <p class="meta small">数字读自当前数据库，每次访问都在变。逐层覆盖（每层多少分子、缺什么、按分子计还是按行计）
+  在 <a href="{{ url_for('status_page') }}">状态</a> 页——那里故意不给一个总分，因为各层的分母和目的不同。</p>
+</section>
+
+<section class="panel">
+  <h2>引用与许可</h2>
+  <ul class="checks">
+    <li class="ok"><strong>概念 DOI</strong>（永远指向最新版）：
+      <a href="https://doi.org/{{ concept_doi }}">{{ concept_doi }}</a></li>
+    <li class="ok"><strong>版本 DOI</strong>（锁定某一份快照，复现用）：
+      <a href="https://doi.org/{{ version_doi }}">{{ version_doi }}</a></li>
+    <li class="warn"><strong>许可分三块</strong>：网站与命令行代码是 Apache-2.0；本项目自己做的整理成果
+      （CAS 对齐、中文名、概念归并、自建补录与配方）是 CC BY 4.0；上游描述词与受体证据<strong>仍归上游</strong>，
+      按每一行的 <code>source</code> 标注各自条款——逐条限制见 <a href="{{ url_for('sources_page') }}">来源</a> 页。</li>
+    <li class="warn">数据包是 <code>data/dataset/</code> 下的 CSV，加一份列出每个文件 SHA-256 的清单，
+      用来核对下载是否完整。上游原始行（payload）不随索引发布。</li>
+  </ul>
+</section>
+
+<section class="panel">
+  <h2>不做什么</h2>
+  <ul class="checks">
+    <li class="warn">不做临床或个体预测。这里能提供的是分子—受体—描述词的可查底表，不是诊断。</li>
+    <li class="warn">不把某个人的主观描述当事实。个人联想不进英文名、不进中文名。</li>
+    <li class="warn">不补空档。没有剂量数据就留空，没有 panel 元数据的感知值不入库。</li>
+    <li class="warn">不镜像上游库。只存对齐键与事实字段，不整库复制上游内容。</li>
+  </ul>
+  <p class="meta small">数据用于研究与工程参考；把阈值当安全边界之前，请读「阈值」页开头那段关于个体差异与实验条件的说明。</p>
+</section>
+{% endblock %}

@@ -94,13 +94,18 @@ python -m venv .venv
 | `/vocabulary` | 中英词表与每个概念的覆盖分子数 |
 | `/unworded` | 上游只说「有味」、没说是什么味的分子：按四类说法（只给强弱／只给好坏／有特征／像某个化合物）分组列出原文，解释为什么它们没有气味词 |
 | `/contrasts` | 气味相投、结构不像：每个概念里共享一个描述词却最不相似的一对分子 |
+| `/hazard` | 闻不到但会伤人的气体：无味却有害的那 26 个，以及为什么电子鼻得盯它们 |
+| `/detection` | 怎么测：每类物质在工厂里用什么原理的传感器（11 类、165 条记录） |
+| `/thresholds` | 阈值：多少浓度才闻得到，与职业接触限值差几个数量级 |
+| `/recipes` | 配方：复合气味（咖啡、书香…）由哪些分子拼成 |
 | `/industries` · `/industries/{slug}` | 按行业浏览：每个行业拆成工艺环节，环节下面是这一步会挥发的分子（矿业的硫化氢、机加工的胺、纸厂的还原硫化物…） |
 | `/sources` | 数据来源与许可：每个来源的贡献行数、对齐数、许可限制；已注册但尚未导入的适配器也列出来 |
 | `/status` | 索引规模、**每一层覆盖多少分子**（中文名／描述词／受体／阈值／检测／行业／实测 3D／危险／配方，逐层给分子数与占比）、属性完整度逐字段明细、描述词来源与语言分布、来源覆盖率、四项数据质量检查 |
+| `/about` | 这是什么：对齐方式、四层模型、每一页回答什么问题、检索怎么工作、当前规模、引用（两个 DOI）与三块许可、不做什么。**页脚有入口**（顶栏放不下，也不占一个导航位） |
 
 界面默认是 VS Code Dark+ 深色主题（`#1e1e1e` 背景、`#252526` 面板），顶栏按钮可切浅色，选择存在 `localStorage` 里、首屏不闪。样式表带 mtime 版本号，避免改样式后浏览器仍用缓存。Web 路由不进入 OpenAPI schema，`/docs` 仍是纯 API 文档。
 
-**顶栏会说明你在哪。** 当前页对应的那一项加粗、压一道 2px 下划线，并带 `aria-current="page"`（读屏软件也读得出）。详情页亮的是它所属的列表：分子页亮「检索」、`/receptors/OR1G1` 亮「受体」、`/industries/pulp` 亮「行业」，`/contrasts`（气味相投）没有自己的入口，就跟着它挂靠的「词表」亮。映射在 `routes.py` 的 `nav_section()` 里，静态站预渲染时用的是同一条路径，所以 `file://` 下也照常亮。
+**顶栏会说明你在哪。** 当前页对应的那一项加粗、压一道 2px 下划线，并带 `aria-current="page"`（读屏软件也读得出）。详情页亮的是它所属的列表：分子页亮「检索」、`/receptors/OR1G1` 亮「受体」、`/industries/pulp` 亮「行业」，`/contrasts`（气味相投）没有自己的入口，就跟着它挂靠的「词表」亮。映射在 `routes.py` 的 `nav_section()` 里，静态站预渲染时用的是同一条路径，所以 `file://` 下也照常亮。`/about` 只在页脚有入口，因此它不高亮任何一项——没有对应导航位承认这一点，比假装在「检索」更诚实。
 
 **`/status` 不给总分。** 每一层对着同一个分母（全库分子数）报「覆盖分子数 + 占比」：中文名、描述词、
 受体、阈值、检测、行业、实测 3D、危险、配方各一行。合成一个百分比会把「无味危险 26 个分子（1.3%）」
@@ -281,10 +286,10 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2172 conformers=1976 size=94.4 MB
+# wrote site: pages=2173 conformers=1976 size=95.1 MB
 ```
 
-一次产出：首页 + 1993 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 阈值页 + 配方页 + 来源页 + 状态页（共 2172 个 HTML）、1976 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 1993 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 阈值页 + 配方页 + 来源页 + 状态页 + 这是什么页（共 2173 个 HTML）、1976 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
@@ -298,7 +303,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 1. `pip install -e .`（装着 RDKit）
 2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
-3. `build-static --site-url <Pages 地址>` —— 渲染 2172 个页面 + 1976 个构象 + 1979 张预览图
+3. `build-static --site-url <Pages 地址>` —— 渲染 2173 个页面 + 1976 个构象 + 1979 张预览图
 4. 交给 `actions/deploy-pages` 发布
 
 所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
@@ -310,7 +315,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2172 conformers=1976 previews=1979 size=94.4 MB
+# wrote site: pages=2173 conformers=1976 previews=1979 size=95.2 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。

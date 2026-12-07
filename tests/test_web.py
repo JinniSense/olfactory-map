@@ -498,3 +498,21 @@ def test_a_molecule_page_belongs_to_search(seeded_client: TestClient) -> None:
 
     assert page.status_code == 200
     assert _current_nav(page.text) == ["检索"]
+
+
+def test_the_about_page_says_what_this_is(seeded_client: TestClient) -> None:
+    page = seeded_client.get("/about")
+
+    assert page.status_code == 200
+    assert "四层模型" in page.text
+    # The citation a reader needs, and the two licences that are ours to grant.
+    assert "10.5281/zenodo.24933606" in page.text
+    assert "Apache-2.0" in page.text and "CC BY 4.0" in page.text
+    # It has no nav item of its own, so nothing should pretend to be current.
+    assert _current_nav(page.text) == []
+
+
+def test_every_page_links_to_the_explanation(seeded_client: TestClient) -> None:
+    for path in ("/", "/status", "/molecules/121-33-5"):
+        page = seeded_client.get(path)
+        assert 'href="http://testserver/about"' in page.text or 'href="/about"' in page.text, path

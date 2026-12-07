@@ -1,6 +1,9 @@
 {% extends "base.html" %}
 {% block title %}嗅图 · 检索{% endblock %}
 {% block content %}
+{% if not (query.q or query.concept or query.descriptor or query.source or query.lang) %}
+<p class="meta small">第一次来？<a href="{{ url_for('about_page') }}">这是什么</a>——这个索引怎么对齐、每一页回答什么问题、怎么引用。</p>
+{% endif %}
 <form class="search" method="get" action="{{ url_for('search_page') }}">
   <input type="search" name="q" value="{{ query.q or '' }}" placeholder="CAS、名称、分子式、InChIKey 或气味词" aria-label="检索">
   <select name="concept" aria-label="气味概念">

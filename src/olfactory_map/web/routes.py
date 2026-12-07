@@ -25,7 +25,7 @@ from ..models import (
     ReceptorActivity,
     Source,
 )
-from ..services import coverage, detection, receptors, recipes, thresholds
+from ..services import coverage, dataset, detection, receptors, recipes, thresholds
 from ..services.audit import audit
 from ..services.contrast import contrasts
 from ..services.experimental import index as lookup_experimental_index
@@ -104,6 +104,8 @@ _NAV_SECTIONS: tuple[tuple[str, str], ...] = (
     ("/industries", "industries"),
     ("/sources", "sources"),
     ("/status", "status"),
+    # 关于 has no nav item: it is reached from the footer, so nothing lights up.
+    ("/about", "about"),
 )
 
 
@@ -153,9 +155,14 @@ def _page_meta(
 
 
 _DESCRIPTION = (
-    "嗅图 · Olfactory Map：860 个气味分子按 CAS 对齐，配中文名、中英气味描述词、"
+    "{total:,} 个气味分子按 CAS 对齐，配中文名、中英气味描述词、"
     "嗅觉受体证据与结构式，可检索、可下载。"
 )
+
+
+def _site_description(total: int) -> str:
+    """The front page's preview text, with the size it is describing read live."""
+    return "嗅图 · Olfactory Map：" + _DESCRIPTION.format(total=total)
 
 
 def _molecule_description(
@@ -523,7 +530,9 @@ def search_page(
         {
             "items": [_card(molecule, measured) for molecule in molecules],
             "total": total,
-            "description": _DESCRIPTION,
+            "description": _site_description(
+                session.scalar(select(func.count()).select_from(Molecule)) or 0
+            ),
             "page_meta": _page_meta(request, "/"),
             "query": {
                 "q": q,
@@ -1059,6 +1068,42 @@ def industry_page(request: Request, session: SessionDep, slug: str) -> HTMLRespo
                 + f"（{sum(len(step.molecules) for step in steps)} 个气味分子）"
             ),
             "page_meta": _page_meta(request, f"/industries/{industry.slug}"),
+        },
+    )
+
+
+@router.get("/about", response_class=HTMLResponse, name="about_page")
+def about_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """What this index is, and what it refuses to be.
+
+    The front page is a search box, which answers "where is molecule X" and nothing
+    else. A reader arriving from a citation needs the map first: which layer of "smell"
+    each part speaks from, what every page is for, and how to cite it. Coverage per
+    layer stays on /status -- that page owns the denominator question.
+    """
+    stats = collect_stats(session)
+    links = session.scalar(select(func.count()).select_from(MoleculeDescriptor)) or 0
+    return templates.TemplateResponse(
+        request,
+        "about.html",
+        {
+            "size": {
+                "molecules": stats.molecules,
+                "sources": sum(1 for entry in stats.sources if entry.records),
+                "multi_source": stats.multi_source_molecules,
+                "descriptors": stats.descriptors,
+                "concepts": stats.concepts,
+                "links": links,
+                "receptors": stats.receptors,
+                "evidence": stats.receptor_activities,
+            },
+            "concept_doi": dataset.CONCEPT_DOI,
+            "version_doi": dataset.VERSION_DOI,
+            "description": (
+                "嗅图是什么：跨库气味索引的对齐方式、四层模型、每一页回答的问题、"
+                "检索怎么工作，以及引用与许可。"
+            ),
+            "page_meta": _page_meta(request, "/about"),
         },
     )
 

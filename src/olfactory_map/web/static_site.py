@@ -192,7 +192,13 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
         _html(routes.status_page(_request(app, "/status"), session)),
         site_url=site_url,
     )
-    stats.pages += 10
+    _write_page(
+        out_dir,
+        "about",
+        _html(routes.about_page(_request(app, "/about"), session)),
+        site_url=site_url,
+    )
+    stats.pages += 11
 
     shutil.copytree(routes.STATIC_DIR, out_dir / "static")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -219,6 +225,7 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
         "recipes",
         "industries",
         "status",
+        "about",
     ]
     paths += [f"industries/{row.slug}" for row in industry_overview(session)]
     _write_crawler_files(out_dir, site_url=site_url, paths=paths)
