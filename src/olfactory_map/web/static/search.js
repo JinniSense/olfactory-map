@@ -14,6 +14,7 @@
   var pager = document.querySelector("[data-pager]");
   var empty = document.querySelector("[data-empty]");
   var conceptMap = readConceptMap();
+  var termMap = readTermMap();
 
   function readConceptMap() {
     var node = document.getElementById("concept-map");
@@ -25,10 +26,24 @@
     }
   }
 
+  // The vocabulary, as the browser sees it: 果香 -> fruity. Without this the search
+  // box would look for the characters 果香 in English descriptor rows and find nothing.
+  function readTermMap() {
+    var node = document.getElementById("term-map");
+    if (!node) return {};
+    try {
+      return JSON.parse(node.textContent);
+    } catch (error) {
+      return {};
+    }
+  }
+
   function state() {
     var params = new URLSearchParams(window.location.search);
+    var query = (params.get("q") || "").trim().toLowerCase();
     return {
-      q: (params.get("q") || "").trim().toLowerCase(),
+      q: query,
+      qConcept: termMap[query] || "",
       concept: params.get("concept") || "",
       wholeFamily: !!params.get("whole_family"),
       descriptor: (params.get("descriptor") || "").trim().toLowerCase(),
@@ -39,7 +54,12 @@
   }
 
   function matches(card, s) {
-    if (s.q && card.dataset.keys.indexOf(s.q) === -1) return false;
+    if (s.q && card.dataset.keys.indexOf(s.q) === -1) {
+      // The word may still name a concept: 果香 is not on the card, fruity is.
+      if (!s.qConcept || card.dataset.concepts.split(" ").indexOf(s.qConcept) === -1) {
+        return false;
+      }
+    }
     if (s.descriptor && card.dataset.keys.indexOf(s.descriptor) === -1) return false;
     if (s.lang && (" " + card.dataset.langs + " ").indexOf(" " + s.lang + " ") === -1) return false;
     if (s.source && (" " + card.dataset.sources + " ").indexOf(" " + s.source + " ") === -1) {
@@ -78,7 +98,12 @@
   }
 
   function describe(s) {
-    if (!s.concept) return "";
+    if (!s.concept) {
+      // The query itself may have been read as a concept; say so, or 62 hits for a
+      // word that appears on no card looks like a bug.
+      if (s.qConcept) return "· 关键词按概念 " + (conceptMap[s.qConcept] || s.qConcept) + " 匹配";
+      return "";
+    }
     if (s.wholeFamily) {
       var category = conceptMap[s.concept] || s.concept;
       return "· 分类 " + category + "（含同类）";

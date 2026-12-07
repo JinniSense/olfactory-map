@@ -111,6 +111,21 @@ def test_the_search_page_ships_every_card_for_the_browser_to_filter(
     assert '<script src="static/search.js"' in home
 
 
+def test_the_browser_gets_the_vocabulary_so_chinese_words_can_match(
+    built: tuple[Path, Path],
+) -> None:
+    """Without the term map, 柑橘 in the search box matches nothing on a static page."""
+    site, _ = built
+
+    home = (site / "index.html").read_text(encoding="utf-8")
+    block = re.search(r'<script type="application/json" id="term-map">(.*?)</script>', home)
+    assert block is not None, "the term map must ship with the page"
+    term_map = json.loads(block.group(1))
+
+    assert term_map.get("柑橘") == "citrus"
+    assert term_map.get("vanilla") == "vanilla"
+
+
 def test_the_3d_viewer_gets_a_file_instead_of_an_api(built: tuple[Path, Path]) -> None:
     site, _ = built
 

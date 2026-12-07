@@ -43,6 +43,29 @@ def _search(client: TestClient, text: str) -> list[str]:
     return sorted(item["cas"] for item in response.json()["items"])
 
 
+def test_a_chinese_smell_word_finds_the_concept_it_names(seeded_client: TestClient) -> None:
+    """「柑橘」 is not written on any English descriptor row; the vocabulary knows it does."""
+    hits = _search(seeded_client, "柑橘")
+
+    assert "138-86-3" in hits, "limonene is described as citrus in the Chinese supplement"
+    as_concept = seeded_client.get("/api/v1/molecules", params={"concept": "citrus"}).json()
+    assert hits == sorted(item["cas"] for item in as_concept["items"])
+
+
+def test_the_page_says_when_a_query_was_answered_as_a_concept(seeded_client: TestClient) -> None:
+    page = seeded_client.get("/", params={"q": "柑橘"}).text
+
+    assert "同时按概念" in page
+    assert "citrus" in page
+
+
+def test_a_name_is_still_a_name(seeded_client: TestClient) -> None:
+    """Expansion must not turn every query into a concept lookup."""
+    hits = _search(seeded_client, "Vanillin")
+
+    assert hits == ["121-33-5"], "an exact name still pins exactly one molecule"
+
+
 def test_free_text_search_covers_formula_and_smiles(client: TestClient) -> None:
     _seed_identifiers(client)
 

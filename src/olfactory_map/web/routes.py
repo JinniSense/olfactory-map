@@ -40,6 +40,7 @@ from ..services.merge import resolve_cas
 from ..services.odour_similarity import neighbours as odour_neighbours
 from ..services.search import (
     MoleculeFilter,
+    concept_for_term,
     find_molecule_by_cas,
     resolve_category,
     resolve_concept_ids,
@@ -483,6 +484,9 @@ def search_page(
     concepts = session.scalars(
         select(DescriptorConcept).order_by(DescriptorConcept.category, DescriptorConcept.slug)
     ).all()
+    # A word the vocabulary knows answered with its concept; say so, or the reader will
+    # wonder why 果香 returned 245 molecules that do not contain the string.
+    matched = concept_for_term(session, q) if q else None
     return templates.TemplateResponse(
         request,
         "index.html",
@@ -502,6 +506,16 @@ def search_page(
             },
             "concepts": concepts,
             "concept_map": {item.slug: item.category or "" for item in concepts},
+            "term_map": {
+                normalized: slug
+                for normalized, slug in session.execute(
+                    select(Descriptor.normalized, DescriptorConcept.slug)
+                    .join(DescriptorConcept, DescriptorConcept.id == Descriptor.concept_id)
+                    .order_by(Descriptor.normalized)
+                ).all()
+            },
+            "q_concept": matched.slug if matched else None,
+            "q_concept_label": (matched.category or matched.slug) if matched else None,
             "sources": [
                 {"slug": row.slug, "name": row.name}
                 for row in session.scalars(select(Source).order_by(Source.slug))

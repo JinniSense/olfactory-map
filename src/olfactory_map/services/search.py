@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
@@ -56,6 +57,29 @@ def resolve_concept_ids(session: Session, term: str) -> list[int]:
     return sorted({int(concept_id) for concept_id in by_term if concept_id is not None})
 
 
+def concept_for_term(session: Session, term: str) -> DescriptorConcept | None:
+    """The one concept a free-text word names, if it names exactly one.
+
+    Used to tell the reader why a Chinese smell word returned results: the word is in
+    the vocabulary, so the search answered with the whole concept.
+    """
+    concept_ids = resolve_concept_ids(session, term)
+    if len(concept_ids) != 1:
+        return None
+    return session.get(DescriptorConcept, concept_ids[0])
+
+
+def _concept_members(concept_ids: Sequence[int]) -> ColumnElement[bool]:
+    """Molecules carrying any descriptor that belongs to these concepts."""
+    return Molecule.id.in_(
+        select(MoleculeDescriptor.molecule_id).where(
+            MoleculeDescriptor.descriptor_id.in_(
+                select(Descriptor.id).where(Descriptor.concept_id.in_(concept_ids))
+            )
+        )
+    )
+
+
 def resolve_category(session: Session, term: str) -> str | None:
     """Resolve a category to its label.
 
@@ -93,12 +117,19 @@ def _escape_like(text: str) -> str:
     )
 
 
-def _text_matches(text: str) -> list[tuple[int, ColumnElement[bool]]]:
+def _text_matches(
+    text: str, *, concept_ids: Sequence[int] = ()
+) -> list[tuple[int, ColumnElement[bool]]]:
     """Every field a free-text query should reach, with a relevance score each.
 
     People paste whatever they have: a CAS number, a name, an InChIKey from a
     paper, a molecular formula, a SMILES string, or just the smell they remember.
     Searching only names and CAS would return nothing for most of those.
+
+    ``concept_ids`` is the vocabulary answering back: when the query *is* a word the
+    vocabulary knows (``果香``, ``roasted``), the whole concept matches, not just the
+    rows whose English text happens to contain the word. That is the difference between
+    a Chinese site and a Chinese skin: 果香 finds the 102 fruity molecules.
 
     The same list feeds both the WHERE clause and the ranking, so a field can
     never be searchable but unranked. Scores are ordered best first because a
@@ -154,6 +185,11 @@ def _text_matches(text: str) -> list[tuple[int, ColumnElement[bool]]]:
         )
         matches.append((20, Molecule.id.in_(described)))
 
+    # The vocabulary behind that word: 果香 is not written on any English descriptor
+    # row, but it names the concept those rows belong to.
+    if concept_ids:
+        matches.append((25, _concept_members(concept_ids)))
+
     return matches
 
 
@@ -172,7 +208,7 @@ def _source_count() -> ColumnElement[int]:
     )
 
 
-def _ordering(text: str | None) -> list[ColumnElement[Any]]:
+def _ordering(text: str | None, concept_ids: Sequence[int] = ()) -> list[ColumnElement[Any]]:
     """Relevance first for a search, plain alphabetical for browsing.
 
     Without a query there is nothing to rank against, so filters such as
@@ -181,18 +217,22 @@ def _ordering(text: str | None) -> list[ColumnElement[Any]]:
     if text is None:
         return [Molecule.preferred_name.asc(), Molecule.cas.asc()]
     return [
-        _relevance(_text_matches(text)).desc(),
+        _relevance(_text_matches(text, concept_ids=concept_ids)).desc(),
         _source_count().desc(),
         Molecule.preferred_name.asc(),
         Molecule.cas.asc(),
     ]
 
 
-def _base_query(session: Session, flt: MoleculeFilter) -> Select[Molecule]:
+def _base_query(
+    session: Session, flt: MoleculeFilter, *, concept_ids: Sequence[int] = ()
+) -> Select[Molecule]:
     stmt = select(Molecule)
 
     if flt.q and (text := flt.q.strip()):
-        stmt = stmt.where(or_(*[condition for _, condition in _text_matches(text)]))
+        stmt = stmt.where(
+            or_(*[condition for _, condition in _text_matches(text, concept_ids=concept_ids)])
+        )
 
     if flt.descriptor:
         normalized = normalize_term(flt.descriptor)
@@ -249,7 +289,8 @@ def _base_query(session: Session, flt: MoleculeFilter) -> Select[Molecule]:
 def search_molecules(session: Session, flt: MoleculeFilter) -> tuple[list[Molecule], int]:
     """Return one page of matching molecules plus the unpaged total."""
     text = flt.q.strip() if flt.q else ""
-    stmt = _base_query(session, flt)
+    concept_ids = resolve_concept_ids(session, text) if text else []
+    stmt = _base_query(session, flt, concept_ids=concept_ids)
     total = session.scalar(select(func.count()).select_from(stmt.subquery())) or 0
     page_stmt = (
         stmt.options(
@@ -259,7 +300,7 @@ def search_molecules(session: Session, flt: MoleculeFilter) -> tuple[list[Molecu
             selectinload(Molecule.source_records).selectinload(SourceRecord.source),
             selectinload(Molecule.names),
         )
-        .order_by(*_ordering(text or None))
+        .order_by(*_ordering(text or None, concept_ids))
         .offset(flt.offset)
         .limit(flt.limit)
     )

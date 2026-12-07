@@ -39,6 +39,7 @@
   {% if family_label %}· 分类 <strong>{{ family_label }}</strong>（含同类）{% elif concept_label %}· 概念 <strong>{{ concept_label }}</strong>{% endif %}
   {% if query.descriptor %}· 描述词 <strong>{{ query.descriptor }}</strong>{% endif %}
   {% if query.q %}· 关键词 <strong>{{ query.q }}</strong>{% endif %}
+  {% if q_concept %}· 同时按概念 <strong>{{ q_concept_label }}</strong>（<code class="cas">{{ q_concept }}</code>）匹配{% endif %}
   {% endif %}
 </p>
 
@@ -104,6 +105,7 @@
 {% block scripts %}
 {% if static_site %}
 <script type="application/json" id="concept-map">{{ concept_map|tojson }}</script>
+<script type="application/json" id="term-map">{{ term_map|tojson }}</script>
 <script src="{{ url_for('static', path='search.js') }}" defer></script>
 {% endif %}
 {% endblock %}
