@@ -550,6 +550,7 @@
 115-96-8,磷酸三(2-氯乙基)酯,preferred,review,按系统命名
 115-96-8,TCEP,alias,review,
 115-99-1,甲酸芳樟酯,preferred,review,
+116-01-8,"O,O-二甲基 S-(N-乙基氨基甲酰甲基)二硫代磷酸酯",preferred,review,ISO 通用名 ethoate-methyl 在中文文献没有通行译名；按结构命名，与乐果只差氮上多一个乙基
 116-06-3,涕灭威,preferred,review,农药通用名
 116-14-3,四氟乙烯,preferred,review,常用名；PTFE 的单体，工业上多用缩写 TFE
 116-14-3,TFE,alias,review,
@@ -721,6 +722,8 @@
 125811-37-2,(R)-椴树醚,preferred,review,PubChem 无记录（可能是混合物或未登记物质）
 126-06-7,"3-溴-1-氯-5,5-二甲基海因",preferred,review,按系统命名
 126-06-7,溴氯二甲基乙内酰脲,alias,review,
+126-15-8,"2,3:4,5-二(2-丁烯基)四氢糠醛",preferred,review,沿用上游名 di(2-butenyl)tetrahydrofurfural 的直译；MGK repellent 11 是它的驱避剂代号
+126-15-8,MGK 驱避剂 11,alias,review,
 126-22-7,丁酯磷,preferred,review,农药通用名
 126-30-7,新戊二醇,preferred,review,常用名
 126-30-7,"2,2-二甲基-1,3-丙二醇",alias,review,
@@ -799,6 +802,8 @@
 135-01-3,"1,2-二乙基苯",preferred,review,按系统命名
 135-19-3,2-萘酚,preferred,review,按系统命名
 135-19-3,β-萘酚,alias,review,
+135158-54-2,活化酯,preferred,review,农药中文通用名「活化酯」；系统名见别名
+135158-54-2,"苯并[1,2,3]噻二唑-7-硫代羧酸甲酯",alias,review,
 13523-86-9,吲哚洛尔,preferred,review,药品通用名
 136-45-8,"吡啶-2,5-二甲酸二丙酯",preferred,review,按系统命名（驱避剂 MGK-326）
 136-45-8,异辛可部酸二丙酯,alias,review,
@@ -1082,6 +1087,8 @@
 21284-22-0,"4,7-二甲基-1-异丙基-2,3,4,5,6,8a-六氢-1H-萘-4a-醇",preferred,review,
 21284-22-0,荜澄茄油烯醇,alias,review,
 21391-99-1,α-二去氢菖蒲烯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
+21548-32-3,"O,O-二乙基(1,3-二硫杂环丁烷-2-亚基)氨基磷酸酯",preferred,review,中文无通行名，按结构命名；伐线丹是文献中出现的译名，未经权威表核对，故列为别名而非正名
+21548-32-3,伐线丹,alias,review,
 21564-17-0,2-(硫氰基甲硫基)苯并噻唑,preferred,review,按系统命名
 21564-17-0,TCMTB,alias,review,
 21661-99-4,"(2E,4Z)-2,4-壬二烯醛",preferred,review,
@@ -1335,6 +1342,7 @@
 34300-94-2,3-甲基-3-巯基-1-丁醇,preferred,review,英文名没有定位号，按 IUPAC 取名
 34318-21-3,"9-羟基-4,7-巨豆二烯-3-酮",preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 34590-94-8,二丙二醇单甲醚,preferred,review,按系统命名
+3478-94-2,"3-(2-甲基哌啶-1-基)丙基 3,4-二氯苯甲酸酯",preferred,review,杀菌剂 piperalin（商品名 Pipron）无中文通用名，按结构命名
 34786-70-4,制霉菌素 A1,preferred,review,
 3483-12-3,二硫苏糖醇,preferred,review,常用名
 3483-12-3,DTT,alias,review,
@@ -1385,6 +1393,9 @@
 382-21-8,八氟异丁烯,alias,review,
 38205-61-7,"5-乙基-2,4-二甲基-1,3-噻唑",preferred,review,英文名没有定位号，按 IUPAC 取名
 38205-61-7,"2,4-二甲基-5-乙基噻唑",alias,review,
+38260-54-7,乙嘧硫磷,preferred,review,农药中文通用名「乙嘧硫磷」；系统名见别名
+38260-54-7,O,alias,review,
+38260-54-7,O-二甲基 O-(6-乙氧基-2-乙基嘧啶-4-基)硫代磷酸酯,alias,review,
 38284-27-4,"(3E,5E)-辛-3,5-二烯-2-酮",preferred,review,
 38427-78-0,(-)-圆柚酮,preferred,review,
 3848-24-6,"2,3-己二酮",preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
@@ -1516,6 +1527,8 @@
 499-75-2,香芹酚,preferred,review,常用名
 499-75-2,2-甲基-5-异丙基苯酚,alias,review,
 50-00-0,甲醛,preferred,review,常见的工业化学品规范名
+50-21-5,乳酸,preferred,review,常用名；系统名 2-羟基丙酸（HSDB 另记「极淡的呛味」）
+50-21-5,2-羟基丙酸,alias,review,
 50-32-8,苯并[a]芘,preferred,review,常用名
 50-52-2,硫利达嗪,preferred,review,药品通用名
 50-53-3,氯丙嗪,preferred,review,药品通用名
@@ -1856,6 +1869,8 @@
 620-17-7,3-乙基酚,preferred,review,英文名没有定位号，按 IUPAC 取名
 620-17-7,3-乙基苯酚,alias,review,
 622-08-2,2-苄氧基乙醇,preferred,review,按系统命名
+622-44-6,N-(二氯亚甲基)苯胺,preferred,review,按结构命名；同义词 phenyl isocyanide dichloride、phenylcarbylamine chloride
+622-44-6,苯亚氨基碳酰氯,alias,review,
 622-45-7,乙酸环己酯,preferred,review,按系统命名
 623-12-1,4-氯苯甲醚,preferred,review,PubChem CID 12170；苯甲醚环上 4 位氯取代，与 IUPAC 名 1-chloro-4-methoxybenzene 同物
 623-42-7,丁酸甲酯,preferred,review,
@@ -1991,6 +2006,8 @@
 684-16-2,六氟丙酮,preferred,review,按系统命名
 685-91-6,"N,N-二乙基乙酰胺",preferred,review,按系统命名
 688-74-4,硼酸三丁酯,preferred,review,按系统命名
+68857-95-4,特拉赛麝香,preferred,review,商品名 Traseolide 的音译，中文调香文献常用；系统名见别名
+68857-95-4,"1-(2,3-二氢-1,1,2,6-四甲基-3-异丙基-1H-茚-5-基)乙酮",alias,review,
 689-97-4,乙烯基乙炔,preferred,review,常用名
 689-97-4,丁烯炔,alias,review,
 69064-37-5,反式-2-十二烯-1-醇,preferred,review,
@@ -2173,6 +2190,8 @@
 7572-29-4,二氯乙炔,preferred,review,按系统命名
 75832-79-0,4-甲基-3-巯基-2-戊酮,preferred,review,英文名没有定位号，按 IUPAC 取名
 75853-49-5,12-甲基十三醛,preferred,review,
+759-94-4,茵草敌,preferred,review,农药中文通用名「茵草敌」；缩写 EPTC，商品名 Eptam
+759-94-4,EPTC,alias,review,
 76-01-7,五氯乙烷,preferred,review,按系统命名
 76-03-9,三氯乙酸,preferred,review,按系统命名
 76-05-1,三氟乙酸,preferred,review,常用名
@@ -2389,6 +2408,8 @@
 822-06-0,HDI,alias,review,
 82558-50-7,异噁草胺,preferred,review,农药通用名
 82657-04-3,联苯菊酯,preferred,review,农药通用名
+828-00-2,"6-乙酰氧基-2,4-二甲基-1,3-二噁烷",preferred,review,防腐剂 dimethoxane 无通行中文名，按结构命名
+828-00-2,二噁烷防腐剂,alias,review,
 83-34-1,粪臭素,preferred,review,
 83-66-9,葵子麝香,preferred,review,香料商品名
 83-88-5,核黄素,preferred,review,常用名

@@ -132,7 +132,7 @@ def test_the_curated_source_carries_the_odorants_the_flavour_libraries_never_had
     """Flavornet and OlfactionBase hold no halogen, selenium or phosphorus compound."""
     records = get_adapter("curated").parse(_curated_csv())
 
-    assert len(records) == 26
+    assert len(records) == 27
     assert {record.source_slug for record in records} == {"curated"}
     # A row without a CAS would be keyed by its name and never line up with PubChem.
     assert all(record.cas for record in records)

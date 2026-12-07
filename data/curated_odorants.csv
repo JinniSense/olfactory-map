@@ -25,3 +25,4 @@ cas,name,descriptors,element_class,source_url,note
 7101-31-7,Dimethyl diselenide,"garlic, putrid, alliaceous",Se,https://pubchem.ncbi.nlm.nih.gov/compound/23426,
 594-09-2,Trimethylphosphine,"garlic, fishy, putrid",P,https://pubchem.ncbi.nlm.nih.gov/compound/11653,
 7803-51-2,Phosphine,"garlic, fishy, pungent",P,https://pubchem.ncbi.nlm.nih.gov/compound/24404,熏蒸剂；金属磷化物遇水释放
+50-21-5,Lactic Acid,"sour, acrid",O,https://pubchem.ncbi.nlm.nih.gov/compound/612,"HSDB 主记录写 Odorless，同组记录另有 Weak unpleasant odor 与 Available forms have very slightly acrid odor；市售乳酸（尤其加热后）确有酸呛味，按后两条记 sour + acrid——食品发酵环节缺一个酸味的代表"

@@ -1537,6 +1537,8 @@
 499-75-2,en,thymol,herbal,pubchem_odor,0
 50-00-0,en,pungent,pungent,pubchem_odor,0
 50-00-0,en,suffocating,pungent,pubchem_odor,1
+50-21-5,en,acrid,pungent,curated,1
+50-21-5,en,sour,sour,curated,0
 50-32-8,en,aromatic,aromatic,pubchem_odor,0
 50-53-3,en,amine,fishy,pubchem_odor,0
 5009-32-5,en,baked,roasted,flavornet,0
