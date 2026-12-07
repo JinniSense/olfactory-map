@@ -591,6 +591,8 @@ def _readme_zh(manifest: DatasetManifest, *, counts: Mapping[str, int], author: 
 - `odor_descriptors.concept` —— 本项目的概念归类 slug，对照 `{CONCEPTS}`；空值表示该词尚未
   归类。
 - `odor_descriptors.source` / `receptor_evidence.source` —— 上游 slug，条款见 `{SOURCES}`。
+- `recipes.recipe_slug` —— 配方在 URL 里的标识（`/recipes#old-book`）。**只增不改**：复合气味是一个
+  开放的增长集，新气味往表里加；已发布的判断若有更正，改在后续版本里，不回改这一版快照。
 
 ## 怎么引用
 
@@ -726,6 +728,9 @@ SHA-256 of each file is in `{MANIFEST_NAME}`, so a downloaded copy can be checke
   `{CONCEPTS}`; empty means the term has not been grouped yet.
 - `odor_descriptors.source` / `receptor_evidence.source` — upstream slug; terms in
   `{SOURCES}`.
+- `recipes.recipe_slug` — the identifier used in URLs (`/recipes#old-book`). **Additive,
+  never renamed**: composite smells are an open set, so new ones are appended; a
+  corrected reading appears in a later version rather than editing a published snapshot.
 
 ## Language
 

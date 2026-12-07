@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import io
+import re
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -16,6 +17,34 @@ def test_a_recipe_keeps_its_roles_in_the_order_a_smell_is_built() -> None:
     assert book.name_zh.startswith("旧书味")
     assert [component.role for component in book.components][:2] == ["主调", "和声"]
     assert book.components[-1].role == "底色"
+
+
+PUBLISHED_SLUGS = frozenset(
+    {
+        "old-book",
+        "petrichor",
+        "popcorn",
+        "toast",
+        "coffee",
+        "cut-grass",
+        "sea-air",
+        "new-tire",
+        "leather",
+        "pool",
+    }
+)
+
+
+def test_published_recipe_slugs_are_never_renamed() -> None:
+    """`/recipes#old-book` is an anchor other people link to, dataset versions included.
+
+    The set grows: a new smell gets a new slug. Renaming or dropping one breaks links
+    that are already out there, so this test makes that a deliberate act, not a tidy-up.
+    """
+    published = {recipe.slug for recipe in recipes.load()}
+
+    assert published >= PUBLISHED_SLUGS
+    assert all(re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug) for slug in published)
 
 
 def test_every_component_is_a_molecule_the_index_already_holds() -> None:
