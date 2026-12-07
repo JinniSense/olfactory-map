@@ -18,9 +18,11 @@ from olfactory_map.db import session_scope
 from olfactory_map.models import Molecule, MoleculeName
 from olfactory_map.services.dataset import (
     CITATION_NAME,
+    CONCEPT_DOI,
     MANIFEST_NAME,
     MOLECULES,
     NAMES_ZH,
+    VERSION_DOI,
     build_dataset,
 )
 from olfactory_map.services.search import find_molecule_by_cas
@@ -187,3 +189,15 @@ def test_the_documents_lead_in_english_for_readers_outside_china(
     assert chinese.lstrip().startswith("# 嗅图 · Olfactory Map 数据集")
     assert 'title: "Olfactory Map:' in citation
     assert "type: dataset" in citation
+
+
+def test_the_package_names_the_doi_it_was_archived_under(seeded: Session, tmp_path: Path) -> None:
+    """A citable package that forgot its own DOI is a package nobody can cite."""
+    _build(seeded, tmp_path / "pkg")
+
+    readme = (tmp_path / "pkg" / "README.md").read_text(encoding="utf-8")
+    citation = (tmp_path / "pkg" / CITATION_NAME).read_text(encoding="utf-8")
+
+    assert f'doi: "{CONCEPT_DOI}"' in citation
+    assert readme.count(f"https://doi.org/{CONCEPT_DOI}") >= 2, "both halves cite it"
+    assert VERSION_DOI in readme, "the snapshot DOI is offered for reproduction"

@@ -45,6 +45,12 @@ DATASET_FORMAT = "olfactory-map-dataset"
 MANIFEST_NAME = "MANIFEST.json"
 CITATION_NAME = "CITATION.cff"
 
+# Minted by Zenodo when v0.1.0 was released. The concept DOI always resolves to the
+# latest version and is what a citation should use; the version DOI pins the snapshot
+# that was archived, for anyone reproducing a specific result.
+CONCEPT_DOI = "10.5281/zenodo.24933606"
+VERSION_DOI = "10.5281/zenodo.24933607"
+
 MOLECULES = "molecules.csv"
 NAMES_ZH = "zh_names.csv"
 ODOR = "odor_descriptors.csv"
@@ -516,6 +522,7 @@ def _citation(*, version: str, author: str, released: str) -> str:
         f"abstract: {json.dumps(abstract, ensure_ascii=False)}\n"
         f"version: {json.dumps(version)}\n"
         f"date-released: {released}\n"
+        f'doi: "{CONCEPT_DOI}"\n'
         'license: "CC-BY-4.0"\n'
         'repository-code: "https://github.com/JinniSense/olfactory-map"\n'
         "keywords:\n"
@@ -597,7 +604,7 @@ def _readme_zh(manifest: DatasetManifest, *, counts: Mapping[str, int], author: 
 ## 怎么引用
 
 {author} ({today}). 嗅图 Olfactory Map: a cross-catalogue odour index aligned by CAS
-(版本 {manifest.version}) [数据集]. https://github.com/JinniSense/olfactory-map
+(版本 {manifest.version}) [数据集]. https://doi.org/{CONCEPT_DOI}
 
 ```bibtex
 @misc{{olfactory_map_{manifest.version.replace(".", "_")},
@@ -605,12 +612,14 @@ def _readme_zh(manifest: DatasetManifest, *, counts: Mapping[str, int], author: 
   author = {{{author}}},
   year   = {{{today[:4]}}},
   note   = {{版本 {manifest.version}}},
-  url    = {{https://github.com/JinniSense/olfactory-map}}
+  doi    = {{{CONCEPT_DOI}}},
+  url    = {{https://doi.org/{CONCEPT_DOI}}}
 }}
 ```
 
 `{CITATION_NAME}` 是同一份信息的 Citation File Format（GitHub 的 "Cite this
-repository" 按钮读它）。拿到 DOI 之后把 `doi:` 字段补进 CFF 即可。
+repository" 按钮读它），里面的 `doi:` 是**概念 DOI**{CONCEPT_DOI}——它永远指向最新版。
+要锁定这一份快照（复现用），用版本 DOI `{VERSION_DOI}`（`https://doi.org/{VERSION_DOI}`）。
 
 ## 来源与许可
 
@@ -748,7 +757,7 @@ Language is a column, not a second dataset:
 ## How to cite
 
 {author} ({today}). Olfactory Map: a cross-catalogue odour index aligned by CAS
-(version {manifest.version}) [dataset]. https://github.com/JinniSense/olfactory-map
+(version {manifest.version}) [dataset]. https://doi.org/{CONCEPT_DOI}
 
 ```bibtex
 @misc{{olfactory_map_{manifest.version.replace(".", "_")},
@@ -756,12 +765,15 @@ Language is a column, not a second dataset:
   author = {{{author}}},
   year   = {{{today[:4]}}},
   note   = {{version {manifest.version}}},
-  url    = {{https://github.com/JinniSense/olfactory-map}}
+  doi    = {{{CONCEPT_DOI}}},
+  url    = {{https://doi.org/{CONCEPT_DOI}}}
 }}
 ```
 
 `{CITATION_NAME}` carries the same information in Citation File Format; GitHub's "Cite
-this repository" button reads it. Once a DOI exists, add it there as `doi:`.
+this repository" button reads it, and its `doi:` is the **concept DOI** {CONCEPT_DOI},
+which always resolves to the latest version. To pin this snapshot for reproduction, use
+the version DOI `{VERSION_DOI}` (https://doi.org/{VERSION_DOI}).
 
 ## Sources and licensing
 
