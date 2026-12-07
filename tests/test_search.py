@@ -66,6 +66,23 @@ def test_a_name_is_still_a_name(seeded_client: TestClient) -> None:
     assert hits == ["121-33-5"], "an exact name still pins exactly one molecule"
 
 
+def test_the_concept_picker_is_labelled_in_chinese(seeded_client: TestClient) -> None:
+    """The value stays the slug (it is a URL parameter); the label is what people read."""
+    page = seeded_client.get("/").text
+
+    assert '<option value="fruity"' in page
+    assert "果香 · fruity" in page
+
+
+def test_a_word_mined_from_our_own_prose_finds_its_concept(seeded_client: TestClient) -> None:
+    """溶剂味 is written in the hazard notes; the vocabulary learned it, so search knows it."""
+    hits = _search(seeded_client, "溶剂味")
+    as_concept = seeded_client.get("/api/v1/molecules", params={"concept": "ethereal"}).json()
+
+    assert hits == sorted(item["cas"] for item in as_concept["items"])
+    assert hits == ["64-17-5"], "ethanol is the only ethereal sample"
+
+
 def test_free_text_search_covers_formula_and_smiles(client: TestClient) -> None:
     _seed_identifiers(client)
 

@@ -8,7 +8,7 @@
     {% for category, group in concepts|groupby('category') %}
     <optgroup label="{{ category or '未归类' }}">
       {% for concept in group %}
-      <option value="{{ concept.slug }}" {% if query.concept == concept.slug %}selected{% endif %}>{{ concept.slug }}</option>
+      <option value="{{ concept.slug }}" {% if query.concept == concept.slug %}selected{% endif %}>{{ concept.category or '—' }} · {{ concept.slug }}</option>
       {% endfor %}
     </optgroup>
     {% endfor %}

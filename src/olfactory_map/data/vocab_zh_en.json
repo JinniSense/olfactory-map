@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Seed bilingual odor descriptor vocabulary. `category` is the Chinese grouping shown in the UI; `zh`/`en` are lookup aliases grouped under one concept. `term_zh` translates one English alias at a time (paint -> 油漆味), because the concept name (化学) is not a translation of the word.",
+  "note": "Seed bilingual odor descriptor vocabulary. `category` is the Chinese grouping shown in the UI; `zh`/`en` are lookup aliases grouped under one concept. `term_zh` translates one English alias at a time (paint -> 油漆味), because the concept name (化学) is not a translation of the word. The Chinese aliases are this project's own: no public, machine-readable Chinese odour lexicon could be licensed (ISO 5492 / GB/T 10221 are sold, the flavour wheels are copyrighted), so the list is built by hand and its gaps are counted rather than guessed -- see the vocabulary section of the README.",
   "term_zh": {
     "sweet": "甜",
     "pungent": "刺鼻",
@@ -581,7 +581,8 @@
         "烟味",
         "焦味",
         "焦油",
-        "苯酚"
+        "苯酚",
+        "烟气"
       ],
       "en": [
         "smoky",
@@ -613,7 +614,8 @@
         "泥土",
         "土味",
         "壤香",
-        "甜菜"
+        "甜菜",
+        "土壤"
       ],
       "en": [
         "earthy",
@@ -752,7 +754,8 @@
       "category": "醚香",
       "zh": [
         "醚香",
-        "溶剂感"
+        "溶剂感",
+        "溶剂味"
       ],
       "en": [
         "ethereal",
@@ -969,7 +972,8 @@
         "酸",
         "酸味",
         "醋酸",
-        "醋味"
+        "醋味",
+        "馊味"
       ],
       "en": [
         "sour",
@@ -1058,7 +1062,8 @@
         "冲鼻",
         "刺激",
         "窒息感",
-        "氨味"
+        "氨味",
+        "胺味"
       ],
       "en": [
         "pungent",
@@ -1438,7 +1443,8 @@
         "发霉",
         "潮湿",
         "湿抹布味",
-        "陈腐味"
+        "陈腐味",
+        "仓库味"
       ],
       "en": [
         "mold",
