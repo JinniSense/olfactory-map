@@ -3,7 +3,9 @@
 106-41-2,curated,106-41-2,4-Bromophenol,106-41-2,cas,,
 106-46-7,curated,106-46-7,"1,4-Dichlorobenzene",106-46-7,cas,,
 106-48-9,curated,106-48-9,4-Chlorophenol,106-48-9,cas,,
+1124-11-4,curated,1124-11-4,"2,3,5,6-Tetramethylpyrazine",1124-11-4,cas,,"FEMA Flavor Profile（经 PubChem「FEMA Flavor Profile」段）原文「Cocoa, Coffee, Green, Mocha, Roast」；mocha 不在本库词表里，按 cocoa/coffee/roasted/green 记。又名川芎嗪（ligustrazine），焙烤与发酵豆制品中吡嗪类的代表"
 118-79-6,curated,118-79-6,"2,4,6-Tribromophenol",118-79-6,cas,,
+119-65-3,curated,119-65-3,Isoquinoline,119-65-3,cas,,"喹啉的异构体（苯并[c]吡啶）；PubChem 没有 Odor 注解，描述取自维基百科条目原文「penetrating, unpleasant odor」，与库里的喹啉（91-22-5，HSDB「penetrating」）同属含氮杂环的穿透性气味"
 120-83-2,curated,120-83-2,"2,4-Dichlorophenol",120-83-2,cas,,
 16766-30-6,curated,16766-30-6,4-Chloroguaiacol,16766-30-6,cas,,
 50-21-5,curated,50-21-5,Lactic Acid,50-21-5,cas,,HSDB 主记录写 Odorless，同组记录另有 Weak unpleasant odor 与 Available forms have very slightly acrid odor；市售乳酸（尤其加热后）确有酸呛味，按后两条记 sour + acrid——食品发酵环节缺一个酸味的代表

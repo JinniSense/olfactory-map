@@ -382,6 +382,7 @@
 1120-36-1,1-Tetradecene,1-十四烯,,tetradec-1-ene,C14H28,196.37,CCCCCCCCCCCCC=C,HFDVRLIODXPAHB-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 1120-71-4,Propane sultone,丙烷磺内酯,,"oxathiolane 2,2-dioxide",C3H6O3S,122.15,C1COS(=O)(=O)C1,FSSPGSAQUIYDCN-UHFFFAOYSA-N,,"1,3-丙磺酸内酯",0,0,0,pubchem_odor
 1122-62-9,acetylpyridine,2-乙酰吡啶,,1-pyridin-2-ylethanone,C7H7NO,121.14,CC(=O)C1=CC=CC=N1,AJKVQEKCUACUMD-UHFFFAOYSA-N,,2-乙酰基吡啶,0,1,0,flavornet
+1124-11-4,"2,3,5,6-Tetramethylpyrazine","2,3,5,6-四甲基吡嗪",,"2,3,5,6-tetramethylpyrazine",C8H12N2,136.19,CC1=C(N=C(C(=N1)C)C)C,FINHMKGKINIASC-UHFFFAOYSA-N,,川芎嗪,0,4,0,curated
 1125-27-5,Ethylphenyldichlorosilane,乙基苯基二氯硅烷,,dichloro-ethyl-phenylsilane,C8H10Cl2Si,205.15,CC[Si](C1=CC=CC=C1)(Cl)Cl,QFHGBZXWBRWAQV-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
 1126-51-8,4-Carbethoxybutyrolactone,5-氧代四氢呋喃-2-羧酸乙酯,,ethyl 5-oxooxolane-2-carboxylate,C7H10O4,158.15,CCOC(=O)C1CCC(=O)O1,MJQGWRVDIFBMNW-UHFFFAOYSA-N,,,0,2,0,flavornet
 1128-08-1,1128-08-1,二氢茉莉酮,Dihydrojasmone,3-methyl-2-pentylcyclopent-2-en-1-one,C11H18O,166.26,CCCCCC1=C(CCC1=O)C,YCIXWYOBMVNGTB-UHFFFAOYSA-N,,,0,0,10,
@@ -428,6 +429,7 @@
 119-53-9,Benzoin,安息香,,"2-hydroxy-1,2-diphenylethanone",C14H12O2,212.24,C1=CC=C(C=C1)C(C(=O)C2=CC=CC=C2)O,ISAOCJYIOMOJEB-UHFFFAOYSA-N,,苯偶姻,0,1,0,pubchem_odor
 119-61-9,119-61-9,二苯甲酮,Benzophenone,diphenylmethanone,C13H10O,182.22,C1=CC=C(C=C1)C(=O)C2=CC=CC=C2,RWCCWEUUXYIKHB-UHFFFAOYSA-N,,,0,1,5,pubchem_odor
 119-64-2,Tetralin,四氢萘,,"1,2,3,4-tetrahydronaphthalene",C10H12,132.2,C1CCC2=CC=CC=C2C1,CXWXQJXEFPUFDZ-UHFFFAOYSA-N,,"1,2,3,4-四氢萘",0,2,0,pubchem_odor
+119-65-3,Isoquinoline,异喹啉,,isoquinoline,C9H7N,129.16,C1=CC=C2C=NC=CC2=C1,AWJUIBRHMBBTKR-UHFFFAOYSA-N,,,0,1,0,curated
 119-84-6,Dihydrocoumarin,二氢香豆素,,"3,4-dihydrochromen-2-one",C9H8O2,148.16,C1CC(=O)OC2=CC=CC=C21,VMUXSMXIQBNMGZ-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
 1191-16-8,1191-16-8,乙酸异戊烯酯,Prenyl acetate,3-methylbut-2-enyl acetate,C7H12O2,128.17,CC(=CCOC(=O)C)C,XXIKYCPRDXIMQM-UHFFFAOYSA-N,,梨醇酯,0,0,8,
 119168-77-3,Tebufenpyrad,吡螨胺,,N-[(4-tert-butylphenyl)methyl]-4-chloro-3-ethyl-1-methylpyrazole-5-carboxamide,C18H24ClN3O,333.9,CCC1=NN(C(=C1Cl)C(=O)NCC2=CC=C(C=C2)C(C)(C)C)C,ZZYSLNWGKKDOML-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
@@ -794,7 +796,7 @@
 2039-87-4,o-Chlorostyrene,邻氯苯乙烯,,1-chloro-2-ethenylbenzene,C8H7Cl,138.59,C=CC1=CC=CC=C1Cl,ISRGONDNXBCDBM-UHFFFAOYSA-N,,2-氯苯乙烯,0,1,0,pubchem_odor
 20407-84-5,2-dodecenal,2-十二烯醛,,(E)-dodec-2-enal,C12H22O,182.3,CCCCCCCCC/C=C/C=O,SSNZFFBDIMUILS-ZHACJKMWSA-N,,红桔醛,0,3,0,flavornet
 2050-92-2,Dipentylamine,二戊胺,,N-pentylpentan-1-amine,C10H23N,157.3,CCCCCNCCCCC,JACMPVXHEARCBO-UHFFFAOYSA-N,,,0,1,0,pubchem_odor
-2051-50-5,octyl acetate,乙酸-2-辛酯,,octan-2-yl acetate,C10H20O2,172.26,CCCCCCC(C)OC(=O)C,SJFUDWKNZGXSLV-UHFFFAOYSA-N,,,0,1,0,flavornet
+2051-50-5,octyl acetate,乙酸-2-辛酯,,octan-2-yl acetate,C10H20O2,172.26,CCCCCCC(C)OC(=O)C,SJFUDWKNZGXSLV-UHFFFAOYSA-N,,乙酸仲辛酯,0,1,0,flavornet
 20664-46-4,(Z)-2-octenal,(Z)-辛-2-烯醛,,(Z)-oct-2-enal,C8H14O,126.2,CCCCC/C=C\C=O,LVBXEMGDVWVTGY-SREVYHEPSA-N,,,0,2,0,flavornet
 20777-49-5,dihydrocarvyl acetate,乙酸二氢香芹酯,,(2-methyl-5-prop-1-en-2-ylcyclohexyl) acetate,C12H20O2,196.29,CC1CCC(CC1OC(=O)C)C(=C)C,TUSIZTVSUSBSQI-UHFFFAOYSA-N,,,0,3,0,flavornet
 20816-12-0,Osmium Tetroxide,四氧化锇,,tetraoxoosmium,O4Os,254.2,O=[Os](=O)(=O)=O,VUVGYHUDAICLFK-UHFFFAOYSA-N,,,0,2,0,pubchem_odor
@@ -913,7 +915,7 @@
 27300-27-2,2-acetyl-3,"2-乙酰基-3,4,5,6-四氢吡啶",,"1-(2,3,4,5-tetrahydropyridin-6-yl)ethanone",C7H11NO,125.17,CC(=O)C1=NCCCC1,GNZWXNKZMHJXNU-UHFFFAOYSA-N,,"1-(3,4,5,6-四氢-2-吡啶基)乙酮",0,1,0,flavornet
 27400-71-1,ocimene,罗勒烯,,"(3Z,5E)-3,7-dimethylocta-1,3,5-triene",C10H16,136.23,CC(C)/C=C/C=C(/C)\C=C,PMRMCTRIVCIICU-QDJLDCPTSA-N,,,0,1,0,flavornet
 27538-09-6,methyl furaneol,5-乙基-4-羟基-2-甲基-3(2H)-呋喃酮,,5-ethyl-4-hydroxy-2-methylfuran-3-one,C7H10O3,142.15,CCC1=C(C(=O)C(O1)C)O,QJYOEDXNPLUUAR-UHFFFAOYSA-N,,酱油酮,0,2,0,flavornet
-27538-10-9,homofuraneol,2-乙基-4-羟基-5-甲基-3(2H)-呋喃酮,,2-ethyl-4-hydroxy-5-methylfuran-3-one,C7H10O3,142.15,CCC1C(=O)C(=C(O1)C)O,GWCRPYGYVRXVLI-UHFFFAOYSA-N,,,0,1,0,flavornet
+27538-10-9,homofuraneol,2-乙基-4-羟基-5-甲基-3(2H)-呋喃酮,,2-ethyl-4-hydroxy-5-methylfuran-3-one,C7H10O3,142.15,CCC1C(=O)C(=C(O1)C)O,GWCRPYGYVRXVLI-UHFFFAOYSA-N,,HEMF;酱油酮,0,1,0,flavornet
 27554-26-3,Diisooctyl phthalate,邻苯二甲酸二异辛酯,,"bis(6-methylheptyl) benzene-1,2-dicarboxylate",C24H38O4,390.6,CC(C)CCCCCOC(=O)C1=CC=CC=C1C(=O)OCCCCCC(C)C,IJFPVINAQGWBRJ-UHFFFAOYSA-N,,,0,0,0,pubchem_odor
 2756-56-1,isobornyl propionate,丙酸异龙脑酯,,"[(1R,2R,4R)-1,7,7-trimethyl-2-bicyclo[2.2.1]heptanyl] propanoate",C13H22O2,210.31,CCC(=O)O[C@@H]1C[C@H]2CC[C@@]1(C2(C)C)C,FAFMZORPAAGQFV-BREBYQMCSA-N,,,0,2,0,flavornet
 27576-03-0,"p, a -dimethylstyrol","对,α-二甲基苯乙烯",,,,,,,,,0,1,0,flavornet

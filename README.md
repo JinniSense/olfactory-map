@@ -167,7 +167,7 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset --out dist --author "Shi Jinghai"
-# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 265 KB）
+# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 267 KB）
 ```
 
 一个包里有**十二张 CSV**（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
@@ -185,14 +185,14 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset-import data\dataset
-# imported sources=4 molecules=1991 cas_aliases=15 names=2688 en_names=137 concepts=0 descriptors=1
-#          descriptor_links=2692 receptors=154 activities=862 records=2100
+# imported sources=5 molecules=1993 cas_aliases=15 names=2694 en_names=137 concepts=78 descriptors=688
+#          descriptor_links=2697 receptors=154 activities=862 records=2102
 #          industries=12 industry_links=322
 ```
 
-（`sources=4` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase` 几家最后都在库里。）
+（`sources=5` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase`／`pubchem_odor` 几家最后都在库里。）
 
-`data/dataset/` 里就存着一份（~970 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
+`data/dataset/` 里就存着一份（~976 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
 的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
 
 几条刻意的规矩：
@@ -260,15 +260,15 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2169 conformers=1974 size=93.1 MB
+# wrote site: pages=2171 conformers=1976 size=93.2 MB
 ```
 
-一次产出：首页 + 1991 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 来源页 + 状态页（共 2167 个 HTML）、1974 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 1993 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 阈值页 + 配方页 + 来源页 + 状态页（共 2171 个 HTML）、1976 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
 构建时做的三件改写：
 
 - **链接全部变成相对路径**。`url_for` 输出的是根绝对路径（`/molecules/...`），放到 `https://<user>.github.io/olfactory-map/` 下就全断了；每页按自己的深度重写成 `../../molecules/...`，于是同一份构建放在任意子路径、甚至 `file://` 下都能打开。
-- **搜索改在浏览器里做**。首页一次带出全部 1991 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
+- **搜索改在浏览器里做**。首页一次带出全部 1993 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
 - **3D 视图不再请求 API**。构象在构建时写成 `data/conformers/<cas>.sdf`，`data-conformer` 指向它。
 
 代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、英文名（本项目补的那部分）、别名、概念、气味词、来源、受体证据数、杂原子 `elements`、结构邻居 `neighbours`，外加详情页的相对地址，任何静态前端都能直接 fetch。
@@ -277,7 +277,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 1. `pip install -e .`（装着 RDKit）
 2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
-3. `build-static --site-url <Pages 地址>` —— 渲染 2167 个页面 + 1974 个构象 + 1977 张预览图
+3. `build-static --site-url <Pages 地址>` —— 渲染 2171 个页面 + 1976 个构象 + 1979 张预览图
 4. 交给 `actions/deploy-pages` 发布
 
 所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
@@ -289,7 +289,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2169 conformers=1974 previews=1977 size=93.1 MB
+# wrote site: pages=2171 conformers=1976 previews=1979 size=93.2 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -396,7 +396,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 
 页面上的 3D 结构带**元素图例**（C 碳 / H 氢 / O 氧 …）。图例、可旋转的 3Dmol 视图与静态球棍图读同一张配色表 `structures._ATOM_COLORS`，所以色块和球永远是同一个颜色——3Dmol 的默认 Jmol 配色在这里被显式覆盖掉了。
 
-**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。1991 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
+**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。1993 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
 
 **有实测坐标的分子挂「实测 3D」徽章**：检索卡片、结构相近列表、受体页的分子表、行业页的每一步、分子页标题栏都会标出来，点进去直达那张 X 射线图（`#measured` 锚点）。这件事列表页原本没法表达——同一张卡片上的 3D 图，一个是算出来的低能构象，一个是别人测出来的原子坐标，差别只在详情页的一行小字里。徽章的数据源就是 `data/experimental/INDEX.csv`（`services/experimental.index()` 按文件 mtime 缓存），所以一次渲染两千张卡片只读一次索引文件。
 
@@ -695,7 +695,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 - **「no odor up to 250 ppm」是下界不是阈值**：记为 `gt`，页面上显示 `250+`，判断时按最坏情况算
 - **mg/L 是水里的浓度**：肼的原文是「160 mg/L」，当作空气读会变成 122075 ppm——除非句子明说 air，
   否则这条阈值直接不给数
-- **分子量是前提**：质量浓度换算全靠它，所以先把全库 1991 个分子的 PubChem 属性补齐
+- **分子量是前提**：质量浓度换算全靠它，所以先把全库 1993 个分子的 PubChem 属性补齐
   （有没有分子量的分子从 907 涨到 1976），覆盖率因此从 436 个分子涨到 542 个
 
 结果（2026-12 一次实际运行）：**542 个分子拿到至少一个数，213 个两个数都有**——
@@ -714,7 +714,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 在 [`/hazard`](#闻不到的那一类无味危险气体) 那一页——两页合起来才覆盖「鼻子失灵」的两种情况：
 闻得到但太晚，以及根本闻不到。
 
-### 中文名补到最后一个：1,991 个分子全都有中文名
+### 中文名补到最后一个：1,993 个分子全都有中文名
 
 原先有 10 个分子刻意留空（冷门农药、香料商品名、行业里提过的物质）。现在**全部补上**，分三档做法：
 
@@ -763,7 +763,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 - `cas` + `name` + `note`：**每行都必须指向库里已有的分子**，`note` 说明它在这个气味里干什么
 - `summary` + `reference`：整段解释与文献，每行重复（CSV 得能独立读一行）
 
-**41 行，28 个不同的分子**。几条值得单说的结论：
+**43 行，30 个不同的分子**。几条值得单说的结论：
 
 - **书香不是墨**：墨（炭黑）几乎不挥发，闻到的甜来自纸里的木质素，酸来自纸和胶料
 - **雨后土味（petrichor）** 是放线菌的代谢物（土臭素、2-甲基异冰片）＋植物旱季油脂，不是「泥土」
@@ -775,8 +775,12 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 在不同湿度下挥发谱就不一样），编一个比例只会让人当真。这一层回答的是「这个气味由什么组成」，
 不是「怎么复刻」。
 
-**已知缺口**（写在 `summary` 里，不装完整）：烘焙咖啡的核心 2-呋喃甲硫醇、皮革的喹啉类
-（异喹啉）、烤面包皮的 2,3,5,6-四甲基吡嗪，这三个都还没入库，所以对应配方只有次要组分。
+**缺口怎么结清的**：烘焙咖啡的核心 2-呋喃甲硫醇（糠基硫醇）其实一直在库里，只是上游 Flavornet 把
+英文名拼成了 `fufuryl mercaptan`，搜 `furfuryl` 搜不到——按中文名找才认出来，现在把它接进咖啡配方
+当主调。烤面包皮的 2,3,5,6-四甲基吡嗪补进库（描述词取 PubChem 里的 **FEMA Flavor Profile** 段：
+`Cocoa, Coffee, Green, Mocha, Roast`），接进吐司配方。皮革那句「喹啉类为特征组分」查不到出处——
+PubChem 对异喹啉没有 `Odor` 注解，只有维基百科的 `penetrating, unpleasant odor`——所以**异喹啉照样
+入库，但那句话从皮革的 `summary` 里删掉了**：宁可少一个成分，不留一句没有来源的断言。
 
 呈现：`/recipes` 页每个气味一块（按角色顺序列成分，链到分子页）、分子页挂「出现在配方」标签
 （`#slug` 直达）、`GET /api/v1/recipes` 给程序用。这张表和检测层、阈值层一样不进数据库，
@@ -1072,8 +1076,9 @@ tests/            单元测试与 fixture 导出样例
 - [x] 元素缺口（卤素／硒／磷）：上游香料库本来就没有这些元素，改用两层补法——手工补录 26 个代表性分子（`curated`），再用 `fetch pubchem-odor` 系统抓取 PubChem `Odor` 注释（HSDB，公有领域）做成候选池，`--only I,Se` 选出 10 条入库；含碘分子从 0 到 7、含硒到 5
 - [x] 全量导入 PubChem `Odor` 候选池：1,324 条（含 7 条无 CAS 的，用 `cid<CID>` 临时标识入库并在页面上标「CAS 待补」），分子数 894 → 1981
 - [x] 行业轴：`data/industries.csv` + `/industries`，12 个行业、49 个工艺环节、111 条「分子 × 行业」关联；行业页按环节展开，分子页反向显示所属行业
-- [x] 复合气味层：`data/recipes.csv` + `/recipes`，10 个气味（旧书味、雨后土味、爆米花、割草、海边空气、新轮胎、皮革、泳池氯味…）共 41 行成分，按 `主调`/`和声`/`底色` 排；只回答「由什么组成」，不给比例
-- [x] 中文名补齐：1,991 个分子全部有中文名（含 10 个规则推导的农药与商品名）
+- [x] 复合气味层：`data/recipes.csv` + `/recipes`，10 个气味（旧书味、雨后土味、爆米花、割草、海边空气、新轮胎、皮革、泳池氯味…）共 43 行成分，按 `主调`/`和声`/`底色` 排；只回答「由什么组成」，不给比例
+- [x] 中文名补齐：1,993 个分子全部有中文名（含 10 个规则推导的农药与商品名，以及后补的异喹啉、2,3,5,6-四甲基吡嗪）
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
+- [ ] 描述词的第二来源：PubChem 的「FEMA Flavor Profile」段对吡嗪、呋喃、硫醇覆盖很好（本次手工用了一条），可以像 `pubchem-odor` 那样批量抓
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

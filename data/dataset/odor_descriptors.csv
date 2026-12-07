@@ -538,6 +538,10 @@
 112-95-8,en,alkane,alkane,flavornet,0
 1120-21-4,en,alkane,alkane,flavornet,0
 1122-62-9,en,popcorn,popcorn,flavornet,0
+1124-11-4,en,cocoa,cocoa,curated,0
+1124-11-4,en,coffee,coffee,curated,1
+1124-11-4,en,green,green,curated,3
+1124-11-4,en,roasted,roasted,curated,2
 1125-27-5,en,acid,sour,pubchem_odor,1
 1125-27-5,en,sharp,pungent,pubchem_odor,0
 1126-51-8,en,roast,roasted,flavornet,0
@@ -603,6 +607,7 @@
 119-61-9,en,geranium,floral,pubchem_odor,0
 119-64-2,en,benzene,aromatic,pubchem_odor,0
 119-64-2,en,menthol,minty,pubchem_odor,0
+119-65-3,en,penetrating,pungent,curated,0
 119-84-6,en,herbal,herbal,pubchem_odor,0
 119168-77-3,en,aromatic,aromatic,pubchem_odor,0
 1192-62-7,en,balsamic,balsamic,flavornet,0
