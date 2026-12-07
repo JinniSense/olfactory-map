@@ -64,6 +64,21 @@ def test_the_shipped_table_names_a_method_for_every_hazardous_gas() -> None:
     assert {row["cas"] for row in risky} <= covered
 
 
+def test_the_laboratory_only_principles_are_marked_as_such() -> None:
+    """'Nobody can watch it on site' is a different claim from 'nobody measured it'."""
+    assert set(detection.PRINCIPLE_ORDER) >= detection.LAB_ONLY
+    methods = detection.load()
+    lab_only = {method.cas for method in methods if method.principle in detection.LAB_ONLY} - {
+        method.cas for method in methods if method.principle not in detection.LAB_ONLY
+    }
+    onsite = {method.cas for method in methods} - lab_only
+
+    # Vanillin is the negative example: it never reaches a gas phase worth sniffing.
+    assert "121-33-5" in lab_only
+    assert "630-08-0" in onsite
+    assert len(lab_only) + len(onsite) == len({method.cas for method in methods})
+
+
 def test_the_page_renders_the_machine_readable_table(client: TestClient) -> None:
     page = client.get("/detection").text
 

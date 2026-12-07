@@ -18,6 +18,20 @@
     <strong>交叉干扰</strong>列比量程更重要。真正能分辨到分子级的通道只有三条：NDIR（吸收谱）、
     金膜汞分析（元素专一）、以及实验室里的 GC-MS／FTIR。
   </p>
+  <p class="meta">
+    {{ molecules }} 个分子里，<strong>{{ onsite }} 个有现场能用的通道</strong>（电化学、红外、光离子、
+    半导体、催化燃烧、比色管……），<strong>{{ lab_only }} 个只能送实验室</strong>（含氡这类只能靠
+    放射性测量的）。这个分界不是数据缺口，是仪器的物理极限。
+  </p>
+</section>
+
+<section class="panel">
+  <h2>三个最常见的误判</h2>
+  <ul class="checks">
+    <li class="ok"><strong>PID 不是万能的</strong>：10.6 eV 的灯照不到电离能更高的分子——二氯甲烷 11.3、三氯甲烷 11.4、四氯化碳 11.5、氯甲烷 11.3 eV，读数一直是零，原因不是「没有泄漏」。要用 11.7 eV 灯、红外或 GC。</li>
+    <li class="ok"><strong>催化燃烧只给可燃总量</strong>：甲烷、丙烷、氢气在同一个读数里，报警可以，分辨不行。</li>
+    <li class="ok"><strong>有读数 ≠ 达标判定</strong>：氯乙烯 TLV 1 ppm、丁二烯 2 ppm、光气 0.1 ppm，都在廉价器件的分辨率边缘——要判定合规，得用 GC 或标准方法采样。</li>
+  </ul>
 </section>
 
 <section class="panel">

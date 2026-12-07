@@ -40,6 +40,11 @@ PRINCIPLE_ORDER = (
     "实验室方法（GC-MS／FTIR）",
 )
 
+# Principles that only answer away from the plant: a molecule whose every row is here
+# cannot be watched by an instrument on site, which is a different statement from
+# "nobody measures it".
+LAB_ONLY = frozenset({"实验室方法（GC-MS／FTIR）", "非化学传感（α 谱）"})
+
 
 @dataclass(frozen=True, slots=True)
 class Method:
@@ -134,6 +139,7 @@ def _rank_principle(principle: str) -> int:
 
 __all__ = [
     "DEFAULT_PATH",
+    "LAB_ONLY",
     "PRINCIPLE_ORDER",
     "Method",
     "PrincipleGroup",

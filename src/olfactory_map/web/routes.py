@@ -1063,6 +1063,9 @@ def detection_page(request: Request, session: SessionDep) -> HTMLResponse:
     methods = detection.load()
     groups = detection.by_principle(methods)
     names = _molecule_names(session, {method.cas for method in methods})
+    lab_only = {method.cas for method in methods if method.principle in detection.LAB_ONLY} - {
+        method.cas for method in methods if method.principle not in detection.LAB_ONLY
+    }
     return templates.TemplateResponse(
         request,
         "detection.html",
@@ -1091,6 +1094,8 @@ def detection_page(request: Request, session: SessionDep) -> HTMLResponse:
             ],
             "total": len(methods),
             "molecules": len({method.cas for method in methods}),
+            "lab_only": len(lab_only),
+            "onsite": len({method.cas for method in methods}) - len(lab_only),
             "description": (
                 f"{len({m.cas for m in methods})} 个分子能怎么测："
                 "按仪器类别列出量程、分辨率与交叉干扰，来源是数据手册与标准方法。"

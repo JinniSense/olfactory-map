@@ -1,40 +1,75 @@
 cas,principle,device,span,resolution,interference,note,reference
-630-08-0,电化学,"Alphasense CO-A4、Figaro TGS 5042 一类三电极","典型 0–500 至 0–2000 ppm","1 ppm 量级","H₂、C₂H₄ 正干扰（可加第三电极抑制）","职业限值 25 ppm 落在量程低端，这是最成熟的一条通道",https://www.alphasense.com
-630-08-0,NDIR（红外吸收）,"4.6 µm 吸收池（工业 NDIR 模组）","0–5 %vol","0.01 %vol 量级","几乎不受其它气体干扰","火灾与冶金现场的高浓度区间用；低浓度分辨率不如电化学",https://sensirion.com
-630-08-0,催化燃烧（LEL）,pellistor,"0–100 %LEL","1 %LEL","所有可燃气都响应","CO 可燃，但报警器通常按毒性用 ppm 档而不是 LEL 档",https://www.figaro.co.jp/en/product/
-124-38-9,NDIR（红外吸收）,"Sensirion SCD41、Senseair S8 一类","400–5000 ppm（工业型到 100 %vol）","±(30 ppm + 3 %)","湿度与压力需补偿","二氧化碳是 NDIR 的看家场景，也是电子鼻里少见的「分子级」通道",https://sensirion.com/products/catalog/SCD41
-74-82-8,催化燃烧（LEL）,工业 pellistor 与矿用报警器,"0–100 %LEL（约 5 %vol）","1 %LEL","其它可燃气同样响应","矿用与燃气报警的标准方案：安全，但不识别分子",https://www.figaro.co.jp/en/product/
-74-82-8,NDIR（红外吸收）,3.3 µm 吸收池,"0–100 %vol","0.1 %vol 量级","—","沼气与天然气的计量段；与 LEL 档互补",https://www.figaro.co.jp/en/product/
-74-84-0,催化燃烧（LEL）,pellistor,"0–100 %LEL","1 %LEL","与甲烷、丙烷同响应","催化燃烧只给「可燃总量」，分不出乙烷与甲烷",https://www.figaro.co.jp/en/product/
-74-98-6,半导体（MOS）,"Figaro TGS 2611、MQ-6 一类","200–10000 ppm","100 ppm 量级","酒精、烟雾、其它可燃气","廉价家用报警器的典型器件，选择性靠标定与算法",https://www.figaro.co.jp/en/product/
-1333-74-0,半导体（MOS）,"Figaro TGS 821 一类氢敏器件","50–10000 ppm","10 ppm 量级","CO、可燃气","氢气分子小，MOS 与钯基都敏感；管道泄漏常另配超声波检漏",https://www.figaro.co.jp/en/product/
-1333-74-0,催化燃烧（LEL）,pellistor,"0–100 %LEL","1 %LEL","所有可燃气","爆炸下限 4 %，是更常用的安全指标",https://www.figaro.co.jp/en/product/
-7727-37-9,间接（氧/热导）,电化学氧传感器（如 Alphasense O2-A2）或氧化锆,"0–25 %vol O₂","0.1 %vol","—","氮气自己没有传感器：测的是氧含量下降，做缺氧报警",https://www.alphasense.com
-7440-59-7,间接（氧/热导）,电化学氧传感器或热导池,"0–25 %vol O₂","0.1 %vol","—","惰性气体只能间接测；氦还可用热导率区分",https://www.alphasense.com
-7440-37-1,间接（氧/热导）,电化学氧传感器或热导池,"0–25 %vol O₂","0.1 %vol","—","焊接保护气泄漏的现场监测，实际测的是氧",https://www.alphasense.com
-2551-62-4,NDIR（红外吸收）,"专用 SF6 分析仪（声速法、NDIR、热导）","ppm–%vol","ppm 量级","湿度","电力行业有专用检漏仪，没有通用廉价器件",https://www.figaro.co.jp/en/product/
-75-73-0,NDIR（红外吸收）,"制冷剂／电子特气检漏仪","ppm–%vol","ppm 量级","其它氟碳","半导体工艺与铝电解用它做泄漏监测",https://www.figaro.co.jp/en/product/
-463-58-1,实验室方法（GC-MS／FTIR）,GC-SCD／FTIR,"ppb–ppm","ppb 量级","H₂S 需先分离","没有廉价量产器件；半导体与炼厂的微量硫靠实验室方法",https://www.cdc.gov/niosh/nmam/default.html
-74-83-9,比色管／纸带,"Gastec 检测管、比色纸带","0.5–100 ppm","半定量","—","检疫熏蒸现场用检测管或 GC：便宜、可靠、但不连续",https://www.gastec.co.jp/en/product/detector_tube/
-382-21-8,实验室方法（GC-MS／FTIR）,"GC-MS、FTIR","ppt–ppb","ppt 量级","—","TLV 0.01 ppm，只有实验室方法够得着；现场靠工艺与工艺气监测",https://www.cdc.gov/niosh/nmam/default.html
-7439-97-6,金膜富集（CVAAS）,便携式与固定式汞分析仪,"ng/m³–µg/m³","0.1 µg/m³ 量级","水汽","测的是汞蒸气；职业限值 0.025 mg/m³，便携仪刚好在这个量级",https://www.cdc.gov/niosh/nmam/default.html
-2699-79-8,实验室方法（GC-MS／FTIR）,"GC-ECD、FTIR","ppb 量级","ppb 量级","—","熏蒸现场靠 GC 或红外复核，没有廉价器件",https://www.cdc.gov/niosh/nmam/default.html
-116-14-3,PID（光离子）,"10.6 eV 灯源的 PID","0.1–1000 ppm","0.1 ppm 量级","几乎所有 VOC 与含氟烯烃","PID 看得到总量，分不清四氟乙烯与六氟丙烯",https://ionscience.com
-116-15-4,PID（光离子）,"10.6 eV 灯源的 PID","0.1–1000 ppm","0.1 ppm 量级","同上","与四氟乙烯同一通道；分子级区分要靠 GC 或 FTIR",https://ionscience.com
-75-63-8,实验室方法（GC-MS／FTIR）,"FTIR 与卤素检漏仪","ppm 量级","ppm 量级","其它卤代烃","灭火剂喷放通常靠压力与流量判断，不靠现场气体传感",https://ionscience.com
-353-59-3,实验室方法（GC-MS／FTIR）,"FTIR 与卤素检漏仪","ppm 量级","ppm 量级","其它卤代烃","同哈龙 1301：现场识别靠红外或事后采样",https://ionscience.com
-75-71-8,NDIR（红外吸收）,"卤素检漏仪、制冷剂分析仪","ppm–%vol","ppm 量级","其它卤代制冷剂","制冷剂检漏是成熟市场，但器件只回答「有卤代物」，不回答「哪一种」",https://ionscience.com
-75-45-6,NDIR（红外吸收）,"卤素检漏仪、制冷剂分析仪","ppm–%vol","ppm 量级","其它卤代制冷剂","同上；空调维修现场的标准做法是检漏仪＋压力表",https://ionscience.com
-75-46-7,NDIR（红外吸收）,"制冷剂／电子特气分析仪","ppm–%vol","ppm 量级","其它氟碳","半导体刻蚀气的泄漏监测",https://www.figaro.co.jp/en/product/
-75-37-6,催化燃烧（LEL）,pellistor,"0–100 %LEL","1 %LEL","其它可燃气","可燃性让它比其它氟利昂多一层爆炸风险，LEL 档同时覆盖",https://www.figaro.co.jp/en/product/
-76-13-1,卤素检漏（加热二极管）,"卤素检漏仪","1–1000 ppm","1 ppm 量级","其它卤代溶剂","精密清洗行业的传统检漏手段",https://ionscience.com
-10043-92-2,非化学传感（α 谱）,"氡探测器（径迹蚀刻、电离室）","1–10⁴ Bq/m³","1 Bq/m³ 量级","—","气体传感器对它完全无效：这一格是这一层的边界，不是遗漏",https://www.cdc.gov/niosh/nmam/default.html
-7783-06-4,电化学,"Alphasense H2S-A1 一类","0–100 ppm","0.1 ppm 量级","SO₂、NO₂","污水、矿井与纸厂的标准通道；低浓度也够用，因为阈值极低",https://www.alphasense.com
-7664-41-7,电化学,"Alphasense NH3-AF 一类","0–100 ppm","0.5 ppm 量级","胺类","养殖、制冷与化肥现场的标准通道",https://www.alphasense.com
-7446-09-5,电化学,"Alphasense SO2-A4 一类","0–20 ppm","0.1 ppm 量级","NO₂、H₂S","烟气与冶炼；与 NO₂ 需要分开的通道",https://www.alphasense.com
-10102-44-0,电化学,"Alphasense NO2-A1 一类","0–20 ppm","0.05 ppm 量级","O₃、Cl₂","隧道与烟气监测的常规项",https://www.alphasense.com
-50-00-0,电化学,"电化学甲醛模组（如 Winsen ZE08 一类）","0–5 ppm","0.01 ppm 量级","乙醇、CO、湿度","室内甲醛检测最常被乙醇与温湿度带偏，读数需要补偿",https://www.figaro.co.jp/en/product/
-50-00-0,半导体（MOS）,"MOS 甲醛模组","0.01–1 ppm","0.01 ppm 量级","广谱 VOC","廉价模块常用，选择性靠算法与预热",https://www.figaro.co.jp/en/product/
-71-43-2,PID（光离子）,"10.6 eV 灯源的 PID","0.1–1000 ppm","0.1 ppm 量级","几乎所有 VOC","PID 只能给 TVOC 总量；苯与甲苯在它眼里是同一个数",https://ionscience.com
-64-17-5,半导体（MOS）,"Figaro TGS 822、MQ-3 一类","50–5000 ppm","1 ppm 量级","广谱 VOC、温湿度","呼气酒精检测的经典器件，选择性靠算法；这也是「电子鼻」最早商用的场景",https://www.figaro.co.jp/en/product/
-121-33-5,实验室方法（GC-MS／FTIR）,"GC-MS（顶空或吸附管）","ppb 量级","ppb 量级","—","常温蒸气压极低，几乎不进气相——这类分子的「检测」只能是采样＋色谱，或人",https://www.cdc.gov/niosh/nmam/default.html
+630-08-0,电化学,Alphasense CO-A4、Figaro TGS 5042 一类三电极,典型 0–500 至 0–2000 ppm,1 ppm 量级,H₂、C₂H₄ 正干扰（可加第三电极抑制）,职业限值 25 ppm 落在量程低端，这是最成熟的一条通道,https://www.alphasense.com
+630-08-0,NDIR（红外吸收）,4.6 µm 吸收池（工业 NDIR 模组）,0–5 %vol,0.01 %vol 量级,几乎不受其它气体干扰,火灾与冶金现场的高浓度区间用；低浓度分辨率不如电化学,https://sensirion.com
+630-08-0,催化燃烧（LEL）,pellistor,0–100 %LEL,1 %LEL,所有可燃气都响应,CO 可燃，但报警器通常按毒性用 ppm 档而不是 LEL 档,https://www.figaro.co.jp/en/product/
+124-38-9,NDIR（红外吸收）,Sensirion SCD41、Senseair S8 一类,400–5000 ppm（工业型到 100 %vol）,±(30 ppm + 3 %),湿度与压力需补偿,二氧化碳是 NDIR 的看家场景，也是电子鼻里少见的「分子级」通道,https://sensirion.com/products/catalog/SCD41
+74-82-8,催化燃烧（LEL）,工业 pellistor 与矿用报警器,0–100 %LEL（约 5 %vol）,1 %LEL,其它可燃气同样响应,矿用与燃气报警的标准方案：安全，但不识别分子,https://www.figaro.co.jp/en/product/
+74-82-8,NDIR（红外吸收）,3.3 µm 吸收池,0–100 %vol,0.1 %vol 量级,—,沼气与天然气的计量段；与 LEL 档互补,https://www.figaro.co.jp/en/product/
+74-84-0,催化燃烧（LEL）,pellistor,0–100 %LEL,1 %LEL,与甲烷、丙烷同响应,催化燃烧只给「可燃总量」，分不出乙烷与甲烷,https://www.figaro.co.jp/en/product/
+74-98-6,半导体（MOS）,Figaro TGS 2611、MQ-6 一类,200–10000 ppm,100 ppm 量级,酒精、烟雾、其它可燃气,廉价家用报警器的典型器件，选择性靠标定与算法,https://www.figaro.co.jp/en/product/
+1333-74-0,半导体（MOS）,Figaro TGS 821 一类氢敏器件,50–10000 ppm,10 ppm 量级,CO、可燃气,氢气分子小，MOS 与钯基都敏感；管道泄漏常另配超声波检漏,https://www.figaro.co.jp/en/product/
+1333-74-0,催化燃烧（LEL）,pellistor,0–100 %LEL,1 %LEL,所有可燃气,爆炸下限 4 %，是更常用的安全指标,https://www.figaro.co.jp/en/product/
+7727-37-9,间接（氧/热导）,电化学氧传感器（如 Alphasense O2-A2）或氧化锆,0–25 %vol O₂,0.1 %vol,—,氮气自己没有传感器：测的是氧含量下降，做缺氧报警,https://www.alphasense.com
+7440-59-7,间接（氧/热导）,电化学氧传感器或热导池,0–25 %vol O₂,0.1 %vol,—,惰性气体只能间接测；氦还可用热导率区分,https://www.alphasense.com
+7440-37-1,间接（氧/热导）,电化学氧传感器或热导池,0–25 %vol O₂,0.1 %vol,—,焊接保护气泄漏的现场监测，实际测的是氧,https://www.alphasense.com
+2551-62-4,NDIR（红外吸收）,专用 SF6 分析仪（声速法、NDIR、热导）,ppm–%vol,ppm 量级,湿度,电力行业有专用检漏仪，没有通用廉价器件,https://www.figaro.co.jp/en/product/
+75-73-0,NDIR（红外吸收）,制冷剂／电子特气检漏仪,ppm–%vol,ppm 量级,其它氟碳,半导体工艺与铝电解用它做泄漏监测,https://www.figaro.co.jp/en/product/
+463-58-1,实验室方法（GC-MS／FTIR）,GC-SCD／FTIR,ppb–ppm,ppb 量级,H₂S 需先分离,没有廉价量产器件；半导体与炼厂的微量硫靠实验室方法,https://www.cdc.gov/niosh/nmam/default.html
+74-83-9,比色管／纸带,Gastec 检测管、比色纸带,0.5–100 ppm,半定量,—,检疫熏蒸现场用检测管或 GC：便宜、可靠、但不连续,https://www.gastec.co.jp/en/product/detector_tube/
+382-21-8,实验室方法（GC-MS／FTIR）,GC-MS、FTIR,ppt–ppb,ppt 量级,—,TLV 0.01 ppm，只有实验室方法够得着；现场靠工艺与工艺气监测,https://www.cdc.gov/niosh/nmam/default.html
+7439-97-6,金膜富集（CVAAS）,便携式与固定式汞分析仪,ng/m³–µg/m³,0.1 µg/m³ 量级,水汽,测的是汞蒸气；职业限值 0.025 mg/m³，便携仪刚好在这个量级,https://www.cdc.gov/niosh/nmam/default.html
+2699-79-8,实验室方法（GC-MS／FTIR）,GC-ECD、FTIR,ppb 量级,ppb 量级,—,熏蒸现场靠 GC 或红外复核，没有廉价器件,https://www.cdc.gov/niosh/nmam/default.html
+116-14-3,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,几乎所有 VOC 与含氟烯烃,PID 看得到总量，分不清四氟乙烯与六氟丙烯,https://ionscience.com
+116-15-4,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,同上,与四氟乙烯同一通道；分子级区分要靠 GC 或 FTIR,https://ionscience.com
+75-63-8,实验室方法（GC-MS／FTIR）,FTIR 与卤素检漏仪,ppm 量级,ppm 量级,其它卤代烃,灭火剂喷放通常靠压力与流量判断，不靠现场气体传感,https://ionscience.com
+353-59-3,实验室方法（GC-MS／FTIR）,FTIR 与卤素检漏仪,ppm 量级,ppm 量级,其它卤代烃,同哈龙 1301：现场识别靠红外或事后采样,https://ionscience.com
+75-71-8,NDIR（红外吸收）,卤素检漏仪、制冷剂分析仪,ppm–%vol,ppm 量级,其它卤代制冷剂,制冷剂检漏是成熟市场，但器件只回答「有卤代物」，不回答「哪一种」,https://ionscience.com
+75-45-6,NDIR（红外吸收）,卤素检漏仪、制冷剂分析仪,ppm–%vol,ppm 量级,其它卤代制冷剂,同上；空调维修现场的标准做法是检漏仪＋压力表,https://ionscience.com
+75-46-7,NDIR（红外吸收）,制冷剂／电子特气分析仪,ppm–%vol,ppm 量级,其它氟碳,半导体刻蚀气的泄漏监测,https://www.figaro.co.jp/en/product/
+75-37-6,催化燃烧（LEL）,pellistor,0–100 %LEL,1 %LEL,其它可燃气,可燃性让它比其它氟利昂多一层爆炸风险，LEL 档同时覆盖,https://www.figaro.co.jp/en/product/
+76-13-1,卤素检漏（加热二极管）,卤素检漏仪,1–1000 ppm,1 ppm 量级,其它卤代溶剂,精密清洗行业的传统检漏手段,https://ionscience.com
+10043-92-2,非化学传感（α 谱）,氡探测器（径迹蚀刻、电离室）,1–10⁴ Bq/m³,1 Bq/m³ 量级,—,气体传感器对它完全无效：这一格是这一层的边界，不是遗漏,https://www.cdc.gov/niosh/nmam/default.html
+7783-06-4,电化学,Alphasense H2S-A1 一类,0–100 ppm,0.1 ppm 量级,SO₂、NO₂,污水、矿井与纸厂的标准通道；低浓度也够用，因为阈值极低,https://www.alphasense.com
+7664-41-7,电化学,Alphasense NH3-AF 一类,0–100 ppm,0.5 ppm 量级,胺类,养殖、制冷与化肥现场的标准通道,https://www.alphasense.com
+7446-09-5,电化学,Alphasense SO2-A4 一类,0–20 ppm,0.1 ppm 量级,NO₂、H₂S,烟气与冶炼；与 NO₂ 需要分开的通道,https://www.alphasense.com
+10102-44-0,电化学,Alphasense NO2-A1 一类,0–20 ppm,0.05 ppm 量级,O₃、Cl₂,隧道与烟气监测的常规项,https://www.alphasense.com
+50-00-0,电化学,电化学甲醛模组（如 Winsen ZE08 一类）,0–5 ppm,0.01 ppm 量级,乙醇、CO、湿度,室内甲醛检测最常被乙醇与温湿度带偏，读数需要补偿,https://www.figaro.co.jp/en/product/
+50-00-0,半导体（MOS）,MOS 甲醛模组,0.01–1 ppm,0.01 ppm 量级,广谱 VOC,廉价模块常用，选择性靠算法与预热,https://www.figaro.co.jp/en/product/
+71-43-2,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,几乎所有 VOC,PID 只能给 TVOC 总量；苯与甲苯在它眼里是同一个数,https://ionscience.com
+64-17-5,半导体（MOS）,Figaro TGS 822、MQ-3 一类,50–5000 ppm,1 ppm 量级,广谱 VOC、温湿度,呼气酒精检测的经典器件，选择性靠算法；这也是「电子鼻」最早商用的场景,https://www.figaro.co.jp/en/product/
+121-33-5,实验室方法（GC-MS／FTIR）,GC-MS（顶空或吸附管）,ppb 量级,ppb 量级,—,常温蒸气压极低，几乎不进气相——这类分子的「检测」只能是采样＋色谱，或人,https://www.cdc.gov/niosh/nmam/default.html
+75-21-8,电化学,环氧乙烷专用电化学模组（灭菌柜监测常用）,典型 0–20 至 0–100 ppm,0.1 ppm 量级,CO、乙醇,医院灭菌与化工尾气的标准通道；TLV 1 ppm，需要专用电极而不是通用 VOC 通道,https://www.alphasense.com
+7782-50-5,电化学,Alphasense Cl2-A1 一类,0–10 ppm,0.01 ppm 量级,ClO₂、NO₂,自来水厂与化工现场的常规项，量程小、分辨率高,https://www.alphasense.com
+7647-01-0,电化学,酸性气体电化学模组,0–30 ppm,0.1 ppm 量级,Cl₂、HF,酸雾现场；更低浓度用比色纸带复核,https://www.alphasense.com
+74-90-8,电化学,HCN 专用电化学模组,0–30 ppm,0.1 ppm 量级,H₂S、SO₂,电镀、冶炼与丙烯腈装置；鼻子的苦杏仁味对三成人无效,https://www.alphasense.com
+75-44-5,比色管／纸带,光气检测纸带／比色管,0–1 ppm,0.01 ppm 量级,Cl₂,IDLH 2 ppm、TLV 0.1 ppm，专用电化学也有但现场多用纸带连续走纸,https://www.gastec.co.jp/en/product/detector_tube/
+7803-51-2,电化学,PH₃ 专用电化学模组,0–20 ppm,0.01 ppm 量级,AsH₃,粮仓磷化氢熏蒸与半导体特气，两者共用一类电极体系,https://www.alphasense.com
+7784-42-1,比色管／纸带,砷化氢比色管／专用分析仪,0–1 ppm,0.01 ppm 量级,PH₃,TLV 0.05 ppm；半导体厂靠固定式专用仪，现场应急用比色管,https://www.gastec.co.jp/en/product/detector_tube/
+10028-15-6,电化学,臭氧电化学模组,0–1 ppm（环境级）,0.005 ppm 量级,NO₂、Cl₂,环境与消毒场景；基准方法是紫外吸收,https://www.alphasense.com
+10102-43-9,电化学,NO 电化学模组,0–100 ppm,0.5 ppm 量级,NO₂、SO₂,烟气与汽车尾气；NO 与 NO₂ 必须分开通道,https://www.alphasense.com
+10049-04-4,电化学,ClO₂ 电化学模组,0–5 ppm,0.01 ppm 量级,Cl₂、O₃,水厂消毒；与氯气共用现场但电极不同,https://www.alphasense.com
+74-93-1,电化学,甲硫醇专用电化学模组（少）,0–10 ppm,0.1 ppm 量级,H₂S,鼻子在 ppb 级就能闻到，仪器反而要专门通道；纸厂与污水常用比色或 GC 复核,https://www.alphasense.com
+75-50-3,电化学,胺类电化学模组,0–100 ppm,1 ppm 量级,NH₃,鱼粉厂、污水与胺装置的常规项,https://www.alphasense.com
+107-02-8,比色管／纸带,丙烯醛比色管／醛类纸带,0–5 ppm,0.1 ppm 量级,甲醛、其它醛,TLV 0.1 ppm、催泪极强；油脂过热与焊接烟里常见,https://www.gastec.co.jp/en/product/detector_tube/
+108-95-2,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它 VOC,蒸气压不高，现场更常见的是吸附管采样＋GC,https://ionscience.com
+75-56-9,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它 VOC,环氧丙烷装置；TLV 2 ppm，PID 只做趋势与泄漏定位,https://ionscience.com
+108-88-3,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有 VOC，尤其是苯,喷漆房与印刷车间的标准通道；苯与甲苯在 PID 上是同一个读数,https://ionscience.com
+100-42-5,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,其它 VOC,玻璃钢与树脂车间；TLV 20 ppm,https://ionscience.com
+75-01-4,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,其它 VOC,PVC 装置；TLV 1 ppm 逼近 PID 下限，达标判定要靠 GC,https://ionscience.com
+106-99-0,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它 VOC,丁二烯抽提装置；TLV 2 ppm，同样只适合泄漏定位,https://ionscience.com
+67-64-1,PID（光离子）,10.6 eV 灯源的 PID,1–10000 ppm,1 ppm 量级,所有 VOC,丙酮是 PID 最好用的对象之一，响应快、线性好,https://ionscience.com
+67-63-0,半导体（MOS）,Figaro TGS 822 一类,1–1000 ppm,1 ppm 量级,乙醇、其它醇,洁净区与印刷车间的廉价监测；醇类之间分不开,https://www.figaro.co.jp/en/product/
+67-56-1,电化学,甲醇专用电化学模组,0–1000 ppm,1 ppm 量级,乙醇,甲醇与乙醇在 MOS 上几乎不可分，电化学专用电极才分得开,https://www.alphasense.com
+141-78-6,PID（光离子）,10.6 eV 灯源的 PID,1–1000 ppm,1 ppm 量级,所有 VOC,印刷与涂装的常见溶剂；TLV 400 ppm 在 PID 量程内,https://ionscience.com
+64-19-7,电化学,酸性气体电化学模组,0–100 ppm,1 ppm 量级,其它有机酸,醋酸发酵与酸洗现场；酸雾会让 MOS 通道饱和,https://www.alphasense.com
+78-93-3,PID（光离子）,10.6 eV 灯源的 PID,1–1000 ppm,1 ppm 量级,所有 VOC,丁酮与丙酮同属酮类，PID 不区分,https://ionscience.com
+110-54-3,PID（光离子）,10.6 eV 灯源的 PID,1–1000 ppm,0.5 ppm 量级,所有 VOC,正己烷 TLV 50 ppm；食品厂与萃取车间,https://ionscience.com
+108-94-1,PID（光离子）,10.6 eV 灯源的 PID,1–1000 ppm,0.5 ppm 量级,所有 VOC,环己酮在己内酰胺装置与涂料里；蒸气压低，采样更准,https://ionscience.com
+100-52-7,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它 VOC,苯甲醛在苦杏仁与杏仁香里；工业泄漏少见，多为工艺尾气,https://ionscience.com
+98-86-2,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它 VOC,苯乙酮沸点高，常温气相浓度低，PID 只做趋势,https://ionscience.com
+123-92-2,半导体（MOS）,Figaro TGS 822 一类,1–1000 ppm,1 ppm 量级,广谱 VOC,香蕉味香精的挥发性代表；MOS 对它灵敏但分不清酯类,https://www.figaro.co.jp/en/product/
+75-09-2,比色管／纸带,卤代烃比色管／GC,0.5–50 ppm,0.5 ppm 量级,其它卤代烃,电离能 11.3 eV：10.6 eV 的 PID 根本看不见它，要 11.7 eV 灯或 GC——这是最常见的一次误判,https://www.gastec.co.jp/en/product/detector_tube/
+67-66-3,比色管／纸带,卤代烃比色管／GC,0.5–50 ppm,0.5 ppm 量级,其它卤代烃,电离能 11.4 eV，同样在 10.6 eV 灯的量程之外,https://www.gastec.co.jp/en/product/detector_tube/
+56-23-5,比色管／纸带,卤代烃比色管／GC,0.5–50 ppm,0.5 ppm 量级,其它卤代烃,电离能 11.5 eV；四氯化碳的现场监测基本靠采样＋GC,https://www.gastec.co.jp/en/product/detector_tube/
+74-87-3,NDIR（红外吸收）,卤代烃 NDIR 通道,0.1–1000 ppm,1 ppm 量级,其它卤代烃,氯甲烷的电离能 11.3 eV，10.6 eV 的 PID 看不见；红外看的是 C–Cl 吸收，不看电离能,https://www.figaro.co.jp/en/product/
+74-87-3,比色管／纸带,卤代烃比色管／GC,0.5–50 ppm,0.5 ppm 量级,其它卤代烃,TLV 50 ppm；现场低浓度监测靠采样＋GC 复核,https://www.gastec.co.jp/en/product/detector_tube/
