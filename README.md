@@ -167,12 +167,12 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset --out dist --author "Shi Jinghai"
-# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 268 KB）
+# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 265 KB）
 ```
 
 一个包里有**十二张 CSV**（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
 `receptor_evidence` / `sources` / `source_records` / `industries` / `industry_links` /
-`detection` / `thresholds`）、`README.md`（字段说明、来源与许可、
+`detection` / `thresholds` / `recipes`）、`README.md`（字段说明、来源与许可、
 已知局限）、`CITATION.cff`，以及 `MANIFEST.json`——后者记版本、构建提交号、每个文件的行数
 与 SHA-256，下载的人可以核对有没有被改动。同目录下还会打一个 `.zip`（条目时间戳固定，
 同一份数据重建两次字节一致），发 Release 时上传它就够了。
@@ -192,7 +192,7 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 （`sources=4` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase` 几家最后都在库里。）
 
-`data/dataset/` 里就存着一份（~946 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
+`data/dataset/` 里就存着一份（~970 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
 的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
 
 几条刻意的规矩：
@@ -260,7 +260,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2168 conformers=1974 size=93.0 MB
+# wrote site: pages=2169 conformers=1974 size=93.1 MB
 ```
 
 一次产出：首页 + 1991 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 来源页 + 状态页（共 2167 个 HTML）、1974 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
@@ -289,7 +289,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2168 conformers=1974 previews=1977 size=93.0 MB
+# wrote site: pages=2169 conformers=1974 previews=1977 size=93.1 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -382,6 +382,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 | `GET /hazards` | 无味危险气体层，按危害分组（剧毒／有毒／易燃·窒息／窒息／放射性），每条带危害说明、职业限值、PubChem 链接与所在工艺环节——给电子鼻当目标清单 |
 | `GET /detection` | 每个分子能用哪类仪器测：原理、典型器件、量程、分辨率、交叉干扰与来源链接；分子详情里对应 `detection` 字段 |
 | `GET /thresholds` | 嗅觉阈值与职业限值（ppm）及两者的比值：`late`（闻到已超限）/ `borderline` / `warns` / `unpaired` 四组；分子详情里对应 `thresholds` 字段 |
+| `GET /recipes` | 复合气味配方：每个气味的成分（按 `主调`/`和声`/`底色` 排）、每行说明与文献；分子详情里对应 `recipes` 字段 |
 | `GET /descriptors?lang=&q=` | 描述词表查询（`zh` / `en`） |
 | `GET /descriptors/concepts` | 中英概念分组（如 `floral` = 花香／floral） |
 | `GET /receptors?q=` | 受体列表（家族、物种、活性条目数） |
@@ -742,6 +743,45 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 
 结论：**10 个里 3 个进了库**（2 个在危险层、1 个在气味层），**7 个有明确的不入库理由**——不留悬案。
 
+### 复合气味：为什么「书香」不是一个分子
+
+有人问「书香有吗？书香是纸张和墨的混合吗？」——**不混合，是四组反应同时在跑**：
+
+| 来源 | 分子 | 闻起来 |
+| --- | --- | --- |
+| 木质素缓慢氧化 | 香兰素、苯甲醛、愈创木酚 | 甜香、杏仁、烟熏药味 |
+| 纤维素／半纤维素水解 | 糠醛 | 面包与坚果 |
+| 酸性纸水解、胶料老化 | 乙酸 | 酸味 |
+| 潮气带来的霉菌 | 1-辛烯-3-醇、己醛 | 蘑菇的「闷」、油脂的青 |
+
+旧书库里这 8 个分子一直都在，缺的是「它们一起才叫书香」这句话。所以加一层
+`data/recipes.csv`：**复合气味不是一个分子，是一组角色**。
+
+- `recipe_slug` / `recipe_zh`：气味本身（旧书味、雨后土味、爆米花、烤面包皮、烘焙咖啡、
+  割草、海边空气、新轮胎、皮革、泳池的氯味——**10 个**）
+- `role`：`主调` / `和声` / `底色`，按「这个味道靠谁立住」排，不是按含量
+- `cas` + `name` + `note`：**每行都必须指向库里已有的分子**，`note` 说明它在这个气味里干什么
+- `summary` + `reference`：整段解释与文献，每行重复（CSV 得能独立读一行）
+
+**41 行，28 个不同的分子**。几条值得单说的结论：
+
+- **书香不是墨**：墨（炭黑）几乎不挥发，闻到的甜来自纸里的木质素，酸来自纸和胶料
+- **雨后土味（petrichor）** 是放线菌的代谢物（土臭素、2-甲基异冰片）＋植物旱季油脂，不是「泥土」
+- **泳池的「氯味」不是氯气**：是三氯化氮，氯与汗、尿里的含氮物反应生成——越脏越呛
+- **新轮胎的味来自配方**：噻唑类硫化促进剂残留的苯并噻唑，不是橡胶本身
+- **皮革的味是工艺的味**：鞣制与防腐残留的甲酚、苯酚，加植物鞣剂的烟熏
+
+**这里没有比例。** CSV 不是调香配方，`主调/和声/底色` 也不是配比——真实浓度无从取得（同一本书
+在不同湿度下挥发谱就不一样），编一个比例只会让人当真。这一层回答的是「这个气味由什么组成」，
+不是「怎么复刻」。
+
+**已知缺口**（写在 `summary` 里，不装完整）：烘焙咖啡的核心 2-呋喃甲硫醇、皮革的喹啉类
+（异喹啉）、烤面包皮的 2,3,5,6-四甲基吡嗪，这三个都还没入库，所以对应配方只有次要组分。
+
+呈现：`/recipes` 页每个气味一块（按角色顺序列成分，链到分子页）、分子页挂「出现在配方」标签
+（`#slug` 直达）、`GET /api/v1/recipes` 给程序用。这张表和检测层、阈值层一样不进数据库，
+`build-static` 与 API 直接读仓库里这份 CSV，也随数据包一起发布。
+
 ## 数据模型
 
 | 表 | 作用 |
@@ -1032,7 +1072,8 @@ tests/            单元测试与 fixture 导出样例
 - [x] 元素缺口（卤素／硒／磷）：上游香料库本来就没有这些元素，改用两层补法——手工补录 26 个代表性分子（`curated`），再用 `fetch pubchem-odor` 系统抓取 PubChem `Odor` 注释（HSDB，公有领域）做成候选池，`--only I,Se` 选出 10 条入库；含碘分子从 0 到 7、含硒到 5
 - [x] 全量导入 PubChem `Odor` 候选池：1,324 条（含 7 条无 CAS 的，用 `cid<CID>` 临时标识入库并在页面上标「CAS 待补」），分子数 894 → 1981
 - [x] 行业轴：`data/industries.csv` + `/industries`，12 个行业、49 个工艺环节、111 条「分子 × 行业」关联；行业页按环节展开，分子页反向显示所属行业
-- [ ] 工业层的中文名：1,981 个分子里 1,241 个有中文名，剩下的大部分是工业化学品，需要逐条校对（规则推不出「丙酮」「甲醛」这类常用名）
+- [x] 复合气味层：`data/recipes.csv` + `/recipes`，10 个气味（旧书味、雨后土味、爆米花、割草、海边空气、新轮胎、皮革、泳池氯味…）共 41 行成分，按 `主调`/`和声`/`底色` 排；只回答「由什么组成」，不给比例
+- [x] 中文名补齐：1,991 个分子全部有中文名（含 10 个规则推导的农药与商品名）
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

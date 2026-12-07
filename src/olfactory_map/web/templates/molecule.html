@@ -41,6 +41,11 @@
   <p class="zh-aliases">别名：{% for alias in molecule.zh_aliases %}<span class="chip alias">{{ alias }}</span>{% endfor %}</p>
   {% endif %}
   {% if molecule.zh_note %}<p class="zh-note">{{ molecule.zh_note }}</p>{% endif %}
+  {% if molecule.recipes %}
+  <p class="zh-aliases" title="复合气味不是分子，是几个分子的组合；角色写的是它在这个组合里的作用">
+    出现在配方：{% for item in molecule.recipes %}<a class="chip" href="{{ url_for('recipes_page') }}#{{ item.slug }}">{{ item.name }} · {{ item.role }}</a>{% endfor %}
+  </p>
+  {% endif %}
   {% if molecule.industries %}
   <p class="zh-aliases">行业：{% for slug, name, role in molecule.industries %}<a class="chip" href="{{ url_for('industry_page', slug=slug) }}" title="{{ role }}">{{ name }}</a>{% endfor %}</p>
   {% endif %}

@@ -175,11 +175,17 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     )
     _write_page(
         out_dir,
+        "recipes",
+        _html(routes.recipes_page(_request(app, "/recipes"), session)),
+        site_url=site_url,
+    )
+    _write_page(
+        out_dir,
         "status",
         _html(routes.status_page(_request(app, "/status"), session)),
         site_url=site_url,
     )
-    stats.pages += 9
+    stats.pages += 10
 
     shutil.copytree(routes.STATIC_DIR, out_dir / "static")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -202,6 +208,7 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
         "hazard",
         "detection",
         "thresholds",
+        "recipes",
         "industries",
         "status",
     ]
@@ -427,7 +434,11 @@ def _relativize(html: str, *, depth: int, site_url: str = "") -> str:
         attr = match.group("attr")
         if url.startswith("//"):
             return match.group(0)
-        body, _, query = url.partition("?")
+        # "/recipes#old-book" is a page plus an anchor; the anchor must not be treated
+        # as part of the path, or the trailing slash lands after it and the deep link
+        # silently breaks.
+        without_fragment, _, fragment = url.partition("#")
+        body, _, query = without_fragment.partition("?")
         body = body.lstrip("/")
         api = _API_CONFORMER.match(body)
         if api:
@@ -439,11 +450,13 @@ def _relativize(html: str, *, depth: int, site_url: str = "") -> str:
         if preview:
             return f'{attr}{prefix}data/og/{preview.group("cas")}.png"'
         if not body:
-            return f'{attr}{prefix or "./"}"'
-        last = body.rsplit("/", 1)[-1]
-        if "." not in last:
-            body += "/"
-        return f'{attr}{prefix}{body}{"?" + query if query else ""}"'
+            target = f"{prefix or './'}"
+        else:
+            last = body.rsplit("/", 1)[-1]
+            if "." not in last:
+                body += "/"
+            target = f"{prefix}{body}"
+        return f'{attr}{target}{"?" + query if query else ""}{"#" + fragment if fragment else ""}"'
 
     html = _IMAGE.sub(lambda match: _local_preview(match, prefix, site_url), html)
     return _ATTRS.sub(replace, html)

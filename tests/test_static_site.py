@@ -157,8 +157,17 @@ def test_the_static_site_tells_crawlers_where_things_are(built: tuple[Path, Path
     assert "<loc>https://example.org/site/hazard</loc>" in sitemap
     assert "<loc>https://example.org/site/detection</loc>" in sitemap
     assert "<loc>https://example.org/site/thresholds</loc>" in sitemap
-    # home + 3 molecules + receptors + 1 + 9 more pages
-    assert sitemap.count("<url>") == 15
+    # home + 3 molecules + receptors + 1 + 10 more pages
+    assert sitemap.count("<url>") == 16
+
+
+def test_a_link_with_an_anchor_keeps_its_anchor(built: tuple[Path, Path]) -> None:
+    """`/recipes#old-book` must not become `recipes#old-book/`: the anchor dies."""
+    site, _ = built
+
+    page = (site / "molecules" / "121-33-5" / "index.html").read_text(encoding="utf-8")
+
+    assert 'href="../../recipes/#old-book"' in page
 
 
 def test_a_missing_page_still_knows_the_way_home(built: tuple[Path, Path]) -> None:

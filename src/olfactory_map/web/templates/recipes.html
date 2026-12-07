@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}气味配方 · 嗅图{% endblock %}
+{% block content %}
+<h1>复合气味拆开看</h1>
+<p class="lede">
+  「书香」「雨后土味」「爆米花」这些词索引不了——它们不是分子。但它们也不是虚的：
+  每一个都是几个已知分子按某种方式同时出现。下面 {{ total }} 个复合气味，都拆成索引里
+  已有的 <strong>{{ molecules }}</strong> 个分子，并标出每个成分的角色（<span class="chip">主调</span>
+  <span class="chip">和声</span> <span class="chip">底色</span>）。
+</p>
+
+<section class="panel">
+  <h2>这里没有比例</h2>
+  <p class="meta">
+    不写「书香 = 40% 香兰素」这种数字，因为没人在这里测过。每条只写三件事：这个分子
+    在配方里贡献什么、它从哪来（反应路径或工艺）、依据是哪个研究或哪类记录。比例要真想知道，
+    得回到原始研究的实测谱图里去，链接都给了。
+  </p>
+</section>
+
+{% for recipe in recipes %}
+<section class="panel" id="{{ recipe.slug }}">
+  <h2>{{ recipe.name }} <span class="count">{{ recipe.count }} 个分子</span></h2>
+  <p class="meta">{{ recipe.summary }}</p>
+  <table class="table">
+    <thead><tr><th>角色</th><th>分子</th><th>它在里面做什么</th></tr></thead>
+    <tbody>
+      {% for item in recipe.components %}
+      <tr>
+        <td class="small"><span class="chip">{{ item.role }}</span></td>
+        <td>
+          <a href="{{ url_for('molecule_page', cas=item.cas) }}">{{ item.name }}</a>
+          {% if item.zh and item.zh != item.name %}<span class="zh-name">{{ item.zh }}</span>{% endif %}
+          <code class="cas">{{ item.cas }}</code>
+        </td>
+        <td class="small">{{ item.note }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="meta small">依据：{{ recipe.reference }}</p>
+</section>
+{% endfor %}
+
+<section class="panel">
+  <h2>为什么值得单列一层</h2>
+  <ul class="checks">
+    <li class="ok">它把「概念」和「混合物」分开：<a href="{{ url_for('vocabulary_page') }}">词表</a>里的「香草」「蘑菇」是知觉概念，这里的「书香」是若干概念的<b>组合</b>，两者不能互相替代。</li>
+    <li class="ok">它给检索一个入口：想知道旧书味从哪来，就从香兰素、苯甲醛、糠醛一路点下去，每个分子都有自己的气味词、结构、受体证据。</li>
+    <li class="ok">它承认缺口：咖啡那一条写明「2-呋喃甲硫醇尚未入库」，皮革那一条写明异喹啉缺席——配方不完整的地方，比配方本身更值得记下来。</li>
+    <li class="ok">每条都能追到来源：<a href="https://github.com/JinniSense/olfactory-map/blob/main/data/recipes.csv">data/recipes.csv</a> 一行一个成分，reference 列写的是研究或记录，不是「据说」。</li>
+  </ul>
+</section>
+{% endblock %}

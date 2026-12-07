@@ -74,6 +74,23 @@ class HazardOut(BaseModel):
     note: str = Field(default="", examples=["NIOSH REL TWA 25 ppm，IDLH 1200 ppm"])
 
 
+class RecipeComponentOut(BaseModel):
+    cas: str
+    name: str
+    role: str = Field(examples=["主调", "和声", "底色"])
+    note: str = Field(default="", description="What this molecule contributes to the smell")
+
+
+class RecipeOut(BaseModel):
+    """One composite smell: a name people use, and the molecules behind it."""
+
+    slug: str
+    name_zh: str
+    summary: str = Field(default="", description="Where the smell comes from, in one paragraph")
+    reference: str = Field(default="", description="The study or record the components rest on")
+    components: list[RecipeComponentOut] = Field(default_factory=list)
+
+
 class ThresholdOut(BaseModel):
     """Two HSDB numbers and the ratio between them."""
 

@@ -38,7 +38,7 @@ from ..models import (
     Source,
     SourceRecord,
 )
-from . import detection, thresholds
+from . import detection, recipes, thresholds
 
 DATASET_NAME = "olfactory-map"
 DATASET_FORMAT = "olfactory-map-dataset"
@@ -56,6 +56,7 @@ INDUSTRIES = "industries.csv"
 INDUSTRY_LINKS = "industry_links.csv"
 DETECTION = "detection.csv"
 THRESHOLDS = "thresholds.csv"
+RECIPES = "recipes.csv"
 
 _INDUSTRY_COLUMNS = ("slug", "name_zh", "name_en", "summary", "reference")
 _INDUSTRY_LINK_COLUMNS = ("industry_slug", "cas", "role", "note", "position")
@@ -114,6 +115,16 @@ _DETECTION_COLUMNS = (
     "reference",
 )
 _THRESHOLD_COLUMNS = ("cas", "kind", "ppm", "bound", "original", "source_url")
+_RECIPE_COLUMNS = (
+    "recipe_slug",
+    "recipe_zh",
+    "role",
+    "cas",
+    "name",
+    "note",
+    "summary",
+    "reference",
+)
 
 
 @dataclass(slots=True)
@@ -175,6 +186,9 @@ def build_dataset(
         # The two HSDB numbers that decide whether a smell is a warning: harvested,
         # not modelled, and useful to anyone sizing a sensor.
         _write_csv(out_dir / THRESHOLDS, _THRESHOLD_COLUMNS, _threshold_rows()),
+        # Composite smells (book smell, petrichor) as lists of molecules: project-authored
+        # prose, but the only place the "which molecules together" claim lives.
+        _write_csv(out_dir / RECIPES, _RECIPE_COLUMNS, _recipe_rows()),
     ]
 
     manifest = DatasetManifest(version=resolved, generated_at=stamp.isoformat(), path=out_dir)
@@ -394,6 +408,16 @@ def _threshold_rows() -> Iterable[Sequence[Any]]:
         yield tuple((row.get(column) or "").strip() for column in _THRESHOLD_COLUMNS)
 
 
+def _recipe_rows() -> Iterable[Sequence[Any]]:
+    """The composite-smell table as authored in ``data/recipes.csv``."""
+    path = recipes.DEFAULT_PATH
+    if not path.is_file():
+        return
+    rows = csv.DictReader(io.StringIO(path.read_text(encoding="utf-8-sig")))
+    for row in rows:
+        yield tuple((row.get(column) or "").strip() for column in _RECIPE_COLUMNS)
+
+
 def _write_csv(path: Path, columns: Sequence[str], rows: Iterable[Sequence[Any]]) -> DatasetFile:
     count = 0
     with path.open("w", encoding="utf-8-sig", newline="") as handle:
@@ -506,6 +530,7 @@ def _readme(manifest: DatasetManifest, *, author: str) -> str:
             ),
             (DETECTION, "每个分子能用哪类仪器测：量程、分辨率、交叉干扰与来源"),
             (THRESHOLDS, "嗅觉阈值与职业限值（ppm，含原文与 HSDB 链接），算得出「闻到是否已超限」"),
+            (RECIPES, "复合气味（书香、雨后土味…）拆成的分子与角色，含依据"),
         )
     )
     return f"""# 嗅图 · Olfactory Map 数据集 v{manifest.version}

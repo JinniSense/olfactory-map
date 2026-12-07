@@ -25,7 +25,7 @@ from ..models import (
     ReceptorActivity,
     Source,
 )
-from ..services import detection, thresholds
+from ..services import detection, recipes, thresholds
 from ..services.audit import audit
 from ..services.contrast import contrasts
 from ..services.experimental import index as lookup_experimental_index
@@ -590,6 +590,11 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                 "detection": detection.for_molecule(detection.load(), molecule.cas),
                 # Two HSDB numbers: what a nose needs, and what a worker may breathe.
                 "thresholds": thresholds.reading_for(thresholds.load(), molecule.cas),
+                # Composite smells this molecule takes part in, with the part it plays.
+                "recipes": [
+                    {"slug": recipe.slug, "name": recipe.name_zh, "role": component.role}
+                    for recipe, component in recipes.for_molecule(recipes.load(), molecule.cas)
+                ],
                 "hazard": recorded_hazard(molecule),
                 # The upstream sentence ("Suffocating odor"), shown as written: a
                 # molecule the concept vocabulary cannot name still has a smell.
@@ -1151,6 +1156,51 @@ def thresholds_page(request: Request, session: SessionDep) -> HTMLResponse:
                 f"其中 {counts['late']} 个闻到的时候已经超限。"
             ),
             "page_meta": _page_meta(request, "/thresholds"),
+        },
+    )
+
+
+@router.get("/recipes", response_class=HTMLResponse, name="recipes_page")
+def recipes_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """Composite smells broken into the molecules the index already holds.
+
+    "Old book smell" is not searchable, but vanillin, benzaldehyde, furfural and
+    1-octen-3-ol are. Each recipe says what each molecule contributes, and where the
+    claim comes from -- no percentages, because nobody measured them here.
+    """
+    items = recipes.load()
+    names = _molecule_names(session, {cas for recipe in items for cas in recipe.cas_numbers})
+    return templates.TemplateResponse(
+        request,
+        "recipes.html",
+        {
+            "recipes": [
+                {
+                    "slug": recipe.slug,
+                    "name": recipe.name_zh,
+                    "summary": recipe.summary,
+                    "reference": recipe.reference,
+                    "count": recipe.count,
+                    "components": [
+                        {
+                            "cas": component.cas,
+                            "name": names.get(component.cas, {}).get("name", component.name),
+                            "zh": names.get(component.cas, {}).get("zh"),
+                            "role": component.role,
+                            "note": component.note,
+                        }
+                        for component in recipe.components
+                    ],
+                }
+                for recipe in items
+            ],
+            "total": len(items),
+            "molecules": len({cas for recipe in items for cas in recipe.cas_numbers}),
+            "description": (
+                f"{len(items)} 个复合气味拆成索引里的分子：旧书味、雨后土味、爆米花、割草……"
+                "每个成分标出角色与依据，不编比例。"
+            ),
+            "page_meta": _page_meta(request, "/recipes"),
         },
     )
 
