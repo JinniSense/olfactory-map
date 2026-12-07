@@ -11,7 +11,64 @@
   <div class="stat"><span class="value">{{ stats.receptors }}</span><span class="label">受体</span></div>
   <div class="stat"><span class="value">{{ stats.receptor_activities }}</span><span class="label">受体证据</span></div>
   <div class="stat"><span class="value">{{ stats.sensor_points }}</span><span class="label">传感器点</span></div>
-  <div class="stat"><span class="value">{{ '%.0f%%'|format(stats.coverage_ratio * 100) }}</span><span class="label">属性完整度</span></div>
+  <div class="stat"><span class="value">{{ '%.1f%%'|format(stats.described_ratio * 100) }}</span><span class="label">有描述词的分子</span></div>
+</div>
+
+<section class="panel">
+  <h2>每一层覆盖多少分子</h2>
+  <p class="meta small">
+    分母是全部 {{ layers.molecules }} 个分子。<strong>不合成一个总分</strong>：无味危险层只收「无味但有害」的
+    气体，占比小是它的设计，不是它的欠缺——一个百分比会把这层判成失败。
+  </p>
+  <table class="table">
+    <thead><tr><th>层</th><th>覆盖分子</th><th>占全库</th><th>说明</th></tr></thead>
+    <tbody>
+    {% for layer in layers.layers %}
+      <tr>
+        <td>{{ layer.title }}</td>
+        <td>{{ layer.molecules }}</td>
+        <td class="mono">{{ '%.1f%%'|format(layers.share(layer.molecules) * 100) }}</td>
+        <td class="small">{{ layer.note or '—' }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<div class="grid">
+  <section class="panel">
+    <h2>属性完整度（分子数）</h2>
+    <table class="table">
+      <thead><tr><th>字段</th><th>有值</th><th>缺</th></tr></thead>
+      <tbody>
+      {% for field in layers.fields %}
+        <tr>
+          <td>{{ field.title }}</td>
+          <td>{{ field.count }}</td>
+          <td class="{{ 'warn' if field.count < layers.molecules }}">{{ layers.molecules - field.count }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="meta small">由 PubChem 精确同义词匹配补齐；缺的多数是上游只给了 CAS 的分子。</p>
+  </section>
+
+  <section class="panel">
+    <h2>描述词从哪来</h2>
+    <table class="table">
+      <thead><tr><th>来源</th><th>覆盖分子</th></tr></thead>
+      <tbody>
+      {% for source in layers.descriptor_sources %}
+        <tr><td class="mono">{{ source.title }}</td><td>{{ source.count }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="meta small">
+      语言分布（描述词链接数）：
+      {% for item in layers.languages %}<span class="chip">{{ item.title }} {{ item.count }}</span>{% endfor %}
+      ——中文词表是有的，背后的真实数据还没有。
+    </p>
+  </section>
 </div>
 
 <section class="panel">

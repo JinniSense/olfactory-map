@@ -25,7 +25,7 @@ from ..models import (
     ReceptorActivity,
     Source,
 )
-from ..services import detection, receptors, recipes, thresholds
+from ..services import coverage, detection, receptors, recipes, thresholds
 from ..services.audit import audit
 from ..services.contrast import contrasts
 from ..services.experimental import index as lookup_experimental_index
@@ -1284,6 +1284,10 @@ def _molecule_names(session: Session, cas_numbers: set[str]) -> dict[str, dict[s
 def status_page(request: Request, session: SessionDep) -> HTMLResponse:
     stats = collect_stats(session)
     report = audit(session, limit=5)
+    layers = coverage.collect(
+        session, experimental_dir=Path(request.app.state.settings.experimental_dir)
+    )
+    described = next((layer for layer in layers.layers if layer.key == "descriptors"), None)
     return templates.TemplateResponse(
         request,
         "status.html",
@@ -1296,7 +1300,8 @@ def status_page(request: Request, session: SessionDep) -> HTMLResponse:
                 "receptors": stats.receptors,
                 "receptor_activities": stats.receptor_activities,
                 "sensor_points": stats.sensor_points,
-                "coverage_ratio": report.coverage.complete_ratio,
+                "described": described.molecules if described else 0,
+                "described_ratio": layers.share(described.molecules if described else 0),
                 "sources": [
                     {
                         "slug": source.slug,
@@ -1308,6 +1313,7 @@ def status_page(request: Request, session: SessionDep) -> HTMLResponse:
                     for source in stats.sources
                 ],
             },
+            "layers": layers,
             "report": report,
             "description": (
                 f"索引状态：{stats.molecules} 个分子、{stats.receptor_activities} 条受体证据、"
