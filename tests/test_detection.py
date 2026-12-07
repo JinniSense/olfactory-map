@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import csv
+import io
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -52,9 +54,6 @@ def test_a_molecule_with_no_recorded_method_gets_none(tmp_path: Path) -> None:
 def test_the_shipped_table_names_a_method_for_every_hazardous_gas() -> None:
     """A gas in the hazard layer with no way to measure it is a hole in the layer."""
     repo = Path(__file__).resolve().parents[1]
-    import csv
-    import io
-
     methods = detection.load(repo / "data" / "detection.csv")
     risky = list(
         csv.DictReader(io.StringIO((repo / "data" / "hazardous_gases.csv").read_text("utf-8")))
@@ -62,6 +61,21 @@ def test_the_shipped_table_names_a_method_for_every_hazardous_gas() -> None:
 
     covered = {method.cas for method in methods}
     assert {row["cas"] for row in risky} <= covered
+
+
+def test_every_molecule_on_the_industry_axis_has_an_answer() -> None:
+    """「怎么测」 or 「只能送实验室」 — either is an answer, silence is not.
+
+    The industry axis says "a person meets this substance at this step", so a step
+    whose molecule has no measurement answer would be telling half the story.
+    """
+    repo = Path(__file__).resolve().parents[1]
+    methods = detection.load(repo / "data" / "detection.csv")
+    rows = csv.DictReader(
+        io.StringIO((repo / "data" / "industries.csv").read_text(encoding="utf-8-sig"))
+    )
+
+    assert not {row["cas"] for row in rows} - {method.cas for method in methods}
 
 
 def test_the_laboratory_only_principles_are_marked_as_such() -> None:

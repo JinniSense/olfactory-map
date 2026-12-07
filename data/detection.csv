@@ -73,3 +73,94 @@ cas,principle,device,span,resolution,interference,note,reference
 56-23-5,比色管／纸带,卤代烃比色管／GC,0.5–50 ppm,0.5 ppm 量级,其它卤代烃,电离能 11.5 eV；四氯化碳的现场监测基本靠采样＋GC,https://www.gastec.co.jp/en/product/detector_tube/
 74-87-3,NDIR（红外吸收）,卤代烃 NDIR 通道,0.1–1000 ppm,1 ppm 量级,其它卤代烃,氯甲烷的电离能 11.3 eV，10.6 eV 的 PID 看不见；红外看的是 C–Cl 吸收，不看电离能,https://www.figaro.co.jp/en/product/
 74-87-3,比色管／纸带,卤代烃比色管／GC,0.5–50 ppm,0.5 ppm 量级,其它卤代烃,TLV 50 ppm；现场低浓度监测靠采样＋GC 复核,https://www.gastec.co.jp/en/product/detector_tube/
+10025-85-1,比色管／纸带,余氯／氮氯比色或在线余氯仪（间接）,0–5 ppm,0.1 ppm 量级,余氯、NOx,没有专属器件：污水厂嗅味事件靠余氯与氨氮读数推断，或实验室顶空 GC 确认,https://www.gastec.co.jp/en/product/detector_tube/
+10025-67-9,比色管／纸带,硫化物检测管,0.5–20 ppm,0.5 ppm 量级,H₂S、SO₂,遇水放 HCl 与 SO₂，现场按酸性气体与二氧化硫通道间接判断,https://www.gastec.co.jp/en/product/detector_tube/
+7664-39-3,电化学,HF 专用电化学模组,0–10 ppm,0.1 ppm 量级,其它酸,TLV 0.5 ppm（按 F 计），铝厂与刻蚀线必备；纸带做复核,https://www.alphasense.com
+7697-37-2,电化学,NOx／酸性气体模组,0–20 ppm,0.5 ppm 量级,NO₂,硝酸雾实际按 NO₂ 与酸雾两条通道测,https://www.alphasense.com
+7722-84-1,比色管／纸带,过氧化物比色纸带／专用电化学模组,0.1–10 ppm,0.1 ppm 量级,臭氧,灭菌与漂白现场，纸带最常用,https://www.gastec.co.jp/en/product/detector_tube/
+7803-62-5,催化燃烧（LEL）,半导体厂专用可燃气体检测（pellistor）,0–100 %LEL,1 %LEL,其它可燃气,自燃性气体，现场靠 LEL 报警；TLV 5 ppm 要专用仪或 FTIR,https://www.figaro.co.jp/en/product/
+7803-52-3,比色管／纸带,氢化物比色管（与砷化氢同类）,0–1 ppm,0.01 ppm 量级,AsH₃,TLV 0.1 ppm；冶炼烟尘与蓄电池充电现场,https://www.gastec.co.jp/en/product/detector_tube/
+76-06-2,比色管／纸带,氯化苦检测管,0.1–10 ppm,0.1 ppm 量级,—,熏蒸警戒剂；TLV 0.1 ppm，比色管是现场标准做法,https://www.gastec.co.jp/en/product/detector_tube/
+556-61-6,比色管／纸带,异硫氰酸酯检测管／GC,0.1–10 ppm,0.1 ppm 量级,CS₂,威百亩的分解产物；检测管现场用、GC 复核,https://www.gastec.co.jp/en/product/detector_tube/
+542-75-6,比色管／纸带,卤代烃检测管／GC,0.5–50 ppm,0.5 ppm 量级,其它卤代烃,TLV 1 ppm；氯代烃让 PID 读数不可靠，按比色与 GC 走,https://www.gastec.co.jp/en/product/detector_tube/
+75-15-0,电化学,CS₂ 专用电化学模组,0–50 ppm,0.5 ppm 量级,H₂S,粘胶纤维与选矿；TLV 1 ppm，需要专用电极,https://www.alphasense.com
+74-89-5,电化学,胺类电化学模组,0–100 ppm,1 ppm 量级,胺类气体共用一个电极体系,TLV 5 ppm；胺装置与鱼粉厂的常规项,https://www.alphasense.com
+124-40-3,电化学,胺类电化学模组,0–100 ppm,1 ppm 量级,胺类气体共用一个电极体系,二硫代氨基甲酸酯的分解产物，化肥与橡胶助剂现场,https://www.alphasense.com
+121-44-8,电化学,胺类电化学模组,0–100 ppm,1 ppm 量级,胺类气体共用一个电极体系,制药与环氧树脂固化现场；TLV 1 ppm,https://www.alphasense.com
+108-91-8,电化学,胺类电化学模组,0–100 ppm,1 ppm 量级,胺类气体共用一个电极体系,层压板与防锈剂；TLV 10 ppm,https://www.alphasense.com
+141-43-5,电化学,胺类电化学模组,0–50 ppm,1 ppm 量级,胺类气体共用一个电极体系,乙醇胺挥发性低，读数只在大泄漏时出现,https://www.alphasense.com
+111-40-0,实验室方法（GC-MS／FTIR）,采样＋GC／HPLC,ppb–ppm,ppb 量级,—,蒸气压太低，现场传感器基本看不到；按吸附管采样处理,https://www.cdc.gov/niosh/nmam/default.html
+110-60-1,实验室方法（GC-MS／FTIR）,吸附管＋GC-MS／HPLC,ppb 量级,ppb 量级,—,腐胺是污水的腐败标志物，只能采样分析；胺类电极在中性蒸气上响应弱,https://www.cdc.gov/niosh/nmam/default.html
+462-94-2,实验室方法（GC-MS／FTIR）,吸附管＋GC-MS／HPLC,ppb 量级,ppb 量级,—,尸胺同样靠采样；两者常一起测,https://www.cdc.gov/niosh/nmam/default.html
+75-18-3,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它硫化物,硫醚在 PID 上响应好，但二甲基硫与二甲基二硫分不开,https://ionscience.com
+624-92-0,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它硫化物,纸厂与污水的标志性臭气；同样只给总量,https://ionscience.com
+3658-80-8,比色管／纸带,硫化物检测管／GC,0.01–1 ppm,0.01 ppm 量级,其它硫化物,阈值在 ppt–ppb，仪器须先富集；现场靠检测管粗测,https://www.gastec.co.jp/en/product/detector_tube/
+2179-57-9,PID（光离子）,10.6 eV 灯源的 PID,0.1–10 ppm,0.1 ppm 量级,其它硫化物,大蒜与熟肉的关键气味物；PID 只做趋势,https://ionscience.com
+592-88-1,PID（光离子）,10.6 eV 灯源的 PID,0.1–10 ppm,0.1 ppm 量级,其它硫化物,蒜味组分之一，与二烯丙基二硫同通道,https://ionscience.com
+75-07-0,电化学,醛类电化学模组,0–50 ppm,0.5 ppm 量级,乙醇、其它醛,乙醛电离能 10.2 eV，10.6 eV 的 PID 刚好够不到——常见误判,https://www.alphasense.com
+66-25-1,比色管／纸带,DNPH 采样＋HPLC／醛类比色,0.01–1 ppm,0.01 ppm 量级,其它醛,哈喇味的标志物，浓度在 ppb–ppm，现场靠采样管,https://www.cdc.gov/niosh/nmam/default.html
+111-71-7,比色管／纸带,DNPH 采样＋HPLC,0.01–1 ppm,0.01 ppm 量级,其它醛,氧化油脂的醛谱之一，与己醛同法,https://www.cdc.gov/niosh/nmam/default.html
+124-13-0,比色管／纸带,DNPH 采样＋HPLC,0.01–1 ppm,0.01 ppm 量级,其它醛,柑橘蜡味的醛，与己醛同法,https://www.cdc.gov/niosh/nmam/default.html
+124-19-6,比色管／纸带,DNPH 采样＋HPLC,0.01–1 ppm,0.01 ppm 量级,其它醛,油脂氧化的醛谱之一；三醛常一起出,https://www.cdc.gov/niosh/nmam/default.html
+123-73-9,电化学,醛类电化学模组,0–10 ppm,0.1 ppm 量级,其它醛,TLV 0.3 ppm，柴油与淬火油烟里出现,https://www.alphasense.com
+98-01-1,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它 VOC,糠醛电离能 9.2 eV，PID 看得到；TLV 2 ppm,https://ionscience.com
+107-22-2,实验室方法（GC-MS／FTIR）,DNPH 采样＋HPLC,ppb 量级,ppb 量级,其它醛,乙二醛蒸气压低、聚合倾向强，按采样分析,https://www.cdc.gov/niosh/nmam/default.html
+64-18-6,电化学,酸性气体电化学模组,0–10 ppm,0.5 ppm 量级,其它酸,TLV 5 ppm；纺织还原浴与皮革现场,https://www.alphasense.com
+79-09-4,电化学,酸性气体电化学模组,0–50 ppm,1 ppm 量级,其它酸,发酵与防腐；酸雾会让 MOS 通道饱和,https://www.alphasense.com
+107-92-6,电化学,酸性气体电化学模组,0–20 ppm,0.5 ppm 量级,其它酸,酸败的标志物，切削液与污水的常规项,https://www.alphasense.com
+142-62-1,比色管／纸带,酸性比色／GC,0.1–10 ppm,0.1 ppm 量级,其它酸,己酸挥发性中等，现场比色＋实验室 GC,https://www.gastec.co.jp/en/product/detector_tube/
+124-07-2,实验室方法（GC-MS／FTIR）,吸附管＋GC,ppb 量级,ppb 量级,—,辛酸蒸气压低，汗酸味但仪器要采样,https://www.cdc.gov/niosh/nmam/default.html
+79-10-7,电化学,酸性气体电化学模组,0–20 ppm,0.5 ppm 量级,其它酸、VOC,TLV 2 ppm；丙烯酸极易聚合，现场通道要防堵,https://www.alphasense.com
+50-21-5,比色管／纸带,酸性比色／HPLC,0.5–20 ppm,0.5 ppm 量级,其它酸,乳酸蒸气压低，纯品几乎无味；现场只在浓雾时测得到,https://www.gastec.co.jp/en/product/detector_tube/
+100-41-4,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有芳烃,乙苯与二甲苯同属 C8 芳烃，PID 只给总量；TLV 20 ppm,https://ionscience.com
+106-42-3,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有芳烃,三种二甲苯在 PID 上完全等价，分异构体要靠 GC,https://ionscience.com
+108-90-7,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,其它芳烃,氯苯电离能 9.1 eV，PID 看得到；去脂与油墨现场,https://ionscience.com
+98-82-8,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,其它芳烃,异丙苯装置与涂料；TLV 50 ppm,https://ionscience.com
+91-20-3,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它芳烃,萘在常温会升华，PID 在高温工段灵敏；TLV 10 ppm,https://ionscience.com
+79-01-6,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,其它 VOC,三氯乙烯电离能 9.5 eV，10.6 eV 灯看得到（与二氯甲烷不同）,https://ionscience.com
+127-18-4,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,其它 VOC,四氯乙烯电离能 9.3 eV，同样在 10.6 eV 灯的量程内；干洗与去脂,https://ionscience.com
+107-06-2,比色管／纸带,卤代烃检测管／GC,0.5–50 ppm,0.5 ppm 量级,其它卤代烃,电离能 11.1 eV，10.6 eV 的 PID 看不见；二氯乙烷按比色与 GC 走,https://www.gastec.co.jp/en/product/detector_tube/
+108-10-1,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有 VOC,MIBK 在光刻显影与涂料里；与丙酮、丁酮同一通道,https://ionscience.com
+108-65-6,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有 VOC,PGMEA 是光刻胶溶剂，沸点高、挥发慢，PID 只做趋势,https://ionscience.com
+111-15-9,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有 VOC,醇醚醋酸酯类，与水互溶，湿度会带偏读数,https://ionscience.com
+112-34-5,实验室方法（GC-MS／FTIR）,吸附管＋GC,ppb–ppm,ppb 量级,—,沸点 230 °C，现场通道基本看不到；按采样分析,https://www.cdc.gov/niosh/nmam/default.html
+109-60-4,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有酯类,丙酯与丁酯、异丁酯在 PID 上是同一个读数,https://ionscience.com
+123-86-4,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有酯类,喷漆房最常见的酯类之一；TLV 150 ppm,https://ionscience.com
+110-19-0,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有酯类,异丁酯与正丁酯分不开，印刷车间按总量管,https://ionscience.com
+872-50-4,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,所有 VOC,NMP 沸点 202 °C，蒸气压低，PID 读数长期偏低,https://ionscience.com
+108-24-7,比色管／纸带,醋酸酐比色／GC,0.1–10 ppm,0.1 ppm 量级,乙酸,遇水水解成乙酸，现场按酸雾通道间接判断,https://www.gastec.co.jp/en/product/detector_tube/
+109-89-7,电化学,胺类电化学模组,0–100 ppm,1 ppm 量级,氨、其它胺,TLV 5 ppm；制药与固化剂现场,https://www.alphasense.com
+110-86-1,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它含氮 VOC,吡啶电离能 9.3 eV，PID 看得到；TLV 1 ppm 仍要 GC 判定,https://ionscience.com
+110-91-8,电化学,胺类电化学模组,0–100 ppm,1 ppm 量级,氨、其它胺,吗啉在切削液里做防锈，同时是腐败标志,https://www.alphasense.com
+109-08-0,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它含氮 VOC,美拉德反应的吡嗪类，热加工车间的特征气味；PID 只做趋势,https://ionscience.com
+102-71-6,实验室方法（GC-MS／FTIR）,采样＋HPLC／GC,ppb–ppm,ppb 量级,—,三乙醇胺沸点 335 °C，现场传感器看不到；按采样分析,https://www.cdc.gov/niosh/nmam/default.html
+54-11-5,比色管／纸带,尼古丁比色管／GC,0.1–10 ppm,0.1 ppm 量级,其它生物碱,TLV 0.5 mg/m³（按皮）；烟叶车间与戒烟药现场,https://www.gastec.co.jp/en/product/detector_tube/
+106-44-5,比色管／纸带,酚类比色（4-氨基安替比林）／HPLC,0.1–10 ppm,0.1 ppm 量级,其它酚,对甲酚沸点 202 °C，现场靠比色或采样；TLV 5 ppm（按皮）,https://www.gastec.co.jp/en/product/detector_tube/
+108-39-4,比色管／纸带,酚类比色／HPLC,0.1–10 ppm,0.1 ppm 量级,其它酚,间甲酚与对甲酚在比色法里不区分,https://www.gastec.co.jp/en/product/detector_tube/
+90-05-1,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它酚类,愈创木酚电离能 8.2 eV，但沸点高，PID 只在热工段灵敏,https://ionscience.com
+90-43-7,实验室方法（GC-MS／FTIR）,采样＋HPLC／GC-MS,ppb 量级,ppb 量级,—,邻苯基苯酚用于防霉整理，蒸气压低，只能采样分析,https://www.cdc.gov/niosh/nmam/default.html
+120-72-9,实验室方法（GC-MS／FTIR）,吸附管＋GC-MS,ppb 量级,ppb 量级,—,吲哚阈值极低但浓度也极低，现场仪器分辨率不够,https://www.cdc.gov/niosh/nmam/default.html
+83-34-1,实验室方法（GC-MS／FTIR）,吸附管＋GC-MS,ppb 量级,ppb 量级,—,粪臭素：人 ppb 就能闻到，仪器要富集才测得到,https://www.cdc.gov/niosh/nmam/default.html
+91-64-5,实验室方法（GC-MS／FTIR）,吸附管＋GC-MS,ppb 量级,ppb 量级,—,香豆素是固体香料，常温气相浓度极低,https://www.cdc.gov/niosh/nmam/default.html
+121-32-4,实验室方法（GC-MS／FTIR）,吸附管＋GC-MS,ppb 量级,ppb 量级,—,乙基香兰素同香兰素：蒸气压太低，只能采样或人闻,https://www.cdc.gov/niosh/nmam/default.html
+78-70-6,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,所有萜烯,芳樟醇与其它萜烯共用一个通道；香精车间只做趋势,https://ionscience.com
+2216-51-5,半导体（MOS）,Figaro TGS 822 一类,1–1000 ppm,1 ppm 量级,所有萜烯,薄荷醇挥发性中等，廉价模块能给出变化，分不出种类,https://www.figaro.co.jp/en/product/
+80-56-8,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有萜烯,α-蒎烯是松节油与木材抽提物的主成分；TLV 20 ppm,https://ionscience.com
+127-91-3,PID（光离子）,10.6 eV 灯源的 PID,0.1–1000 ppm,0.1 ppm 量级,所有萜烯,β-蒎烯与 α-蒎烯同通道，制浆车间按总萜烯管,https://ionscience.com
+431-03-8,比色管／纸带,双乙酰比色／GC,0.01–1 ppm,0.01 ppm 量级,其它二酮,TLV 0.01 ppm，啤酒与黄油风味的标志物；现场靠采样,https://www.gastec.co.jp/en/product/detector_tube/
+513-86-0,比色管／纸带,二酮比色／GC,0.1–10 ppm,0.1 ppm 量级,双乙酰,乙偶姻与双乙酰常一起测（发酵乳的黄油味）,https://www.gastec.co.jp/en/product/detector_tube/
+3268-49-3,PID（光离子）,10.6 eV 灯源的 PID,0.1–10 ppm,0.1 ppm 量级,其它硫化物,甲硫基丙醛是土豆与熟肉的钥匙气味；PID 只做趋势,https://ionscience.com
+98-02-2,PID（光离子）,10.6 eV 灯源的 PID,0.1–10 ppm,0.1 ppm 量级,其它硫化物,糠硫醇阈值极低，仪器要先富集,https://ionscience.com
+57-06-7,比色管／纸带,异硫氰酸酯检测管／GC,0.1–10 ppm,0.1 ppm 量级,其它异硫氰酸酯,芥末的辣味来源；TLV 0.3 ppm,https://www.gastec.co.jp/en/product/detector_tube/
+10265-92-6,实验室方法（GC-MS／FTIR）,提取＋GC-MS／LC-MS,ppb 量级,ppb 量级,—,甲胺磷蒸气压极低，现场没有任何气体传感器通道,https://www.cdc.gov/niosh/nmam/default.html
+121-75-5,实验室方法（GC-MS／FTIR）,提取＋GC-MS／LC-MS,ppb 量级,ppb 量级,—,马拉硫磷按农药残留方法处理，不看气相,https://www.cdc.gov/niosh/nmam/default.html
+137-26-8,实验室方法（GC-MS／FTIR）,提取＋GC-MS／LC-MS,ppb 量级,ppb 量级,—,福美双是固体杀菌剂，粉尘采样后分析；分解出 CS₂ 时才可能被气体传感器看到,https://www.cdc.gov/niosh/nmam/default.html
+2921-88-2,实验室方法（GC-MS／FTIR）,提取＋GC-MS／LC-MS,ppb 量级,ppb 量级,—,毒死蜱按残留方法处理,https://www.cdc.gov/niosh/nmam/default.html
+333-41-5,实验室方法（GC-MS／FTIR）,提取＋GC-MS／LC-MS,ppb 量级,ppb 量级,—,二嗪农同样只能采样分析,https://www.cdc.gov/niosh/nmam/default.html
+56-38-2,实验室方法（GC-MS／FTIR）,提取＋GC-MS／LC-MS,ppb 量级,ppb 量级,—,对硫磷 TLV 0.05 mg/m³（按皮），判定必须靠实验室,https://www.cdc.gov/niosh/nmam/default.html
+60-51-5,实验室方法（GC-MS／FTIR）,提取＋GC-MS／LC-MS,ppb 量级,ppb 量级,—,乐果蒸气压低；它的 N-乙基同系物也在库里,https://www.cdc.gov/niosh/nmam/default.html
+62-73-7,比色管／纸带,有机磷比色（胆碱酯酶法）／GC,0.1–10 ppm,0.1 ppm 量级,其它有机磷,敌敌畏是少数有挥发性的有机磷，检测管可现场粗测,https://www.gastec.co.jp/en/product/detector_tube/
+50-32-8,实验室方法（GC-MS／FTIR）,采样＋HPLC／GC-MS,ng/m³ 量级,ng/m³ 量级,—,苯并[a]芘是多环芳烃，粒径结合态，气体传感器无从下手,https://www.cdc.gov/niosh/nmam/default.html
+106-89-8,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它 VOC,电离能 10.2 eV，10.6 eV 的灯刚好够到；TLV 0.5 ppm，达标判定要 GC,https://ionscience.com
+62-53-3,PID（光离子）,10.6 eV 灯源的 PID,0.1–100 ppm,0.1 ppm 量级,其它芳胺,苯胺电离能 7.7 eV，PID 很灵敏；TLV 2 ppm，皮肤吸收是另一条暴露途径,https://ionscience.com
+71-36-3,半导体（MOS）,Figaro TGS 822 一类,1–1000 ppm,1 ppm 量级,乙醇、其它醇,丁醇与乙醇在 MOS 上难分；TLV 20 ppm，判定要 GC 或被动采样,https://www.figaro.co.jp/en/product/
