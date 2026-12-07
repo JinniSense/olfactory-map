@@ -40,6 +40,8 @@ class MergeResult:
     curves_dropped: int = 0
     activities_moved: int = 0
     activities_dropped: int = 0
+    names_moved: int = 0
+    names_dropped: int = 0
 
 
 def cas_sort_key(cas: str) -> tuple[int, int, int]:
@@ -129,6 +131,27 @@ def _merge_children(session: Session, primary: Molecule, duplicate: Molecule) ->
             seen_activities.add(activity_key)
             result.activities_moved += 1
 
+    # Names are curated, not derived: 茴香烯 and 反式肉桂醛 were added by hand with their
+    # provenance, and deleting them with the duplicate would quietly undo that work.
+    # A name the primary already has wins; a second *preferred* name in one language
+    # is impossible (partial unique index), so it arrives as an alias instead.
+    seen_names = {(name.lang, name.text) for name in primary.names}
+    preferred_langs = {name.lang for name in primary.names if name.is_preferred}
+    for name in list(duplicate.names):
+        name_key = (name.lang, name.text)
+        if name_key in seen_names:
+            duplicate.names.remove(name)
+            result.names_dropped += 1
+            continue
+        if name.is_preferred:
+            if name.lang in preferred_langs:
+                name.is_preferred = False
+            else:
+                preferred_langs.add(name.lang)
+        name.molecule = primary
+        seen_names.add(name_key)
+        result.names_moved += 1
+
     return result
 
 
@@ -155,6 +178,8 @@ def merge_molecules(session: Session, primary: Molecule, duplicates: list[Molecu
         result.curves_dropped += child_result.curves_dropped
         result.activities_moved += child_result.activities_moved
         result.activities_dropped += child_result.activities_dropped
+        result.names_moved += child_result.names_moved
+        result.names_dropped += child_result.names_dropped
 
         for record in list(duplicate.source_records):
             record.molecule = primary

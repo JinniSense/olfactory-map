@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 
 from olfactory_map.api.app import create_app
 from olfactory_map.config import Settings
+from olfactory_map.models import MoleculeCas
 from olfactory_map.web import routes
 from olfactory_map.web.static_site import _git, build_static_site, publish_commit
 
@@ -52,6 +53,10 @@ def built(seeded_client: TestClient, tmp_path: Path) -> tuple[Path, Path]:
         vanillin = find_molecule_by_cas(session, "121-33-5")
         assert vanillin is not None
         vanillin.smiles = "COC1=CC=C(C=O)C=C1O"
+        # A merged CAS: the sample index has no duplicates, so the alias is put there
+        # by hand -- the point is what the build does with one, not where it came from.
+        session.add(MoleculeCas(molecule_id=vanillin.id, cas="121-33-6", note="merged"))
+        session.flush()
 
     measured = _write_measured(tmp_path / "measured")
     app = create_app(
@@ -262,6 +267,17 @@ def test_each_page_marks_the_nav_item_it_belongs_to(built: tuple[Path, Path]) ->
     # 气味相投 (contrasts) hangs off the word list, so that is the item it lights up.
     assert current("vocabulary/index.html") == ["词表"]
     assert current("contrasts/index.html") == ["词表"]
+
+
+def test_a_merged_cas_still_opens(built: tuple[Path, Path]) -> None:
+    """The alias page is what makes "the old link still works" true without a server."""
+    site, _ = built
+
+    page = (site / "molecules" / "121-33-6" / "index.html").read_text(encoding="utf-8")
+    assert "url=../../molecules/121-33-5/index.html" in page
+    assert 'href="../../molecules/121-33-5/index.html"' in page
+    # A redirect is not content: crawlers are told to keep it out of the index.
+    assert 'content="noindex"' in page
 
 
 def test_publishing_puts_the_site_at_the_branch_root(tmp_path: Path) -> None:

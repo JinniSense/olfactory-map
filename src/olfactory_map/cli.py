@@ -410,7 +410,8 @@ def _format_merge(results: list[MergeResult], *, dry_run: bool) -> str:
         lines.append(
             f"{prefix} {', '.join(result.merged_cas)} -> {result.primary_cas} "
             f"(records +{result.records_moved}, descriptors +{result.descriptors_moved}"
-            f"/-{result.descriptors_dropped})"
+            f"/-{result.descriptors_dropped}, names +{result.names_moved}"
+            f"/-{result.names_dropped})"
         )
     return "\n".join(lines) or "no duplicate registrations found"
 

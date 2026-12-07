@@ -203,7 +203,12 @@ def build_dataset(
     _write_text(out_dir / MANIFEST_NAME, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     _write_text(
         out_dir / CITATION_NAME,
-        _citation(version=resolved, author=author, released=stamp.date().isoformat()),
+        _citation(
+            version=resolved,
+            author=author,
+            released=stamp.date().isoformat(),
+            molecules=len(molecules),
+        ),
     )
     _write_text(out_dir / "README.md", _readme(manifest, author=author))
     manifest.archive = _write_zip(out_dir, stamp)
@@ -499,14 +504,15 @@ def _manifest_payload(manifest: DatasetManifest, *, author: str) -> dict[str, An
     }
 
 
-def _citation(*, version: str, author: str, released: str) -> str:
+def _citation(*, version: str, author: str, released: str, molecules: int) -> str:
     """CFF for the package, in English: it is the file citation tools read.
 
     The Chinese title moves into the abstract, next to the English one, so a citation
-    manager still knows what to call it in either language.
+    manager still knows what to call it in either language. The size is passed in: a
+    typed-in "1,993 molecules" would still say that after the next import.
     """
     abstract = (
-        "A cross-catalogue odour index aligned by CAS: 1,993 molecules with their "
+        f"A cross-catalogue odour index aligned by CAS: {molecules:,} molecules with their "
         "odour descriptors, receptor evidence, measurement routes, odour thresholds "
         "against occupational limits, and the composite smells they compose. "
         "Chinese and English names are kept as separate, traced columns. "

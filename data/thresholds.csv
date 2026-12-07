@@ -363,8 +363,8 @@ cas,kind,ppm,bound,original,source_url
 3689-24-5,tlv,0.0075861,,"8 hr Time Weighted Avg (TWA): 0.1 mg/cu m, skin, inhalable fraction and vapor.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/380
 382-21-8,tlv,0.01,,Ceiling Limit: 0.01 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7708
 4098-71-9,tlv,0.005,,8 hr Time Weighted Avg (TWA) 0.005 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6337
-4170-30-3,odour,0.0008,,The median odor threshold of crotonaldehyde /was/ 0.8 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/252
-4170-30-3,tlv,0.3,,"Ceiling Limit: 0.3 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/252
+123-73-9,odour,0.0008,,The median odor threshold of crotonaldehyde /was/ 0.8 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/252
+123-73-9,tlv,0.3,,"Ceiling Limit: 0.3 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/252
 431-03-8,odour,0.0086,,8.6 ppb.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/297
 431-03-8,tlv,0.01,,8 hr Time Weighted Avg (TWA): 0.01 ppm; 15 min Short Term Exposure Limit (STEL): 0.02 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/297
 459-72-3,tlv,0.576107,,"8 hr Time Weighted Avg (TWA): 2.5 mg/cu m. /Fluorides, as F/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2846

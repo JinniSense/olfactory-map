@@ -184,7 +184,7 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset --out dist --author "Shi Jinghai"
-# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 284 KB）
+# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 291 KB）
 ```
 
 一个包里有**十二张 CSV**（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
@@ -207,14 +207,14 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset-import data\dataset
-# imported sources=6 molecules=1993 cas_aliases=15 names=2694 en_names=137 concepts=78 descriptors=688
+# imported sources=6 molecules=1989 cas_aliases=19 names=2692 en_names=136 concepts=78 descriptors=694
 #          descriptor_links=3810 receptors=154 activities=862 records=2594
 #          industries=12 industry_links=322
 ```
 
 （`sources=6` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase`／`pubchem_odor`／`fema` 几家最后都在库里。）
 
-`data/dataset/` 里就存着一份（~976 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
+`data/dataset/` 里就存着一份（~1.0 MB），所以 clone 下来的人能直接跑起站点；GitHub Actions
 的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
 
 **已归档到 Zenodo**（v0.1.0，2026-12-07）：**概念 DOI `10.5281/zenodo.24933606`**——永远指向
@@ -286,16 +286,17 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2173 conformers=1976 size=95.1 MB
+# wrote site: pages=2188 conformers=1972 size=95.0 MB
 ```
 
-一次产出：首页 + 1993 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 阈值页 + 配方页 + 来源页 + 状态页 + 这是什么页（共 2173 个 HTML）、1976 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
+一次产出：首页 + 1989 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 阈值页 + 配方页 + 来源页 + 状态页 + 这是什么页 + 19 张「已合并 CAS」跳转页（共 2188 个 HTML）、1972 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
 
-构建时做的三件改写：
+构建时做的四件改写：
 
 - **链接全部变成相对路径**。`url_for` 输出的是根绝对路径（`/molecules/...`），放到 `https://<user>.github.io/olfactory-map/` 下就全断了；每页按自己的深度重写成 `../../molecules/...`，于是同一份构建放在任意子路径、甚至 `file://` 下都能打开。
-- **搜索改在浏览器里做**。首页一次带出全部 1993 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
+- **搜索改在浏览器里做**。首页一次带出全部 1989 张卡片（`data-keys` 里是名字、别名、分子式、InChIKey、气味词），`static/search.js` 按 `?q=`／`?concept=`／`?whole_family=`／`?lang=`／`?source=`／`?offset=` 隐藏不匹配的卡片并接管分页。URL 仍是状态，所以链接可以分享、前进后退照常。
 - **3D 视图不再请求 API**。构象在构建时写成 `data/conformers/<cas>.sdf`，`data-conformer` 指向它。
+- **被合并的 CAS 也有一张页**。`/molecules/4180-23-8` 这类别名 CAS 没有自己的分子页了，但链接在外面——构建时给每个别名写一张 `noindex` 的跳转页，指向保留那条。跳转目标写成 `.../index.html` 而不是目录：`file://` 下目录 URL 会报错，而这个构建要能在 `file://` 下打开。
 
 代价也说清楚：线上没有 `/api/v1` 和 `/docs`（本地照旧）。替代品是 [`data/molecules.json`](./src/olfactory_map/web/static_site.py)（页脚有链接）——结构、中文名、英文名（本项目补的那部分）、别名、概念、气味词、来源、受体证据数、杂原子 `elements`、结构邻居 `neighbours`，外加详情页的相对地址，任何静态前端都能直接 fetch。
 
@@ -303,7 +304,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 1. `pip install -e .`（装着 RDKit）
 2. `dataset-import data/dataset` —— 用仓库里的 CSV 重建数据库，**不联网、不抓取**
-3. `build-static --site-url <Pages 地址>` —— 渲染 2173 个页面 + 1976 个构象 + 1979 张预览图
+3. `build-static --site-url <Pages 地址>` —— 渲染 2188 个页面 + 1972 个构象 + 1975 张预览图
 4. 交给 `actions/deploy-pages` 发布
 
 所以**你只需要 push `main`**，不需要第二个分支、不需要手动构建。切一次开关即可（只需一次）：
@@ -315,7 +316,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2173 conformers=1976 previews=1979 size=95.2 MB
+# wrote site: pages=2188 conformers=1972 previews=1975 size=95.0 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -424,7 +425,7 @@ concept 检索               → floral=71、fruity=102、citrus=38、meaty=16�
 
 页面上的 3D 结构带**元素图例**（C 碳 / H 氢 / O 氧 …）。图例、可旋转的 3Dmol 视图与静态球棍图读同一张配色表 `structures._ATOM_COLORS`，所以色块和球永远是同一个颜色——3Dmol 的默认 Jmol 配色在这里被显式覆盖掉了。
 
-**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。1993 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
+**第二张 3D 图是实验坐标**：`pdb-structures` 会去 PDB 找同一个分子（按去质子化的 InChIKey 匹配配体条目，避免把羧酸和它的阴离子当成两种东西），把那条 X 射线结构里的原子取出来、用我们自己的 SMILES 补齐键级，写成 `data/experimental/<cas>.sdf`。1989 个分子里 **95 个**找到了，页面上单独一张图、单独一句说明，并链到具体的 PDB 条目——**这是分子结合在蛋白里的形状，不是纯物质的晶体结构**（后者只有 CSD 有，授权不允许转载）。找不到就只显示计算构象，不编造。条目本身给出的原子和坐标之外（比如「分子式是 C15H24」），一律不算数：原子数和我们的结构对不上时直接放弃。
 
 **有实测坐标的分子挂「实测 3D」徽章**：检索卡片、结构相近列表、受体页的分子表、行业页的每一步、分子页标题栏都会标出来，点进去直达那张 X 射线图（`#measured` 锚点）。这件事列表页原本没法表达——同一张卡片上的 3D 图，一个是算出来的低能构象，一个是别人测出来的原子坐标，差别只在详情页的一行小字里。徽章的数据源就是 `data/experimental/INDEX.csv`（`services/experimental.index()` 按文件 mtime 缓存），所以一次渲染两千张卡片只读一次索引文件。
 
@@ -723,7 +724,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 - **「no odor up to 250 ppm」是下界不是阈值**：记为 `gt`，页面上显示 `250+`，判断时按最坏情况算
 - **mg/L 是水里的浓度**：肼的原文是「160 mg/L」，当作空气读会变成 122075 ppm——除非句子明说 air，
   否则这条阈值直接不给数
-- **分子量是前提**：质量浓度换算全靠它，所以先把全库 1993 个分子的 PubChem 属性补齐
+- **分子量是前提**：质量浓度换算全靠它，所以先把全库 1989 个分子的 PubChem 属性补齐
   （有没有分子量的分子从 907 涨到 1976），覆盖率因此从 436 个分子涨到 542 个
 
 结果（2026-12 一次实际运行）：**542 个分子拿到至少一个数，213 个两个数都有**——
@@ -760,7 +761,7 @@ PubChem 把它放在自己的 `FEMA Flavor Profile` 段里。
 
 - **只给库里已有的分子加词，不偷偷扩库**：FEMA 的 1,982 条里有 1,455 条是索引里没有的物质，
   直接丢弃并计数。放进来会凭空多出上千个没有结构、没有中文名的分子，把
-  「1,993/1,993 都有中文名」这条不变式一下打破
+  「全库每个分子都有中文名」这条不变式一下打破
 - **词表仍然是闸门**：`FEMA Flavor Profile` 是短词表，但 `Mocha` 这类词不在我们的概念词表里，
   过滤掉——原句完整留在 CSV 的 `profile` 列，谁想加这个概念，改词表后重新 `ingest` 即可
   （adapter 每次从原句重算词，不读预先算好的列）
@@ -772,7 +773,7 @@ PubChem 把它放在自己的 `FEMA Flavor Profile` 段里。
 （分子页的标签会标 `fema`），和「气味配方」那一层也不冲突：配方回答「一起是什么味」，这一层回答
 「单独是什么味」。
 
-### 中文名补到最后一个：1,993 个分子全都有中文名
+### 中文名补到最后一个：1,989 个分子全都有中文名
 
 原先有 10 个分子刻意留空（冷门农药、香料商品名、行业里提过的物质）。现在**全部补上**，分三档做法：
 
@@ -972,10 +973,13 @@ butanol,flavornet,78-92-2,2-butanol
 ```
 
 - 保留哪条：**上游记录最多者优先**；打平时取 CAS 号最小者（CAS 按注册先后分配，最小号通常是最早的登记）。
-- 被合并的 CAS 写入 `molecule_cas_aliases`，`GET /api/v1/molecules/{任何别名}` 与检索都仍能命中同一分子，详情里返回 `cas_aliases`。
-- 子表（来源记录、描述词、传感器点/曲线、受体活性）整体迁移；与主记录冲突的重叠项去重后丢弃，计数会打印出来。
+- 被合并的 CAS 写入 `molecule_cas_aliases`，`GET /api/v1/molecules/{任何别名}` 与检索都仍能命中同一分子，详情里返回 `cas_aliases`；静态站没有后端，所以构建时给每个别名写一张 `noindex` 跳转页（见[发布成静态站点](#发布成静态站点github-pages)），旧链接不会 404。
+- 子表（来源记录、描述词、分子名、传感器点/曲线、受体活性）整体迁移；与主记录冲突的重叠项去重后丢弃，计数会打印出来。
+- **分子名也一起搬**：中文名是人工核过的，跟着重复记录删掉等于白做一遍——主记录已有的同名不重复，同语言只能有一个 `preferred`，所以被并那侧的 `preferred` 降为别名而不是丢弃（2026-12 补的，之前这一步会静默丢名字）。
 - 两个分子 InChIKey 不同时**拒绝合并**并抛错 —— 宁可不合并，也不能错合并。
 - 合并是幂等的，重复导入也不会把别名 CAS 重新建成分子（`match_method=cas_alias`）。
+
+2026-12-07 把最后 4 组重复登记并掉了：`106-28-5 → 4602-84-0`（金合欢醇）、`14371-10-9 → 104-55-2`（肉桂醛）、`4170-30-3 → 123-73-9`（巴豆醛）、`4180-23-8 → 104-46-1`（茴香脑）。四个号在 PubChem 上是同一个 CID 的同义词，分子数 1993 → 1989，`audit` 的「重复登记」从此归零；茴香脑也一次拿到原本只挂在别名号上的 2 条受体证据。
 
 ### InChIKey 从哪来，决定了它有多可信
 
@@ -1179,7 +1183,7 @@ tests/            单元测试与 fixture 导出样例
 - [x] 全量导入 PubChem `Odor` 候选池：1,324 条（含 7 条无 CAS 的，用 `cid<CID>` 临时标识入库并在页面上标「CAS 待补」），分子数 894 → 1981
 - [x] 行业轴：`data/industries.csv` + `/industries`，12 个行业、49 个工艺环节、111 条「分子 × 行业」关联；行业页按环节展开，分子页反向显示所属行业
 - [x] 复合气味层：`data/recipes.csv` + `/recipes`，10 个气味（旧书味、雨后土味、爆米花、割草、海边空气、新轮胎、皮革、泳池氯味…）共 43 行成分，按 `主调`/`和声`/`底色` 排；只回答「由什么组成」，不给比例
-- [x] 中文名补齐：1,993 个分子全部有中文名（含 10 个规则推导的农药与商品名，以及后补的异喹啉、2,3,5,6-四甲基吡嗪）
+- [x] 中文名补齐：1,989 个分子全部有中文名（含 10 个规则推导的农药与商品名，以及后补的异喹啉、2,3,5,6-四甲基吡嗪）
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
 - [x] 描述词的第二来源：`fema-profiles` 抓 PubChem 的「FEMA Flavor Profile」段（整份索引两页 JSON），只给已入库的分子加词；有描述词的分子 1,608 → 1,689
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）

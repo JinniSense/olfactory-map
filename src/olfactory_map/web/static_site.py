@@ -33,6 +33,7 @@ from starlette.requests import Request
 
 from ..models import (
     Molecule,
+    MoleculeCas,
     MoleculeDescriptor,
     Receptor,
     SourceRecord,
@@ -103,6 +104,17 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     for cas in session.scalars(select(Molecule.cas).order_by(Molecule.cas)):
         page = routes.molecule_page(_request(app, f"/molecules/{cas}"), cas, session)
         _write_page(out_dir, f"molecules/{cas}", _html(page), site_url=site_url)
+        stats.pages += 1
+
+    # A merged CAS has no page of its own any more, but the link is out there. The live
+    # server resolves it to the surviving molecule; here that has to be a page that
+    # says so, or every old link to a duplicate registration ends in a 404.
+    for alias, target in session.execute(
+        select(MoleculeCas.cas, Molecule.cas)
+        .join(Molecule, Molecule.id == MoleculeCas.molecule_id)
+        .order_by(MoleculeCas.cas)
+    ).all():
+        _write_text(out_dir / "molecules" / alias / "index.html", _alias_page(alias, target))
         stats.pages += 1
 
     _write_page(
@@ -262,6 +274,32 @@ def _write_pages_ignore(out_dir: Path) -> None:
 def _html(response: Any) -> str:
     body = getattr(response, "body", b"")
     return body.decode("utf-8") if isinstance(body, bytes) else str(body)
+
+
+def _alias_page(alias: str, target: str) -> str:
+    """One merged CAS number, pointing at the molecule it now belongs to.
+
+    The target names ``index.html`` instead of the directory: a browser opening the
+    build from ``file://`` treats a directory URL as an error, and this page has to
+    work there too -- that is the whole point of a static build.
+    """
+    hop = f"../../molecules/{target}/index.html"
+    return (
+        "<!doctype html>\n"
+        '<html lang="zh">\n'
+        "<head>\n"
+        '<meta charset="utf-8">\n'
+        # Redirect pages are not content: keep them out of search results.
+        '<meta name="robots" content="noindex">\n'
+        f"<title>{alias} → {target} · 嗅图</title>\n"
+        f'<meta http-equiv="refresh" content="0; url={hop}">\n'
+        "</head>\n"
+        "<body>\n"
+        f"<p>CAS {alias} 与 {target} 是同一化合物在上游的两次登记，已合并为一个分子。\n"
+        f'<a href="{hop}">打开 {target}</a>。</p>\n'
+        "</body>\n"
+        "</html>\n"
+    )
 
 
 def _write_page(out_dir: Path, path: str, body: str, *, site_url: str = "") -> None:

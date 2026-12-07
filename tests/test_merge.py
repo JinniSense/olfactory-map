@@ -11,6 +11,7 @@ from olfactory_map.models import (
     Molecule,
     MoleculeCas,
     MoleculeDescriptor,
+    MoleculeName,
     SourceRecord,
 )
 from olfactory_map.services.merge import (
@@ -99,6 +100,68 @@ def test_merge_dedupes_colliding_descriptor_links(session: Session) -> None:
         select(MoleculeDescriptor).where(MoleculeDescriptor.molecule_id == primary.id)
     ).all()
     assert len(links) == 1
+
+
+def test_merge_keeps_the_names_of_the_duplicate(session: Session) -> None:
+    """A curated Chinese name is work; deleting the duplicate must not eat it."""
+    primary = _molecule(session, "104-55-2", "Cinnamaldehyde")
+    duplicate = _molecule(session, "14371-10-9", "(E)-cinnamaldehyde")
+    session.add_all(
+        [
+            MoleculeName(
+                molecule_id=primary.id, lang="zh", text="肉桂醛", is_preferred=True, source="review"
+            ),
+            MoleculeName(
+                molecule_id=duplicate.id,
+                lang="zh",
+                text="反式肉桂醛",
+                is_preferred=True,
+                source="review",
+            ),
+            MoleculeName(
+                molecule_id=duplicate.id,
+                lang="zh",
+                text="肉桂醛",
+                is_preferred=False,
+                source="review",
+            ),
+        ]
+    )
+    session.flush()
+
+    result = merge_molecules(session, primary, [duplicate])
+
+    # The duplicate's preferred name comes across, demoted: one language has one preferred.
+    assert result.names_moved == 1
+    assert result.names_dropped == 1
+    names = session.scalars(
+        select(MoleculeName).where(MoleculeName.molecule_id == primary.id)
+    ).all()
+    assert {(name.text, name.is_preferred) for name in names} == {
+        ("肉桂醛", True),
+        ("反式肉桂醛", False),
+    }
+
+
+def test_merge_gives_a_name_less_survivor_its_names(session: Session) -> None:
+    primary = _molecule(session, "104-55-2", "Cinnamaldehyde")
+    duplicate = _molecule(session, "14371-10-9", "(E)-cinnamaldehyde")
+    session.add(
+        MoleculeName(
+            molecule_id=duplicate.id,
+            lang="zh",
+            text="肉桂醛",
+            is_preferred=True,
+            source="review",
+        )
+    )
+    session.flush()
+
+    merge_molecules(session, primary, [duplicate])
+
+    name = session.scalar(select(MoleculeName).where(MoleculeName.molecule_id == primary.id))
+    assert name is not None
+    assert (name.text, name.is_preferred) == ("肉桂醛", True)
 
 
 def test_merge_refuses_molecules_with_other_structures(session: Session) -> None:

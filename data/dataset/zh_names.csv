@@ -117,8 +117,9 @@
 10395-54-7,"2-甲氧基-1,7,7-三甲基双环[2.2.1]庚烷",alias,review,
 104-09-6,4-甲基苯乙醛,preferred,review,上游没有给英文名（en 列就是 CAS）
 104-21-2,乙酸大茴香酯,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
-104-46-1,茴香脑,preferred,review,常用名
+104-46-1,茴香脑,preferred,review,常用名；茴香烯取自 ChemicalBook（该页分子式与库内一致），待人工复核
 104-46-1,对甲氧基苯丙烯,alias,review,
+104-46-1,茴香烯,alias,review,
 104-50-7,γ-辛内酯,preferred,review,
 104-50-7,丙位辛内酯,alias,review,
 104-53-0,3-苯基丙醛,preferred,review,上游没有给英文名（en 列就是 CAS）
@@ -127,6 +128,7 @@
 104-54-1,肉桂醇,preferred,review,
 104-55-2,肉桂醛,preferred,review,常用名
 104-55-2,3-苯基丙烯醛,alias,review,
+104-55-2,反式肉桂醛,alias,review,
 104-61-0,γ-壬内酯,preferred,review,
 104-65-4,甲酸桂酯,preferred,review,上游没有给英文名（en 列就是 CAS）
 104-65-4,蚁酸桂酯,alias,review,
@@ -187,7 +189,6 @@
 106-25-2,橙花醇,preferred,review,
 106-26-3,"(2Z)-3,7-二甲基-2,6-辛二烯醛",preferred,review,
 106-26-3,顺式-柠檬醛,alias,review,
-106-28-5,"(2E,6E)-金合欢醇",preferred,review,立体构型按 IUPAC 名补全
 106-29-6,丁酸香叶酯,preferred,review,
 106-30-9,庚酸乙酯,preferred,review,
 106-31-0,丁酸酐,preferred,review,按系统命名
@@ -898,7 +899,6 @@
 143-13-5,乙酸壬酯,preferred,review,
 143-13-5,乙酸正壬酯,alias,review,
 143-22-6,三乙二醇单丁醚,preferred,review,按系统命名
-14371-10-9,反式肉桂醛,preferred,review,
 1455-21-6,1-壬硫醇,preferred,review,上游没有给英文名（en 列就是 CAS）
 1455-21-6,壬硫醇,alias,review,
 14575-74-7,α-葑醇,preferred,review,ChemicalBook 给该 CAS 的中文名是「(±)-α-二甲醇」，是机器直译出来的错误名；葑醇的正名（CAS 1632-73-1）对应 fenchol，此处按英文名取 α-葑醇
@@ -1436,9 +1436,6 @@
 41496-43-9,2-甲基-3-(4-甲基苯基)丙醛,alias,review,
 41496-43-9,α-4-二甲基苯丙醛,alias,review,
 4166-20-5,呋喃酮乙酸酯,preferred,review,规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
-4170-30-3,巴豆醛,preferred,review,常用名
-4170-30-3,2-丁烯醛,alias,review,
-4180-23-8,茴香烯,preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
 42576-02-3,甲羧除草醚,preferred,review,农药通用名
 4268-36-4,泰巴氨酯,preferred,review,药品通用名
 43052-87-5,"1-(2,6,6-三甲基-2-环己烯-1-基)-2-丁烯-1-酮",preferred,review,上游没有给英文名（en 列就是 CAS）；规则给不出名字，取自ChemicalBook的 CAS 页面（该页分子式与库内一致），待人工复核
@@ -1466,7 +1463,8 @@
 459-72-3,氟乙酸乙酯,preferred,review,按系统命名
 460-19-5,乙二腈,preferred,review,按系统命名（NC-CN）
 460-19-5,氰,alias,review,
-4602-84-0,法尼醇,preferred,review,常用名
+4602-84-0,法尼醇,preferred,review,常用名；立体构型名来自 IUPAC 名
+4602-84-0,"(2E,6E)-金合欢醇",alias,review,
 4602-84-0,金合欢醇,alias,review,
 462-94-2,尸胺,preferred,review,常用名
 462-94-2,"1,5-戊二胺",alias,review,

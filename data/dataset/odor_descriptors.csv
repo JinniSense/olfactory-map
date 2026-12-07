@@ -164,6 +164,8 @@
 104-54-1,en,oil,fatty,flavornet,0
 104-54-1,en,hyacinth,floral,pubchem_odor,0
 104-55-2,en,spice,spicy,fema,0
+104-55-2,en,cinnamon,spicy,flavornet,0
+104-55-2,en,paint,chemical,flavornet,1
 104-55-2,en,pungent,pungent,pubchem_odor,0
 104-55-2,en,spicy,spicy,pubchem_odor,1
 104-61-0,en,coconut,coconut,flavornet,0
@@ -292,7 +294,6 @@
 106-25-2,en,rose,floral,pubchem_odor,1
 106-25-2,en,sweet,sweet,pubchem_odor,0
 106-26-3,en,lemon,citrus,flavornet,0
-106-28-5,en,muguet,floral,flavornet,0
 106-29-6,en,apple,fruity,fema,0
 106-29-6,en,fruit,fruity,fema,1
 106-29-6,en,rose,floral,fema,2
@@ -1064,6 +1065,8 @@
 123-72-8,en,aldehyde,aldehydic,pubchem_odor,1
 123-72-8,en,pungent,pungent,pubchem_odor,0
 123-73-9,en,flower,floral,flavornet,0
+123-73-9,en,pungent,pungent,pubchem_odor,0
+123-73-9,en,suffocating,pungent,pubchem_odor,1
 123-75-1,en,alkaline,chemical,flavornet,0
 123-75-1,en,ammoniacal,pungent,pubchem_odor,0
 123-79-5,en,dairy,creamy,fema,0
@@ -1382,8 +1385,6 @@
 143-13-5,en,fruit,fruity,fema,0
 143-13-5,en,fruit,fruity,flavornet,1
 143-13-5,en,sweet,sweet,flavornet,0
-14371-10-9,en,cinnamon,spicy,flavornet,0
-14371-10-9,en,paint,chemical,flavornet,1
 14575-74-7,en,camphor,camphor,flavornet,0
 14667-55-1,en,cocoa,cocoa,fema,0
 14667-55-1,en,earth,earthy,fema,1
@@ -2112,8 +2113,6 @@
 41496-43-9,en,floral,floral,fema,0
 4166-20-5,en,caramel,caramel,fema,0
 4166-20-5,en,caramel,caramel,flavornet,0
-4170-30-3,en,pungent,pungent,pubchem_odor,0
-4170-30-3,en,suffocating,pungent,pubchem_odor,1
 42576-02-3,en,aromatic,aromatic,pubchem_odor,0
 43052-87-5,en,fruit,fruity,fema,0
 431-03-8,en,butter,creamy,fema,0
@@ -2146,6 +2145,7 @@
 460-19-5,en,almond,nutty,pubchem_odor,0
 460-19-5,en,pungent,pungent,pubchem_odor,2
 4602-84-0,en,oil,fatty,fema,0
+4602-84-0,en,muguet,floral,flavornet,0
 4602-84-0,en,flowery,floral,pubchem_odor,0
 463-04-7,en,ethereal,ethereal,pubchem_odor,0
 463-04-7,en,fruity,fruity,pubchem_odor,1
