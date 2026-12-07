@@ -25,7 +25,7 @@ from ..models import (
     ReceptorActivity,
     Source,
 )
-from ..services import detection
+from ..services import detection, thresholds
 from ..services.audit import audit
 from ..services.contrast import contrasts
 from ..services.experimental import index as lookup_experimental_index
@@ -588,6 +588,8 @@ def molecule_page(request: Request, cas: str, session: SessionDep) -> HTMLRespon
                 # What kind of instrument answers for this molecule -- knowledge from
                 # datasheets, not a measurement; the index has none of the latter.
                 "detection": detection.for_molecule(detection.load(), molecule.cas),
+                # Two HSDB numbers: what a nose needs, and what a worker may breathe.
+                "thresholds": thresholds.reading_for(thresholds.load(), molecule.cas),
                 "hazard": recorded_hazard(molecule),
                 # The upstream sentence ("Suffocating odor"), shown as written: a
                 # molecule the concept vocabulary cannot name still has a smell.
@@ -1101,6 +1103,54 @@ def detection_page(request: Request, session: SessionDep) -> HTMLResponse:
                 "按仪器类别列出量程、分辨率与交叉干扰，来源是数据手册与标准方法。"
             ),
             "page_meta": _page_meta(request, "/detection"),
+        },
+    )
+
+
+@router.get("/thresholds", response_class=HTMLResponse, name="thresholds_page")
+def thresholds_page(request: Request, session: SessionDep) -> HTMLResponse:
+    """Whether the smell arrives before the exposure limit.
+
+    Two HSDB numbers, one ratio: below 1 the nose is a warning device, above 1 it is
+    useless exactly when it matters. The page leads with the failures.
+    """
+    readings = thresholds.load()
+    groups = thresholds.grouped(readings)
+    counts = thresholds.counts(readings)
+    names = _molecule_names(session, set(readings))
+    return templates.TemplateResponse(
+        request,
+        "thresholds.html",
+        {
+            "groups": [
+                {
+                    "verdict": group.verdict,
+                    "label": group.label,
+                    "count": group.count,
+                    "rows": [
+                        {
+                            "cas": reading.cas,
+                            "name": names.get(reading.cas, {}).get("name", reading.cas),
+                            "zh": names.get(reading.cas, {}).get("zh"),
+                            "odour": reading.odour,
+                            "odour_bound": reading.odour_bound,
+                            "limit": reading.limit,
+                            "ratio": reading.ratio,
+                            "odour_text": reading.odour_text,
+                            "limit_text": reading.limit_text,
+                            "odour_url": reading.odour_url,
+                        }
+                        for reading in group.readings
+                    ],
+                }
+                for group in groups
+            ],
+            "counts": counts,
+            "description": (
+                f"嗅觉阈值与职业限值的对照：{counts['paired']} 个分子两个数都有，"
+                f"其中 {counts['late']} 个闻到的时候已经超限。"
+            ),
+            "page_meta": _page_meta(request, "/thresholds"),
         },
     )
 

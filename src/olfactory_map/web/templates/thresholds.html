@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}嗅觉阈值 vs 职业限值 · 嗅图{% endblock %}
+{% block content %}
+<h1>闻到的时候，超限了吗</h1>
+<p class="lede">
+  一个挥发性物质的浓度有两个关键时刻：<strong>闻得到</strong>的那个浓度（HSDB 的嗅觉阈值），
+  和<strong>允许吸入</strong>的那个浓度（ACGIH 的 8 小时时间加权平均限值）。
+  把两者相除，就是「鼻子能不能当报警器」的答案：小于 1 是预警，大于 1 是讣告。
+</p>
+
+<section class="panel">
+  <h2>数字从哪来，怎么算的</h2>
+  <p class="meta">
+    两组数都来自 PubChem 上的 HSDB 注释（<code>Odor Threshold</code> 与
+    <code>Threshold Limit Values</code>，公有领域），由 <code>olfactory-map thresholds</code>
+    抓取并统一换算成 ppm：质量浓度按 25 °C 的摩尔体积用分子量折算，范围取低端（最敏感的鼻子、
+    最严的限值），单位含混或只有「无味」字样的句子宁可不给数字。逐行保留原文与 HSDB 链接，
+    页面上每条都能点开核对。
+  </p>
+  <p class="meta">
+    现在库里有 <strong>{{ counts.compounds }}</strong> 个分子拿到了至少一个数，
+    其中 <strong>{{ counts.paired }}</strong> 个两个数都有——只有这两个数都齐，才谈得上判断。
+    另外 {{ counts.odour_only }} 个只有阈值、{{ counts.limit_only }} 个只有限值，列在下面表格里
+    但不给结论。
+  </p>
+</section>
+
+<section class="panel">
+  <h2>三类结果</h2>
+  <table class="table">
+    <thead><tr><th>判断</th><th>分子数</th><th>含义</th></tr></thead>
+    <tbody>
+      {% for group in groups %}
+      <tr>
+        <td><a href="#{{ group.verdict }}">{{ group.label }}</a></td>
+        <td>{{ group.count }}</td>
+        <td class="small">
+          {% if group.verdict == 'late' %}嗅觉阈值高于限值 3 倍以上：闻到它的时候，已经该戴面具了
+          {% elif group.verdict == 'borderline' %}两个数同级（相差不到 3 倍）：能闻，但余量很小
+          {% else %}阈值低于限值 3 倍以上：鼻子（或电子鼻）给出的是有效的早期预警{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="meta small">
+    3 倍是刻意的宽容：这些数字来自不同实验室、不同受试人群，差异本来就在一个量级之内。
+    另外还有 <strong>26 个无味危险气体</strong>（一氧化碳、汞蒸气、全氟异丁烯……），
+    它们的阈值根本无从谈起——<a href="{{ url_for('hazard_page') }}">单独列在无味危险页</a>。
+  </p>
+</section>
+
+{% for group in groups %}
+<section class="panel" id="{{ group.verdict }}">
+  <h2>{{ group.label }} <span class="count">{{ group.count }}</span></h2>
+  <table class="table">
+    <thead>
+      <tr><th>分子</th><th>嗅觉阈值</th><th>职业限值（TWA）</th><th>阈值 / 限值</th><th>依据（原文）</th></tr>
+    </thead>
+    <tbody>
+      {% for row in group.rows %}
+      <tr>
+        <td>
+          <a href="{{ url_for('molecule_page', cas=row.cas) }}">{{ row.name }}</a>
+          {% if row.zh and row.zh != row.name %}<span class="zh-name">{{ row.zh }}</span>{% endif %}
+          <code class="cas">{{ row.cas }}</code>
+        </td>
+        <td class="small mono">{{ '%g'|format(row.odour) }}{% if row.odour_bound == 'gt' %}+{% endif %} ppm</td>
+        <td class="small mono">{{ '%g'|format(row.limit) }} ppm</td>
+        <td class="small mono">{{ '%g'|format(row.ratio) }}×</td>
+        <td class="small">
+          {{ row.odour_text[:90] }}{% if row.odour_text|length > 90 %}…{% endif %}
+          {% if row.odour_url %}<a href="{{ row.odour_url }}" target="_blank" rel="noreferrer">HSDB</a>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endfor %}
+{% endblock %}

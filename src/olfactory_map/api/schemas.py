@@ -74,6 +74,31 @@ class HazardOut(BaseModel):
     note: str = Field(default="", examples=["NIOSH REL TWA 25 ppm，IDLH 1200 ppm"])
 
 
+class ThresholdOut(BaseModel):
+    """Two HSDB numbers and the ratio between them."""
+
+    cas: str
+    odour_ppm: float | None = Field(default=None, description="HSDB odour threshold, in ppm")
+    odour_bound: str | None = Field(
+        default=None, description='"gt" when the source only says "no odour up to X"'
+    )
+    odour_text: str | None = Field(default=None, description="The HSDB sentence, verbatim")
+    limit_ppm: float | None = Field(default=None, description="ACGIH 8-hour TWA, in ppm")
+    limit_text: str | None = None
+    ratio: float | None = Field(
+        default=None, description="odour / limit; above 1 the smell arrives after the limit"
+    )
+    verdict: str | None = Field(default=None, examples=["warns", "borderline", "late"])
+    source_url: str | None = None
+
+
+class ThresholdGroupOut(BaseModel):
+    verdict: str = Field(examples=["late", "borderline", "warns", "unpaired"])
+    label: str
+    count: int
+    readings: list[ThresholdOut] = Field(default_factory=list)
+
+
 class DetectionMethodOut(BaseModel):
     """One instrument class that answers for a molecule, as its datasheet states it."""
 

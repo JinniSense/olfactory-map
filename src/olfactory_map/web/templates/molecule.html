@@ -22,6 +22,15 @@
     <strong>{{ molecule.hazard.label }}</strong>：{{ molecule.hazard.note }}
   </p>
   {% endif %}
+  {% if molecule.thresholds %}
+  {% set reading = molecule.thresholds %}
+  <p class="zh-note" title="嗅觉阈值来自 HSDB 的 Odor Threshold 注释，职业限值是 ACGIH 的 8 小时 TWA；两个数都换算成 ppm">
+    阈值：{% if reading.odour is not none %}嗅觉 {{ '%g'|format(reading.odour) }}{% if reading.odour_bound == 'gt' %}+{% endif %} ppm{% else %}嗅觉阈值未记录{% endif %}
+    · {% if reading.limit is not none %}职业限值 {{ '%g'|format(reading.limit) }} ppm{% else %}限值未记录{% endif %}
+    {% if reading.ratio is not none %}→ <strong class="{{ 'warn' if reading.verdict == 'late' else '' }}">{{ reading.verdict_text }}</strong>{% endif %}
+    <a class="meta small" href="{{ url_for('thresholds_page') }}">全部对照</a>
+  </p>
+  {% endif %}
   {% if molecule.detection %}
   <p class="zh-note detection-note" title="来自数据手册与标准方法的仪器知识，不是本库的测量数据">
     怎么测：{% for method in molecule.detection %}<span class="chip" title="{{ method.device }}｜量程 {{ method.span }}｜分辨率 {{ method.resolution }}｜干扰 {{ method.interference or '—' }}">{{ method.principle }}</span>{% endfor %}

@@ -1,0 +1,602 @@
+cas,kind,ppm,bound,original,source_url
+100-00-5,tlv,0.1,,"8 hr Time Weighted Avg (TWA): 0.1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1666
+100-37-8,odour,0.011,,Absolute perception limit in air = 0.011 ppm. 100% recognition in air = 0.04 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/329
+100-37-8,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/329
+100-41-4,odour,140,,140 ppm /Purity not specified/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/84
+100-41-4,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/84
+100-42-5,odour,0.73,,Detection in water: 0.73 ppm; Chemically pure,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/171
+100-42-5,tlv,10,,10 ppm as TWA; 20 ppm as STEL; (OTO); A3 (confirmed animal carcinogen with unknown relevance to humans); BEI issued.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0073
+100-43-6,odour,0.5,,AT ... CONCN ... /ABOVE 0.5 PPM 4-VINYLPYRIDINE HAS/ A VERY UNPLEASANT NAUSEATING ODOR. THE UNPLEASANT ODOR CAN BE TOLERATED @ CONCN THAT WILL PRODUCE ACUTE SYMPTOMS & IRRITATIONS.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1509
+100-44-7,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/368
+100-47-0,odour,0.00687597,,Detection in air: 2.90x10-5 mg/l /chemically pure/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/45
+100-51-6,odour,5.5,,5.5 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/46
+100-53-8,odour,4.5,,Its odor threshold is 2.6 ppb; human nasal irritation starts at 4.5 ppm and eye irritation at 7.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2105
+100-61-8,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1654
+100-63-0,tlv,0.1,,"8 hr Time Weighted Avg (TWA): 0.1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1117
+100-69-6,odour,0.3,,THE ODOR OF 2-VINYLPYRIDINE CAN BE DETECTED @ LEVELS OF APPROX 0.3 PPM & IS QUITE STRONG @ 0.5 PPM.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1508
+100-74-3,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1644
+10024-97-2,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/504
+10025-67-9,odour,0.77,,Air: 0.77 ul/l; Odor safety class C; C= less than 50% of distracted persons perceive warning of TLV. /Hydrochloric acid/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/826
+10025-67-9,tlv,1,,Ceiling Limit: 1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/826
+10025-87-3,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/784
+10026-13-8,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1205
+10028-15-6,tlv,0.05,,"8 hr Time Weighted Avg (TWA): 0.05 ppm, heavy work; 0.08 ppm, moderate work; 0.10 ppm, light work; 0.20 ppm, heavy, moderate, or light workloads of </=2 hours.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/717
+10034-85-2,tlv,0.01,,0.01 ppm as TWA; A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1326
+10035-10-6,odour,26.6,,The odor threshold is 26.6 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/570
+10035-10-6,tlv,2,,Ceiling Limit: 2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/570
+10049-04-4,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm; 15 min Short Term Exposure Limit (STEL): 0.3 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/517
+10061-01-5,tlv,1,,"8 hr Time Weighted Avg (TWA) 1 ppm, skin. /1,3-Dichloropropene/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1503
+10061-02-6,tlv,1,,"8 hr Time Weighted Avg (TWA) 1 ppm, skin. /1,3-Dichloropropene/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1504
+101-14-4,tlv,0.01,,"8 hr Time Weighted Avg (TWA): 0.01 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2629
+101-41-7,odour,0.025,,Detection: 25 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8384
+101-77-9,tlv,0.1,,"8 hr Time Weighted Avg (TWA): 0.1 ppm, skin. /4,4-Methylene dianiline/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2541
+101-84-8,odour,0.1,,0.1 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/934
+101-84-8,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm; 15 min Short Term Exposure Limit (STEL): 2 ppm. /Vapor/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/934
+101-97-3,odour,0.65,,Detection: 650 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8382
+10102-43-9,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1246
+10102-44-0,tlv,0.2,,0.2 ppm as TWA; A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0930
+102-70-5,odour,0.5,,... Recognizable @ 0.5 ppm ...,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2904
+102-82-9,odour,0.03,,8 female and 8 male volunteers were exposed to the test substance (> 99.5% pure) in varying concentrations. An odor threshold of 0.07 +/- 0.03 ppm (approx. 0.54 mg/cu m) was identified in this study (lowest value: 0.01 ppm),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/877
+10294-33-4,tlv,0.7,,(ceiling value): 0.7 ppm as STEL,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0230
+10294-34-5,tlv,0.7,,(ceiling value): 0.7 ppm as STEL,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0616
+103-71-9,tlv,0.005,,0.005 ppm as TWA; 0.015 ppm as STEL; (skin); (SEN).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1131
+104-55-2,odour,0.05,,50-750 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/209
+105-46-4,tlv,50,,50 ppm as TWA; 150 ppm as STEL.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0840
+105-87-3,odour,0.009,,Aroma threshold values: Detection: 9 to 460 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/586
+106-24-1,odour,0.004,,Aroma threshold values: Detection: 4 to 75 ppb.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/484
+106-35-4,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 75 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1816
+106-42-3,odour,0.05,,Detection in air at 0.05 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/136
+106-42-3,tlv,100,,"8 hr Time Weighted Avg (TWA): 100 ppm; 15 min Short Term Exposure Limit (STEL): 150 ppm. /Xylene (o-, m-, & p- isomers)/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/136
+106-44-5,odour,0.2,,0.2 ppm recognition in air; 0.46 ppb detection in air.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1814
+106-44-5,tlv,4.52192,,"8 hr Time Weighted Avg (TWA): 20 mg/cu m (inhalable fraction and vapor), skin. /Cresol, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1814
+106-46-7,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/523
+106-48-9,odour,30,,30 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1414
+106-49-0,tlv,2,,8 hr Time-Weighted Avg (TWA): 2 ppm. Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2044
+106-51-4,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1111
+106-63-8,odour,0.002,,"2.00X10-3 ppm (odor detection in air, purity not specified)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/610
+106-89-8,odour,10,,Sensory perception studies indicate that mean threshold for odor recognition is approximately 10 ppm ... @ 25 ppm it is recognized by majority of persons.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/39
+106-89-8,tlv,0.5,,"8 hr Time Weighted Avg (TWA) 0.5 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/39
+106-92-3,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/505
+106-94-5,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1068
+106-96-7,odour,2,,[CAMEO] Odor threshold <2 ppm by volume,
+106-97-8,odour,6.2,,Butane's odor can be detected between 2.9 and 14.6 mg/cu m and in water at 6.2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/944
+106-97-8,tlv,1000,,15 min Short Term Exposure Limit (STEL): 1000 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/944
+106-98-9,odour,0.069,,69 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/179
+106-98-9,tlv,250,,"8 hr Time Weighted Avg (TWA): 250 ppm. /Butenes, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/179
+106-99-0,tlv,2,,8 hr Time Weighted Avg (TWA): 2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/181
+107-02-8,odour,0.16,,Air: 0.16 uL/L; Water: 0.11 mg/L; Odor safety class D; D= 10-50% of attentive persons can detect TLV concn in the air,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/177
+107-02-8,tlv,0.1,,"Ceiling limit: 0.1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/177
+107-03-9,odour,0.00075,,0.00075 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1037
+107-05-1,odour,0.47,,Recognition of allyl chloride in air was at 4.70x10-1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/178
+107-05-1,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm; Short Term Exposure Limit (STEL): 2 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/178
+107-06-2,odour,6,,"Of 20 subjects, 13 could detect ethylene dichloride at 6 ppm (23.2-24.9 mg/cu m), 6 persons could detect it at 4.5 ppm (17.5 mg/cu m), and 1 person at 3 ppm (12.2 mg/cu m).",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/65
+107-06-2,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/65
+107-07-3,tlv,1,,"Ceiling Limit: 1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/426
+107-11-9,odour,2.5,,"The odor threshold is reportedly 14.5 mg/cu m, and the odor becomes irritating at approximately 187 mg/cu m. The odor is that of strong ammonia, which is recognizable at 2.5 ppm.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2065
+107-15-3,odour,1,,Water odor threshold: 16000 mg/l @ pKa of 10.0. Air odor threshold: 1.0 ppm. Odor Safety Class: C. C= Odor safety factor from 1-26. Less than 50% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/535
+107-15-3,tlv,10,,"8 hr Time Weighted Avg (TWA): 10 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/535
+107-18-6,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/192
+107-19-7,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6054
+107-20-0,tlv,1,,Ceiling Limit: 1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2521
+107-31-3,tlv,50,,50 ppm as TWA; 100 ppm as STEL; (skin).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0664
+107-41-5,tlv,25,,Ceiling Limit: 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1126
+107-87-9,odour,1,,Odor detection limit in air 4.41x10+1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/158
+107-87-9,tlv,150,,15 min Short Term Exposure Limit (STEL): 150 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/158
+107-92-6,odour,0.000277494,,0.001 mg/cu m (Odor low) 9 mg/cu m (Odor high),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/940
+107-98-2,odour,10,,The odor of /propylene glycol monomethyl ether/ could be detected at 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1016
+107-98-2,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1016
+108-03-2,odour,300,,The AIHA Hygienic Guide states that the odor (of nitropropane) is detectable at 300 ppm but not at 80 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2526
+108-03-2,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2526
+108-05-4,odour,0.12,,0.12 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/190
+108-05-4,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm; 15 min Short Term Exposure Limit (STEL): 15 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/190
+108-10-1,odour,0.1,,0.10 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/148
+108-10-1,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm; 15 min Short Term Exposure Limit (STEL): 75 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/148
+108-11-2,tlv,20,,20 ppm as TWA; 40 ppm as STEL.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0665
+108-18-9,odour,1.8,,Odor threshold = 1.8 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/931
+108-18-9,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/931
+108-20-3,odour,0.017,,WATER: 0.00080 MG/L; AIR: 0.017 UL/L; ODOR SAFETY CLASS A; A= MORE THAN 90% OF DISTRACTED PERSONS PERCEIVE WARNING OF TLV CONCN IN THE AIR.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/624
+108-20-3,tlv,250,,8 hr Time Weighted Avg (TWA): 250 ppm; 15 min Short Term Exposure Limit (STEL): 310 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/624
+108-21-4,odour,2.7,,Odor Threshold: 2.7 ul/l,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/159
+108-21-4,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm; 15 min Short Term Exposure Limit (STEL): 200 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/159
+108-24-7,odour,0.13,,0.13 uL/L,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/233
+108-24-7,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm; 15 min Short Term Exposure Limit (STEL): 3 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/233
+108-38-3,tlv,100,,"8 hr Time Weighted Avg (TWA): 100 ppm; 15 min Short Term Exposure Limit (STEL): 150 ppm. /Xylene (o-, m-, & p-isomers)/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/135
+108-39-4,odour,0.0028,,Water: 0.037 mg/L; air: 0.0028 ul/L; odor safety class a; a= more than 90% of distracted persons perceive warning of TLV concentration in air.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1815
+108-39-4,tlv,4.52192,,"8 hr Time Weighted Avg (TWA): 20 mg/cu m (inhalable fraction and vapor), skin. /Cresol, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1815
+108-43-0,odour,1.24,,"Odor detection in air: 1.8x10-4 mg/l (gas), in water 1.24 ppm, chemically pure /Chlorophenol/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1413
+108-44-1,tlv,2,,8 hr Time-Weighted Avg (TWA): 2 ppm. Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2043
+108-46-3,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm; Short Term Exposure Limit (STEL): 20 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/722
+108-83-8,odour,0.11,,< 0.11 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/527
+108-83-8,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/527
+108-84-9,tlv,20,,20 ppm as TWA; 50 ppm as STEL,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1335
+108-87-2,tlv,400,,8 hr Time Weighted Avg (TWA): 400 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/98
+108-88-3,odour,2.14,,2.14 ppm (8 mg/cu m). Odor recognition level is reported as 1.03 to 140 ug/cu m.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/131
+108-88-3,tlv,20,,8 Hr Time Weighted Avg (TWA): 20 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/131
+108-90-7,odour,0.21,,Odor recognition in air: 2.10x10-1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/55
+108-90-7,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/55
+108-91-8,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/918
+108-93-0,odour,0.07,,0.07 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/61
+108-93-0,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm. Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/61
+108-94-1,odour,0.88,,0.88 ppm; v/v,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/186
+108-94-1,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm; 15 min Short Term Exposure Limit (STEL): 50 ppm. Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/186
+108-95-2,odour,0.006,,The phenol odor threshold of 19 people was measured and the lowest range of concentrations detected was 0.022-0.094 mg/cu m (0.006-0.024 ppm).,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/113
+108-95-2,tlv,5,,"8 hr Time Weighted Avg (TWA) 5 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/113
+108-98-5,odour,0.00094,,WATER: 0.00028 MG/L; AIR: 0.00094 UL/L; ODOR SAFETY CLASS B; B= 50-90% OF DISTRACTED PERSONS PERCEIVE WARNING OF TLV,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5387
+108-98-5,tlv,0.1,,"8 hr Time Weighted Avg (TWA): 0.1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5387
+109-06-8,odour,0.05,,...the odor treshold of this substance is relative low 0.05 - 0.1 ppm and is therefore a warning signal for exposure.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/101
+109-59-1,tlv,25,,"8 hr Time Weighted Avg (TWA): 25 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2831
+109-60-4,tlv,100,,100 ppm as TWA; 150 ppm as STEL.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0940
+109-66-0,tlv,1000,,"8 hr Time Weighted Avg (TWA): 1000 ppm. /Pentane, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/109
+109-67-1,odour,0.19,,0.19 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1086
+109-73-9,odour,1.8,,Water odor threshold: 6.2 mg/L. Air odor threshold: 1.8 uL/L. Odor safety class: C. C = odor safety factor 1-26. Less than 50% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/515
+109-73-9,tlv,5,,"Ceiling Limit: 5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/515
+109-74-0,tlv,7e-05,,0.00007 ppm as TWA; 0.0003 ppm as STEL; (skin); (DSEN); (RSEN),https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1465
+109-79-5,odour,0.001,,"The odor threshold /for n-butyl mercaptan/ ranges from about 0.001 to 0.0001 ppm, depending on circumstances. The readily noticeable level is about 0.1 to 1 ppm.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/290
+109-79-5,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/290
+109-86-4,odour,60,,"Under controlled conditions and using human volunteers ...the odor threshold for ethylene glycol monomethyl ether was approx 60 ppm and the level of strong odor 90 ppm. In another study, human volunteers were exposed to levels of 25 and 115 ppm for a full working day. The 25-ppm level was considered to be the max tolerated odor level by three of five people, whereas the intolerable level appeared to be more than 115 ppm.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/97
+109-86-4,tlv,0.1,,"8 hr Time Weighted Avg (TWA): 0.1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/97
+109-87-5,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1820
+109-89-7,odour,0.02,,Odor detection in air= 2.0X10-2 ppm (Purity not specified),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/524
+109-89-7,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 15 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/524
+109-94-4,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/943
+109-99-9,odour,20,,20-50 ppm @3.8 M,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/125
+109-99-9,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 100 ppm. Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/125
+110-12-3,odour,0.012,,"0.012 ppm= detection in air, 0.049 ppm= recognition in air; (purity not specified)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2885
+110-12-3,tlv,20,,20 ppm as TWA; 50 ppm as STEL.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0815
+110-19-0,odour,0.64,,Air: 0.64 ul/l; odor safety class B; B= 50-90% of distracted persons perceive warning of TLV,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/609
+110-19-0,tlv,50,,50 ppm as TWA; 150 ppm as STEL.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0494
+110-43-0,odour,0.02,,About 0.020 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1122
+110-43-0,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1122
+110-49-6,tlv,0.1,,"8 hr Time Weighted Avg (TWA): 0.1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/156
+110-54-3,odour,1.81573,,0.0064 mg/l,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/91
+110-54-3,tlv,50,,"8 hr Time Weighted Avg (TWA): 50 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/91
+110-57-6,tlv,0.005,,"8 hr Time Weighted Avg (TWA) 0.005 ppm, skin. /1,4-Dichloro-2-butene/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1501
+110-62-3,odour,0.028,,0.028 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/851
+110-62-3,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/851
+110-66-7,odour,0.0008,,The odor threshold of n-pentyl mercaptan has been reported as 0.8 ppb or 0.5 to 0.4 ug/cu m.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/468
+110-80-5,odour,25,,...Odor threshold of about 25 ppm and a strong odor at about 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/54
+110-80-5,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/54
+110-82-7,odour,25,,The reported odor threshold is approximately 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/60
+110-82-7,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/60
+110-83-8,tlv,20,,20 ppm as TWA,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1054
+110-85-0,tlv,0.03,,0.03 ppm as TWA; (SEN); A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1032
+110-86-1,odour,0.17,,Water odor threshold: 0.95 mg/l; Air odor threshold: 0.17 ul/l; Odor safety class: B. B= 50-90% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/118
+110-86-1,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/118
+110-89-4,odour,2,,Odor threshold <2 ppm by volume,
+110-91-8,odour,0.01,,Air: 0.01 ppm (v/v),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/102
+110-91-8,tlv,20,,8 hr Time Weighted Avg (TWA) 20 ppm. Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/102
+111-13-7,odour,248,,"1,304 mg/cu m = 248 ppm",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5545
+111-14-8,odour,10.4,,Aroma threshold values: Detection: 640 ppb to 10.4 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5546
+111-15-9,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/539
+111-27-3,odour,0.01,,"The absolute perceived concentration has been reported as 0.01 ppm, and the recognition level is 0.09 ppm.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/565
+111-30-8,tlv,0.05,,"Ceiling Limit: 0.05 ppm, sensitizer. /Glutaraldehyde, activated and inactivated/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/949
+111-40-0,odour,10,,10 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/525
+111-40-0,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/525
+111-44-4,odour,2,,"Odor detection in water= 3.60x10+2 ppm, purity not specified.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/502
+111-44-4,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 10 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/502
+111-55-7,odour,0.093,,"0.093 ppm (threshold odor concn, absolute perception limit) /purity of sample not specified/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/430
+111-65-9,odour,4,,4 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/108
+111-65-9,tlv,300,,"8 hr Time Weighted Avg (TWA): 300 ppm. /Octane, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/108
+111-70-6,odour,420.826,,Odor perception threshold is 2.0 mg/L... .,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1077
+111-76-2,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/538
+111-84-2,odour,2,,"6.50X10+2 ppm (odor detection, purity, and medium not specified)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/107
+111-84-2,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/107
+111-87-5,odour,0.129544,,[Hawley] Odor threshold low = 0.69 mg/m3,
+111-92-2,odour,1,,Odor recognition in air= 2.7X10+1 ppm /Chemically pure/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/310
+112-05-0,odour,3,,Aroma threshold values: Detection: 3 to 9 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5554
+112-07-2,odour,0.1,,0.1 ppm (absolute threshold),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/435
+112-07-2,tlv,10,,10 ppm as TWA; A3 (confirmed animal carcinogen with unknown relevance to humans).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0839
+112-30-1,odour,32.4393,,"Detection threshold of pure chem: 2.1X10-1 mg/l, medium not specified",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1072
+112-34-5,tlv,10,,"8 hr Time Weighted Avg (TWA): 10 ppm, inhalable fraction and vapor.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/333
+112-53-8,odour,0.0071,,The air odor threshold for dodecyl alcohol (isomer not specified) is reported as 7.1 ppb.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1075
+112-55-0,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm; sensitization.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1074
+115-11-7,tlv,250,,8 hr Time Weighted Avg (TWA): 250 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/613
+116-14-3,tlv,2,,8 hr Time Weighted Average (TWA): 2 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/844
+119-64-2,odour,18,,"Detection threshold 18 ppm in water, purity not specified.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/127
+120-80-9,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1436
+120-82-1,odour,3,,Industrial data report an odor threshold of approx 3 ppm ...,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1105
+120-82-1,tlv,5,,Ceiling Limit: 5 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1105
+120-83-2,odour,0.21,,Odor detection in water: 2.10X10-1 ppm (chemically pure),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1139
+121-44-8,odour,0.09,,Odor detection in air= 9.00X10-2 ppm (purity not specified),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/896
+121-44-8,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm; 15 min Short Term Exposure Limit (STEL): 1 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/896
+121-45-9,odour,0.0001,,Odor threshold (tested by means of a laboratory test panel) are on the order of 0.1 ppb.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1007
+121-45-9,tlv,2,,8 hr Time Weighted Avg (TWA) 2 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1007
+121-69-7,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 10 ppm. Skin designation.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1179
+121-75-5,odour,1,,"1.00 ppm (detection in water, purity not stated)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/665
+1211-29-6,odour,5.7,,Aroma threshold values: Detection: 5.7 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8131
+123-19-3,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7908
+123-38-6,odour,1,,1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1193
+123-38-6,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1193
+123-42-2,odour,0.28,,Absolute threshold odor concn 0.28 ppm; 100% recognition concn 1.7 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1152
+123-42-2,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1152
+123-51-3,odour,6.9342,,The odor threshold for 3-methyl-1-butanol is 25 mg/cu m (both low and high threshold levels).,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/605
+123-51-3,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm; 15 min Short Term Exposure Limit (STEL): 125 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/605
+123-54-6,odour,0.01,,0.010 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2064
+123-54-6,tlv,25,,"8 hr Time Weighted Avg (TWA): 25 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2064
+123-72-8,odour,0.009,,Odor threshold= 0.009 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2798
+123-86-4,odour,7,,Odor thresholds of 7 ppm and 20 ppm have been reported.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/152
+123-86-4,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 200 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/152
+123-91-1,odour,170,,...Air threshold of recognition at 170 ppm. This odor recognition threshold allows for dioxane to be detected before acute toxic effects occur.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/81
+123-91-1,tlv,20,,"8 hr Time Weighted Avg (TWA): 20 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/81
+123-92-2,odour,0.025,,"Air: 0.025 ul/L; Water: 0.017 mg/L; odor safety class A, A= More than 90% of distracted persons perceive warning of TLV concn in the air.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1818
+123-92-2,tlv,50,,"8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 100 ppm. /Pentyl acetate, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1818
+124-02-7,odour,2,,/IN EXPTL HUMAN EXPOSURES/...RECOGNIZABLE BUT NOT UNPLEASANT @ 2 TO 9 PPM...,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5471
+124-07-2,odour,0.008,,IT CAN BE DETECTED @ 0.008 PPM.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/821
+124-09-4,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/189
+124-38-9,tlv,5000,,"8 hr Time Weighted Avg (TWA): 5000 ppm; 15 min Short Term Exposure Limit (STEL): 30,000 ppm.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/516
+124-40-3,odour,1,,Odor detection in water= 2.32X10+1 ppm (chemically pure),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/933
+124-40-3,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 15 ppm; Dermal sensitization.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/933
+124-76-5,odour,0.0025,,Detection: 2.5 to 16 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2843
+126-98-7,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5613
+126-99-8,tlv,1,,1 ppm as TWA; (skin); A2 (suspected human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0133
+127-18-4,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm; 15 min Short Term Exposure Limit (STEL): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/124
+127-19-5,odour,21.4,,"ODOR THRESHOLD FOR 50% RESPONSE IS 21.4 PPM; FOR 100% RESPONSE, 46.8 PPM.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/74
+127-19-5,tlv,10,,"8 hr Time Weighted Avg (TWA) 10 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/74
+127-91-3,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5615
+1338-23-4,tlv,0.2,,Ceiling limit: 0.2 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/4181
+135-19-3,odour,0.01,,0.01 ppm - 11.4 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6812
+137-05-3,odour,3,,Between 1 & 3 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1207
+137-05-3,tlv,0.2,,8 hr Time Weighted Avg (TWA): 0.2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1207
+138-22-7,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7905
+13838-16-9,tlv,75,,8 hr Time Weighted Avg (TWA): 75 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7909
+140-11-4,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2851
+140-88-5,odour,0.001,,1 ppb (4 ug/cu m),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/193
+140-88-5,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 15 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/193
+141-27-5,odour,0.028,,"Aroma threshold values: Detection: 28 to 120 ppb; alpha-citral, 32 to 460 ppb; beta citral, 30 to 460 ppb.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/993
+141-27-5,tlv,5,,5 ppm as TWA; (skin); (SEN); A4 (not classifiable as a human carcinogen),https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1725
+141-32-2,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, sensitization",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/305
+141-43-5,odour,2.6,,Water odor threshold: 20000 mg/L at pKa of 9.5. Air odor threshold: 2.6 ppm. Odor Safety Class: C. C= Odor safety factor from 1-26. Less than 50% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/531
+141-43-5,tlv,3,,8 hr Time Weighted Avg (TWA): 3 ppm; 15 min Short Term Exposure Limit (STEL): 6 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/531
+141-78-6,odour,3.9,,Ethyl acetate has a fruity odor and an odor threshold of 3.9 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/83
+141-78-6,tlv,400,,8 hr Time Weighted Avg (TWA): 400 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/83
+141-79-7,odour,0.0169411,,Odor low: 0.068 mg/cu m; Odor high: 100 mg/cu m.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1195
+141-79-7,tlv,15,,8 hr Time Weighted Avg (TWA): 15 ppm; 15 min Short Term Exposure Limit (STEL): 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1195
+142-82-5,odour,48.8024,,The odor threshold for heptane is 200 mg/cu m (low) and 1280 mg/cu m (high),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/90
+142-82-5,tlv,400,,8 hr Time Weighted Avg (TWA): 400 ppm; 15 min Short Term Exposure Limit (STEL): 500 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/90
+143-07-7,odour,0.000488219,,Detection: 01 mg/cu m; recognition: 0.004-005 mg/cu m.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6814
+143-08-8,odour,16.9497,,Odor and taste perception threshold is 0.1 mg/L.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5145
+151-56-4,odour,2,,Perceptible level of odor: 2 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/540
+151-56-4,tlv,0.05,,0.05 ppm as TWA; 0.1 ppm as STEL; (skin); A3 (confirmed animal carcinogen with unknown relevance to humans).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0100
+151-67-7,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6753
+156-59-2,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5656
+156-60-5,odour,1975,,Odor low: 0.3357 mg/cu m; Odor high 1975.00 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6361
+156-60-5,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6361
+16219-75-3,odour,0.014,,An odor threshold of 0.014 ppm has been reported.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1160
+16219-75-3,tlv,2,,2 ppm as TWA; 4 ppm as STEL,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0473
+1634-04-4,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5847
+1653-40-3,tlv,50,,"8 hr Time-Weighted Avg (TWA): 50 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6486
+2039-87-4,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 75 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/3450
+20816-12-0,odour,0.0019,,Air odor threshhold: 0.0019 ppm v/v. Water odor threshhold: 0.012 ppm w/v (amount in water that generates the air odor threshhold in a closed system).,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/719
+20816-12-0,tlv,0.0002,,"8 hr Time Weighted Avg (TWA): 0.0002 ppm; 15 min Short Term Exposure Limit (STEL): 0.0006 ppm. /Osmium tetroxide, as Os/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/719
+2179-59-1,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm, sensitizer.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2519
+2238-07-5,tlv,0.01,,8 hr Time Weighted Avg (TWA) 0.01 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/342
+2426-08-6,tlv,3,,"8 hr Time Weighted Avg (TWA): 3 ppm, skin, sensitization.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/299
+2528-36-1,tlv,0.3,,"8 hr Time Weighted Avg (TWA): 0.3 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2604
+2551-62-4,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/825
+25639-42-3,odour,500,,"Methylcyclohexanol vapor in air can be detected and recognized by its odor when present to extent of 500 ppm, a concentration capable of causing upper respiratory irritation.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2910
+25639-42-3,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2910
+26675-46-7,tlv,50,,50 ppm [2021],https://www.osha.gov/chemicaldata/850
+2698-41-1,tlv,0.05,,"Ceiling Limit: 0.05 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/4346
+2699-79-8,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/828
+287-92-3,tlv,600,,8 hr Time Weighted Avg (TWA): 600 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/62
+2937-50-0,odour,1.4,,1.4 PPM.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/621
+302-01-2,tlv,0.01,,"8 hr Time Weighted Avg (TWA): 0.01 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/544
+334-48-5,odour,2.2,,Aroma threshold values: Detection: 2.2 to 102 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2751
+334-88-3,tlv,0.2,,8 hr Time Weighted Avg (TWA): 0.2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1628
+34590-94-8,tlv,50,,50 ppm [2021],https://www.osha.gov/chemicaldata/359
+353-50-4,tlv,2,,8 hr Time Weighted Avg (TWA): 2 ppm; 15 min Short Term Exposure Limit (STEL): 5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6010
+382-21-8,tlv,0.01,,Ceiling Limit: 0.01 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7708
+4098-71-9,tlv,0.005,,8 hr Time Weighted Avg (TWA) 0.005 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6337
+4170-30-3,odour,0.0008,,The median odor threshold of crotonaldehyde /was/ 0.8 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/252
+4170-30-3,tlv,0.3,,"Ceiling Limit: 0.3 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/252
+431-03-8,odour,0.0086,,8.6 ppb.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/297
+431-03-8,tlv,0.01,,8 hr Time Weighted Avg (TWA): 0.01 ppm; 15 min Short Term Exposure Limit (STEL): 0.02 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/297
+460-19-5,odour,250,gt,Odor & irritation threshold detection tests on humans indicated no odor up to 250 ppm ...,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2130
+460-19-5,tlv,5,,5 ppm as STEL.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1390
+463-51-4,tlv,0.05,,(ceiling value): 0.05 ppm as STEL,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0812
+463-58-1,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6127
+463-82-1,tlv,1000,,"8 hr Time Weighted Avg (TWA): 1000 ppm /Pentane, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/110
+50-00-0,odour,0.5,,0.5 to 1.0 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/164
+50-00-0,tlv,0.1,,0.1 ppm as TWA; 0.3 ppm as STEL; (SEN); A1 (confirmed human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0275
+504-29-0,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2068
+506-68-3,tlv,0.3,,0.3 ppm as STEL,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0136
+506-77-4,odour,1,,... Pungent odor detectable at 2.5 mg/cu m (1 ppm).,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/917
+506-77-4,tlv,0.3,,Ceiling Limit: 0.3 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/917
+506-78-5,tlv,0.01,,0.01 ppm as TWA; A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0662
+509-14-8,tlv,0.005,,8 hr Time Weighted Avg (TWA): 0.005 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/852
+526-73-8,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6830
+526-75-0,tlv,1,,(inhalable fraction and vapour): 1 ppm as TWA; (DSEN); A3 (confirmed animal carcinogen with unknown relevance to humans),https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0601
+532-27-4,tlv,0.05,,8 hr Time Weighted Avg (TWA): 0.05 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/972
+540-59-0,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/149
+540-88-5,tlv,50,,50 ppm as TWA; 150 ppm as STEL.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1445
+542-75-6,odour,3,,At 3 ppm: odor detected by 7 of 10 volunteers; at 1 ppm: odor detected by 7 of 10 volunteers,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1109
+542-75-6,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1109
+542-88-1,tlv,0.001,,8 hr Time Weighted Avg (TWA): 0.001 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/501
+542-92-7,tlv,0.5,,0.5 ppm [2018],https://www.osha.gov/chemicaldata/401
+544-63-8,odour,10,,Aroma threshold values: Detection: 10 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5686
+554-12-1,odour,0.05,,"THE PROBABLE HUMAN VALUES FOR ODOR AND FLAVOR THRESHOLDS IN WATER WERE REPORTED AS 100 AND 50 PPB, RESPECTIVELY.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5688
+556-61-6,odour,0.2,,"In the olfactory threshold study, 33 individuals (16 males, 17 females) with a mean age of 25 years (range, 18 to 34 years) were tested. They were exposed to three positive control odorants, pyridine, acetic acid, and n-butyl alcohol, as well as to MITC. The technician chose the odorant and concentration level. The odorant was dispensed in double blind fashion from one of three presentation ports. The subject was responsible for identifying from which of the presentation ports the odorant was dispersed. A 30-second rest period between exposures was permitted in order to allow the subject to recover prior to the next exposure. The operator tested each subject over the range of concentrations for each odorant until he was assured that the threshold had been adequately ascertained. A standard procedure was employed in order to make this determination. The observed odor threshold for MITC ranged from 0.2 to 8 ppm with a geometric mean of 1.7 ppm. ...",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6396
+558-13-4,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm; 15 min Short Term Exposure Limit (STEL): 0.3 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2032
+56-23-5,odour,10,,Odor recognition in air: 2.14X10 ppm (chemically pure),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/53
+56-23-5,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm, skin; 15 min Short Term Exposure Limit (STEL): 10 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/53
+56-38-2,odour,0.04,,4.00X10-2 ppm (detection in water; purity not specified),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/197
+56-72-4,odour,0.02,,2.0X10-2 ppm (Detection in water; purity not specified).,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/249
+563-80-4,tlv,20,,20 ppm as TWA,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0922
+57-06-7,odour,0.008,,8X10-3 PPM,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/617
+57-11-4,odour,20,,Aroma threshold values: Detection: 20 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2000
+57-14-7,tlv,0.01,,"8 hr Time Weighted Avg (TWA): 0.01 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/528
+57-57-8,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/811
+5714-22-7,tlv,0.001,,0.001 ppm (0.1 mg/m3) [2020],https://www.osha.gov/chemicaldata/417
+583-60-8,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 75 ppm. Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2917
+584-84-9,odour,0.4,,The odor threshold is 0.4 ppm in about half of the subjects.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/874
+584-84-9,tlv,0.001,,(inhalable fraction and vapour): 0.001 ppm as TWA; 0.005 ppm as STEL; (skin); (DSEN); (RSEN); A3 (confirmed animal carcinogen with unknown relevance to humans); BEI issued.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0339
+590-18-1,tlv,250,,"8 hr Time Weighted Avg (TWA): 250 ppm. /Butenes, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5704
+591-78-6,odour,3,,ODOR 3 PPM: 3= EASILY NOTICEABLE; IRRITATION 2 PPM: 2= FAINT.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/543
+591-78-6,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 10 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/543
+593-60-2,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1030
+593-79-3,tlv,0.0448459,,"8 hr Time Weighted Avg (TWA): 0.2 mg/cu m. /Selenium and compounds, as Se/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7900
+594-42-3,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/886
+594-72-9,tlv,2,,8 hr Time Weighted Avg (TWA): 2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1571
+598-78-7,tlv,0.1,,"8 hr Time Weighted Avg (TWA): 0.1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5713
+60-29-7,odour,0.83,,0.83 ppm (purity not given),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/70
+60-29-7,tlv,400,,8 hr Time Weighted Avg (TWA): 400 ppm; 15 min Short Term Exposure Limit (STEL): 500 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/70
+60-34-4,tlv,0.01,,"8 hr Time Weighted Avg (TWA): 0.01 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1172
+60-57-1,odour,0.041,,0.041 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/322
+600-25-9,tlv,2,,8 hr Time Weighted Avg (TWA): 2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1543
+62-53-3,odour,1,,"Its aromatic or fishy odor can generally be perceived at 1 ppm which is below established occupational safety limits (OSHA PEL-TWA is 5 ppm), and thus, odor usually provides an adequate indication of hazardous concentrations.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/43
+62-53-3,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/43
+62-55-5,odour,94.7,,Medium odor threshold level: 94.7 ppm in 50% aqueous ethylene glycol.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1318
+624-64-6,tlv,250,,"8 hr Time Weighted Avg (TWA): 250 ppm. /Butenes, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/180
+624-83-9,tlv,0.02,,"8 hr Time Weighted Avg (TWA): 0.02 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1165
+624-92-0,odour,0.00752707,,0.029 mg/cu m (recognition in air),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6400
+624-92-0,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6400
+626-38-0,odour,0.002,,2 ppb in air,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6291
+626-38-0,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6291
+627-13-4,odour,50,,"The odor of /propyl nitrate/ is ""presumably detectable at concentration levels of 50 ppm and above.""",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7198
+627-13-4,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm; 15 min Short Term Exposure Limit (STEL): 40 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7198
+628-63-7,odour,48.8324,,0.6 to 39 mg/cu m in air; 0.26 to 5 mg/L in water,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5126
+628-63-7,tlv,50,,"8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 100 ppm. /Pentyl acetate, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5126
+630-08-0,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/903
+637-92-3,tlv,25,,25 ppm as TWA; A4 (not classifiable as a human carcinogen),https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1706
+638-21-1,odour,0.57,,"Concentrations of 0.57 ppm (2.6 mg/cu m) were readily detected by an odor panel; the odor was experienced as obnoxious. As lower concentration were not evaluated, an odor threshold was not established.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7199
+638-21-1,tlv,0.05,,Ceiling Limit: 0.05 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7199
+64-17-5,odour,10,,10 PPM,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/82
+64-17-5,tlv,1000,,15 min Short Term Exposure Limit (STEL): 1000 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/82
+64-18-6,odour,49,,Water: 1700 mg/L; air 49 uL/L; Odor safety class E. E= less than 10% of attentive persons can detect TLV concentration in the air.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1646
+64-18-6,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1646
+64-19-7,odour,0.21,,Odor Threshold Range: 0.21 to 1.0 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/40
+64-19-7,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm; 15 min Short Term Exposure Limit (STEL): 15 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/40
+67-56-1,odour,100,,"The air odor threshold for methanol has been reported as 100 ppm. A level of 2,000 ppm ... is barely detectable.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/93
+67-56-1,tlv,200,,"8 hr Time Weighted Avg (TWA): 200 ppm, skin; 15 min Short Term Exposure Limit (STEL): 250 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/93
+67-63-0,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm; 15 min Short Term Exposure Limit (STEL): 400 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/116
+67-64-1,odour,13,,"Water: 20 mg/L (or 20 ppm, w/v); air: 13 uL/L (or 13 ppm, v/v).",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/41
+67-64-1,tlv,250,,250 ppm as TWA; 500 ppm as STEL; BEI issued; A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0087
+67-66-3,odour,675.924,,3.30 mg/L (Detection in air; purity not specified),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/56
+67-66-3,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/56
+67-72-1,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2033
+68-11-1,tlv,1,,"8 Hr Time Weighted Avg (TWA): 1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2702
+68-12-2,tlv,5,,5 ppm as TWA; (skin); A3 (confirmed animal carcinogen with unknown relevance to humans); BEI issued.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0457
+684-16-2,tlv,0.1,,"8 hr Time Weighted Avg (TWA): 0.1 ppm, skin. /Hexachloronaphthalene/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2896
+7085-85-0,tlv,0.2,,8 hr Time Weighted Avg (TWA): 0.2 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7910
+71-23-8,odour,30,,30 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/115
+71-23-8,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/115
+71-36-3,odour,0.83,,Water odor threshold: 7.1 mg/L. Air odor threshold: 0.83 ppm. Odor safety class: B. B= odor safety factor 26-550. 50-90% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/48
+71-36-3,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/48
+71-41-0,odour,1201.56,,Odor low: .4332 mg/cu m; Odor high: 72.2 mg/cu m,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/111
+71-43-2,odour,4.68,,4.68 PPM,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/35
+71-43-2,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm, skin; 15 min Short Term Exposure Limit (STEL): 2.5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/35
+71-55-6,odour,1500,,"The odor may be noticeable at concentrations near 100 ppm, well below those known to cause physiological response. However, the odor at 500 ppm and even 1000 ppm is not so unpleasant as to discourage exposure. The odor has been described as strong and unpleasant at 1500-2000 ppm. It has been reported that female test subjects exposed to 350 ppm objected to the odor; however, this has not been an industrial problem.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/157
+71-55-6,tlv,350,,8 hr Time Weighted Avg (TWA): 350 ppm; Short Term Exposure Limit (STEL): 450 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/157
+74-83-9,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/779
+74-84-0,odour,2,,"8.99X10+2 ppm (detection in water, purity not specified)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/941
+74-85-1,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/168
+74-87-3,odour,1,,Odor recognition in air: 1.00x10+1 ppm (chemically pure),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/883
+74-87-3,tlv,50,,"8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 100 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/883
+74-88-4,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1336
+74-89-5,odour,20,,"The odor of methylamine is faint but readily detectable at less than 10 ppm, becomes strong at from 20 to 100 ppm and intolerably ammoniacal at 100 to 500 ppm.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/810
+74-89-5,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 15 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/810
+74-90-8,odour,1,,"Approximately 60 to 70% of the population can detect the bitter almond odor of hydrogen cyanide. The odor threshold for those sensitive to the odor is estimated to be 1 to 5 ppm in the air. However, even at high toxic concentrations, up to 20% of all individuals are genetically unable to smell hydrogen cyanide.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/165
+74-90-8,tlv,4.7,,"Ceiling Limit: 4.7 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/165
+74-93-1,odour,0.0021,,0.0021 ppm (purity not specified),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/813
+74-93-1,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/813
+74-96-4,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/532
+74-97-5,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2520
+74-98-6,odour,5000,,"5,000-20,000 PPM",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1672
+74-98-6,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm. /Aliphatic hydrocarbon gases [C1-C4]/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1672
+74-99-7,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2508
+7439-97-6,tlv,0.0012189,,0.01 mg/m³ [1992],https://www.osha.gov/chemicaldata/503
+7446-08-4,odour,4.4066e-05,,0.0002 mg/cu m,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/677
+7446-08-4,tlv,0.044066,,"8 hr Time Weighted Avg (TWA): 0.2 mg/cu m. /Selenium and compounds, as Se/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/677
+7446-09-5,odour,0.47,,"4.70X10-1 ppm (recognition in air, chemically pure)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/228
+7446-09-5,tlv,0.25,,15 min Short Term Exposure Limit (STEL): 0.25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/228
+75-00-3,tlv,100,,"8 hr Time Weighted Avg (TWA): 100 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/533
+75-01-4,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/169
+75-02-5,tlv,1,,8 hr Time Weighted Avg (TWA): 1ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/807
+75-04-7,odour,0.27,,2.70X10-1 ppm (detection in air),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/803
+75-04-7,tlv,5,,"8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 15 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/803
+75-05-8,tlv,20,,"8 hr Time Weighted Avg (TWA): 20 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/42
+75-07-0,odour,0.21,,Recognition in air= 2.1x10-1 ppm (chemically pure),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/230
+75-07-0,tlv,25,,Ceiling limit: 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/230
+75-08-1,odour,0.00076,,An odor threshold of 0.00076 ppm has been reported.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/814
+75-08-1,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/814
+75-09-2,odour,205,,205-307 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/66
+75-09-2,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/66
+75-12-7,tlv,1,,1 ppm as TWA; (skin); A3 (confirmed animal carcinogen with unknown relevance to humans).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0891
+75-15-0,odour,0.1,,0.1 TO 0.2 PPM,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/52
+75-15-0,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/52
+75-18-3,odour,0.063,,The mean value of an odor threshold determined by sensory test for dimethyl sulfide was 0.063 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/356
+75-18-3,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/356
+75-21-8,odour,0.8,,"Recognition: 1.5 mg/cu m= 0.8 ppm, mean detection concn: 700 ppm; absolute perception limit: 260 ppm; 50% recognition: 500 ppm; 100% recognition: 500 ppm",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/170
+75-21-8,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/170
+75-25-2,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2517
+75-28-5,tlv,1000,,15 min Short Term Exposure Limit (STEL): 1000 ppm. Explosion hazard: the substance is a flammable asphyxiant or excursions above the TLV could approach 10% of the lower explosive limit.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/608
+75-31-0,tlv,2,,2 ppm as TWA; 5 ppm as STEL; (skin).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0908
+75-34-3,odour,120,,Threshold concentration: 120 ppm (no specific isomer); 200 ppm (no specific isomer).,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/64
+75-34-3,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/64
+75-35-4,tlv,5,,8 hr Time Weighted Avg (TWA) 5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1995
+75-43-4,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/142
+75-44-5,tlv,0.02,,0.02 ppm [2021],https://www.osha.gov/chemicaldata/583
+75-45-6,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/143
+75-47-8,odour,0.005,,"5.0 ppb (detection in air, purity not specified)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/4099
+75-47-8,tlv,0.001,,0.001 ppm (inhalable fraction and vapor) [2021],https://www.osha.gov/chemicaldata/585
+75-50-3,odour,1.7,,"1.70 ppm (detection in water, chemically pure)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/808
+75-50-3,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm; 15 min Short Term Exposure Limit (STEL): 15 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/808
+75-52-5,odour,3.5,,The human odor threshold for nitromethane is 3.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/106
+75-52-5,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/106
+75-55-8,tlv,0.2,,"8 hr Time Weighted Avg (TWA): 0.2 ppm; 15 min Short Term Exposure Limit (STEL): 0.4 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/739
+75-56-9,odour,200,,"Inasmuch as the detectable odor concn of propylene oxide is reported to be as high as 200 ppm, its odor cannot be reliably used as a warning.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/173
+75-56-9,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, sensitizer.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/173
+75-61-6,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1335
+75-63-8,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/141
+75-65-0,tlv,100,,8 hr Time-weighted avg (TWA): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/50
+75-71-8,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/139
+7550-45-0,tlv,0.5,,"(as HCl, ceiling value): 0.5 ppm as STEL; A4 (not classifiable as a human carcinogen)",https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1230
+7553-56-2,odour,0.866991,,Odor low= 9.00 mg/cu m; Odor high= 9.00 mg/cu m; Irritating Concn= 2.0 mg/cu m,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/34
+7553-56-2,tlv,0.01,,0.01 ppm as TWA; 0.1 ppm as STEL; A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0167
+7572-29-4,tlv,0.1,,Ceiling Limit: 0.1 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7200
+76-03-9,tlv,0.5,,0.5 ppm as TWA; A3 (confirmed animal carcinogen with unknown relevance to humans).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0586
+76-06-2,odour,1.1,,Threshold odor concn: 1.1 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/977
+76-06-2,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/977
+76-11-9,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1092
+76-12-0,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/144
+76-13-1,odour,1,,Odor detection in air: 4.5x10+1 ppm; odor recognition in air: 6.8x10+1 ppm /Purities not specified/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/145
+76-13-1,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm; 15 min Short Term Exposure Limit (STEL): 1250 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/145
+76-14-2,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/146
+76-22-2,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm; 15 min Short Term Exposure Limit (STEL): 3 ppm. /Camphor, synthetic/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/37
+76-44-8,odour,0.02,,0.02 PPM,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/554
+7637-07-2,tlv,0.1,,0.1 ppm as TWA; (ceiling value): 0.7 ppm as STEL,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0231
+764-41-0,tlv,0.005,,"8 hr Time Weighted Avg (TWA): 0.005 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6008
+7647-01-0,odour,0.77,,Air: 0.77 uL/L; Odor safety class C; C= less than 50% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/545
+7647-01-0,tlv,2,,Ceiling Limit: 2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/545
+7664-39-3,odour,0.5,,Odor ... is detectable in air @ 0.5 to 3 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/546
+7664-39-3,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm; Ceiling Limit: 2 ppm, skin. /Hydrogen fluoride, as F/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/546
+7664-41-7,odour,5.2,,Water: 1.5 mg/L; air: 5.2 uL/L; odor safety class C; C = < 50% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/162
+7664-41-7,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm; 15 min Short Term Exposure Limit (STEL): 35 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/162
+768-52-5,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6133
+7697-37-2,tlv,2,,8 hr Time Weighted Avg (TWA): 2 ppm; 15 min Short Term Exposure Limit (STEL): 4 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1665
+77-47-4,odour,0.15,,0.15 ppm or 1.7 mg/cu m,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/4011
+77-47-4,tlv,0.01,,8 hr Time Weighted Avg (TWA): 0.01 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/4011
+77-73-6,odour,0.003,,Human sensory response studies indicate that dicyclopentadiene can be detected in the range of 0.003 to 0.2 ppm ...,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/321
+77-73-6,tlv,0.5,,0.5 ppm [2018],https://www.osha.gov/chemicaldata/642
+7719-09-7,tlv,0.2,,Ceiling Limit: 0.2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/859
+7719-12-2,tlv,0.2,,8 hr Time Weighted Avg (TWA): 0.2 ppm; 15 min Short Term Exposure Limit (STEL): 0.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1031
+7722-84-1,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/547
+7726-95-6,odour,0.05,,ODOR THRESHOLDS OF 0.05-3.5 PPM HAVE BEEN REPORTED.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/514
+7726-95-6,tlv,0.1,,8 hr Time Weighted Avg (TWA): 0.1 ppm; 15 min Short Term Exposure Limit (STEL): 0.2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/514
+7782-41-4,odour,0.035,,0.035 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/541
+7782-41-4,tlv,0.1,,0.1 ppm as TWA; (ceiling value): 0.5 ppm as STEL.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0046
+7782-50-5,odour,0.31,,Water odor threshold: 0.0020 mg/L. Air odor threshold: 0.31 ppm. Odor Safety Class: C. C= Odor safety factor from 1-26. Less than 50% of distracted persons perceive warning of threshold limit value.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/206
+7782-50-5,tlv,0.1,,0.1 ppm as TWA; 0.4 ppm as STEL; A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0126
+7782-65-2,tlv,0.2,,8 hr Time Weighted Avg (TWA): 0.2 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/7911
+7782-79-8,tlv,0.11,,0.11 ppm [1992],https://www.osha.gov/chemicaldata/795
+7783-06-4,odour,0.05,,0.05 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/576
+7783-06-4,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm; 15 min Short Term Exposure Limit (STEL): 5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/576
+7783-07-5,odour,0.000483023,,Odor low: 0.0016 mg/cu m; Odor high: 12 mg/cu m; Description of odor: decayed horse radish.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/548
+7783-07-5,tlv,0.05,,8 hr Time Weighted Avg (TWA): 0.05 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/548
+7783-41-7,odour,0.1,,An odor threshold of 0.1 ppm has been reported.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2525
+7783-41-7,tlv,0.005,,0.005 ppm [1983],https://www.osha.gov/chemicaldata/654
+7783-54-2,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1113
+7783-60-0,tlv,0.1,,Ceiling Limit: 0.1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6339
+7783-80-4,tlv,0.02,,8 Hr Time Weighted Avg (TWA): 0.02 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2535
+7784-42-1,tlv,0.005,,8 hr Time Weighted Avg (TWA) 0.005 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/510
+7791-23-3,tlv,0.0294809,,"8 hr Time Weighted Avg (TWA): 0.2 mg/cu m. /Selenium and compounds, as Se/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/678
+78-10-4,odour,17,,Water: decomposes in water; air: 17 uL/L; odor safety class D; D = 10-50% of distracted persons can detect TLV concn in the air.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/534
+78-10-4,tlv,1,,1 ppm as TWA.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0333
+78-59-1,odour,2,,Odor detection in air= 2.00 ppm. Purity not specified.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/619
+78-59-1,tlv,5,,Ceiling Limit: 5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/619
+78-70-6,odour,320,,... Nasal pungency ... with a threshold of ~ 320 ppm ... Olfactory threshold ... at about 1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/645
+78-78-4,tlv,1000,,8 hr Time Weighted Avg (TWA): 1000 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/618
+78-83-1,odour,40,,40 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/49
+78-83-1,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/49
+78-87-5,odour,130,,"... Human subjects described the odor as ""strong"" at 130 to 190 ppm & ""not noticeable"" at 15 to 23 ppm.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1102
+78-87-5,tlv,10,,"8 hr Time Weighted Avg (TWA): 10 ppm, sensitization.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1102
+78-92-2,odour,43,,43 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/674
+78-92-2,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm /sec-Butanol/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/674
+78-93-3,odour,0.250061,,Odor low= 0.7375 mg/cu m; Odor high= 147.5 mg/cu m.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/99
+78-93-3,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm; 15 min Short Term Exposure Limit (STEL): 300 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/99
+78-94-4,tlv,0.001,,0.001 ppm [2018],https://www.osha.gov/chemicaldata/681
+78-95-5,tlv,1,,"Ceiling Limit 1 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1070
+7803-51-2,odour,0.03,,0.03 PPM,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1233
+7803-51-2,tlv,0.05,,0.05 ppm as TWA; (ceiling value): 0.15 ppm as STEL; A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0694
+7803-52-3,tlv,0.005,,0.005 ppm [2021],https://www.osha.gov/chemicaldata/668
+7803-62-5,tlv,5,,8 hr Time Weighted Avg (TWA): 5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6351
+79-00-5,tlv,10,,"8 hr Time-Weighted Avg (TWA): 10 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1412
+79-01-6,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm; 15min Short Term Exposure Limit (STEL): 25 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/133
+79-04-9,odour,0.011,,"An industrial hygienist was not able to detect odor at 0.011 ppm, found 0.023 ppm barely detectable, and 0.140 ppm ""strong"".",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/973
+79-04-9,tlv,0.05,,"8 hr Time Weighted Avg (TWA) 0.05 ppm, skin; 15 min Short Term Exposure Limit (STEL) 0.15 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/973
+79-09-4,odour,0.16,,Odor threshold: 0.16 ul/l; Odor safety class B; B= 50-90% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1192
+79-09-4,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1192
+79-10-7,odour,0.094,,Water: no data; air: 0.094 uL/L; odor safety class B; B = 50-90% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1421
+79-10-7,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1421
+79-11-8,odour,0.01,,"0.01 ppm, 0.042 mg/cu m",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/939
+79-11-8,tlv,0.5,,8 hr Time Weighted Avg (TWA): 0.5 ppm (inhalable fraction and vapor); Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/939
+79-20-9,odour,4.6,,WATER: 3.0 MG/L; AIR: 4.6 UL/L; ODOR SAFETY CLASS B; B= 50-90% OF DISTRACTED PERSONS PERCEIVE WARNING OF TLV,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/95
+79-20-9,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm; 15 min Short Term Exposure Limit (STEL): 250 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/95
+79-21-0,tlv,0.4,,(inhalable fraction and vapour): 0.4 ppm as STEL; A4 (not classifiable as a human carcinogen).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1031
+79-24-3,odour,163,,163 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/105
+79-24-3,tlv,100,,8 hr Time Weighted Avg (TWA): 100 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/105
+79-27-6,tlv,0.1,,0.1 ppm as TWA,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1235
+79-31-2,odour,8.1,,Odor detection threshold in water: 8.1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5228
+79-34-5,odour,1.5,,The odor threshold in air is 1.5 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/123
+79-34-5,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/123
+79-41-4,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2649
+79-43-6,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6894
+79-46-9,odour,24.9,,Detection in air (99% pure) 2.49 X 10(4) ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1134
+79-46-9,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1134
+80-56-8,tlv,20,,8 hr Time Weighted Avg (TWA): 20 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/720
+80-62-6,odour,0.05,,0.05 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/195
+80-62-6,tlv,50,,8 hr Time Weighted Avg (TWA): 50 ppm; 15 min Short Term Exposure Limit (STEL): 100 ppm. Sensitization.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/195
+8001-35-2,odour,0.14,,1.40x10-1 ppm (Medium: water; purity: not specified),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1616
+814-78-8,odour,0.291,,0.291 ppm /inhibited/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1164
+822-06-0,odour,0.001,,The absolute perception limit is 0.001 ppm and 100% recognition at 0.02 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6134
+822-06-0,tlv,0.005,,8 hr Time Weighted Avg (TWA): 0.005 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/6134
+85-44-9,odour,0.053,,Air: 0.053 ul/l; odor safety class C; C= Less than 50% of distracted persons perceive warning of TLV.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/4012
+85-44-9,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, dermal sensitization, respiratory sensitization.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/4012
+85404-20-2,tlv,300,,300 ppm as TWA.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0496
+87-62-7,tlv,0.5,,"8 hr Time Weighted Avg (TWA): 0.5 ppm (inhalable fraction and vapor), skin. /Xylidine (mixed isomers)/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2094
+87-68-3,tlv,0.02,,"8 hr Time Weighted Avg (TWA): 0.02 ppm, skin",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2870
+872-05-9,odour,7,,7 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1073
+88-72-2,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, skin. /Nitrotoluene, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2189
+89-83-8,odour,0.086,,86 to 790 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/866
+90-05-1,odour,0.001,,Odor threshold = 0.001-0.002 ppm (recognition),
+91-08-7,odour,2.1,,Odor recognition in air: 2.10 ppm (purity) /Toluene diisocyanate/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5272
+91-08-7,tlv,0.001,,0.001 ppm (inhalable fraction and vapor) [2015],https://www.osha.gov/chemicaldata/735
+91-20-3,odour,6.8,,Odor detection in water 6.80 ppm (purity not specified),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/184
+91-20-3,tlv,10,,"8 hr Time Weighted Avg (TWA): 10 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/184
+91-22-5,odour,71,,71 PPM,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/121
+92-52-4,tlv,0.2,,8 hr Time Weighted Avg (TWA): 0.2 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/530
+95-47-6,odour,0.05,,0.05 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/134
+95-47-6,tlv,100,,"8 hr Time Weighted Avg (TWA): 100 ppm; 15 min Short Term Exposure Limit (STEL): 150 ppm. /Xylene (o-, m-, & p-isomers)/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/134
+95-48-7,odour,5,,5 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1813
+95-48-7,tlv,4.52192,,"8 hr Time Weighted Avg (TWA): 20 mg/cu m (inhalable fraction and vapor), skin. /Cresol, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1813
+95-49-8,tlv,50,,8 hr Time-Weighted Avg (TWA): 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5291
+95-50-1,odour,50,,Odor of o-dichlorobenzene is detectable by avg person at 50 ppm in air. Odor becomes strong & irritation noticeable at ... concn around 100 ppm. It has fair warning properties at this level but possibility of adaptation should be recognized.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/521
+95-50-1,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm; 15 min Short Term Exposure Limit (STEL): 50 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/521
+95-53-4,tlv,2,,8 hr Time-Weighted Avg (TWA): 2 ppm. Skin.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2042
+95-57-8,odour,1.24,,"Odor detection in air: 1.8x10-4 mg/l (gas), in water: 1.24 ppm, chemically pure /Chlorophenol/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1415
+95-63-6,tlv,25,,8 hr Time Weighted Avg (TWA): 25 ppm. /Trimethyl benzene (mixed isomers)/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5293
+96-09-3,odour,0.063,,"Odor detection in air, 0.063 ppm (purity not specified)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2646
+96-09-3,tlv,1,,1 ppm as TWA; (skin); (DSEN); A3 (confirmed animal carcinogen with unknown relevance to humans),https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1201
+96-18-4,tlv,0.005,,8 hr Time Weighted Avg (TWA): 0.005 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1340
+96-22-0,tlv,200,,8 hr Time Weighted Avg (TWA): 200 ppm; 15 min Short Term Exposure Limit (STEL): 300 ppm. /Diethyl ketone/,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5301
+96-33-3,odour,20,,Smell can be detected at a concentration of about 20 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/194
+96-33-3,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, skin, dermal sensitization.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/194
+96-48-0,odour,20,,Aroma threshols values: Detection: 20 to 50 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/4290
+98-00-0,odour,8,,50% response: 8 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/711
+98-00-0,tlv,0.2,,0.2 ppm as TWA; (skin); A3 (confirmed animal carcinogen with unknown relevance to humans).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0794
+98-01-1,odour,0.003,,Detection in water: 3.00X10+3 ppb (gas chromatically pure),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/542
+98-01-1,tlv,0.2,,0.2 ppm as TWA; (skin); A3 (confirmed animal carcinogen with unknown relevance to humans); BEI issued.,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0276
+98-07-7,tlv,0.1,,"Ceiling Limit: 0.1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2076
+98-51-1,tlv,1,,8 hr Time Weighted Avg (TWA): 1 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5008
+98-55-5,odour,0.28,,Aroma threshold values: Detection: 280-350 ppb,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5316
+98-82-8,odour,0.012,,Human odor perception: 0.06 mg/cu m= 0.012 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/172
+98-82-8,tlv,5,,5 ppm as TWA; A3 (confirmed animal carcinogen with unknown relevance to humans).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0170
+98-83-9,odour,0.052,,"Odor detection in air, 5.20X10-2 ppm (purity not specified)",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/196
+98-83-9,tlv,10,,10 ppm as TWA; A3 (confirmed animal carcinogen with unknown relevance to humans).,https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0732
+98-86-2,odour,0.169858,,0.8347 mg/cu m (odor low) 2.9460 (odor high),https://pubchem.ncbi.nlm.nih.gov/source/hsdb/969
+98-86-2,tlv,10,,8 hr Time Weighted Avg (TWA): 10 ppm.,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/969
+98-88-4,tlv,0.5,,Ceiling limit: 0.5 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/383
+98-95-3,tlv,1,,"8 hr Time Weighted Avg (TWA): 1 ppm, skin.",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/104
+99-08-1,odour,1.74,,1.74 ppm,https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2937
+99-08-1,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, skin. /Nitrotoluene, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/2937
+99-99-0,tlv,2,,"8 hr Time Weighted Avg (TWA): 2 ppm, s. /Nitrotoluene, all isomers/",https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1158

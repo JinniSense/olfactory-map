@@ -21,6 +21,7 @@ from .db import (
 )
 from .ingest.adapters import ADAPTERS, get_adapter
 from .ingest.fetch import fetch_flavornet
+from .ingest.limits import build_table as build_threshold_table
 from .ingest.olfactionbase_pairs import fetch_pairs
 from .ingest.pdb import collect, dictionary_path, download_dictionary, write_ligands
 from .ingest.pipeline import Ingestor, IngestStats
@@ -126,6 +127,20 @@ def _build_parser() -> argparse.ArgumentParser:
     )
 
     sub.add_parser("fit", help="refit every sensor response curve")
+
+    thresholds = sub.add_parser(
+        "thresholds",
+        help="harvest odour thresholds and occupational limits (HSDB annotations)",
+    )
+    thresholds.add_argument(
+        "--out", type=Path, default=Path("data/thresholds.csv"), help="output CSV"
+    )
+    thresholds.add_argument(
+        "--cache-dir", type=Path, default=Path("data/cache/pubchem-limits"), help="raw payloads"
+    )
+    thresholds.add_argument(
+        "--refresh", action="store_true", help="ignore the cache and re-download both heading sets"
+    )
 
     industries = sub.add_parser(
         "industries", help="load the industry → process step → molecule map"
@@ -590,6 +605,18 @@ def main(argv: Sequence[str] | None = None) -> int:
         elif args.command == "fit":
             fitted = Ingestor(session).refit_curves()
             print(f"sensor curves fitted: {fitted}")
+        elif args.command == "thresholds":
+            counts = build_threshold_table(
+                session,
+                args.out,
+                cache_dir=args.cache_dir,
+                refresh=args.refresh,
+            )
+            print(
+                f"thresholds: annotations={counts['annotations']} rows={counts['rows']} "
+                f"odour={counts['odour']} tlv={counts['tlv']} paired={counts['paired']} "
+                f"-> {args.out}"
+            )
         elif args.command == "industries":
             rows = read_industry_rows(args.file)
             mapped = load_industries(session, rows)

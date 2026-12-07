@@ -169,11 +169,17 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
     )
     _write_page(
         out_dir,
+        "thresholds",
+        _html(routes.thresholds_page(_request(app, "/thresholds"), session)),
+        site_url=site_url,
+    )
+    _write_page(
+        out_dir,
         "status",
         _html(routes.status_page(_request(app, "/status"), session)),
         site_url=site_url,
     )
-    stats.pages += 8
+    stats.pages += 9
 
     shutil.copytree(routes.STATIC_DIR, out_dir / "static")
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
@@ -195,6 +201,7 @@ def _write_site(app: FastAPI, session: Session, out_dir: Path, site_url: str) ->
         "unworded",
         "hazard",
         "detection",
+        "thresholds",
         "industries",
         "status",
     ]
