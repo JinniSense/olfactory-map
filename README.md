@@ -167,7 +167,7 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset --out dist --author "Shi Jinghai"
-# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 228 KB）
+# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 268 KB）
 ```
 
 一个包里有**十二张 CSV**（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
@@ -192,7 +192,7 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 （`sources=4` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase` 几家最后都在库里。）
 
-`data/dataset/` 里就存着一份（~883 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
+`data/dataset/` 里就存着一份（~946 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
 的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
 
 几条刻意的规矩：
@@ -260,7 +260,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2168 conformers=1974 size=92.8 MB
+# wrote site: pages=2168 conformers=1974 size=93.0 MB
 ```
 
 一次产出：首页 + 1991 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 来源页 + 状态页（共 2167 个 HTML）、1974 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
@@ -289,7 +289,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2168 conformers=1974 previews=1977 size=92.8 MB
+# wrote site: pages=2168 conformers=1974 previews=1977 size=93.0 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -680,7 +680,7 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map thresholds
-# thresholds: annotations=4843 rows=601 odour=234 tlv=367 paired=165 -> data\thresholds.csv
+# thresholds: annotations=4843 rows=755 odour=286 tlv=469 paired=213 -> data\thresholds.csv
 ```
 
 换算规则写在 [limits.py](src/olfactory_map/ingest/limits.py) 里，都是被真实数据逼出来的：
@@ -692,14 +692,18 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 - **百分比不是浓度**：HCN 的原文里有「20% 的人闻不到」，第一版把它当成了 200000 ppm——这类
   句子直接不给数，而不是给个错的
 - **「no odor up to 250 ppm」是下界不是阈值**：记为 `gt`，页面上显示 `250+`，判断时按最坏情况算
+- **mg/L 是水里的浓度**：肼的原文是「160 mg/L」，当作空气读会变成 122075 ppm——除非句子明说 air，
+  否则这条阈值直接不给数
+- **分子量是前提**：质量浓度换算全靠它，所以先把全库 1991 个分子的 PubChem 属性补齐
+  （有没有分子量的分子从 907 涨到 1976），覆盖率因此从 436 个分子涨到 542 个
 
-结果（2026-12 一次实际运行）：**436 个分子拿到至少一个数，165 个两个数都有**——
+结果（2026-12 一次实际运行）：**542 个分子拿到至少一个数，213 个两个数都有**——
 
 | 判断 | 数量 | 含义 |
 | --- | --- | --- |
-| 闻到时已经超限 | 37 | 阈值高于限值 3 倍以上，闻到时已经该戴面具了（TDI 差 2100 倍、2-甲氧基乙醇 600 倍） |
-| 阈值与限值同级 | 38 | 相差不到 3 倍，能闻但余量很小 |
-| 闻得到就还安全 | 90 | 阈值低于限值 3 倍以上，鼻子是有效的早期预警 |
+| 闻到时已经超限 | 63 | 阈值高于限值 3 倍以上，闻到时已经该戴面具了（TDI 差 2100 倍、2-甲氧基乙醇 600 倍） |
+| 阈值与限值同级 | 47 | 相差不到 3 倍，能闻但余量很小 |
+| 闻得到就还安全 | 103 | 阈值低于限值 3 倍以上，鼻子是有效的早期预警 |
 
 3 倍是刻意的宽容：这些数字来自不同实验室和不同受试人群，本来就在一个量级内浮动。散在
 `/thresholds` 页（按失败优先排序，每条带原文与 HSDB 链接）、分子页的一行「阈值／限值」标签，

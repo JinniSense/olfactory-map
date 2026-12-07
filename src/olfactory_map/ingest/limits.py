@@ -166,8 +166,10 @@ def to_ppm(value: float, unit: str, molecular_weight: float | None) -> float | N
     return milligrams * MOLAR_VOLUME / molecular_weight
 
 
-def _quantity(text: str, molecular_weight: float | None, *, prefer_low: bool) -> float | None:
-    """The first usable concentration in a sentence, normalised to ppm.
+def _quantity(
+    text: str, molecular_weight: float | None, *, prefer_low: bool
+) -> tuple[float, str] | None:
+    """The first usable concentration in a sentence, normalised to ppm, and its unit.
 
     A range is read at its lower end when ``prefer_low`` (a detection threshold is the
     concentration at which somebody first noticed something). Units are tried in order
@@ -198,18 +200,26 @@ def _quantity(text: str, molecular_weight: float | None, *, prefer_low: bool) ->
             if unit.lower().replace(" ", "") == wanted.replace(" ", ""):
                 ppm = to_ppm(value, unit, molecular_weight)
                 if ppm is not None and 0 < ppm < 1e6:
-                    return ppm
+                    return ppm, unit.lower().replace(" ", "")
     for value, unit in matches:  # µg/m³ and mg/L last
         ppm = to_ppm(value, unit, molecular_weight)
         if ppm is not None and 0 < ppm < 1e6:
-            return ppm
+            return ppm, unit.lower().replace(" ", "")
     return None
 
 
 def odour_threshold(text: str, molecular_weight: float | None = None) -> tuple[float, str] | None:
-    """The smell threshold in ppm and its bound (``"gt"`` for "no odour up to X")."""
-    ppm = _quantity(text, molecular_weight, prefer_low=True)
-    if ppm is None:
+    """The smell threshold in ppm and its bound (``"gt"`` for "no odour up to X").
+
+    A milligram-per-litre figure is a concentration in water unless the sentence says
+    the measurement was in air: hydrazine is filed as "160 mg/L", which read as air
+    would be 122,000 ppm -- twelve thousand times its own exposure limit.
+    """
+    parsed = _quantity(text, molecular_weight, prefer_low=True)
+    if parsed is None:
+        return None
+    ppm, unit = parsed
+    if unit == "mg/l" and not re.search(r"\bair\b", text, re.IGNORECASE):
         return None
     return ppm, ("gt" if _LOWER_BOUND.search(text) else "")
 
@@ -223,7 +233,8 @@ def exposure_limit(text: str, molecular_weight: float | None = None) -> float | 
     """
     if not _QUANTITY.search(normalise(text)) and not _RANGE.search(normalise(text)):
         return None
-    return _quantity(text, molecular_weight, prefer_low=True)
+    parsed = _quantity(text, molecular_weight, prefer_low=True)
+    return parsed[0] if parsed else None
 
 
 def join(
