@@ -17,7 +17,7 @@ import io
 import json
 import subprocess
 import zipfile
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -494,12 +494,26 @@ def _manifest_payload(manifest: DatasetManifest, *, author: str) -> dict[str, An
 
 
 def _citation(*, version: str, author: str, released: str) -> str:
+    """CFF for the package, in English: it is the file citation tools read.
+
+    The Chinese title moves into the abstract, next to the English one, so a citation
+    manager still knows what to call it in either language.
+    """
+    abstract = (
+        "A cross-catalogue odour index aligned by CAS: 1,993 molecules with their "
+        "odour descriptors, receptor evidence, measurement routes, odour thresholds "
+        "against occupational limits, and the composite smells they compose. "
+        "Chinese and English names are kept as separate, traced columns. "
+        "中文名：嗅图 Olfactory Map — 跨库气味索引与规范化层。"
+    )
     return (
         "cff-version: 1.2.0\n"
         'message: "If you use this index, cite it as below."\n'
+        "type: dataset\n"
         "authors:\n"
         f"  - name: {json.dumps(author, ensure_ascii=False)}\n"
-        'title: "嗅图 Olfactory Map: a cross-catalogue odour index aligned by CAS"\n'
+        'title: "Olfactory Map: a cross-catalogue odour index aligned by CAS"\n'
+        f"abstract: {json.dumps(abstract, ensure_ascii=False)}\n"
         f"version: {json.dumps(version)}\n"
         f"date-released: {released}\n"
         'license: "CC-BY-4.0"\n'
@@ -509,11 +523,26 @@ def _citation(*, version: str, author: str, released: str) -> str:
         "  - olfaction\n"
         "  - chemistry\n"
         "  - dataset\n"
+        "  - odour threshold\n"
+        "  - gas detection\n"
     )
 
 
 def _readme(manifest: DatasetManifest, *, author: str) -> str:
+    """The package README: English first, then the Chinese text the curators read.
+
+    Someone outside China meets the CSVs before the site, so the file they open first
+    has to explain itself in English. The Chinese version stays below a rule rather
+    than being replaced, because that is the language the data decisions were written in.
+    """
     counts = {item.name: item.rows for item in manifest.files}
+    return (
+        f"{_readme_en(manifest, counts=counts, author=author)}\n---\n\n"
+        f"{_readme_zh(manifest, counts=counts, author=author)}"
+    )
+
+
+def _readme_zh(manifest: DatasetManifest, *, counts: Mapping[str, int], author: str) -> str:
     today = manifest.generated_at[:10]
     table = "\n".join(
         f"| `{name}` | {counts.get(name, 0)} | {text} |"
@@ -604,4 +633,155 @@ repository" 按钮读它）。拿到 DOI 之后把 `doi:` 字段补进 CFF 即�
 - 传感器响应数据目前为空：这项工作在等可公开的实验记录。
 - 本项目不是 CAS 官方数据源，CAS Registry Number 是 ACS 的注册商标，这里只当作对齐用的
   标识符。
+"""
+
+
+def _readme_en(manifest: DatasetManifest, *, counts: Mapping[str, int], author: str) -> str:
+    """The English half of the package README: what a reader outside China opens first."""
+    today = manifest.generated_at[:10]
+    table = "\n".join(
+        f"| `{name}` | {counts.get(name, 0)} | {text} |"
+        for name, text in (
+            (
+                MOLECULES,
+                "one row per molecule: identifiers, structure, Chinese name, counts, sources",
+            ),
+            (
+                NAMES_ZH,
+                "one row per Chinese name; `kind` separates the preferred name from aliases, "
+                "`note` says what is uncertain",
+            ),
+            (
+                ODOR,
+                "one row per odour descriptor; `source` is the upstream site, `concept` this "
+                "project's grouping",
+            ),
+            (
+                CONCEPTS,
+                "the concept vocabulary: Chinese and English terms per concept, `;` separated",
+            ),
+            (
+                RECEPTORS,
+                "one row per receptor assay: receptor, family, species, assay, EC50, potency",
+            ),
+            (SOURCES, "the upstream sources, each with its own terms of use"),
+            (
+                RECORDS,
+                "which upstream row each molecule was aligned to (raw rows are not redistributed; "
+                "only this project's own hazard columns travel with it)",
+            ),
+            (
+                DETECTION,
+                "how each molecule can be measured: range, resolution, cross-interference, "
+                "reference",
+            ),
+            (
+                THRESHOLDS,
+                "odour thresholds and occupational limits in ppm with the original sentence and "
+                "the HSDB link -- together they answer whether smelling it already means "
+                "overexposure",
+            ),
+            (
+                RECIPES,
+                "composite smells (old books, petrichor, ...) broken into molecules and roles, "
+                "with the reason for each",
+            ),
+        )
+    )
+    return f"""# Olfactory Map — dataset v{manifest.version}
+
+A cross-catalogue odour index aligned by CAS: one row per molecule, with the odour
+terms, receptor evidence and sources it was assembled from. Generated {today}, build
+{__version__}; the commit that produced it is recorded in `{MANIFEST_NAME}`
+(`git_commit`).
+
+## What is inside
+
+| file | rows | content |
+| --- | --- | --- |
+{table}
+
+Every CSV is **UTF-8 with a BOM** (Excel opens it by double-click), comma-separated,
+with `;` separating several values inside one cell; rows are sorted by `cas`. The
+SHA-256 of each file is in `{MANIFEST_NAME}`, so a downloaded copy can be checked.
+
+## Columns that need explaining
+
+- `molecules.cas_aliases` — other CAS numbers under which upstream registered the same
+  compound, folded into one row; `;` separated.
+- `molecules.zh_name` / `zh_aliases` — Chinese names curated by this project. Upstream
+  gave English names; Chinese names are stored and traced separately and never stand in
+  for an upstream fact. Where upstream had no English name, `preferred_name` is the CAS.
+- `molecules.en_name` — an English name this project took from PubChem when upstream left
+  the field empty (`preferred_name` equal to the CAS): the first readable synonym,
+  skipping registry codes such as `DTXSID`/`MFCD`. An addition, never a rewrite of
+  `preferred_name`.
+- `zh_names.kind` — `preferred` is the one name pages and search use, `alias` is anything
+  else; a molecule has at most one preferred name.
+- `zh_names.provenance` — `review` marks names settled by this project's editors, either
+  coined from the structure or taken from ChemicalBook / chemical sourcing sites /
+  Wikipedia and checked. A `note` reading 待人工复核 means the name came from a page and
+  has not been verified one by one yet.
+- `odor_descriptors.concept` — this project's grouping slug, to be read against
+  `{CONCEPTS}`; empty means the term has not been grouped yet.
+- `odor_descriptors.source` / `receptor_evidence.source` — upstream slug; terms in
+  `{SOURCES}`.
+
+## Language
+
+Language is a column, not a second dataset:
+
+- `odor_descriptors.lang` says which language a term is in. Rows are currently almost all
+  `en` — the Chinese descriptor vocabulary exists (`{CONCEPTS}` carries both), the data
+  behind it does not yet. Nothing here is machine-translated.
+- Chinese *names* are complete: every molecule has one, in `molecules.zh_name` and
+  `{NAMES_ZH}`, each with a provenance and a confidence.
+- Names of upstream origin are kept exactly as written, including the occasional
+  misspelling; the repository's adjudication table records every correction, so a reader
+  can see what upstream said and what was decided.
+
+## How to cite
+
+{author} ({today}). Olfactory Map: a cross-catalogue odour index aligned by CAS
+(version {manifest.version}) [dataset]. https://github.com/JinniSense/olfactory-map
+
+```bibtex
+@misc{{olfactory_map_{manifest.version.replace(".", "_")},
+  title  = {{Olfactory Map: a cross-catalogue odour index aligned by CAS}},
+  author = {{{author}}},
+  year   = {{{today[:4]}}},
+  note   = {{version {manifest.version}}},
+  url    = {{https://github.com/JinniSense/olfactory-map}}
+}}
+```
+
+`{CITATION_NAME}` carries the same information in Citation File Format; GitHub's "Cite
+this repository" button reads it. Once a DOI exists, add it there as `doi:`.
+
+## Sources and licensing
+
+Three parts, three sets of terms — do not mix them:
+
+1. **Identity and structure** (CAS, formula, molecular weight, SMILES, InChIKey, IUPAC
+   name) come from PubChem and are chemical facts; use them freely.
+2. **What this project made** (Chinese names and aliases, concept grouping, the CAS
+   alignment itself, the vocabulary) is published under **CC BY 4.0**; keep the citation.
+3. **Upstream descriptors and receptor evidence** carry their `source` on every row and
+   stay under the terms of the site they came from (Flavornet, OlfactionBase, HSDB and
+   FEMA via PubChem). Check those terms before redistributing this part: the package
+   aligns and groups them, it does not replace the sources.
+
+The code that generates this package (CLI, website) is Apache-2.0, see `LICENSE`.
+
+## Known limitations
+
+- Chinese names cover {counts.get(NAMES_ZH, 0)} entries for {counts.get(MOLECULES, 0)}
+  molecules. Some were checked against ChemicalBook / chemical sourcing sites / Wikipedia
+  and `provenance` says which; names whose `note` says 待人工复核 have not been checked
+  case by case.
+- A few molecules have no English name upstream (`preferred_name` is the CAS) and only a
+  Chinese one.
+- Sensor response data is empty: that part waits for publishable measurements.
+- This is not an official CAS source. CAS Registry Number is a trademark of the ACS; it
+  is used here only as an alignment key.
 """

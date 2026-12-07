@@ -167,7 +167,7 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset --out dist --author "Shi Jinghai"
-# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 267 KB）
+# -> dist/olfactory-map-0.1.0/  （另打一个 dist/olfactory-map-0.1.0.zip，约 284 KB）
 ```
 
 一个包里有**十二张 CSV**（`molecules` / `zh_names` / `odor_descriptors` / `concepts` /
@@ -176,6 +176,11 @@ $env:OLFACTORY_MAP_DATABASE_URL = "postgresql+psycopg://olfactory:olfactory@127.
 已知局限）、`CITATION.cff`，以及 `MANIFEST.json`——后者记版本、构建提交号、每个文件的行数
 与 SHA-256，下载的人可以核对有没有被改动。同目录下还会打一个 `.zip`（条目时间戳固定，
 同一份数据重建两次字节一致），发 Release 时上传它就够了。
+
+包里的 `README.md` 是**双语**的：英文在前（国外读者先打开的就是它），中文原文在后面，中间一条
+`---`。`CITATION.cff` 的标题、摘要、关键词都是英文，中文名写进 `abstract`；Zenodo 的元数据放在
+仓库根目录的 `.zenodo.json`（标题、描述、关键词、许可证、关联链接），GitHub Release 触发归档时
+不需要再手填一遍表单。
 
 `source_records.csv` 是给「重建」用的：它记着每个分子是从上游哪一行对过来的（源、外部
 ID、原始名、对齐方式），站点上「上游来源」那张表和目录页的来源标签都靠它。**原始行的内容

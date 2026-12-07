@@ -169,3 +169,21 @@ def test_the_readme_and_the_citation_name_the_version(seeded: Session, tmp_path:
     assert "A. Tester" in readme
     assert 'version: "9.9.9"' in citation
     assert "date-released: 2026-01-02" in citation
+
+
+def test_the_documents_lead_in_english_for_readers_outside_china(
+    seeded: Session, tmp_path: Path
+) -> None:
+    """A downloader meets the CSVs before the site, so the package explains itself first."""
+    _build(seeded, tmp_path / "pkg")
+
+    readme = (tmp_path / "pkg" / "README.md").read_text(encoding="utf-8")
+    citation = (tmp_path / "pkg" / CITATION_NAME).read_text(encoding="utf-8")
+    english, _, chinese = readme.partition("\n---\n")
+
+    assert english.startswith("# Olfactory Map — dataset")
+    assert "## Language" in english
+    assert "嗅图" not in english, "the English half must not fall back to Chinese prose"
+    assert chinese.lstrip().startswith("# 嗅图 · Olfactory Map 数据集")
+    assert 'title: "Olfactory Map:' in citation
+    assert "type: dataset" in citation
