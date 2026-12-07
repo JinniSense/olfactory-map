@@ -1,5 +1,6 @@
 ﻿slug,name,url,license_note
 curated,嗅图补录（卤代 / 含硒 / 含磷气味物质，自建）,,本项目自建清单，随仓库以 Apache-2.0 发布；每条记录带公开条目链接。
+fema,FEMA 风味档案（经 PubChem 转载）,https://www.femaflavor.org/flavor-library,描述词来自 FEMA Flavor Ingredient Library，经 PubChem 的「FEMA Flavor Profile」段转载；每条只取几个术语并保留原文与条目链接，不整库复制。
 flavornet,Flavornet,https://www.flavornet.org,科研用途；下载与再分发前请确认站点现行条款，本项目不镜像其数据。
 hazard_gas,无味危险气体（电子鼻应监测，自建）,,本项目自建清单，数据随仓库以 CC BY 4.0 发布；每条记录带 PubChem 条目链接与危害说明，限值以 NIOSH/ACGIH 公开资料为准。
 olfactionbase,OlfactionBase,,仅通过 CAS 对齐索引；请遵守上游数据的使用条款。

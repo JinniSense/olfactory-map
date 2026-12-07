@@ -20,6 +20,7 @@ from .db import (
     upgrade_schema,
 )
 from .ingest.adapters import ADAPTERS, get_adapter
+from .ingest.fema_profile import build_table as build_fema_table
 from .ingest.fetch import fetch_flavornet
 from .ingest.limits import build_table as build_threshold_table
 from .ingest.olfactionbase_pairs import fetch_pairs
@@ -146,6 +147,16 @@ def _build_parser() -> argparse.ArgumentParser:
         "industries", help="load the industry → process step → molecule map"
     )
     industries.add_argument("file", type=Path, help="CSV such as data/industries.csv")
+
+    fema = sub.add_parser(
+        "fema-profiles",
+        help="harvest FEMA flavour profiles for the molecules already indexed",
+    )
+    fema.add_argument("--out", type=Path, default=Path("data/fema-profiles.csv"), help="output CSV")
+    fema.add_argument(
+        "--cache-dir", type=Path, default=Path("data/cache/pubchem"), help="CID cache from enrich"
+    )
+    fema.add_argument("--max-pages", type=int, default=None, help="stop after N index pages")
 
     sub.add_parser("stats", help="print index coverage")
 
@@ -616,6 +627,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                 f"thresholds: annotations={counts['annotations']} rows={counts['rows']} "
                 f"odour={counts['odour']} tlv={counts['tlv']} paired={counts['paired']} "
                 f"-> {args.out}"
+            )
+        elif args.command == "fema-profiles":
+            fema_counts = build_fema_table(
+                session, args.out, cache_dir=args.cache_dir, max_pages=args.max_pages
+            )
+            print(
+                f"fema-profiles: profiles={fema_counts['profiles']} "
+                f"not_in_index={fema_counts['not_in_index']} "
+                f"no_words={fema_counts['no_words']} rows={fema_counts['rows']} "
+                f"terms={fema_counts['terms']} -> {args.out}"
             )
         elif args.command == "industries":
             rows = read_industry_rows(args.file)

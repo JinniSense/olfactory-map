@@ -185,12 +185,12 @@ ID、原始名、对齐方式），站点上「上游来源」那张表和目录
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map dataset-import data\dataset
-# imported sources=5 molecules=1993 cas_aliases=15 names=2694 en_names=137 concepts=78 descriptors=688
-#          descriptor_links=2697 receptors=154 activities=862 records=2102
+# imported sources=6 molecules=1993 cas_aliases=15 names=2694 en_names=137 concepts=78 descriptors=688
+#          descriptor_links=3810 receptors=154 activities=862 records=2594
 #          industries=12 industry_links=322
 ```
 
-（`sources=5` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase`／`pubchem_odor` 几家最后都在库里。）
+（`sources=6` 是新建的来源数；`curated`／`hazard_gas`／`flavornet`／`olfactionbase`／`pubchem_odor`／`fema` 几家最后都在库里。）
 
 `data/dataset/` 里就存着一份（~976 KB），所以 clone 下来的人能直接跑起站点；GitHub Actions
 的部署也是这么做的。往返有测试锁定：建包 → 导入空库 → 行数与抽查值必须一致。
@@ -260,7 +260,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2171 conformers=1976 size=93.2 MB
+# wrote site: pages=2171 conformers=1976 size=94.2 MB
 ```
 
 一次产出：首页 + 1993 个分子页 + 154 个受体页 + 12 个行业页 + 受体列表 + 词表 + 反差页 + 空描述页 + 无味危险页 + 怎么测页 + 阈值页 + 配方页 + 来源页 + 状态页（共 2171 个 HTML）、1976 个 3D 构象 `.sdf`、`data/molecules.json`、`static/`（含 3Dmol），以及 `.nojekyll`（防止 Pages 走 Jekyll）。远低于 Pages 的 1 GB 上限。
@@ -289,7 +289,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 
 ```powershell
 .\.venv\Scripts\python.exe -m olfactory_map build-static --out site --site-url "https://<user>.github.io/olfactory-map"
-# wrote site: pages=2171 conformers=1976 previews=1979 size=93.2 MB
+# wrote site: pages=2171 conformers=1976 previews=1979 size=94.2 MB
 ```
 
 再用任意静态服务器看：`python -m http.server 8010 --directory site`。
@@ -316,6 +316,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 | `fetch flavornet [--limit N] [--delay S] [--out PATH]` | 抓取 Flavornet 索引页与详情页，落成本地 TSV |
 | `fetch olfactionbase [--max-pages N] [--delay S] [--out PATH]` | 抓取 OlfactionBase 的 OR–气味物质对表 |
 | `fetch pubchem-odor [--only I,Se] [--out PATH]` | 抓取 PubChem `Odor` 注释（HSDB，公有领域）成候选池；`--only` 只要含指定元素的、且气味文本能对上概念词的条目 |
+| `fema-profiles [--out PATH] [--max-pages N] [--cache-dir PATH]` | 抓 FEMA 风味档案（经 PubChem 的 `FEMA Flavor Profile` 段），**只保留索引里已有的分子**，写 `data/fema-profiles.csv` 供 `ingest fema` 使用 |
 | `industries <file>` | 载入 `data/industries.csv`：行业 → 工艺环节 → 分子的映射（幂等；库里没有的 CAS 会报出来并跳过） |
 | `enrich [--limit N] [--cas ...] [--cache-dir PATH] [--refresh] [--names] [--from CSV]` | 用 PubChem 按 CAS 补齐分子式 / SMILES / InChIKey / IUPAC 名；`--names` 额外给上游没记名字的分子补英文名；`--from` 直接从抓好的候选池回填结构（一千个分子秒级完成，不再逐条请求） |
 | `audit [--limit N]` | 未对齐记录、同名不同 CAS、未归类描述词、属性完整度 |
@@ -336,7 +337,7 @@ GitHub Pages **只提供静态文件，不跑 Python**。所以整站可以预�
 | `stats` | 打印分子数、对齐率、描述词与曲线统计 |
 | `serve [--host] [--port] [--reload]` | 启动 HTTP API |
 
-可用适配器：`flavornet`、`tgsc`、`olfactionbase`、`zh_supplement`、`curated`（本项目自建的卤代／含硒／含磷补录）、`pubchem_odor`（PubChem「Odor」注释抓取，见上文）、`sensor_csv`。
+可用适配器：`flavornet`、`tgsc`、`olfactionbase`、`zh_supplement`、`curated`（本项目自建的卤代／含硒／含磷补录）、`pubchem_odor`（PubChem「Odor」注释抓取，见上文）、`fema`（FEMA 风味档案，见[这一节](#第三个描述词来源fema-的风味档案)）、`sensor_csv`。
 
 ### 真实数据全量导入（2026-11-29）
 
@@ -714,6 +715,36 @@ GET /api/v1/molecules?source=flavornet                # 仅看某来源覆盖的
 在 [`/hazard`](#闻不到的那一类无味危险气体) 那一页——两页合起来才覆盖「鼻子失灵」的两种情况：
 闻得到但太晚，以及根本闻不到。
 
+### 第三个描述词来源：FEMA 的风味档案
+
+上游三家各缺一角：Flavornet 只写一个词（`roast`），HSDB 写的是工业化学品的散文，OlfactionBase
+只有受体配对。于是焙烤食品那一支——吡嗪、呋喃、硫醇——长期只有一两个词可用。**FEMA**（美国香料与
+萃取物制造商协会）给每种食用香料一份标准化短描述，「Cocoa, Coffee, Green, Mocha, Roast」，
+PubChem 把它放在自己的 `FEMA Flavor Profile` 段里。
+
+```powershell
+.\.venv\Scripts\python.exe -m olfactory_map fema-profiles
+# fema-profiles: profiles=1982 not_in_index=1455 no_words=30 rows=492 terms=160 -> data\fema-profiles.csv
+.\.venv\Scripts\python.exe -m olfactory_map ingest fema data\fema-profiles.csv
+# [fema] seen=492 created=492 descriptors_linked=1113
+```
+
+四条规矩：
+
+- **只给库里已有的分子加词，不偷偷扩库**：FEMA 的 1,982 条里有 1,455 条是索引里没有的物质，
+  直接丢弃并计数。放进来会凭空多出上千个没有结构、没有中文名的分子，把
+  「1,993/1,993 都有中文名」这条不变式一下打破
+- **词表仍然是闸门**：`FEMA Flavor Profile` 是短词表，但 `Mocha` 这类词不在我们的概念词表里，
+  过滤掉——原句完整留在 CSV 的 `profile` 列，谁想加这个概念，改词表后重新 `ingest` 即可
+  （adapter 每次从原句重算词，不读预先算好的列）
+- **CID → CAS 走两条路**：先查 `enrich` 留下的本地缓存（1,269 个 CID），剩下的批量问 PubChem
+  的同义词表，答案缓存在 `data/cache/fema/cid-cas.json`——第二次运行零请求
+- **整份索引只要两页 JSON**：PubChem 的 heading 索引接口本身就带文本，不必逐个化合物去抓
+
+效果：**有描述词的分子 1,608 → 1,689，描述词链接 2,697 → 3,810**。`?source=fema` 可以只看这一层
+（分子页的标签会标 `fema`），和「气味配方」那一层也不冲突：配方回答「一起是什么味」，这一层回答
+「单独是什么味」。
+
 ### 中文名补到最后一个：1,993 个分子全都有中文名
 
 原先有 10 个分子刻意留空（冷门农药、香料商品名、行业里提过的物质）。现在**全部补上**，分三档做法：
@@ -1082,6 +1113,6 @@ tests/            单元测试与 fixture 导出样例
 - [x] 复合气味层：`data/recipes.csv` + `/recipes`，10 个气味（旧书味、雨后土味、爆米花、割草、海边空气、新轮胎、皮革、泳池氯味…）共 43 行成分，按 `主调`/`和声`/`底色` 排；只回答「由什么组成」，不给比例
 - [x] 中文名补齐：1,993 个分子全部有中文名（含 10 个规则推导的农药与商品名，以及后补的异喹啉、2,3,5,6-四甲基吡嗪）
 - [ ] 中文描述词来源：种子词表有中文别名，但真实索引目前全部是英文描述词
-- [ ] 描述词的第二来源：PubChem 的「FEMA Flavor Profile」段对吡嗪、呋喃、硫醇覆盖很好（本次手工用了一条），可以像 `pubchem-odor` 那样批量抓
+- [x] 描述词的第二来源：`fema-profiles` 抓 PubChem 的「FEMA Flavor Profile」段（整份索引两页 JSON），只给已入库的分子加词；有描述词的分子 1,608 → 1,689
 - [ ] 传感器真实数据导入（模型与幂律拟合已就绪，等待 e-nose 记录）
 - [ ] Docker Compose（Postgres + 服务）与发布流水线

@@ -295,6 +295,41 @@ class PubChemOdorAdapter(CsvOdorAdapter):
         ]
 
 
+class FemaAdapter(CsvOdorAdapter):
+    """FEMA's own flavour profile per substance, as PubChem carries it.
+
+    FEMA -- the Flavor and Extract Manufacturers Association -- publishes a short,
+    standardised descriptor list for every flavouring substance ("Cocoa, Coffee,
+    Green, Mocha, Roast"). PubChem mirrors it under its own heading, which is where
+    ``fema-profiles`` harvests it: the pyrazines, furans and thiols of roasted food
+    are exactly the molecules the flavour libraries describe with one word.
+
+    Like ``pubchem_odor``, the row keeps the verbatim profile and re-derives the
+    terms on every ingest, so a vocabulary alias added later applies without
+    re-harvesting. Its own source slug keeps the layer separable in the UI.
+    """
+
+    slug = "fema"
+    name = "FEMA 风味档案（经 PubChem 转载）"
+    url = "https://www.femaflavor.org/flavor-library"
+    license_note = (
+        "描述词来自 FEMA Flavor Ingredient Library，经 PubChem 的「FEMA Flavor Profile」段转载；"
+        "每条只取几个术语并保留原文与条目链接，不整库复制。"
+    )
+
+    def parse(self, text: str) -> list[RawRecord]:
+        records = super().parse(text)
+        return [
+            replace(
+                record,
+                external_id=f"cid{record.payload['cid']}",
+                descriptors=descriptor_terms(str(record.payload.get("profile") or "")),
+            )
+            for record in records
+            if record.payload.get("cid")
+        ]
+
+
 _SENSOR_ALIASES: Mapping[str, tuple[str, ...]] = {
     "device": ("device", "instrument", "machine", "设备", "仪器"),
     "channel": ("channel", "sensor_channel", "port", "通道", "传感器"),
@@ -369,6 +404,7 @@ ADAPTERS: dict[str, SourceAdapter] = {
         CuratedOdorAdapter(),
         HazardGasAdapter(),
         PubChemOdorAdapter(),
+        FemaAdapter(),
         CsvSensorAdapter(),
     )
 }
